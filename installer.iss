@@ -353,8 +353,8 @@ begin
       RaiseException('Uninstall stopped. Close Personal Liberty and resolve the hosts cleanup error before retrying.');
 
     if not UninstallSilent then
-      RemoveProfileData := MsgBox('Keep your Personal Liberty settings, statistics and goals?' +
-        #13#10#13#10 + 'Choosing No deletes all profiles in ' + DataDir +
+      RemoveProfileData := MsgBox('Keep your Personal Liberty settings, statistics and goals?' + #13#10#13#10 +
+        'Choosing No deletes all profiles in ' + DataDir +
         ' and legacy profile files in ' + ExpandConstant('{app}') + '.',
         mbConfirmation, MB_YESNO or MB_DEFBUTTON1) = IDNO;
   end
