@@ -46,7 +46,7 @@
     </path>
     <!-- Spark on wire -->
     <circle cx="95" cy="138" r="1.5" fill="#FFEB3B" opacity="0">
-        <animate attributeName="opacity" values="0;1;0" dur="0.1s" repeatCount="indefinite" begin="1s; 3.5s"/>
+        <animate attributeName="opacity" values="0;1;0" dur="0.2s" repeatCount="indefinite" begin="1s; 3.5s"/>
     </circle>
 
   </g>

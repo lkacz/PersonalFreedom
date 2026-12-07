@@ -49,7 +49,7 @@
         </path>
         <path d="M-14 15 L-24 35 L24 35 L14 15 Z" fill="#220505" stroke="#f97316" stroke-width="2"/>
         <ellipse cx="0" cy="35" rx="24" ry="8" fill="#ffedd5" opacity="1">
-             <animate attributeName="fill" values="#ffedd5;#fdba74;#ffedd5" dur="0.1s" repeatCount="indefinite"/>
+             <animate attributeName="fill" values="#ffedd5;#fdba74;#ffedd5" dur="0.2s" repeatCount="indefinite"/>
         </ellipse>
     </g>
 </svg>

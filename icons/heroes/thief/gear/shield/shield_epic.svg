@@ -27,7 +27,7 @@
 
         <!-- Tail (Furious Wag) -->
         <path d="M25 -5 L50 -20" stroke="#44403c" stroke-width="6" fill="none" stroke-linecap="round">
-             <animateTransform attributeName="transform" type="rotate" values="0 25 -5; 20 25 -5; 0 25 -5" dur="0.08s" repeatCount="indefinite"/>
+             <animateTransform attributeName="transform" type="rotate" values="0 25 -5; 20 25 -5; 0 25 -5" dur="0.2s" repeatCount="indefinite"/>
         </path>
 
         <!-- Back Legs -->

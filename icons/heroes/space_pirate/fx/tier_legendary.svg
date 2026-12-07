@@ -82,7 +82,7 @@
   <!-- COCKPIT INTERIOR (Frame Overlay) -->
   <!-- Creates a sense of speed by vibrating slightly -->
   <g>
-      <animateTransform attributeName="transform" type="translate" values="-1,-1; 1,1; -1,1; 1,-1; -1,-1" dur="0.1s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="-1,-1; 1,1; -1,1; 1,-1; -1,-1" dur="0.2s" repeatCount="indefinite"/>
       <!-- Dashboard -->
       <path d="M0 220 V170 L40 160 L60 170 H120 L140 160 L180 170 V220 H0 Z" fill="#292524" stroke="#44403c"/>
       

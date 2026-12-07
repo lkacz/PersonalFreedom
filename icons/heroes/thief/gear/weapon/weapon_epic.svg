@@ -18,7 +18,7 @@
     <g transform="translate(118, 144) rotate(-25) scale(0.35)">
         <!-- Beam: Length 300, Width +/-80 (More focused void beam) -->
         <path d="M-8 10 L-80 300 L80 300 L8 10 Z" fill="url(#voidBeam)" filter="url(#purpleGlow)">
-              <animate attributeName="opacity" values="0.8;0.4;0.8" dur="0.1s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.8;0.4;0.8" dur="0.2s" repeatCount="indefinite"/>
         </path>
          <!-- Particles -->
         <circle cx="-20" cy="100" r="2" fill="#d8b4fe" opacity="0.6">

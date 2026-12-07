@@ -151,7 +151,7 @@
 
         <!-- Eyelid Shutter -->
         <rect x="68" y="70" width="20" height="20" fill="#37474F">
-           <animate attributeName="height" values="0;20;0" keyTimes="0;0.5;1" dur="0.15s" begin="2s; 6s" fill="freeze" />
+           <animate attributeName="height" values="0;20;0" keyTimes="0;0.5;1" dur="0.2s" begin="2s; 6s" fill="freeze" />
         </rect>
     </g>
     
@@ -182,7 +182,7 @@
 
         <!-- Eyelid Shutter -->
         <rect x="92" y="70" width="20" height="20" fill="#37474F">
-           <animate attributeName="height" values="0;20;0" keyTimes="0;0.5;1" dur="0.15s" begin="2s; 6s" fill="freeze" />
+           <animate attributeName="height" values="0;20;0" keyTimes="0;0.5;1" dur="0.2s" begin="2s; 6s" fill="freeze" />
         </rect>
     </g>
 
