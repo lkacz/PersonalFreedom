@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="c_case" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Common street champion shield</title>
+<defs>
+<linearGradient id="c_case" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#adb5bf"/>
       <stop offset="100%" stop-color="#6d7885"/>
     </linearGradient>
@@ -9,17 +9,52 @@
       <stop offset="0%" stop-color="#ccd3da"/>
       <stop offset="100%" stop-color="#8793a0"/>
     </linearGradient>
-  </defs>
-
-  <!-- Common suitcase shield -->
-  <g id="shield_common" transform="translate(-25 42) translate(62 149) scale(1.55 1.55) translate(-62 -149) rotate(-6 62 149)">
-    <ellipse cx="62.2" cy="160.3" rx="10.3" ry="2.8" fill="#000000" opacity="0.16"/>
-    <rect x="52.2" y="138.2" width="20.0" height="16.2" rx="2.4" fill="url(#c_case)" stroke="#586472" stroke-width="0.9"/>
-    <rect x="53.2" y="139.2" width="18.0" height="3.4" rx="1.0" fill="#d7dde4" opacity="0.56"/>
-    <rect x="58.5" y="134.8" width="7.0" height="3.0" rx="1.0" fill="url(#c_edge)" stroke="#5b6774" stroke-width="0.72"/>
-    <rect x="60.8" y="144.9" width="2.8" height="2.5" rx="0.5" fill="#ecf2f7" stroke="#6f7d89" stroke-width="0.45"/>
-    <path d="M55.0 141.6 L57.0 141.6 M67.4 141.6 L69.4 141.6" stroke="#8d9aa7" stroke-width="0.55"/>
-    <circle cx="55.0" cy="152.7" r="0.8" fill="#7e8a97"/>
-    <circle cx="69.4" cy="152.7" r="0.8" fill="#7e8a97"/>
-  </g>
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="31%" stop-color="#76869a"/>
+<stop offset="54%" stop-color="#35465b"/>
+<stop offset="88%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#eff1d9"/>
+<stop offset="31%" stop-color="#bdc8c6"/>
+<stop offset="54%" stop-color="#76869a"/>
+<stop offset="88%" stop-color="#eff1d9"/>
+<stop offset="100%" stop-color="#35465b"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="17%" stop-color="#76869a"/>
+<stop offset="47%" stop-color="#35465b"/>
+<stop offset="84%" stop-color="#1c2633"/>
+<stop offset="100%" stop-color="#35465b"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#d5a77c"/>
+<stop offset="57%" stop-color="#603d33"/>
+<stop offset="75%" stop-color="#d5a77c"/>
+<stop offset="100%" stop-color="#603d33"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#aa7458"/>
+<stop offset="68%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+</defs>
+<g id="shield_common">
+<g transform="translate(52 137) rotate(8) scale(1 1)">
+<path d="M-6-10v-4q0-3 3-3l7 .3q3 .2 3 3v3H4v-3h-7v4Z" fill="#1c2633" stroke="#191d2c" stroke-width="1"/>
+<path d="M-13.0 -11l24.0 -2 2 2v21l-2 2-24.0 2-3-3v-20Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1.4"/>
+<path d="M-12.0 -8l25.0 -2-.2 15-25.0 2Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="0.7"/>
+<path d="M-13.0 9l26.2 -2 .7 3-2 1.5-24.0 2Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.65"/>
+<path d="M-10.0 -6l8-1m7 12 7-1" fill="none" stroke="#bdc8c6" stroke-width="0.8"/>
+<g transform="translate(0 -1) scale(0.62)">
+<path d="M-7 0L-3 -5 0 -1 3 -6 7 -3 2 4 -1 1 -4 5Z" fill="#dd9968"/>
+</g>
+<ellipse cx="10.0" cy="8.5" rx="0.9" ry="0.9" fill="#aa7458"/>
+</g>
+</g>
 </svg>

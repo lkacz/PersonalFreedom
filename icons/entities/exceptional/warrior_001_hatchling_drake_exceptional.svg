@@ -29,11 +29,11 @@
   <!-- Frost breath (crystalline, not smoke) - exhaling winter mist -->
   <polygon points="48,22 52,18 50,22 55,17 52,21 56,15" fill="#B0FFFF" opacity="0.6">
     <animate attributeName="opacity" values="0.6;0.9;0.4;0.7;0.6" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="transform" type="translate" values="0,0;2,-4;4,-6;6,-8" dur="3s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;2 -4;4 -6;6 -8" dur="3s" repeatCount="indefinite"/>
   </polygon>
   <polygon points="50,24 54,20 53,24 58,19" fill="#E0FFFF" opacity="0.4">
     <animate attributeName="opacity" values="0.4;0.7;0.2;0.5;0.4" dur="2.5s" repeatCount="indefinite"/>
-    <animate attributeName="transform" type="translate" values="0,0;3,-5;5,-8" dur="3.5s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;3 -5;5 -8" dur="3.5s" repeatCount="indefinite"/>
   </polygon>
   
   <!-- Ice crystal particles - floating in cold air -->

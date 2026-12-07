@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="wCloak0Plate" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Common vanguard cloak</title>
+<defs>
+<linearGradient id="wCloak0Plate" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#717e8f"/>
       <stop offset="45%" stop-color="#4d5563"/>
       <stop offset="100%" stop-color="#353c49"/>
@@ -9,19 +10,48 @@
       <stop offset="0%" stop-color="#4d5563"/>
       <stop offset="100%" stop-color="#252c38"/>
     </linearGradient>
-  </defs>
-
-  <g id="cloak_common" opacity="0.96">
-    <path d="M64 75 Q90 70 116 75 L124 92 L120 188 Q105 183 90 183 Q75 183 60 188 L56 92 Z"
-          fill="url(#wCloak0Plate)" stroke="#252c38" stroke-width="1" opacity="0.62"/>
-    <path d="M64 78 L77 74.5 L78 86 L66 90 Z" fill="url(#wCloak0Deep)" opacity="0.9"/>
-    <path d="M116 78 L103 74.5 L102 86 L114 90 Z" fill="url(#wCloak0Deep)" opacity="0.9"/>
-    <path d="M66 92 Q63 138 62.5 182 M114 92 Q117 138 117.5 182" stroke="#252c38" stroke-width="0.8" fill="none" opacity="0.55"/>
-    <path d="M70 150 L61 189 L74 189 Z" fill="url(#wCloak0Deep)" opacity="0.6"/>
-    <path d="M110 150 L119 188 L106 189 Z" fill="url(#wCloak0Deep)" opacity="0.6"/>
-    <path d="M78 76.5 Q90 73.5 102 76.5 L101 81 Q90 78.6 79 81 Z" fill="url(#wCloak0Deep)" stroke="#252c38" stroke-width="0.7"/>
-    <circle cx="90" cy="78.6" r="1.6" fill="#9E9E9E" opacity="0.95"/>
-    <path d="M60 186 L64 191 L67 185.5 L71 190.5 L74 185 L70 182 Z" fill="url(#wCloak0Deep)" opacity="0.8"/><path d="M112 184 L116 189.5 L120 183.5 L116 181 Z" fill="url(#wCloak0Deep)" opacity="0.8"/>
-  </g>
-
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="31%" stop-color="#76869a"/>
+<stop offset="54%" stop-color="#44576a"/>
+<stop offset="88%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#eff1d9"/>
+<stop offset="31%" stop-color="#bdc8c6"/>
+<stop offset="54%" stop-color="#76869a"/>
+<stop offset="88%" stop-color="#eff1d9"/>
+<stop offset="100%" stop-color="#44576a"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="17%" stop-color="#76869a"/>
+<stop offset="47%" stop-color="#44576a"/>
+<stop offset="84%" stop-color="#1c2633"/>
+<stop offset="100%" stop-color="#44576a"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#d5a77c"/>
+<stop offset="57%" stop-color="#603d33"/>
+<stop offset="75%" stop-color="#d5a77c"/>
+<stop offset="100%" stop-color="#603d33"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#aa7458"/>
+<stop offset="68%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+</defs>
+<g id="cloak_common">
+<path d="M82 68Q66 67 60 79L55 103Q57 124 44 147L54 141 56 148 67 137Q72 125 73 106L69 87Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.5"/>
+<path d="M103 66Q117 66 123 86L126 121 139 156L129 151 124 160 113 144Q108 115 110 82Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.5"/>
+<path d="M64 88Q64 123 52 143m68-64q1 23 12 60" fill="none" stroke="#76869a" stroke-width="1.3"/>
+<path d="M73 73l10-9 8 5 10-6 12 7-10 4-11-3-13 7Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1"/>
+<ellipse cx="78" cy="73" rx="2.4" ry="2.4" fill="#d5a77c"/>
+<ellipse cx="105" cy="71" rx="2" ry="2" fill="#d5a77c"/>
+<path d="M62 88l-2 7m55-12 3 7" fill="none" stroke="#d5a77c" stroke-width="0.7"/>
+</g>
 </svg>

@@ -1,24 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Civic Legend Badge</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#3f2d20"/>
+    <clipPath id="frame"><rect x="4" y="4" width="142" height="138" rx="18"/></clipPath>
+    <linearGradient id="sky" x2="0.28" y2="1">
+      <stop stop-color="#273858"/><stop offset=".73" stop-color="#7862af"/><stop offset="1" stop-color="#29344d"/>
     </linearGradient>
-    <radialGradient id="halo" cx="50%" cy="45%" r="45%">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-    </radialGradient>
+    <radialGradient id="haze"><stop stop-color="#ffcf87" stop-opacity=".85"/><stop offset="1" stop-color="#7862af" stop-opacity="0"/></radialGradient>
+    <linearGradient id="light" x2=".28" y2="1"><stop stop-color="#fff5df"/><stop offset=".46" stop-color="#ffcf87"/><stop offset="1" stop-color="#7862af"/></linearGradient>
+    <linearGradient id="cast" x2=".74" y2="1"><stop stop-color="#ffcf87"/><stop offset=".30" stop-color="#5c7fc6"/><stop offset="1" stop-color="#152438"/></linearGradient>
   </defs>
-  <rect x="0" y="0" width="512" height="512" fill="url(#bg)"/>
-  <circle cx="256" cy="236" r="170" fill="url(#halo)">
-    <animate attributeName="r" values="165;178;165" dur="4.8s" repeatCount="indefinite"/>
-  </circle>
-  <g transform="translate(256 248)">
-    <circle cx="0" cy="0" r="118" fill="none" stroke="#93c5fd" stroke-width="6"/>
-    <circle cx="0" cy="0" r="88" fill="none" stroke="#f59e0b" stroke-width="8"/>
-    <path d="M-42 12 L-10 42 L52 -30" fill="none" stroke="#f8fafc" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="-72" y="96" width="34" height="92" rx="10" fill="#334155"/>
-    <rect x="38" y="96" width="34" height="92" rx="10" fill="#7c2d12"/>
+  <g transform="translate(0 0) scale(3.41333333)">
+    <g clip-path="url(#frame)">
+      <rect x="4" y="4" width="142" height="138" rx="18" fill="url(#sky)"/>
+      <ellipse cx="76" cy="61" rx="66" ry="56" fill="url(#haze)"/>
+      <path d="M27 21v5m-2.5-2.5h5m96 12v7m-3.5-3.5h7m-66-27v4m-2-2h4M19 49h.1m111 39h.1m5-62h.1m-47-10h.1" fill="none" stroke="#fff1d2" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+
+  <path d="M40 105l-8 26 21-5 10 14 13-31 13 31 11-14 20 5-9-26Z" fill="url(#cast)" stroke="#af8cba" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M75 28l10 8 14-1 6 11 14 5-1 14 7 11-6 10v13l-12 4-7 11-14-2-11 7-10-7-15 2-7-11-11-4V87l-7-11 8-10-1-14 13-6 7-11 13 1Z" fill="url(#light)" stroke="#fff2d6" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="75" cy="74" rx="35" ry="34" fill="url(#cast)" stroke="#3a355f" stroke-width="1.8"/>
+  <ellipse cx="75" cy="74" rx="29" ry="27" fill="#182c4d" stroke="#b6bce4" stroke-width="1.25"/>
+  <path d="M56 77l13 12 26-29" fill="none" stroke="#ffdb9d" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 76h9m108 0h9M75 17v6" fill="none" stroke="#ffe8b7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 34q1 3 4 4q-3 1 -4 4q-1 -3 -4 -4q3 -1 4 -4Z" fill="url(#light)"/><path d="M116 36q1 3 4 4q-3 1 -4 4q-1 -3 -4 -4q3 -1 4 -4Z" fill="url(#light)"/>
+
+      <path d="M4 110v12q0 20 20 20h102q20 0 20-20v-12l-3 10q-8 14-18 14H25q-14 0-18-14Z" fill="#1c223c"/>
+      <rect x="4.7" y="4.7" width="140.6" height="136.6" rx="17.5" fill="none" stroke="#ffcf87" stroke-width="1.4" opacity=".82"/>
+      <path d="M14 21q1-9 13-11h17m61 126h22q7-1 11-7" fill="none" stroke="#ffcf87" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g opacity=".6">
+      <animate attributeName="opacity" values=".4;.88;.4" dur="5s" repeatCount="indefinite"/>
+      <path d="M20 30q1 2 3 3q-2 1 -3 3q-1 -2 -3 -3q2 -1 3 -3Z" fill="url(#light)"/><path d="M131 53.3q1 1.7000000000000002 2.7 2.7q-1.7000000000000002 1 -2.7 2.7q-1 -1.7000000000000002 -2.7 -2.7q1.7000000000000002 -1 2.7 -2.7Z" fill="url(#light)"/>
+    </g>
   </g>
-  <text x="256" y="470" text-anchor="middle" fill="#f8fafc" font-size="34" font-family="Segoe UI, Arial">CIVIC LEGEND</text>
 </svg>

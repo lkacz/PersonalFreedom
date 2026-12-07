@@ -69,7 +69,7 @@
     <!-- Main arc 1 -->
     <path d="M36 10 Q42 4, 50 6 Q54 8, 56 4" stroke="url(#sparkBlue)" stroke-width="2" fill="none" stroke-linecap="round">
       <animate attributeName="d" values="M36 10 Q42 4, 50 6 Q54 8, 56 4;M36 10 Q44 2, 52 8 Q56 6, 58 2;M36 10 Q42 4, 50 6 Q54 8, 56 4" dur="0.3s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0.5;1" dur="0.15s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0.5;1" dur="0.24s" repeatCount="indefinite"/>
     </path>
     
     <!-- Main arc 2 -->
@@ -80,10 +80,10 @@
     
     <!-- Small crackling arcs -->
     <path d="M40 12 L44 8 L42 6" stroke="url(#sparkBlue)" stroke-width="1" fill="none">
-      <animate attributeName="opacity" values="1;0;1" dur="0.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0;1" dur="0.24s" repeatCount="indefinite"/>
     </path>
     <path d="M24 12 L20 10 L22 6" stroke="url(#electricPurple)" stroke-width="1" fill="none">
-      <animate attributeName="opacity" values="0;1;0" dur="0.12s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" dur="0.24s" repeatCount="indefinite"/>
     </path>
   </g>
   
@@ -93,7 +93,7 @@
       <animate attributeName="r" values="1;2;1" dur="0.2s" repeatCount="indefinite"/>
     </circle>
     <circle cx="26" cy="12" r="1">
-      <animate attributeName="r" values="1;1.5;1" dur="0.15s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1;1.5;1" dur="0.24s" repeatCount="indefinite"/>
     </circle>
   </g>
   

@@ -1,6 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
+    <linearGradient id="atelierclothzshieldcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#79b6a5"/>
+      <stop offset="33%" stop-color="#447664"/>
+      <stop offset="67%" stop-color="#324d48"/>
+      <stop offset="100%" stop-color="#49594d"/>
+    </linearGradient>
+    <linearGradient id="ateliermetalzshieldcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#906447"/>
+      <stop offset="25%" stop-color="#d5a361"/>
+      <stop offset="50%" stop-color="#f6d79a"/>
+      <stop offset="75%" stop-color="#af7c4c"/>
+      <stop offset="100%" stop-color="#734f39"/>
+    </linearGradient>
+    <linearGradient id="atelieredgezshieldcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#f5dfb3"/>
+      <stop offset="50%" stop-color="#c8b18a"/>
+      <stop offset="100%" stop-color="#897b66"/>
+    </linearGradient>
+    <linearGradient id="atelierliningzshieldcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#518e9a"/>
+      <stop offset="50%" stop-color="#6b554c"/>
+      <stop offset="100%" stop-color="#4f4944"/>
+    </linearGradient>
+
+  </defs>
+  <defs>
     <linearGradient id="s_frame_celestial" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#8e9a94"/>
       <stop offset="100%" stop-color="#5d6863"/>
@@ -16,16 +42,30 @@
 
   <!-- Zoo Worker shield (celestial): Dragonproof Screen -->
   <g id="shield_celestial" transform="translate(95 132) scale(0.85) translate(-90 -126)">
-    <ellipse cx="54.5" cy="153.0" rx="18.4" ry="2.8" fill="#000000" opacity="0.16"/>
-    <path d="M41.2 100.8 L67.8 100.8 L74.0 108.8 L74.0 145.2 L67.6 152.0 L41.4 152.0 L35.0 145.2 L35.0 108.8 Z"
-          fill="url(#s_frame_celestial)" stroke="#4d5652" stroke-width="0.9"/>
-    <rect x="38.8" y="105.4" width="31.2" height="40.8" rx="2.2" fill="url(#s_panel_celestial)" stroke="#7f8b85" stroke-width="0.55"/>
-    <path d="M46.0 109.8 L46.0 144.2 M54.0 109.8 L54.0 144.2 M62.0 109.8 L62.0 144.2" stroke="#7b857f" stroke-width="0.8" stroke-linecap="round"/><path d="M40.8 118.8 L68.0 118.8 M40.8 136.8 L68.0 136.8" stroke="#bfc9c3" stroke-width="0.7" stroke-linecap="round"/><rect x="45.0" y="112.8" width="18.0" height="16.0" rx="2.0" fill="#2c4850" opacity="0.35" stroke="#00E5FF" stroke-width="0.62"/><path d="M45.2 121.0 L62.8 121.0 M54.0 112.8 L54.0 128.8" stroke="#00E5FF" stroke-width="0.85"/><path d="M42.4 114.4 C46.4 110.8 50.8 110.8 54.0 114.4 C57.2 110.8 61.6 110.8 65.6 114.4" fill="none" stroke="#00E5FF" stroke-width="0.86"/><ellipse cx="54.0" cy="121.2" rx="10.8" ry="2.2" fill="none" stroke="#00E5FF" stroke-width="0.74" stroke-dasharray="1.2 1.8" opacity="0.86">
+    <!-- Dragonproof screen -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M55 101 Q67 100 76 108 L74 127 Q70 143 56 154 Q41 144 36 131 L33 110 Q41 105 55 101Z" fill="url(#atelierclothzshieldcelestial)" stroke="#38483f" stroke-width="1.4"/>
+      <path d="M54 105 Q66 104 71 110 L69 129 Q66 139 56 148 Q45 141 41 130 L38 112Z" fill="url(#atelierliningzshieldcelestial)" stroke="url(#ateliermetalzshieldcelestial)" stroke-width="0.95"/>
+      <path d="M40 118 Q43 109 51 108 L48 118 42 122Z" fill="url(#atelieredgezshieldcelestial)" stroke="#514638" stroke-width="0.8"/>
+      <path d="M63 109 L70 110 69 118 64 117 60 112Z" fill="url(#atelieredgezshieldcelestial)" stroke="#514638" stroke-width="0.8"/>
+      <g transform="translate(55.2 125) scale(1.2)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-7 8 Q0 8 2 4 Q3 2 0 0 L-4 -1 -7 -4 -3 -4 -5 -8 0 -6 3 -9 3 -6 6 -5 9 -3 8 -1 4 -1 2 -2 Q7 1 5 5 Q3 10 -7 8Z" fill="url(#ateliermetalzshieldcelestial)" stroke="#38483f" stroke-width="0.55"/>
+        <circle cx="4" cy="-4.1" r="0.72" fill="#38483f"/>
+        <path d="M-4 6 Q1 6 1 3" fill="none" stroke="#38483f" stroke-width="0.65"/>
+      </g>
+      <path d="M41 128 Q45 138 54 144 M69 130 Q67 137 59 143" fill="none" stroke="#8aebee" stroke-width="1.05"/>
+      <circle cx="38" cy="111" r="1" fill="url(#ateliermetalzshieldcelestial)" stroke="#38483f" stroke-width="0.4"/>
+      <circle cx="54" cy="104" r="1" fill="url(#ateliermetalzshieldcelestial)" stroke="#38483f" stroke-width="0.4"/>
+      <circle cx="71" cy="110" r="1" fill="url(#ateliermetalzshieldcelestial)" stroke="#38483f" stroke-width="0.4"/>
+      <circle cx="42" cy="133" r="1" fill="url(#ateliermetalzshieldcelestial)" stroke="#38483f" stroke-width="0.4"/>
+      <circle cx="67" cy="138" r="1" fill="url(#ateliermetalzshieldcelestial)" stroke="#38483f" stroke-width="0.4"/>
+      <circle cx="56" cy="149" r="1" fill="url(#ateliermetalzshieldcelestial)" stroke="#38483f" stroke-width="0.4"/>
+    </g>
+
+    <ellipse cx="54.0" cy="121.2" rx="10.8" ry="2.2" fill="none" stroke="#00E5FF" stroke-width="0.74" stroke-dasharray="1.2 1.8" opacity="0.86">
       <animate attributeName="stroke-dashoffset" values="0;8" dur="1.5s" repeatCount="indefinite"/>
     </ellipse>
-    <rect x="66.3" y="118.8" width="3.8" height="17.0" rx="1.3" fill="#4a514d"/>
-    <circle cx="42.6" cy="108.7" r="1.1" fill="#00E5FF" opacity="0.9"/>
-    <circle cx="66.2" cy="108.7" r="1.1" fill="#00E5FF" opacity="0.9"/>
+
   </g>
   </g>
 </svg>

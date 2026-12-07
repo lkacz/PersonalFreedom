@@ -1,27 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="sQuill2Cloth" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#88abd8"/>
-      <stop offset="45%" stop-color="#3f5a85"/>
-      <stop offset="100%" stop-color="#2c4063"/>
-    </linearGradient>
-    <linearGradient id="sQuill2Deep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3f5a85"/>
-      <stop offset="100%" stop-color="#1e2f4c"/>
-    </linearGradient>
-  </defs>
-
-  <g id="weapon_rare" transform="rotate(-24 121 131)">
-    <rect x="117" y="128" width="6.6" height="34" rx="2.8" fill="url(#sQuill2Deep)" stroke="#1e2f4c" stroke-width="0.95"/>
-    <path d="M117.2 134 L123.4 134 M117.2 152 L123.4 152" stroke="#9fc3ef" stroke-width="1.6" opacity="0.95"/>
-    <path d="M118.6 162 L121.9 162 L120.3 168.5 Z" fill="#9fc3ef" stroke="#1e2f4c" stroke-width="0.6"/>
-    <path d="M120.3 164.5 L120.3 167.6" stroke="#1e2f4c" stroke-width="0.5"/>
-    <path d="M121 128 Q126 116 134 107 Q142 99 151 95.5 Q146 104 139 111.5 Q131 119.5 124 124.5 Z"
-          fill="url(#sQuill2Cloth)" stroke="#1e2f4c" stroke-width="1"/>
-    <path d="M122.5 125 Q132 114 149 97" stroke="#1e2f4c" stroke-width="0.9" fill="none" opacity="0.9"/>
-    <path d="M126 119 Q124 115 125.5 111 M131 113 Q129 109 130.5 105 M137 106.5 Q135 103 136.5 99.5"
-          stroke="#2c4063" stroke-width="0.7" fill="none" opacity="0.8"/>
-    <path d="M127 117 Q136 107 146 101" stroke="#9fc3ef" stroke-width="0.8" fill="none" opacity="0.85"/><path d="M117.4 137.8 L117.4 140.4 M117.4 139.10000000000002 L119.2 137.8" stroke="#2196F3" stroke-width="0.55" fill="none" opacity="0.95" stroke-linecap="round"/><circle cx="120.3" cy="166.8" r="1.5" fill="#2196F3" opacity="0.9"><animate attributeName="opacity" values="0.9;0.4;0.9" dur="2.6s" repeatCount="indefinite"/></circle>
-  </g>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
+<defs>
+<linearGradient id="scholar_weapon_surface" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#a8b0a8"/>
+  <stop offset="50%" stop-color="#717882"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_weapon_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffdf94"/>
+  <stop offset="50%" stop-color="#98a79f"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_weapon_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#775747"/>
+  <stop offset="50%" stop-color="#423146"/>
+  <stop offset="100%" stop-color="#211d31"/>
+</linearGradient>
+<radialGradient id="scholar_weapon_lens" cx="36%" cy="28%" r="77%">
+  <stop offset="0%" stop-color="#f5fff3"/>
+  <stop offset="33%" stop-color="#64b9f4"/>
+  <stop offset="67%" stop-color="#423146"/>
+  <stop offset="100%" stop-color="#211d31"/>
+</radialGradient>
+<linearGradient id="scholar_weapon_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#64b9f4"/>
+  <stop offset="50%" stop-color="#775747"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_weapon_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffdf94"/>
+  <stop offset="50%" stop-color="#64b9f4"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_weapon_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#7c5656"/>
+  <stop offset="50%" stop-color="#553340"/>
+  <stop offset="100%" stop-color="#312539"/>
+</linearGradient>
+<linearGradient id="scholar_weapon_paper" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffefd0"/>
+  <stop offset="50%" stop-color="#d3ac75"/>
+  <stop offset="100%" stop-color="#886448"/>
+</linearGradient>
+</defs>
+<g id="weapon_rare">
+<g transform="rotate(18 130 134)">
+<path d="M126 103 l6 -1 1 50 -2 9 -3 2 -3 -5Z" fill="url(#scholar_weapon_shadow)" stroke="#211d31" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M127 109 l4 -1 .8 31 -4 3Z" fill="url(#scholar_weapon_cloak)" stroke="#211d31" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M126 143 l6 -2 0 6 -6 2Z M126 151 l6 -2 -.4 5 -5 2Z" fill="url(#scholar_weapon_inlay)" stroke="#211d31" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M127.5 120 l3 -1 m-3 5 3 -1 m-3 5 3 -1" fill="none" stroke="#e9cf9e" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M124 108 Q123 103 120 98 Q126 87 129 69.3 Q132 83 140 95 Q134 100 133 107Z" fill="url(#scholar_weapon_inlay)" stroke="#211d31" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 97 Q126 88 129 78 L129 95 125 102Z" fill="url(#scholar_weapon_paper)" stroke="#211d31" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M130 94 l.2 -15 7 15 -5 6Z" fill="url(#scholar_weapon_enamel)" stroke="#211d31" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M129 78 l1 18 -1 6" fill="none" stroke="#211d31" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="129.5" cy="97" rx="1.75" ry="1.75" fill="url(#scholar_weapon_shadow)" stroke="#e9cf9e" stroke-width="0.6"/>
+<path d="M123 105 l11 -2 .7 4 -11 3Z" fill="url(#scholar_weapon_inlay)" stroke="#211d31" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M124 110 l10 -2 -.2 3 -9 3Z" fill="url(#scholar_weapon_enamel)" stroke="#211d31" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M131 110 Q140 112 137 118 l-2 -2 q1 -3 -4 -3Z" fill="url(#scholar_weapon_inlay)" stroke="#211d31" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="135" cy="118" rx="1" ry="1" fill="#ffdf94" stroke="none" stroke-width="1"/>
+<path d="M123 102 Q116 96 114 87 Q122 91 126 100Z" fill="url(#scholar_weapon_cloak)" stroke="#211d31" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M116 90 l7 10" fill="none" stroke="#e9cf9e" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
 </svg>

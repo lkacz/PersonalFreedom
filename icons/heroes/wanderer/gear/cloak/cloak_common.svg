@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="dShroud0Weave" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Common dreamweaver cloak</title>
+<defs>
+<linearGradient id="dShroud0Weave" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#6f7791"/>
       <stop offset="45%" stop-color="#474e66"/>
       <stop offset="100%" stop-color="#333949"/>
@@ -9,17 +10,56 @@
       <stop offset="0%" stop-color="#474e66"/>
       <stop offset="100%" stop-color="#23283a"/>
     </linearGradient>
-  </defs>
-
-  <g id="cloak_common" opacity="0.96">
-    <path d="M64 75 Q90 70 116 75 L124 92 L120 188 Q105 183 90 183 Q75 183 60 188 L56 92 Z"
-          fill="url(#dShroud0Weave)" stroke="#23283a" stroke-width="1" opacity="0.6"/>
-    <path d="M66 92 Q64 138 63 182 M114 92 Q116 138 117 182" stroke="#23283a" stroke-width="0.75" fill="none" opacity="0.5"/>
-    <path d="M72 76 L78 74.8 L80 88 L73 90 Z M108 76 L102 74.8 L100 88 L107 90 Z" fill="url(#dShroud0Deep)" opacity="0.8"/>
-    <path d="M70 150 L61 189 L74 189 Z" fill="url(#dShroud0Deep)" opacity="0.5"/>
-    <path d="M110 150 L119 188 L106 189 Z" fill="url(#dShroud0Deep)" opacity="0.5"/>
-    <path d="M79 76 Q90 73.4 101 76 L100 80.6 Q90 78.4 80 80.6 Z" fill="url(#dShroud0Deep)" stroke="#23283a" stroke-width="0.7"/>
-    <circle cx="66" cy="104" r="0.7" fill="#8d96ad" opacity="0.6"><animate attributeName="opacity" values="0.6;0.2;0.6" dur="3.0s" repeatCount="indefinite"/></circle><circle cx="72" cy="130" r="0.7" fill="#8d96ad" opacity="0.6"><animate attributeName="opacity" values="0.6;0.2;0.6" dur="3.45s" repeatCount="indefinite"/></circle><circle cx="64" cy="158" r="0.7" fill="#8d96ad" opacity="0.6"><animate attributeName="opacity" values="0.6;0.2;0.6" dur="3.9s" repeatCount="indefinite"/></circle><circle cx="112" cy="112" r="0.7" fill="#8d96ad" opacity="0.6"><animate attributeName="opacity" values="0.6;0.2;0.6" dur="4.35s" repeatCount="indefinite"/></circle><circle cx="116" cy="144" r="0.7" fill="#8d96ad" opacity="0.6"><animate attributeName="opacity" values="0.6;0.2;0.6" dur="4.8s" repeatCount="indefinite"/></circle><circle cx="110" cy="170" r="0.7" fill="#8d96ad" opacity="0.6"><animate attributeName="opacity" values="0.6;0.2;0.6" dur="5.25s" repeatCount="indefinite"/></circle><path d="M61 184 L65 190 L68.5 184 L72 189 L75 183.5 L70 181 Z" fill="url(#dShroud0Deep)" opacity="0.7"/>
-  </g>
-
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="31%" stop-color="#76869a"/>
+<stop offset="54%" stop-color="#454054"/>
+<stop offset="88%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#eff1d9"/>
+<stop offset="31%" stop-color="#bdc8c6"/>
+<stop offset="54%" stop-color="#76869a"/>
+<stop offset="88%" stop-color="#eff1d9"/>
+<stop offset="100%" stop-color="#454054"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="17%" stop-color="#76869a"/>
+<stop offset="47%" stop-color="#454054"/>
+<stop offset="84%" stop-color="#1c2633"/>
+<stop offset="100%" stop-color="#454054"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#d5a77c"/>
+<stop offset="57%" stop-color="#603d33"/>
+<stop offset="75%" stop-color="#d5a77c"/>
+<stop offset="100%" stop-color="#603d33"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#aa7458"/>
+<stop offset="68%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+</defs>
+<g id="cloak_common">
+<path d="M83 67Q64 65 59 81 53 99 57 113T43 154Q52 158 57 152L58 161Q70 150 72 115Q67 91 79 80L89 74Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.4"/>
+<path d="M101 65Q115 65 122 77 130 96 121 119Q119 133 138 151L129 149 132 161Q112 151 110 133L105 93 99 78Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.4"/>
+<path d="M75 69q4-6 10-5l7 6 7-7 7 3 8 8-11 .2-11 6-10-6-11 5Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1"/>
+<path d="M68 83Q58 98 62 116T51 153m64-75q9 20 3 36" fill="none" stroke="#bdc8c6" stroke-width="1.1"/>
+<ellipse cx="103" cy="70" rx="2.1" ry="2.1" fill="#d5a77c"/>
+<path d="M44 154Q36 159 31 152Q38 156 46 149Z" fill="#76869a" opacity=".85"/>
+<path d="M112 86q8 20 4 31" fill="none" stroke="#76869a" stroke-width="0.85"/>
+<g opacity=".85">
+<g >
+<path d="M0 -1.6 Q0.21 -0.21 1.6 0 Q0.21 0.21 0 1.6 Q-0.21 0.21 -1.6 0 Q-0.21 -0.21 0 -1.6Z" fill="#eff1d9" transform="translate(42 153.5)"/>
+<ellipse cx="35" cy="154" rx="1" ry="1" fill="#aa7458"/>
+<path d="M0 -1.3 Q0.17 -0.17 1.3 0 Q0.17 0.17 0 1.3 Q-0.17 0.17 -1.3 0 Q-0.17 -0.17 0 -1.3Z" fill="#eff1d9" transform="translate(121 145)"/>
+</g>
+<animate attributeName="opacity" values=".65;1;.65" dur="2.8s" repeatCount="indefinite"/>
+</g>
+</g>
 </svg>

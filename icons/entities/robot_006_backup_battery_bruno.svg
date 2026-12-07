@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 232) scale(1.15) translate(-256 -256)">
+
   <!-- Robot 006: Backup Battery Bruno -->
   <defs>
     <!-- Matte Black Case -->
@@ -29,7 +31,7 @@
     <!-- Main Chassis Group -->
     <g>
        <!-- Subtle "Hum" Vibration -->
-       <animateTransform attributeName="transform" type="translate" values="0,0; 0,1; 0,0" dur="0.1s" repeatCount="indefinite" />
+       <animateTransform attributeName="transform" type="translate" values="0,0; 0,1; 0,0" dur="0.24s" repeatCount="indefinite" />
     
        <!-- Main Housing Block -->
        <path d="M-90,-80 L90,-80 L100,120 L-100,120 Z" fill="url(#case-matte)" stroke="#111" stroke-width="2" />
@@ -97,5 +99,6 @@
           </circle>
        </g>
     </g>
+  </g>
   </g>
 </svg>

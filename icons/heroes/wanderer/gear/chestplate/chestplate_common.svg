@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="dVest0Weave" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Common dreamweaver chestplate</title>
+<defs>
+<linearGradient id="dVest0Weave" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#6f7791"/>
       <stop offset="45%" stop-color="#474e66"/>
       <stop offset="100%" stop-color="#333949"/>
@@ -9,17 +10,58 @@
       <stop offset="0%" stop-color="#474e66"/>
       <stop offset="100%" stop-color="#23283a"/>
     </linearGradient>
-  </defs>
-
-  <g id="chestplate_common">
-    <path d="M70 79 L110 79 Q115 86 115 97 L112 145 L68 145 L65 97 Q65 86 70 79 Z"
-          fill="url(#dVest0Weave)" stroke="#23283a" stroke-width="1.05"/>
-    <path d="M76 82 L90 90 L90 143 L74 143 Z" fill="url(#dVest0Deep)" opacity="0.85"/>
-    <path d="M104 82 L90 90 L90 143 L106 143 Z" fill="url(#dVest0Deep)" opacity="0.7"/>
-    <path d="M76 82 L90 90 M104 82 L90 90" stroke="#23283a" stroke-width="0.8" opacity="0.85"/>
-    <path d="M73 86 Q70 110 71 142 M107 86 Q110 110 109 142" stroke="#333949" stroke-width="0.7" fill="none" opacity="0.6"/>
-    <path d="M78 84 Q84 81 89 85" stroke="#6f7791" stroke-width="0.7" fill="none" opacity="0.6"/>
-    <circle cx="90" cy="97" r="1.5" fill="#333949" stroke="#8d96ad" stroke-width="0.5"/><path d="M90 106.5 A1.5 1.5 0 0 1 90 109.5 Z" fill="#8d96ad"/><circle cx="90" cy="108" r="1.5" fill="none" stroke="#8d96ad" stroke-width="0.5"/><circle cx="90" cy="119" r="1.5" fill="#8d96ad"/><path d="M75 132 L79 136 M77.5 131.5 L74 135" stroke="#23283a" stroke-width="0.6" opacity="0.7"/><path d="M101 88 Q104 90 106 88.5 L105 92 Q102 91 101 88 Z" fill="#333949" opacity="0.8"/>
-  </g>
-
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="31%" stop-color="#76869a"/>
+<stop offset="54%" stop-color="#454054"/>
+<stop offset="88%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#eff1d9"/>
+<stop offset="31%" stop-color="#bdc8c6"/>
+<stop offset="54%" stop-color="#76869a"/>
+<stop offset="88%" stop-color="#eff1d9"/>
+<stop offset="100%" stop-color="#454054"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="17%" stop-color="#76869a"/>
+<stop offset="47%" stop-color="#454054"/>
+<stop offset="84%" stop-color="#1c2633"/>
+<stop offset="100%" stop-color="#454054"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#d5a77c"/>
+<stop offset="57%" stop-color="#603d33"/>
+<stop offset="75%" stop-color="#d5a77c"/>
+<stop offset="100%" stop-color="#603d33"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#aa7458"/>
+<stop offset="68%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+</defs>
+<g id="chestplate_common">
+<path d="M79 71l7-5 7 6 8-7 11 6 3 12-6 28-4 12 6 26 -10 -4 -8 12 -9 -9 -16 7 -6-4 7-26 1-10-2-26Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.5"/>
+<path d="M75 97l10 8 4 14-9 29 -11 4 8-34Z" fill="#76869a"/>
+<path d="M96 109l9-10-4 18 2 35 -7 9-4-9Z" fill="#454054"/>
+<path d="M79 71l7-5 9 10 8-11 5 4-8 13-9 13-9-6-4-9Z" fill="url(#brass)" stroke="#191d2c" stroke-width="1.2"/>
+<path d="M78 72l6-3 10 9 10-10 2 2-14 20Z" fill="url(#edgeMetal)"/>
+<path d="M71 112l12 5 24-11 1 5-24 13-13-5Z" fill="url(#brass)" stroke="#191d2c" stroke-width="1"/>
+<path d="M87 116l16-7-8 11-3 22-5 5 2-22-9 5Z" fill="url(#forged)" stroke="#191d2c" stroke-width="0.9"/>
+<path d="M0 -3.3A3.3 3.3 0 1 0 2.97 1.65 Q-2.31 0.66 0 -3.3Z" fill="#eff1d9" transform="translate(87 86)"/>
+<path d="M71 148l10-4 4 6 7 3m8-3 4-4 4 1" fill="none" stroke="#d5a77c" stroke-width="1"/>
+<path d="M85 122l1 7-5 19 -4 5 4-24Z" fill="#454054"/>
+<path d="M88 125q-1 13-4 18m10-15 1 10" fill="none" stroke="#76869a" stroke-width="0.95"/>
+<g >
+<path d="M76 105 78 102 80 106" fill="none" stroke="#bdc8c6" stroke-width="0.75"/>
+<ellipse cx="76" cy="105" rx="1.4" ry="1.4" fill="#d5a77c"/>
+<ellipse cx="78" cy="102" rx="1" ry="1" fill="#d5a77c"/>
+<ellipse cx="80" cy="106" rx="1.4" ry="1.4" fill="#d5a77c"/>
+</g>
+</g>
 </svg>

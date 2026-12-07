@@ -1,70 +1,27 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Space Pirate 009: Pocket Gravity Button (Normal) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Pocket Gravity Button</title>
   <defs>
-    <radialGradient id="buttonIvory" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFF3E0"/>
-      <stop offset="80%" stop-color="#FFE0B2"/>
-      <stop offset="100%" stop-color="#FFCC80"/>
-    </radialGradient>
+    <linearGradient id="body" x2=".8" y2="1"><stop stop-color="#ad77c3"/><stop offset=".46" stop-color="#513b78"/><stop offset="1" stop-color="#1b2540"/></linearGradient>
+    <linearGradient id="bright" x2=".35" y2="1"><stop stop-color="#fff5df"/><stop offset=".48" stop-color="#ffe6ad"/><stop offset="1" stop-color="#ad77c3"/></linearGradient>
+    <linearGradient id="metal" x2=".67" y2="1"><stop stop-color="#ffe6ad"/><stop offset=".25" stop-color="#ad77c3"/><stop offset="1" stop-color="#513b78"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#ad77c3" stop-opacity=".48"/><stop offset="1" stop-color="#513b78" stop-opacity="0"/></radialGradient>
     
-    <linearGradient id="mountBrass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#827717"/>
-      <stop offset="50%" stop-color="#AFB42B"/>
-      <stop offset="100%" stop-color="#827717"/>
-    </linearGradient>
-
-    <filter id="subtleWarp" x="-50%" y="-50%" width="200%" height="200%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="1" result="warp">
-         <animate attributeName="baseFrequency" values="0.01; 0.015; 0.01" dur="5s" repeatCount="indefinite"/>
-      </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5"/>
-    </filter>
   </defs>
-
-  <!-- Background Space -->
-  <rect x="0" y="0" width="512" height="512" fill="#1A1A1A" rx="32" opacity="0"/> 
-
-  <!-- Center Group (Small) -->
-  <g transform="translate(256, 256)">
-    <!-- Heavy Slow Float -->
-    <animateTransform attributeName="transform" type="translate"
-      values="256, 256; 256, 252; 256, 256"
-      dur="6s"
-      repeatCount="indefinite"
-      calcMode="spline"
-      keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
-
-    <!-- Subtle Background Gravity Well (Cosmic Glow) -->
-    <circle cx="0" cy="0" r="80" fill="#311B92" opacity="0.2" filter="url(#subtleWarp)">
-        <animate attributeName="r" values="80; 75; 80" dur="4s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.2; 0.1; 0.2" dur="4s" repeatCount="indefinite"/>
-    </circle>
-
-    <!-- The Mount (Clunky Case) -->
-    <rect x="-60" y="-60" width="120" height="120" rx="20" fill="url(#mountBrass)" stroke="#3E2723" stroke-width="4"/>
-    <circle cx="-45" cy="-45" r="5" fill="#3E2723"/>
-    <circle cx="45" cy="-45" r="5" fill="#3E2723"/>
-    <circle cx="-45" cy="45" r="5" fill="#3E2723"/>
-    <circle cx="45" cy="45" r="5" fill="#3E2723"/>
+  <g transform="translate(0 0) scale(8)">
+    <ellipse cx="32" cy="32" rx="32" ry="31" fill="url(#halo)"/>
+    <ellipse cx="32" cy="58" rx="23" ry="3" fill="#121b2c"/>
     
-    <!-- Recessed Bed -->
-    <circle cx="0" cy="0" r="45" fill="#212121" stroke="#3E2723" stroke-width="2"/>
+<path d="M17 51L7 35l5-15 16-10 18 2 12 15-2 17-17 11Z" fill="url(#body)" stroke="#e9abce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="32" cy="31" rx="17" ry="16" fill="url(#metal)" stroke="#f8b5dc" stroke-width="1.35"/>
+<ellipse cx="32" cy="31" rx="12" ry="11" fill="#25234b" stroke="#a580bd" stroke-width="1.25"/>
+<path d="M22 33q4 10 13 5 7-3 4-9-2-5-8-3-4 2-2 6 4 1 4-2" fill="none" stroke="url(#bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 24l8-7m-11 20 5 8m28-27 7 7m-7 22-7 3" fill="none" stroke="url(#bright)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M49 8q.5 3.5 4 4q-3.5 .5 -4 4q-.5 -3.5 -4 -4q3.5 -.5 4 -4Z" fill="url(#bright)"/><path d="M13 46q.5 2.5 3 3q-2.5 .5 -3 3q-.5 -2.5 -3 -3q2.5 -.5 3 -3Z" fill="url(#bright)"/>
 
-    <!-- The Button itself (Tiny) -->
-    <g>
-        <circle cx="0" cy="0" r="30" fill="url(#buttonIvory)" stroke="#FFB74D" stroke-width="1"/>
-        <!-- Holes -->
-        <circle cx="-10" cy="-10" r="4" fill="#3E2723"/>
-        <circle cx="10" cy="-10" r="4" fill="#3E2723"/>
-        <circle cx="-10" cy="10" r="4" fill="#3E2723"/>
-        <circle cx="10" cy="10" r="4" fill="#3E2723"/>
-        <!-- Threads -->
-        <path d="M-10,-10 L10,10 M10,-10 L-10,10" stroke="#5D4037" stroke-width="2"/>
+    
+    <g opacity=".8">
+      <animate attributeName="opacity" values=".4;.88;.4" dur="5.2s" repeatCount="indefinite"/>
+      <path d="M59 8.45q.5 1.05 1.55 1.55q-1.05 .5 -1.55 1.55q-.5 -1.05 -1.55 -1.55q1.05 -.5 1.55 -1.55Z" fill="url(#bright)"/><path d="M7 20.35q.5 1.15 1.65 1.65q-1.15 .5 -1.65 1.65q-.5 -1.15 -1.65 -1.65q1.15 -.5 1.65 -1.65Z" fill="url(#bright)"/>
     </g>
-    
-    <!-- Warning Label (Tiny) -->
-    <rect x="-40" y="70" width="80" height="15" fill="#000" rx="2"/>
-    <text x="0" y="80" fill="#F44336" font-size="8" font-family="monospace" text-anchor="middle">DO NOT PRESS</text>
-
   </g>
 </svg>

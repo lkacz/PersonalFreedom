@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="wShield0Plate" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Common vanguard shield</title>
+<defs>
+<linearGradient id="wShield0Plate" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#717e8f"/>
       <stop offset="45%" stop-color="#4d5563"/>
       <stop offset="100%" stop-color="#353c49"/>
@@ -9,19 +10,57 @@
       <stop offset="0%" stop-color="#4d5563"/>
       <stop offset="100%" stop-color="#252c38"/>
     </linearGradient>
-  </defs>
-
-  <g id="shield_common">
-    <path d="M31 101 L63 101 L66 107 L66 137 L59 148.5 L47 152 L35 148.5 L28 137 L28 107 Z"
-          fill="url(#wShield0Plate)" stroke="#252c38" stroke-width="1.15"/>
-    <path d="M33.5 104.5 L60.5 104.5 L63 109.5 L63 136 L57 146 L47 149 L37 146 L31 136 L31 109.5 Z"
-          fill="url(#wShield0Deep)" opacity="0.95"/>
-    <path d="M47 104 L47 149" stroke="#252c38" stroke-width="1.0" opacity="0.85"/>
-    <path d="M31.5 117.5 L62.5 117.5" stroke="#252c38" stroke-width="0.9" opacity="0.8"/>
-    <circle cx="47" cy="117.5" r="4.6" fill="url(#wShield0Plate)" stroke="#252c38" stroke-width="1"/>
-    <circle cx="47" cy="117.5" r="1.7" fill="#9E9E9E" opacity="0.95"/>
-    <path d="M33 106.5 Q40 103.5 46 103.8" stroke="#717e8f" stroke-width="0.75" fill="none" opacity="0.6"/>
-    <circle cx="35" cy="105.5" r="0.95" fill="#717e8f"/><circle cx="35.25" cy="105.8" r="0.4275" fill="#252c38" opacity="0.55"/><circle cx="59" cy="105.5" r="0.95" fill="#717e8f"/><circle cx="59.25" cy="105.8" r="0.4275" fill="#252c38" opacity="0.55"/><circle cx="33.5" cy="128" r="0.95" fill="#717e8f"/><circle cx="33.75" cy="128.3" r="0.4275" fill="#252c38" opacity="0.55"/><circle cx="60.5" cy="128" r="0.95" fill="#717e8f"/><circle cx="60.75" cy="128.3" r="0.4275" fill="#252c38" opacity="0.55"/><path d="M38 112 L45 118" stroke="#1d2735" stroke-width="0.55" opacity="0.6" stroke-linecap="round"/><path d="M52 134 L57 138" stroke="#1d2735" stroke-width="0.55" opacity="0.6" stroke-linecap="round"/><path d="M40 140 L44 143" stroke="#1d2735" stroke-width="0.55" opacity="0.6" stroke-linecap="round"/><path d="M54 110 L58 116 L55 117 Z" fill="#252c38" opacity="0.8"/>
-  </g>
-
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="31%" stop-color="#76869a"/>
+<stop offset="54%" stop-color="#44576a"/>
+<stop offset="88%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#eff1d9"/>
+<stop offset="31%" stop-color="#bdc8c6"/>
+<stop offset="54%" stop-color="#76869a"/>
+<stop offset="88%" stop-color="#eff1d9"/>
+<stop offset="100%" stop-color="#44576a"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="17%" stop-color="#76869a"/>
+<stop offset="47%" stop-color="#44576a"/>
+<stop offset="84%" stop-color="#1c2633"/>
+<stop offset="100%" stop-color="#44576a"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#d5a77c"/>
+<stop offset="57%" stop-color="#603d33"/>
+<stop offset="75%" stop-color="#d5a77c"/>
+<stop offset="100%" stop-color="#603d33"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#aa7458"/>
+<stop offset="68%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+</defs>
+<g id="shield_common">
+<g transform="translate(51 122) rotate(-9) scale(1 1)">
+<path d="M-13 -14Q-7 -14 -2 -20Q6 -15 12 -18L13 -1Q13 13 -2 25Q-18 12 -13 -14Z" fill="url(#brass)" stroke="#191d2c" stroke-width="1.8"/>
+<path d="M-11 -12Q-6 -12 -2 -17Q5 -13 10 -15L11 -1Q11 12 -2 22Q-15 11 -11 -12Z" fill="url(#forged)" stroke="#191d2c" stroke-width="0.8"/>
+<path d="M-2 -16V21Q-13 11 -11 -12Q-6 -12-2 -16Z" fill="#44576a"/>
+<g transform="translate(0 -2) scale(0.94)">
+<path d="M-8 -7L-3 -4 -1 -9 1 -7 6 -8 3 -5 8 -4 5 -1 1 0 -2 -1 -3 2 0 4 4 3 2 6 -1 8 -5 5 -5 2 -2 -3 -5 -4Z" fill="url(#brass)" stroke="#191d2c" stroke-width="0.45"/>
+<path d="M-1 -5l3 -.3-1.6 1.6Z" fill="#aa7458"/>
+</g>
+<path d="M-8 10l5 8 7-7" fill="none" stroke="#bdc8c6" stroke-width="1"/>
+<ellipse cx="-10" cy="-10" rx="1.2" ry="1.2" fill="#d5a77c"/>
+<ellipse cx="9" cy="-12" rx="1.2" ry="1.2" fill="#d5a77c"/>
+</g>
+<g transform="translate(51 122) rotate(-9) scale(1 1)">
+<path d="M-8-11l4-3m-6 6 3-3m10 22 4-4m-1 4 3-4" fill="none" stroke="#bdc8c6" stroke-width="0.7"/>
+<path d="M-8 9l2 3m-1-6 2 2" fill="none" stroke="#44576a" stroke-width="1"/>
+</g>
+</g>
 </svg>

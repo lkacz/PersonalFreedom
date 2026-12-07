@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 208) scale(1.25) translate(-256 -256)">
+
   <!-- Robot 001: Rusted Bolt Scout (Enhanced v2) -->
   <defs>
     <!-- Complex Rust Filter -->
@@ -174,5 +176,6 @@
       </g>
 
     </g>
+  </g>
   </g>
 </svg>

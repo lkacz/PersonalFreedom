@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="dCloud0Weave" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Common dreamweaver boots</title>
+<defs>
+<linearGradient id="dCloud0Weave" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#6f7791"/>
       <stop offset="45%" stop-color="#474e66"/>
       <stop offset="100%" stop-color="#333949"/>
@@ -9,11 +10,74 @@
       <stop offset="0%" stop-color="#474e66"/>
       <stop offset="100%" stop-color="#23283a"/>
     </linearGradient>
-  </defs>
-
-  <g id="boots_common">
-    <path d="M46 186 Q60 182.5 72 186 L74.5 198.5 Q60 194.5 43.5 198.5 Z" fill="url(#dCloud0Weave)" stroke="#23283a" stroke-width="1"/><path d="M44 197.6 Q60 193.8 74 197.6 L76.5 205 Q60 201.5 41.5 205 Z" fill="url(#dCloud0Deep)" stroke="#23283a" stroke-width="0.9"/><ellipse cx="49" cy="206.4" rx="6.4" ry="2.7" fill="#6f7791" opacity="0.5"><animate attributeName="opacity" values="0.5;0.7;0.5" dur="3.2s" repeatCount="indefinite"/></ellipse><ellipse cx="60" cy="207.6" rx="8" ry="3" fill="#6f7791" opacity="0.42"><animate attributeName="opacity" values="0.42;0.62;0.42" dur="3.8s" repeatCount="indefinite"/></ellipse><ellipse cx="70" cy="206.4" rx="6" ry="2.6" fill="#6f7791" opacity="0.5"><animate attributeName="opacity" values="0.5;0.68;0.5" dur="2.9s" repeatCount="indefinite"/></ellipse><path d="M48 190.5 Q60 187.5 70 190.5" stroke="#6f7791" stroke-width="0.65" fill="none" opacity="0.6"/><path d="M49 199.5 L54 202.5" stroke="#23283a" stroke-width="0.6" opacity="0.65" stroke-linecap="round"/>
-    <path d="M106 186 Q120 182.5 132 186 L134.5 198.5 Q120 194.5 103.5 198.5 Z" fill="url(#dCloud0Weave)" stroke="#23283a" stroke-width="1"/><path d="M104 197.6 Q120 193.8 134 197.6 L136.5 205 Q120 201.5 101.5 205 Z" fill="url(#dCloud0Deep)" stroke="#23283a" stroke-width="0.9"/><ellipse cx="109" cy="206.4" rx="6.4" ry="2.7" fill="#6f7791" opacity="0.5"><animate attributeName="opacity" values="0.5;0.7;0.5" dur="3.2s" repeatCount="indefinite"/></ellipse><ellipse cx="120" cy="207.6" rx="8" ry="3" fill="#6f7791" opacity="0.42"><animate attributeName="opacity" values="0.42;0.62;0.42" dur="3.8s" repeatCount="indefinite"/></ellipse><ellipse cx="130" cy="206.4" rx="6" ry="2.6" fill="#6f7791" opacity="0.5"><animate attributeName="opacity" values="0.5;0.68;0.5" dur="2.9s" repeatCount="indefinite"/></ellipse><path d="M108 190.5 Q120 187.5 130 190.5" stroke="#6f7791" stroke-width="0.65" fill="none" opacity="0.6"/><path d="M109 199.5 L114 202.5" stroke="#23283a" stroke-width="0.6" opacity="0.65" stroke-linecap="round"/>
-  </g>
-
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="31%" stop-color="#76869a"/>
+<stop offset="54%" stop-color="#454054"/>
+<stop offset="88%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#eff1d9"/>
+<stop offset="31%" stop-color="#bdc8c6"/>
+<stop offset="54%" stop-color="#76869a"/>
+<stop offset="88%" stop-color="#eff1d9"/>
+<stop offset="100%" stop-color="#454054"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="17%" stop-color="#76869a"/>
+<stop offset="47%" stop-color="#454054"/>
+<stop offset="84%" stop-color="#1c2633"/>
+<stop offset="100%" stop-color="#454054"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#d5a77c"/>
+<stop offset="57%" stop-color="#603d33"/>
+<stop offset="75%" stop-color="#d5a77c"/>
+<stop offset="100%" stop-color="#603d33"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#aa7458"/>
+<stop offset="68%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+</defs>
+<g id="boots_common">
+<g transform="translate(73 195) rotate(0) scale(1 1)">
+<path d="M-5 -18.0l10 1 1 12 1 5 3 3 1 4-7 3-13-1-5-3 3-2 5-2Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.3"/>
+<path d="M-13 2q6 2 12-1l6-4 4 3-3 4-15 2Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.8"/>
+<path d="M-5 -16.0l10 4-9 5 9 3-8 5" fill="none" stroke="#d5a77c" stroke-width="1.3"/>
+<path d="M-6 -17.0l-1-4 8 2 5-3 .5 5-7 3Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.8"/>
+<path d="M-12 5q9 3 20-.5" fill="none" stroke="#bdc8c6" stroke-width="0.9"/>
+</g>
+<g transform="translate(104 194) rotate(0) scale(-1 1)">
+<path d="M-5 -18.0l10 1 1 12 1 5 3 3 1 4-7 3-13-1-5-3 3-2 5-2Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.3"/>
+<path d="M-13 2q6 2 12-1l6-4 4 3-3 4-15 2Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.8"/>
+<path d="M-5 -16.0l10 4-9 5 9 3-8 5" fill="none" stroke="#d5a77c" stroke-width="1.3"/>
+<path d="M-6 -17.0l-1-4 8 2 5-3 .5 5-7 3Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.8"/>
+<path d="M-12 5q9 3 20-.5" fill="none" stroke="#bdc8c6" stroke-width="0.9"/>
+</g>
+<g transform="translate(61 192) rotate(0) scale(1 1)">
+<path d="M3 4q-5 1-8-4 4 2 7-.5l3-1Z" fill="#bdc8c6" opacity=".68"/>
+</g>
+<g transform="translate(117 190) rotate(0) scale(-1 1)">
+<path d="M3 4q-5 1-8-4 4 2 7-.5l3-1Z" fill="#bdc8c6" opacity=".68"/>
+</g>
+<g opacity=".85">
+<g >
+<g transform="translate(61 192) rotate(0) scale(1 1)">
+<ellipse cx="-5" cy="-1" rx="1.1" ry="1.1" fill="#aa7458"/>
+<path d="M0 -1.7 Q0.22 -0.22 1.7 0 Q0.22 0.22 0 1.7 Q-0.22 0.22 -1.7 0 Q-0.22 -0.22 0 -1.7Z" fill="#eff1d9" transform="translate(-7 -3)"/>
+</g>
+<g transform="translate(117 190) rotate(0) scale(-1 1)">
+<ellipse cx="-5" cy="-1" rx="1.1" ry="1.1" fill="#aa7458"/>
+<path d="M0 -1.7 Q0.22 -0.22 1.7 0 Q0.22 0.22 0 1.7 Q-0.22 0.22 -1.7 0 Q-0.22 -0.22 0 -1.7Z" fill="#eff1d9" transform="translate(-7 -3)"/>
+</g>
+</g>
+<animate attributeName="opacity" values=".65;1;.65" dur="2.8s" repeatCount="indefinite"/>
+</g>
+</g>
 </svg>

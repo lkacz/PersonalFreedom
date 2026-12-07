@@ -1,5 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
   <defs>
+    <linearGradient id="watchVelvet" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#42606b"/>
+      <stop offset="33%" stop-color="#263d4c"/>
+      <stop offset="67%" stop-color="#17263a"/>
+      <stop offset="100%" stop-color="#322b3c"/>
+    </linearGradient>
+    <linearGradient id="watchBrass" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#744432"/>
+      <stop offset="33%" stop-color="#f2cd84"/>
+      <stop offset="67%" stop-color="#aa6f48"/>
+      <stop offset="100%" stop-color="#533d3e"/>
+    </linearGradient>
+    <linearGradient id="watchLapel" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#a76e58"/>
+      <stop offset="50%" stop-color="#744449"/>
+      <stop offset="100%" stop-color="#382c40"/>
+    </linearGradient>
+    <linearGradient id="watchShirt" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#ece1bb"/>
+      <stop offset="50%" stop-color="#bda993"/>
+      <stop offset="100%" stop-color="#574f56"/>
+    </linearGradient>
     <!-- Skin tone -->
     <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" style="stop-color:#c8956c"/>
@@ -284,6 +306,24 @@
       <path d="M289,497 C294,495 306,495 311,497" fill="none" stroke="#a06a48" stroke-width="0.5" opacity="0.1"/>
       <path d="M290,522 C295,520 305,520 310,522" fill="none" stroke="#a06a48" stroke-width="0.5" opacity="0.08"/>
 
+    <!-- Freebooter's sleeveless watch coat -->
+    <g transform="scale(3.333333 4.090909)" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M66 74 Q73 67 83 69 L90 79 99 68 Q111 68 116 76 L110 93 107 116 Q108 135 118 155 L110 151 107 155 94 139 89 125 82 143 71 158 70 150 61 153 Q72 132 72 115 L71 91Z" fill="url(#watchVelvet)" stroke="#17202d" stroke-width="1.3"/>
+      <path d="M79 71 Q86 78 90 76 Q96 76 101 69 L97 92 94 111 86 115 82 97Z" fill="url(#watchShirt)" stroke="#543f42" stroke-width="0.75"/>
+      <path d="M80 68 L84 72 87 85 89 110 82 98 77 91 80 87 74 84Z" fill="url(#watchLapel)" stroke="#e2ad76" stroke-width="0.65"/>
+      <path d="M101 68 L105 81 100 87 103 89 94 107 95 86Z" fill="url(#watchLapel)" stroke="#daae78" stroke-width="0.65"/>
+      <path d="M80 71 L85 75 90 79 97 74 96 79 91 84 94 90 90 93 86 87 88 82Z" fill="#bc7760" stroke="#5a3942" stroke-width="0.6"/>
+      <path d="M67 76 Q71 70 78 70 M64 150 Q75 133 75 119 M114 151 Q106 134 105 122" fill="none" stroke="#bf9369" stroke-width="0.85"/>
+      <path d="M80 102 L82 115 M101 101 L99 114 M72 145 L77 131 M107 144 L103 134" fill="none" stroke="#5d7882" stroke-width="0.6"/>
+      <path d="M65 74 Q71 67 78 70 L78 72 Q72 73 66 77Z" fill="url(#watchBrass)" stroke="#4f3d37" stroke-width="0.6"/>
+      <path d="M103 69 Q111 68 116 75 L114 77 103 72Z" fill="url(#watchBrass)" stroke="#4f3d37" stroke-width="0.6"/>
+      <circle cx="79" cy="98" r="0.95" fill="url(#watchBrass)" stroke="#513f3a" stroke-width="0.35"/>
+      <circle cx="80" cy="105" r="0.95" fill="url(#watchBrass)" stroke="#513f3a" stroke-width="0.35"/>
+      <circle cx="81" cy="112" r="0.95" fill="url(#watchBrass)" stroke="#513f3a" stroke-width="0.35"/>
+      <circle cx="101" cy="96" r="0.95" fill="url(#watchBrass)" stroke="#513f3a" stroke-width="0.35"/>
+      <circle cx="100" cy="103" r="0.95" fill="url(#watchBrass)" stroke="#513f3a" stroke-width="0.35"/>
+      <circle cx="99" cy="110" r="0.95" fill="url(#watchBrass)" stroke="#513f3a" stroke-width="0.35"/>
+    </g>
       <!-- ===== PIRATE SASH & BELT (shifted down to y=550) ===== -->
       <!-- Main sash (wide, draped fabric) -->
       <path d="M240,468 C248,458 352,458 360,468 L358,550 L242,550 Z" fill="url(#sashGrad)" stroke="#1a1a20" stroke-width="1"/>
@@ -324,16 +364,16 @@
       <!-- Sci-Fi Tech Buckle (shifted down) -->
       <!-- Main Chassis (chamfered hex) -->
       <path d="M288,498 L292,494 L310,494 L314,498 L314,511 L310,515 L292,515 L288,511 Z" fill="url(#goldBuckle)" stroke="#70707a" stroke-width="0.8"/>
-      
+
       <!-- Inner Dark Interface -->
       <path d="M293,500 L309,500 L309,509 L293,509 Z" fill="#111115" stroke="none"/>
-      
+
       <!-- Power Core (Pulse Animation) -->
       <rect x="296" y="502" width="10" height="5" rx="1" fill="#00e5ff" stroke="#ffffff" stroke-width="0.5">
         <animate attributeName="opacity" values="1;0.7;1" dur="3s" repeatCount="indefinite" />
       </rect>
       <rect x="297" y="503" width="8" height="3" rx="0.5" fill="#ffffff" opacity="0.6"/>
-      
+
       <!-- Flashing Red Status Point -->
       <circle cx="308" cy="505" r="1.5" fill="#ff0000" stroke="#880000" stroke-width="0.3">
          <animate attributeName="fill" values="#ff0000;#550000;#ff0000" dur="0.8s" repeatCount="indefinite" />
@@ -463,7 +503,7 @@
       <!-- Right arm -->
       <path d="M352,300 C385,325 408,385 418,440 C425,480 425,510 420,540 L394,535 C397,510 397,480 392,445 C382,395 362,345 342,318" fill="url(#skinGrad)" stroke="#a06a48" stroke-width="0.8"/>
       <path d="M375,370 C378,390 382,410 384,430" fill="none" stroke="#a06a48" stroke-width="0.5" opacity="0.18"/>
-      <!-- Right hand (anatomically detailed, relaxed, hanging — mirrored) --> 
+      <!-- Right hand (anatomically detailed, relaxed, hanging — mirrored) -->
       <g id="rightHand" transform="translate(0,-5)">
         <!-- Palm -->
         <path d="M394,538 C394,542 393,550 392,558 C392,564 393,568 396,570 L424,570 C426,568 427,564 426,558 C425,550 422,542 420,538 Z" fill="url(#skinGrad)" stroke="#a06a48" stroke-width="0.6"/>
@@ -605,7 +645,7 @@
         <path d="M310,168 C314,152 322,138 338,132" fill="none" stroke="#44446a" stroke-width="0.8" opacity="0.2"/>
 
         <!-- Spikes removed -->
-        
+
         <!-- Side wisps -->
         <path d="M242,178 L232,166 L240,185 Z" fill="url(#hairGrad)" stroke="#0e0e1c" stroke-width="0.5" stroke-linejoin="round"/>
         <path d="M244,168 L236,154 L248,166 Z" fill="url(#hairGrad)" stroke="#0e0e1c" stroke-width="0.4" stroke-linejoin="round"/>

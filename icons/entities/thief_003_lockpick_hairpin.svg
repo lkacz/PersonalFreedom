@@ -1,69 +1,27 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Thief 003: Lockpick Hairpin (Normal) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Lockpick Hairpin</title>
   <defs>
-    <!-- Metal Gradient -->
-    <linearGradient id="rustedMetal" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#4E342E"/>
-      <stop offset="50%" stop-color="#6D4C41"/>
-      <stop offset="100%" stop-color="#3E2723"/>
-    </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
+    <linearGradient id="body" x2=".8" y2="1"><stop stop-color="#ad7995"/><stop offset=".46" stop-color="#52426d"/><stop offset="1" stop-color="#1b2540"/></linearGradient>
+    <linearGradient id="bright" x2=".35" y2="1"><stop stop-color="#fff5df"/><stop offset=".48" stop-color="#f9d79d"/><stop offset="1" stop-color="#ad7995"/></linearGradient>
+    <linearGradient id="metal" x2=".67" y2="1"><stop stop-color="#f9d79d"/><stop offset=".25" stop-color="#ad7995"/><stop offset="1" stop-color="#52426d"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#ad7995" stop-opacity=".48"/><stop offset="1" stop-color="#52426d" stop-opacity="0"/></radialGradient>
+
   </defs>
-
-  <!-- Background Space -->
-  <rect x="0" y="0" width="512" height="512" fill="#1A1A1A" rx="32" opacity="0"/> 
-
-  <g transform="translate(256, 256)">
+  <g transform="translate(0 0) scale(8)">
+    <ellipse cx="32" cy="32" rx="32" ry="31" fill="url(#halo)"/>
+    <ellipse cx="32" cy="58" rx="23" ry="3" fill="#121b2c"/>
     
-    <!-- Abstract Keyhole Silhouette (Context) -->
-    <path d="M-60,-60 A60,60 0 1,1 60,-60 L80,150 L-80,150 Z" fill="#000" opacity="0.3"/>
-    <circle cx="0" cy="-60" r="50" fill="#222"/>
-    <rect x="-15" y="-60" width="30" height="200" fill="#222"/>
+<path d="M10 45l23-26q6-6 13-2l8 5 4-4-1 8-8 1-7-5-23 27q-4 4-7 1Z" fill="url(#bright)" stroke="#492e52" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 48l22-25q4-3 7-3l-6-2-4 1-23 26q-1 3 1 5Z" fill="url(#body)"/>
+<path d="M17 25q-4-13 4-18 5-4 13-1 9 4 6 15l-5 1q3-10-5-12-9-4-10 12Z" fill="url(#metal)" stroke="#cdbbda" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 23l21-4 5 7-18 18-10-9Z" fill="url(#body)" stroke="#e3b7cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 29q-3-3 1-5 4-1 4 4l4 6-5 3Z" fill="#2b274a"/>
+<path d="M33 29l8-8m-21 26 9-11" fill="none" stroke="url(#bright)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <!-- The Lockpick (Bobby Pin) Group -->
-    <!-- Centered pivot point for the picking action -->
-    <g transform="translate(0, -60)">
-        
-        <!-- Jiggle Animation Wrapper -->
-        <g>
-            <animateTransform attributeName="transform" type="rotate"
-                values="0; -5; 5; -10; 0; 15; 0"
-                dur="1.5s"
-                repeatCount="indefinite"
-                calcMode="discrete"/> <!-- Discrete makes it feel "clicky" and struggle-y -->
-            
-            <animateTransform attributeName="transform" type="translate"
-                values="0,0; 0,-5; 0,5; 0,0"
-                dur="0.5s"
-                repeatCount="indefinite"
-                additive="sum"/>
 
-            <!-- The Pin Itself -->
-            <!-- Handle Part -->
-            <path d="M0,0 L180,50 L200,45" stroke="url(#rustedMetal)" stroke-width="12" fill="none" stroke-linecap="round" filter="url(#shadow)"/>
-            
-            <!-- The Zig Zag / Grip part of a bobby pin -->
-            <path d="M100,28 L110,35 L120,25 L130,32" stroke="url(#rustedMetal)" stroke-width="12" fill="none" stroke-linecap="round"/>
-            
-            <!-- The picking tip (inserted into keyhole) -->
-            <path d="M0,0 L-40,10" stroke="#8D6E63" stroke-width="10" stroke-linecap="round"/>
-            
-            <!-- Tip Plastic Ball (worn off) -->
-            <circle cx="200" cy="45" r="8" fill="#3E2723"/>
-            
-        </g>
+    <g opacity=".8">
+      <animate attributeName="opacity" values=".4;.88;.4" dur="5.2s" repeatCount="indefinite"/>
+      <path d="M59 8.45q.5 1.05 1.55 1.55q-1.05 .5 -1.55 1.55q-.5 -1.05 -1.55 -1.55q1.05 -.5 1.55 -1.55Z" fill="url(#bright)"/><path d="M7 20.35q.5 1.15 1.65 1.65q-1.15 .5 -1.65 1.65q-.5 -1.15 -1.65 -1.65q1.15 -.5 1.65 -1.65Z" fill="url(#bright)"/>
     </g>
-
-    <!-- Tension Wrench (Bottom) - Secondary tool -->
-    <g transform="translate(0, 100) rotate(10)">
-         <path d="M-10,0 L-100,20" stroke="#5D4037" stroke-width="15" stroke-linecap="round"/>
-         <path d="M-10,0 L10,-5" stroke="#8D6E63" stroke-width="15" stroke-linecap="round"/>
-         <!-- Subtle pressure animation -->
-         <animateTransform attributeName="transform" type="rotate" values="10; 12; 10" dur="0.2s" repeatCount="indefinite"/>
-    </g>
-
   </g>
 </svg>

@@ -1,4 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
+  <defs>
+    <linearGradient id="atelierclothtchestplatelegendary" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#5d6774"/>
+      <stop offset="33%" stop-color="#313a4b"/>
+      <stop offset="67%" stop-color="#202635"/>
+      <stop offset="100%" stop-color="#303440"/>
+    </linearGradient>
+    <linearGradient id="ateliermetaltchestplatelegendary" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#53586a"/>
+      <stop offset="33%" stop-color="#b8c5ce"/>
+      <stop offset="67%" stop-color="#e7e0cc"/>
+      <stop offset="100%" stop-color="#646b79"/>
+    </linearGradient>
+    <linearGradient id="atelieredgetchestplatelegendary" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#a0aab6"/>
+      <stop offset="50%" stop-color="#636b81"/>
+      <stop offset="100%" stop-color="#41485c"/>
+    </linearGradient>
+    <linearGradient id="atelierliningtchestplatelegendary" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#ae7049"/>
+      <stop offset="50%" stop-color="#3a3541"/>
+      <stop offset="100%" stop-color="#252839"/>
+    </linearGradient>
+
+  </defs>
     <!-- Legendary Chestplate: Tiny Pin (Sparkle) -->
     <defs>
         <filter id="badgeShadow" x="-50%" y="-50%" width="200%" height="200%">
@@ -9,7 +34,45 @@
             <stop offset="100%" stop-color="#FF6F00"/>
         </radialGradient>
     </defs>
-    
+  <!-- Retrofitted civic armor with watch badge -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M72 84 L78 82 82 89 78 99 77 105 82 112 78 118 72 114 70 106 68 94Z" fill="url(#atelierclothtchestplatelegendary)" stroke="#1a202d" stroke-width="1.3"/>
+    <path d="M70 87 L76 84 78 88 74 94 69 96Z" fill="url(#atelieredgetchestplatelegendary)" stroke="#212837" stroke-width="0.8"/>
+    <path d="M71 99 L76 96 76 103 72 106Z" fill="url(#atelierliningtchestplatelegendary)" stroke="#2c303c" stroke-width="0.7"/>
+    <path d="M73 109 L78 106 82 109 79 113 73 113Z" fill="url(#atelierclothtchestplatelegendary)" stroke="url(#atelieredgetchestplatelegendary)" stroke-width="0.55"/>
+    <path d="M71 90 L74 87 M71 93 L75 90 M73 117 L79 120" fill="none" stroke="#f7bd65" stroke-width="0.8"/>
+    <path d="M76 117 L82 115 87 121 88 125 82 124 76 121Z" fill="url(#atelierclothtchestplatelegendary)" stroke="#202433" stroke-width="0.7"/>
+    <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M72 84 L78 82 82 89 78 99 77 105 82 112 78 118 72 114 70 106 68 94Z" fill="url(#atelierclothtchestplatelegendary)" stroke="#1a202d" stroke-width="1.3"/>
+      <path d="M70 87 L76 84 78 88 74 94 69 96Z" fill="url(#atelieredgetchestplatelegendary)" stroke="#212837" stroke-width="0.8"/>
+      <path d="M71 99 L76 96 76 103 72 106Z" fill="url(#atelierliningtchestplatelegendary)" stroke="#2c303c" stroke-width="0.7"/>
+      <path d="M73 109 L78 106 82 109 79 113 73 113Z" fill="url(#atelierclothtchestplatelegendary)" stroke="url(#atelieredgetchestplatelegendary)" stroke-width="0.55"/>
+      <path d="M71 90 L74 87 M71 93 L75 90 M73 117 L79 120" fill="none" stroke="#f7bd65" stroke-width="0.8"/>
+      <path d="M76 117 L82 115 87 121 88 125 82 124 76 121Z" fill="url(#atelierclothtchestplatelegendary)" stroke="#202433" stroke-width="0.7"/>
+    </g>
+    <path d="M78 83 L82 84 85 89 M103 82 L98 84 95 89" fill="none" stroke="url(#ateliermetaltchestplatelegendary)" stroke-width="0.75"/>
+    <path d="M96 91 L100 89 104 91 103 96 100 99 97 96Z" fill="url(#ateliermetaltchestplatelegendary)" stroke="#232939" stroke-width="0.75"/>
+    <path d="M97 92 L100 91 103 92 102 95 100 97 98 95Z" fill="url(#atelierliningtchestplatelegendary)"/>
+    <circle cx="74" cy="98" r="0.85" fill="url(#ateliermetaltchestplatelegendary)"/>
+    <path d="M75 111 L78 110" fill="none" stroke="#f7bd65" stroke-width="0.7"/>
+    <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="74" cy="98" r="0.85" fill="url(#ateliermetaltchestplatelegendary)"/>
+      <path d="M75 111 L78 110" fill="none" stroke="#f7bd65" stroke-width="0.7"/>
+    </g>
+    <path d="M68 85 L73 80 78 80 75 84 70 88Z" fill="url(#atelierclothtchestplatelegendary)" stroke="url(#ateliermetaltchestplatelegendary)" stroke-width="0.7"/>
+    <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M68 85 L73 80 78 80 75 84 70 88Z" fill="url(#atelierclothtchestplatelegendary)" stroke="url(#ateliermetaltchestplatelegendary)" stroke-width="0.7"/>
+    </g>
+    <path d="M70 115 L75 119 83 126 78 126 72 122Z" fill="url(#atelierliningtchestplatelegendary)" stroke="url(#atelieredgetchestplatelegendary)" stroke-width="0.6"/>
+    <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M70 115 L75 119 83 126 78 126 72 122Z" fill="url(#atelierliningtchestplatelegendary)" stroke="url(#atelieredgetchestplatelegendary)" stroke-width="0.6"/>
+    </g>
+    <path d="M72 84 L73 79 78 77 80 80 76 82Z" fill="url(#ateliermetaltchestplatelegendary)" stroke="#373946" stroke-width="0.65"/>
+    <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M72 84 L73 79 78 77 80 80 76 82Z" fill="url(#ateliermetaltchestplatelegendary)" stroke="#373946" stroke-width="0.65"/>
+    </g>
+  </g>
+
     <g transform="translate(100, 95)">
         <!-- Main body is tiny -->
         <circle r="2" fill="url(#glintLegendary)" stroke="#E65100" stroke-width="0.5" filter="url(#badgeShadow)"/>

@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 256) scale(1.14) translate(-256 -256)">
+
   <!-- Robot 007: Inspection Drone Iris (Perspective: Banked 45*) -->
   <defs>
     <!-- Brushed Silver Shell -->
@@ -31,11 +33,11 @@
     <!-- Rotors / Stabilizers (Behind) -->
     <g transform="translate(-140, -40)">
        <ellipse cx="0" cy="0" rx="40" ry="10" fill="#455a64" opacity="0.5">
-          <animate attributeName="rx" values="40; 38; 40" dur="0.1s" repeatCount="indefinite" />
+          <animate attributeName="rx" values="40; 38; 40" dur="0.24s" repeatCount="indefinite" />
        </ellipse>
        <!-- Motion Blur Propeller -->
        <ellipse cx="0" cy="0" rx="45" ry="5" fill="#fff" opacity="0.2">
-          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.1s" repeatCount="indefinite" />
+          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.24s" repeatCount="indefinite" />
        </ellipse>
     </g>
 
@@ -85,5 +87,6 @@
        <animate attributeName="opacity" values="1; 0.2; 1" dur="1s" repeatCount="indefinite" />
     </circle>
 
+  </g>
   </g>
 </svg>

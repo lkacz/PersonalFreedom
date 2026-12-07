@@ -70,13 +70,13 @@
     <g transform="translate(-110, 135)">
         <circle cx="0" cy="0" r="15" fill="#37474F" stroke="#00E5FF" stroke-width="2"/>
         <path d="M-8,5 L0,40 L8,5" fill="#00E5FF" opacity="0.8" filter="url(#glowBlue)">
-            <animate attributeName="d" values="M-8,5 L0,30 L8,5; M-8,5 L0,50 L8,5; M-8,5 L0,30 L8,5" dur="0.15s" repeatCount="indefinite"/>
+            <animate attributeName="d" values="M-8,5 L0,30 L8,5; M-8,5 L0,50 L8,5; M-8,5 L0,30 L8,5" dur="0.24s" repeatCount="indefinite"/>
         </path>
     </g>
     <g transform="translate(110, 135)">
         <circle cx="0" cy="0" r="15" fill="#37474F" stroke="#00E5FF" stroke-width="2"/>
         <path d="M-8,5 L0,40 L8,5" fill="#00E5FF" opacity="0.8" filter="url(#glowBlue)">
-            <animate attributeName="d" values="M-8,5 L0,30 L8,5; M-8,5 L0,50 L8,5; M-8,5 L0,30 L8,5" dur="0.18s" repeatCount="indefinite"/>
+            <animate attributeName="d" values="M-8,5 L0,30 L8,5; M-8,5 L0,50 L8,5; M-8,5 L0,30 L8,5" dur="0.24s" repeatCount="indefinite"/>
         </path>
     </g>
 

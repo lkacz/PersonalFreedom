@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
+
+    <linearGradient id="ateliermetalzshieldlegendary" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#8d6546"/>
+      <stop offset="33%" stop-color="#dcb777"/>
+      <stop offset="67%" stop-color="#f4d49a"/>
+      <stop offset="100%" stop-color="#ad7850"/>
+    </linearGradient>
+    <linearGradient id="atelieredgezshieldlegendary" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#d9d4b8"/>
+      <stop offset="50%" stop-color="#aeb6a1"/>
+      <stop offset="100%" stop-color="#758579"/>
+    </linearGradient>
+
+    <linearGradient id="atelierleatherzshieldlegendary" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#a5825d"/>
+      <stop offset="50%" stop-color="#795e48"/>
+      <stop offset="100%" stop-color="#534338"/>
+    </linearGradient>
+  </defs>
+  <defs>
     <linearGradient id="s_leg_gold" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#FFD700"/>
       <stop offset="100%" stop-color="#FF8F00"/>
@@ -18,23 +38,20 @@
   <!-- Zoo Worker shield (legendary): Lion's Aegis -->
   <g id="shield_legendary" transform="translate(95 132) scale(0.84) translate(-90 -126)">
     <!-- Shadow -->
-    <ellipse cx="55" cy="158" rx="22" ry="4" fill="#000000" opacity="0.25"/>
+    <!-- Carved lion aegis -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M54 100 L66 104 70 101 71 106 77 111 75 117 81 124 77 132 76 139 70 141 67 147 61 147 55 153 50 149 45 149 43 145 37 144 35 137 30 134 33 126 29 120 35 116 34 110 42 107 42 103 48 105Z" fill="url(#ateliermetalzshieldlegendary)" stroke="#463e35" stroke-width="1.2"/>
+      <path d="M37 119 L40 109 49 114 55 110 62 113 70 107 73 119 69 135 63 144 55 148 45 142 39 134Z" fill="url(#atelierleatherzshieldlegendary)" stroke="#463e35" stroke-width="0.95"/>
+      <path d="M40 112 L47 116 44 120 39 118Z" fill="url(#atelieredgezshieldlegendary)" stroke="#463e35" stroke-width="0.7"/>
+      <path d="M64 116 L70 112 70 119 66 121Z" fill="url(#atelieredgezshieldlegendary)" stroke="#463e35" stroke-width="0.7"/>
+      <path d="M42 121 L48 116 55 118 62 116 69 122 65 132 59 139 54 141 47 136Z" fill="url(#ateliermetalzshieldlegendary)" stroke="#463e35" stroke-width="0.85"/>
+      <path d="M43 120 L48 118 53 121 51 124 48 123Z" fill="url(#atelierleatherzshieldlegendary)"/>
+      <path d="M57 121 L62 118 68 120 63 123 59 124Z" fill="url(#atelierleatherzshieldlegendary)"/>
+      <path d="M48 128 Q50 124 54 125 L57 125 Q62 124 64 129 Q63 133 58 135 L55 138 52 135 Q48 134 48 128Z" fill="url(#atelieredgezshieldlegendary)" stroke="#463e35" stroke-width="0.7"/>
+      <path d="M51 127 Q55 125 59 127 L56 131 54 131Z" fill="url(#atelierleatherzshieldlegendary)" stroke="#463e35" stroke-width="0.7"/>
+      <path d="M55 131 L55 133 M55 133 Q52 135 51 133 M55 133 Q58 135 60 132 M34 126 L40 132 M69 137 L72 128" fill="none" stroke="#463e35" stroke-width="0.8"/>
+    </g>
 
-    <!-- Mane / Fur Rim -->
-    <path d="M30 110 Q55 95 80 110 Q90 130 80 150 Q55 165 30 150 Q20 130 30 110 Z"
-          fill="url(#s_leg_mane)" stroke="#BF360C" stroke-width="1"/>
-          
-    <!-- Main Gold Shield Plate -->
-    <path d="M35 115 Q55 105 75 115 L72 145 Q55 155 38 145 L35 115 Z"
-          fill="url(#s_leg_gold)" stroke="#FF6F00" stroke-width="1.5"/>
-          
-    <!-- Lion Face Relief -->
-    <path d="M45 120 Q55 115 65 120" fill="none" stroke="#BF360C" stroke-width="1"/> <!-- Eyes/Brows -->
-    <circle cx="50" cy="122" r="1.5" fill="#BF360C"/> <circle cx="60" cy="122" r="1.5" fill="#BF360C"/> <!-- Eyes -->
-    <path d="M55 125 L53 132 L57 132 Z" fill="#BF360C"/> <!-- Nose -->
-    <path d="M55 132 Q55 138 65 135 M55 132 Q55 138 45 135" fill="none" stroke="#BF360C" stroke-width="1"/> <!-- Mouth -->
-
-    <!-- Glowing Eyes Animation -->
     <circle cx="50" cy="122" r="1.5" fill="#FFFF00" opacity="0">
        <animate attributeName="opacity" values="0;1;0" dur="4s" repeatCount="indefinite"/>
     </circle>

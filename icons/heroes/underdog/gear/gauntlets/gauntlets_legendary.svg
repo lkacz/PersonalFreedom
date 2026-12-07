@@ -1,15 +1,69 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="l_band_fill" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Legendary street champion gauntlets</title>
+<defs>
+<linearGradient id="l_band_fill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#FFC15C"/>
       <stop offset="100%" stop-color="#FF9800"/>
     </linearGradient>
-  </defs>
-
-  <!-- Thin wristband between palm and wrist -->
-  <g id="gauntlets_legendary_wristband" transform="rotate(-8 70.2 131.8)">
-    <rect x="66.3" y="131.0" width="7.8" height="1.8" rx="0.9" fill="url(#l_band_fill)" stroke="#B55F00" stroke-width="0.34"/>
-    <path d="M67.0 131.45 H73.5" stroke="#FFE2B0" stroke-width="0.30" stroke-linecap="round" opacity="0.82"/>
-  </g>
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#efd198"/>
+<stop offset="31%" stop-color="#b88047"/>
+<stop offset="54%" stop-color="#705041"/>
+<stop offset="88%" stop-color="#b88047"/>
+<stop offset="100%" stop-color="#392a2e"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff3c6"/>
+<stop offset="31%" stop-color="#efd198"/>
+<stop offset="54%" stop-color="#b88047"/>
+<stop offset="88%" stop-color="#fff3c6"/>
+<stop offset="100%" stop-color="#705041"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#efd198"/>
+<stop offset="17%" stop-color="#b88047"/>
+<stop offset="47%" stop-color="#705041"/>
+<stop offset="84%" stop-color="#392a2e"/>
+<stop offset="100%" stop-color="#705041"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#ffe49d"/>
+<stop offset="57%" stop-color="#813c2e"/>
+<stop offset="75%" stop-color="#ffe49d"/>
+<stop offset="100%" stop-color="#813c2e"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#ffb749"/>
+<stop offset="68%" stop-color="#b88047"/>
+<stop offset="100%" stop-color="#392a2e"/>
+</linearGradient>
+</defs>
+<g id="gauntlets_legendary_wristband">
+<g transform="translate(56 128) rotate(6) scale(1 1)">
+<path d="M-4-9l10 2-3 12-9-2Z" fill="#392a2e" stroke="#191d2c" stroke-width="1.05"/>
+<path d="M-4-6l9 2-.8 5-9-2Z" fill="url(#forged)" stroke="#191d2c" stroke-width="0.7"/>
+<path d="M-5-6l6-1 3 2-1 8-7 .5-2-3Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="1"/>
+<path d="M-4-4l5-.5 .3 5-5 .5Z" fill="#392a2e"/>
+<path d="M-3-1l1-.8 1.3 1.4 1-2" fill="none" stroke="#ffb749" stroke-width="0.8"/>
+<ellipse cx="3" cy="-1" rx="0.75" ry="0.75" fill="#ffe49d"/>
+</g>
+<g transform="translate(124 126) rotate(0) scale(1 1)">
+<path d="M-5-3l9-2 1 4-8 3Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1"/>
+<path d="M-4 0l8-2" fill="none" stroke="#ffe29f" stroke-width="0.9"/>
+</g>
+<g transform="translate(56 128) rotate(6) scale(1 1)">
+<path d="M-5-8l-1-3 8 .5-.4 3Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.7"/>
+<path d="M-4 2l4 .3" fill="none" stroke="#ffb749" stroke-width="1"/>
+</g>
+<path d="M50 119l-5-5 7-4 8 3-1 7Z" fill="#705041" stroke="#ffb749" stroke-width="0.8" opacity=".85"/>
+<path d="M48 114l2-.5 2 1 2-3m-2 5 5-2" fill="none" stroke="#fff3c6" stroke-width="0.8"/>
+<g opacity=".85">
+<g >
+<ellipse cx="55" cy="127" rx="0.8" ry="0.8" fill="#fff3c6"/>
+</g>
+<animate attributeName="opacity" values=".65;1;.65" dur="3.48s" repeatCount="indefinite"/>
+</g>
+</g>
 </svg>

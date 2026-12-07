@@ -47,7 +47,7 @@
            <animateTransform attributeName="transform" type="scale" values="1,1; 0.8,0.6; 1.1,1.2; 0.9,0.8; 1,1" dur="0.2s" repeatCount="indefinite"/>
        </path>
        <circle cx="0" cy="20" r="10" fill="#FFF" opacity="0.6">
-           <animate attributeName="opacity" values="0.6; 0; 0.6" dur="0.1s" repeatCount="indefinite"/>
+           <animate attributeName="opacity" values="0.6; 0; 0.6" dur="0.24s" repeatCount="indefinite"/>
        </circle>
     </g>
 

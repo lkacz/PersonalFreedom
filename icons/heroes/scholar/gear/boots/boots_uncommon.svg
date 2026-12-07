@@ -1,19 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="sBoot1Cloth" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#7e94b8"/>
-      <stop offset="45%" stop-color="#475d80"/>
-      <stop offset="100%" stop-color="#32445f"/>
-    </linearGradient>
-    <linearGradient id="sBoot1Deep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#475d80"/>
-      <stop offset="100%" stop-color="#22304a"/>
-    </linearGradient>
-  </defs>
-
-  <g id="boots_uncommon">
-    <path d="M45 186 L73 186 L75 198 L43 198 Z" fill="url(#sBoot1Cloth)" stroke="#22304a" stroke-width="1"/><path d="M42 197.5 L76 197.5 L78.5 206.5 L40.5 206.5 Z" fill="url(#sBoot1Deep)" stroke="#22304a" stroke-width="1"/><path d="M40.5 205.8 L78.5 205.8 L78.5 209 L40.5 209 Z" fill="#22304a"/><path d="M65 198 Q70 201.5 68.5 205.5" stroke="#7e94b8" stroke-width="0.75" fill="none" opacity="0.7"/><path d="M50 188.5 L59 188.5 M50.6 191 L58.4 191 M51.2 193.5 L57.8 193.5" stroke="#6b5341" stroke-width="1" opacity="0.95"/><circle cx="50" cy="188.5" r="0.7" fill="#c9a063"/><circle cx="59" cy="188.5" r="0.7" fill="#c9a063"/><path d="M43 196.6 L75 196.6" stroke="#c9a063" stroke-width="1.0" opacity="0.9"/>
-    <path d="M105 186 L133 186 L135 198 L103 198 Z" fill="url(#sBoot1Cloth)" stroke="#22304a" stroke-width="1"/><path d="M102 197.5 L136 197.5 L138.5 206.5 L100.5 206.5 Z" fill="url(#sBoot1Deep)" stroke="#22304a" stroke-width="1"/><path d="M100.5 205.8 L138.5 205.8 L138.5 209 L100.5 209 Z" fill="#22304a"/><path d="M125 198 Q130 201.5 128.5 205.5" stroke="#7e94b8" stroke-width="0.75" fill="none" opacity="0.7"/><path d="M110 188.5 L119 188.5 M110.6 191 L118.4 191 M111.2 193.5 L117.8 193.5" stroke="#6b5341" stroke-width="1" opacity="0.95"/><circle cx="110" cy="188.5" r="0.7" fill="#c9a063"/><circle cx="119" cy="188.5" r="0.7" fill="#c9a063"/><path d="M103 196.6 L135 196.6" stroke="#c9a063" stroke-width="1.0" opacity="0.9"/>
-  </g>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
+<defs>
+<linearGradient id="scholar_boots_surface" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#bcb47e"/>
+  <stop offset="50%" stop-color="#776b54"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_boots_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffdf94"/>
+  <stop offset="50%" stop-color="#a5a780"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_boots_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#775747"/>
+  <stop offset="50%" stop-color="#423146"/>
+  <stop offset="100%" stop-color="#211d31"/>
+</linearGradient>
+<radialGradient id="scholar_boots_lens" cx="36%" cy="28%" r="77%">
+  <stop offset="0%" stop-color="#f5fff3"/>
+  <stop offset="33%" stop-color="#76cf96"/>
+  <stop offset="67%" stop-color="#423146"/>
+  <stop offset="100%" stop-color="#211d31"/>
+</radialGradient>
+<linearGradient id="scholar_boots_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#76cf96"/>
+  <stop offset="50%" stop-color="#775747"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_boots_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffdf94"/>
+  <stop offset="50%" stop-color="#76cf96"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_boots_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#7c5656"/>
+  <stop offset="50%" stop-color="#553340"/>
+  <stop offset="100%" stop-color="#312539"/>
+</linearGradient>
+<linearGradient id="scholar_boots_paper" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffefd0"/>
+  <stop offset="50%" stop-color="#d3ac75"/>
+  <stop offset="100%" stop-color="#886448"/>
+</linearGradient>
+</defs>
+<g id="boots_uncommon">
+<path d="M62 173 L75 176 74 185 70 194 75 198 74 202 65 204 39 205 36 202 39 199 50 196 56 190Z" fill="url(#scholar_boots_shadow)" stroke="#211d31" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61 179 l9 -3 2 6 -8 10 -8 3Z" fill="url(#scholar_boots_cloak)" stroke="#211d31" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 191 l8 -2 4 6 -7 5 -19 2 1 -3Z" fill="url(#scholar_boots_surface)" stroke="#211d31" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M38 202 q14 2 30 -5 l5 2 -2 4 -32 3Z" fill="url(#scholar_boots_inlay)" stroke="#211d31" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 185 l11 -4 1 3 -12 4Z" fill="url(#scholar_boots_inlay)" stroke="#211d31" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 200 l10 -4 5 .4" fill="none" stroke="#ffdf94" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="64" cy="186" rx="2.4" ry="2.4" fill="#211d31" stroke="#775747" stroke-width="0.55"/>
+<ellipse cx="64" cy="186" rx="1.4" ry="1.4" fill="url(#scholar_boots_lens)" stroke="none" stroke-width="1"/>
+<g transform="translate(180 0) scale(-1 1)">
+<path d="M62 173 L75 176 74 185 70 194 75 198 74 202 65 204 39 205 36 202 39 199 50 196 56 190Z" fill="url(#scholar_boots_shadow)" stroke="#211d31" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61 179 l9 -3 2 6 -8 10 -8 3Z" fill="url(#scholar_boots_cloak)" stroke="#211d31" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 191 l8 -2 4 6 -7 5 -19 2 1 -3Z" fill="url(#scholar_boots_surface)" stroke="#211d31" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M38 202 q14 2 30 -5 l5 2 -2 4 -32 3Z" fill="url(#scholar_boots_inlay)" stroke="#211d31" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 185 l11 -4 1 3 -12 4Z" fill="url(#scholar_boots_inlay)" stroke="#211d31" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 200 l10 -4 5 .4" fill="none" stroke="#ffdf94" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="64" cy="186" rx="2.4" ry="2.4" fill="#211d31" stroke="#775747" stroke-width="0.55"/>
+<ellipse cx="64" cy="186" rx="1.4" ry="1.4" fill="url(#scholar_boots_lens)" stroke="none" stroke-width="1"/>
+</g>
+</g>
 </svg>

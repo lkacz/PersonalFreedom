@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 240) scale(1.22) translate(-256 -256)">
+
   <!-- Robot 002: Safety Drone Pico (V3 Ultimate) -->
   <defs>
     <!-- Chassis Gradient: Industrial Yellow -->
@@ -60,7 +62,7 @@
         <rect x="0" y="-5" width="50" height="10" fill="#555" />
         <circle cx="0" cy="0" r="45" fill="#222" opacity="0.3" filter="url(#rotor-blur)" />
         <ellipse cx="0" cy="0" rx="45" ry="10" fill="#ccc" opacity="0.5">
-           <animateTransform attributeName="transform" type="scale" values="1,1; 1,0.2; 1,1" dur="0.1s" repeatCount="indefinite" />
+           <animateTransform attributeName="transform" type="scale" values="1,1; 1,0.2; 1,1" dur="0.24s" repeatCount="indefinite" />
         </ellipse>
       </g>
 
@@ -69,7 +71,7 @@
         <rect x="-50" y="-5" width="50" height="10" fill="#555" />
         <circle cx="0" cy="0" r="45" fill="#222" opacity="0.3" filter="url(#rotor-blur)" />
         <ellipse cx="0" cy="0" rx="45" ry="10" fill="#ccc" opacity="0.5">
-           <animateTransform attributeName="transform" type="scale" values="1,1; 1,0.2; 1,1" dur="0.1s" repeatCount="indefinite" />
+           <animateTransform attributeName="transform" type="scale" values="1,1; 1,0.2; 1,1" dur="0.24s" repeatCount="indefinite" />
         </ellipse>
       </g>
 
@@ -108,5 +110,6 @@
       <!-- Specular Highlight on Chassis -->
       <path d="M-40,-40 Q-20,-60 0,-60" fill="none" stroke="white" stroke-width="3" opacity="0.6" stroke-linecap="round" />
     </g>
+  </g>
   </g>
 </svg>

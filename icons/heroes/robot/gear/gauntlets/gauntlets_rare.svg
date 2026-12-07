@@ -1,24 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="g_alloy" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#64B5F6"/>
-      <stop offset="100%" stop-color="#1565C0"/>
-    </linearGradient>
-  </defs>
-  <g id="gauntlets_rare">
-    <!-- Sleek Forearms -->
-    <path d="M40 110 L60 110 L58 145 L42 145 Z" fill="url(#g_alloy)" stroke="#0D47A1" stroke-width="1.5"/>
-    <path d="M120 110 L140 110 L138 145 L122 145 Z" fill="url(#g_alloy)" stroke="#0D47A1" stroke-width="1.5"/>
-    
-    <!-- Energy Blaster Output -->
-    <circle cx="50" cy="148" r="4" fill="#00E5FF"/>
-    <rect x="46" y="145" width="8" height="2" fill="#00E5FF" opacity="0.5"/>
-    
-    <circle cx="130" cy="148" r="4" fill="#00E5FF"/>
-    <rect x="126" y="145" width="8" height="2" fill="#00E5FF" opacity="0.5"/>
-    
-    <!-- Power Lines -->
-    <line x1="50" y1="120" x2="50" y2="140" stroke="#00E5FF" stroke-width="1.5"/>
-    <line x1="130" y1="120" x2="130" y2="140" stroke="#00E5FF" stroke-width="1.5"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
+<defs>
+<linearGradient id="robot_gauntlets_surface" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#8dc1d9"/>
+  <stop offset="50%" stop-color="#5d8fad"/>
+  <stop offset="100%" stop-color="#283f49"/>
+</linearGradient>
+<linearGradient id="robot_gauntlets_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffd5a1"/>
+  <stop offset="50%" stop-color="#aa9381"/>
+  <stop offset="100%" stop-color="#283f49"/>
+</linearGradient>
+<linearGradient id="robot_gauntlets_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#597988"/>
+  <stop offset="50%" stop-color="#283f49"/>
+  <stop offset="100%" stop-color="#111e29"/>
+</linearGradient>
+<radialGradient id="robot_gauntlets_lens" cx="36%" cy="28%" r="77%">
+  <stop offset="0%" stop-color="#f5fff3"/>
+  <stop offset="33%" stop-color="#64b9f4"/>
+  <stop offset="67%" stop-color="#283f49"/>
+  <stop offset="100%" stop-color="#111e29"/>
+</radialGradient>
+<linearGradient id="robot_gauntlets_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#64b9f4"/>
+  <stop offset="50%" stop-color="#597988"/>
+  <stop offset="100%" stop-color="#283f49"/>
+</linearGradient>
+<linearGradient id="robot_gauntlets_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffd5a1"/>
+  <stop offset="50%" stop-color="#64b9f4"/>
+  <stop offset="100%" stop-color="#283f49"/>
+</linearGradient>
+<linearGradient id="robot_gauntlets_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#c98856"/>
+  <stop offset="50%" stop-color="#865332"/>
+  <stop offset="100%" stop-color="#4b3637"/>
+</linearGradient>
+<linearGradient id="robot_gauntlets_paper" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffefd0"/>
+  <stop offset="50%" stop-color="#d3ac75"/>
+  <stop offset="100%" stop-color="#886448"/>
+</linearGradient>
+</defs>
+<g id="gauntlets_rare">
+<path d="M39 113 L57 111 62 119 58 132 64 143 59 154 53 156 50 152 45 158 38 155 34 145Z" fill="url(#robot_gauntlets_shadow)" stroke="#111e29" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M39 114 L54 113 59 119 56 130 38 132 35 127Z" fill="url(#robot_gauntlets_surface)" stroke="#111e29" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M37 134 L53 129 59 136 55 143 42 147 37 144Z" fill="url(#robot_gauntlets_cloak)" stroke="#111e29" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M39 145 l4 0 3 8 -3 3 -5 -3Z M46 144 l4 -1 3 7 -3 4 -3 -1Z" fill="url(#robot_gauntlets_surface)" stroke="#111e29" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M39 121 l11 -5 m-11 10 15 -7" fill="none" stroke="#a9c6c7" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="54" cy="124" rx="1.7" ry="1.7" fill="#111e29" stroke="none" stroke-width="1"/>
+<ellipse cx="53.8" cy="123.7" rx="1.037" ry="1.037" fill="#a9c6c7" stroke="none" stroke-width="1"/>
+<path d="M53.55 124.2l.9 -.4" fill="none" stroke="#283f49" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M39 137 l9 -4" fill="none" stroke="#64b9f4" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(52 121)">
+<path d="M0 -2.2L1.4080000000000001 0 0 2.2 -1.4080000000000001 0Z" fill="url(#robot_gauntlets_inlay)" stroke="#111e29" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<ellipse cx="44" cy="130" rx="1" ry="1" fill="#111e29" stroke="none" stroke-width="1"/>
+<ellipse cx="43.8" cy="129.7" rx="0.61" ry="0.61" fill="#a9c6c7" stroke="none" stroke-width="1"/>
+<path d="M43.55 130.2l.9 -.4" fill="none" stroke="#283f49" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(180 0) scale(-1 1)">
+<path d="M39 113 L57 111 62 119 58 132 64 143 59 154 53 156 50 152 45 158 38 155 34 145Z" fill="url(#robot_gauntlets_shadow)" stroke="#111e29" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M39 114 L54 113 59 119 56 130 38 132 35 127Z" fill="url(#robot_gauntlets_surface)" stroke="#111e29" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M37 134 L53 129 59 136 55 143 42 147 37 144Z" fill="url(#robot_gauntlets_cloak)" stroke="#111e29" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M39 145 l4 0 3 8 -3 3 -5 -3Z M46 144 l4 -1 3 7 -3 4 -3 -1Z" fill="url(#robot_gauntlets_surface)" stroke="#111e29" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M39 121 l11 -5 m-11 10 15 -7" fill="none" stroke="#a9c6c7" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="54" cy="124" rx="1.7" ry="1.7" fill="#111e29" stroke="none" stroke-width="1"/>
+<ellipse cx="53.8" cy="123.7" rx="1.037" ry="1.037" fill="#a9c6c7" stroke="none" stroke-width="1"/>
+<path d="M53.55 124.2l.9 -.4" fill="none" stroke="#283f49" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M39 137 l9 -4" fill="none" stroke="#64b9f4" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(52 121)">
+<path d="M0 -2.2L1.4080000000000001 0 0 2.2 -1.4080000000000001 0Z" fill="url(#robot_gauntlets_inlay)" stroke="#111e29" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<ellipse cx="44" cy="130" rx="1" ry="1" fill="#111e29" stroke="none" stroke-width="1"/>
+<ellipse cx="43.8" cy="129.7" rx="0.61" ry="0.61" fill="#a9c6c7" stroke="none" stroke-width="1"/>
+<path d="M43.55 130.2l.9 -.4" fill="none" stroke="#283f49" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
 </svg>

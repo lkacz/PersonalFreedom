@@ -53,11 +53,11 @@
             <g transform="translate(0, 20)">
                 <!-- Left Lower -->
                 <path d="M-20,0 Q-100,20 -140,80 Q-60,120 -20,60 Z" fill="url(#wingMembrane)" stroke="#558B2F" stroke-width="2">
-                    <animateTransform attributeName="transform" type="rotate" values="10 0 0; 0 0 0; 10 0 0" dur="0.15s" repeatCount="indefinite"/>
+                    <animateTransform attributeName="transform" type="rotate" values="10 0 0; 0 0 0; 10 0 0" dur="0.24s" repeatCount="indefinite"/>
                 </path>
                 <!-- Right Lower -->
                 <path d="M20,0 Q100,20 140,80 Q60,120 20,60 Z" fill="url(#wingMembrane)" stroke="#558B2F" stroke-width="2">
-                    <animateTransform attributeName="transform" type="rotate" values="-10 0 0; 0 0 0; -10 0 0" dur="0.15s" repeatCount="indefinite"/>
+                    <animateTransform attributeName="transform" type="rotate" values="-10 0 0; 0 0 0; -10 0 0" dur="0.24s" repeatCount="indefinite"/>
                 </path>
             </g>
 
@@ -65,32 +65,32 @@
             <g transform="translate(0, -20)">
                 <!-- Left Upper -->
                 <path d="M-20,20 Q-180,-80 -220,0 Q-180,100 -20,60 Z" fill="url(#wingMembrane)" stroke="#33691E" stroke-width="3">
-                    <animateTransform attributeName="transform" type="rotate" values="20 0 20; -5 0 20; 20 0 20" dur="0.15s" repeatCount="indefinite"/>
+                    <animateTransform attributeName="transform" type="rotate" values="20 0 20; -5 0 20; 20 0 20" dur="0.24s" repeatCount="indefinite"/>
                 </path>
                 <!-- Veins/Texture -->
                 <path d="M-20,20 Q-100,-20 -180,0" fill="none" stroke="#558B2F" stroke-width="1.5" opacity="0.6">
-                    <animateTransform attributeName="transform" type="rotate" values="20 0 20; -5 0 20; 20 0 20" dur="0.15s" repeatCount="indefinite"/>
+                    <animateTransform attributeName="transform" type="rotate" values="20 0 20; -5 0 20; 20 0 20" dur="0.24s" repeatCount="indefinite"/>
                 </path>
                 
                 <!-- Medical Cross Mark on Left Wing - Subtler, Embedded -->
                 <g transform="translate(-120, 10) rotate(-10)">
-                    <animateTransform attributeName="transform" type="rotate" values="20 120 10; -5 120 10; 20 120 10" dur="0.15s" repeatCount="indefinite" additive="sum"/>
+                    <animateTransform attributeName="transform" type="rotate" values="20 120 10; -5 120 10; 20 120 10" dur="0.24s" repeatCount="indefinite" additive="sum"/>
                     <rect x="-15" y="-5" width="30" height="10" fill="#FFF" opacity="0.4"/>
                     <rect x="-5" y="-15" width="10" height="30" fill="#FFF" opacity="0.4"/>
                 </g>
 
                 <!-- Right Upper -->
                 <path d="M20,20 Q180,-80 220,0 Q180,100 20,60 Z" fill="url(#wingMembrane)" stroke="#33691E" stroke-width="3">
-                    <animateTransform attributeName="transform" type="rotate" values="-20 0 20; 5 0 20; -20 0 20" dur="0.15s" repeatCount="indefinite"/>
+                    <animateTransform attributeName="transform" type="rotate" values="-20 0 20; 5 0 20; -20 0 20" dur="0.24s" repeatCount="indefinite"/>
                 </path>
                  <!-- Veins/Texture -->
                  <path d="M20,20 Q100,-20 180,0" fill="none" stroke="#558B2F" stroke-width="1.5" opacity="0.6">
-                    <animateTransform attributeName="transform" type="rotate" values="-20 0 20; 5 0 20; -20 0 20" dur="0.15s" repeatCount="indefinite"/>
+                    <animateTransform attributeName="transform" type="rotate" values="-20 0 20; 5 0 20; -20 0 20" dur="0.24s" repeatCount="indefinite"/>
                  </path>
 
                  <!-- Medical Cross Mark on Right Wing -->
                  <g transform="translate(120, 10) rotate(10)">
-                    <animateTransform attributeName="transform" type="rotate" values="-20 -120 10; 5 -120 10; -20 -120 10" dur="0.15s" repeatCount="indefinite" additive="sum"/>
+                    <animateTransform attributeName="transform" type="rotate" values="-20 -120 10; 5 -120 10; -20 -120 10" dur="0.24s" repeatCount="indefinite" additive="sum"/>
                     <rect x="-15" y="-5" width="30" height="10" fill="#FFF" opacity="0.4"/>
                     <rect x="-5" y="-15" width="10" height="30" fill="#FFF" opacity="0.4"/>
                 </g>

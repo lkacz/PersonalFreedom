@@ -47,6 +47,12 @@
   "fx": {
     "tier_pattern": "fx/tier_{power_tier}.svg"
   },
+  "layout": {
+    "gear": {
+      "amulet": { "fit": "stretch" },
+      "boots": { "fit": "stretch" }
+    }
+  },
   "animation": {
     "notes": "Static-compatible first frame required. Motion-ready group structure encouraged."
   }

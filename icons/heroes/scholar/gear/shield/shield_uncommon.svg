@@ -1,27 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="sTome1Cloth" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#7e94b8"/>
-      <stop offset="45%" stop-color="#475d80"/>
-      <stop offset="100%" stop-color="#32445f"/>
-    </linearGradient>
-    <linearGradient id="sTome1Deep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#475d80"/>
-      <stop offset="100%" stop-color="#22304a"/>
-    </linearGradient>
-  </defs>
-
-  <g id="shield_uncommon">
-    <path d="M31 101 L60 99.5 L65 103.5 L65 147 L60 151 L31 149.5 L28.5 146 L28.5 104.5 Z"
-          fill="url(#sTome1Cloth)" stroke="#22304a" stroke-width="1.15"/>
-    <path d="M31 101 L31 149.5 L28.5 146 L28.5 104.5 Z" fill="#22304a"/>
-    <path d="M62.8 103 L62.8 147.6" stroke="#7e94b8" stroke-width="1.6" opacity="0.85"/>
-    <path d="M62 106 L62 144" stroke="#e8dcc0" stroke-width="1.1" opacity="0.75"/>
-    <path d="M33 108 L33 142 M35.8 105 L35.8 145" stroke="#22304a" stroke-width="0.8" opacity="0.6"/>
-    <rect x="37" y="108" width="20" height="34" rx="1.8" fill="url(#sTome1Deep)" opacity="0.9"/>
-    <path d="M34 124.6 L29 124.6 M34 130.4 L29 130.4" stroke="#c9a063" stroke-width="1.3" opacity="0.9"/>
-    <path d="M39 110 Q46 107.5 53 110" stroke="#7e94b8" stroke-width="0.65" fill="none" opacity="0.55"/>
-    <path d="M30.5 104.5 L33.5 101.5 L36.5 104.5 L33.5 107.5 Z" fill="#c9a063" opacity="0.95" stroke="#22304a" stroke-width="0.5"/><path d="M57.5 104.5 L60.5 101.5 L63.5 104.5 L60.5 107.5 Z" fill="#c9a063" opacity="0.95" stroke="#22304a" stroke-width="0.5"/><path d="M30.5 145.5 L33.5 142.5 L36.5 145.5 L33.5 148.5 Z" fill="#c9a063" opacity="0.95" stroke="#22304a" stroke-width="0.5"/><path d="M57.5 145.5 L60.5 142.5 L63.5 145.5 L60.5 148.5 Z" fill="#c9a063" opacity="0.95" stroke="#22304a" stroke-width="0.5"/><rect x="44" y="120.6" width="7" height="8.8" rx="1.2" fill="url(#sTome1Deep)" stroke="#c9a063" stroke-width="0.9"/><circle cx="47.5" cy="125" r="1.2" fill="#c9a063"/>
-  </g>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
+<defs>
+<linearGradient id="scholar_shield_surface" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#bcb47e"/>
+  <stop offset="50%" stop-color="#776b54"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_shield_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffdf94"/>
+  <stop offset="50%" stop-color="#a5a780"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_shield_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#775747"/>
+  <stop offset="50%" stop-color="#423146"/>
+  <stop offset="100%" stop-color="#211d31"/>
+</linearGradient>
+<radialGradient id="scholar_shield_lens" cx="36%" cy="28%" r="77%">
+  <stop offset="0%" stop-color="#f5fff3"/>
+  <stop offset="33%" stop-color="#76cf96"/>
+  <stop offset="67%" stop-color="#423146"/>
+  <stop offset="100%" stop-color="#211d31"/>
+</radialGradient>
+<linearGradient id="scholar_shield_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#76cf96"/>
+  <stop offset="50%" stop-color="#775747"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_shield_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffdf94"/>
+  <stop offset="50%" stop-color="#76cf96"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_shield_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#7c5656"/>
+  <stop offset="50%" stop-color="#553340"/>
+  <stop offset="100%" stop-color="#312539"/>
+</linearGradient>
+<linearGradient id="scholar_shield_paper" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffefd0"/>
+  <stop offset="50%" stop-color="#d3ac75"/>
+  <stop offset="100%" stop-color="#886448"/>
+</linearGradient>
+</defs>
+<g id="shield_uncommon">
+<path d="M18 98 Q30 91 43 97 Q55 88 69 91 L72 138 Q60 139 48 148 Q34 146 23 151Z" fill="url(#scholar_shield_cloak)" stroke="#211d31" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M20 97 Q33 90 43 96 Q56 86 68 89 L70 134 Q61 134 47 143 Q34 141 23 146Z" fill="url(#scholar_shield_inlay)" stroke="#211d31" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M21 95 Q33 89 43 95 L47 141 Q35 135 24 142Z" fill="url(#scholar_shield_paper)" stroke="#211d31" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M43 95 Q55 86 67 88 L69 132 Q58 131 47 141Z" fill="url(#scholar_shield_paper)" stroke="#211d31" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 96 q2 -2 4 -1 l4 44 -2 4 -2 -3Z" fill="#93734f" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M22 98 q10 -6 17 -3 m-16 7 q10 -6 17 -3 m-14 24 q10 -4 14 -2 m-14 5 q8 -4 15 -3 m-14 6 q7 -4 13 -2 m7 -28 q10 -7 17 -7 m-16 29 q9 -6 16 -6 m-16 10 q9 -6 15 -6" fill="none" stroke="#947451" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="rotate(-8 33 111)">
+<ellipse cx="33" cy="111" rx="5.3" ry="5.3" fill="none" stroke="#bf935e" stroke-width="0.7"/>
+<path d="M30 115 l4 -11 3 9 -3 -1Z" fill="#713e4b" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="34" cy="107" rx="1.3" ry="1.3" fill="#e9cf9e" stroke="none" stroke-width="1"/>
+</g>
+<path d="M49 105 l4 6 4 -11 6 4 m-10 7 7 3" fill="none" stroke="#746558" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="49" cy="105" rx="1" ry="1" fill="#bf935e" stroke="#211d31" stroke-width="0.3"/>
+<ellipse cx="53" cy="111" rx="1" ry="1" fill="#bf935e" stroke="#211d31" stroke-width="0.3"/>
+<ellipse cx="57" cy="100" rx="1" ry="1" fill="#bf935e" stroke="#211d31" stroke-width="0.3"/>
+<ellipse cx="63" cy="104" rx="1" ry="1" fill="#bf935e" stroke="#211d31" stroke-width="0.3"/>
+<ellipse cx="60" cy="114" rx="1" ry="1" fill="#bf935e" stroke="#211d31" stroke-width="0.3"/>
+<path d="M19 96 l8 -3 -5 7Z M65 88 l3 -.5 .6 6Z M23 142 l6 -2 -5 5Z M63 133 l6 -3 .3 4Z" fill="url(#scholar_shield_inlay)" stroke="#211d31" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M46 140 l4 -1 4 12 -3 -2 -2 3Z" fill="#713e4b" stroke="#211d31" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M25 121 q8 -4 15 -1" fill="none" stroke="#76cf96" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
 </svg>

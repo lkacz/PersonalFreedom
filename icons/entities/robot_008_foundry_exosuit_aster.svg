@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 216) scale(1.26) translate(-256 -256)">
+
   <!-- Robot 008 Redesign: Foundry Exosuit Aster (The Walking Kiln) -->
   <defs>
     <!-- Cast Iron Texture -->
@@ -116,5 +118,6 @@
        <animate attributeName="opacity" values="1; 0" dur="3s" begin="0.5s" repeatCount="indefinite" />
     </circle>
 
+  </g>
   </g>
 </svg>

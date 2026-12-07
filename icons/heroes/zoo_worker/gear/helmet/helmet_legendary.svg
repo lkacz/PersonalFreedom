@@ -27,6 +27,8 @@
 
   <!-- Zoo Worker helmet (legendary): The "Apex Warden" Hat -->
   <g id="helmet_legendary" transform="translate(90 52) scale(0.34) translate(-90 -52)">
+    <g transform="translate(0 -20)">
+
     
     <!-- Hat Crown (Structured Fedora/Safari style) -->
     <!-- Back/Inside -->
@@ -86,5 +88,6 @@
         <animate attributeName="opacity" values="0.1;0.3;0.1" dur="4s" repeatCount="indefinite"/>
     </circle>
     
+    </g>
   </g>
 </svg>

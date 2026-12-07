@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="shirtShadeCelestial" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Celestial street champion chestplate</title>
+<defs>
+<linearGradient id="shirtShadeCelestial" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#7CF3FF"/>
       <stop offset="100%" stop-color="#00B7CB"/>
     </linearGradient>
@@ -19,35 +19,81 @@
     <filter id="shadowCelestial" x="-25%" y="-25%" width="150%" height="150%">
       <feDropShadow dx="0.75" dy="1.1" stdDeviation="0.9" flood-color="#000000" flood-opacity="0.34"/>
     </filter>
-  </defs>
-
-  <g id="qt_anim_driver">
-    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -0.9; 0 0" dur="2.6s" repeatCount="indefinite"/>
-
-
-  <!-- Underdog celestial tee -->
-  <g id="chestplate_celestial" filter="url(#shadowCelestial)" transform="translate(0 -26) translate(90 110) scale(0.72 0.78) translate(-90 -110)">
-    <path d="M62 102 L68 92 L81 88 Q90 95.2 99 88 L112 92 L118 102 L110 108 L110 149 L70 149 L70 108 Z" fill="#00E5FF" stroke="#008BA0" stroke-width="1.2"/>
-    <path d="M65 102 L70 94 L82 90 Q90 96.0 98 90 L110 94 L115 102 L108 106 L106.7 147.2 L73.3 147.2 L72 106 Z" fill="url(#shirtShadeCelestial)" opacity="0.62"/>
-    <path d="M72.2 107 L70.8 147 M107.8 107 L109.2 147" stroke="#D9F9FF" stroke-opacity="0.52" stroke-width="0.74"/>
-    <!-- Cotton fold shading (polygon facets) -->
-    <g id="cottonShadingPolygons">
-      <polygon points="74.2,113.0 84.6,121.2 80.2,140.8 71.6,132.6" fill="#000000" opacity="0.14"/>
-      <polygon points="77.2,138.6 90.8,145.2 104.4,138.8 90.6,141.4" fill="#000000" opacity="0.10"/>
-      <polygon points="96.2,109.6 106.0,115.2 103.6,123.2 94.0,118.2" fill="#FFFFFF" opacity="0.14"/>
-      <polygon points="100.6,112.2 105.6,126.2 101.8,143.0 95.8,126.2" fill="#000000" opacity="0.12"/>
-      <polygon points="79.0,120.6 86.8,126.4 83.6,137.4 76.0,132.4" fill="#FFFFFF" opacity="0.09"/>
-    </g>
-
-
-    <rect x="72.4" y="98.4" width="35.2" height="25.8" rx="6.6" fill="#08242A" stroke="#8AFAFF" stroke-width="1.05"/>
-    <text x="90" y="111.0" text-anchor="middle" fill="#BFFBFF" font-size="5.6" font-weight="800" font-family="Segoe UI, Arial, sans-serif" textLength="28.0" lengthAdjust="spacingAndGlyphs">Beyond legend</text>
-
-    <circle cx="90" cy="117.8" r="3.1" fill="url(#pulseCelestial)" filter="url(#glowCelestial)">
-      <animate attributeName="r" values="2.4;4.1;2.4" dur="1.6s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.35;0.95;0.35" dur="1.6s" repeatCount="indefinite"/>
-    </circle>
-    <path d="M84.5 117.8 H95.5 M90 112.3 V123.3" stroke="#96F7FF" stroke-width="0.74" stroke-linecap="round" opacity="0.86"/>
-  </g>
-  </g>
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#b3eee0"/>
+<stop offset="31%" stop-color="#429ba1"/>
+<stop offset="54%" stop-color="#2d5769"/>
+<stop offset="88%" stop-color="#429ba1"/>
+<stop offset="100%" stop-color="#192c47"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fffadb"/>
+<stop offset="31%" stop-color="#b3eee0"/>
+<stop offset="54%" stop-color="#429ba1"/>
+<stop offset="88%" stop-color="#fffadb"/>
+<stop offset="100%" stop-color="#2d5769"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#b3eee0"/>
+<stop offset="17%" stop-color="#429ba1"/>
+<stop offset="47%" stop-color="#2d5769"/>
+<stop offset="84%" stop-color="#192c47"/>
+<stop offset="100%" stop-color="#2d5769"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#f6d2c4"/>
+<stop offset="57%" stop-color="#8a70a1"/>
+<stop offset="75%" stop-color="#f6d2c4"/>
+<stop offset="100%" stop-color="#8a70a1"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#70f4ec"/>
+<stop offset="68%" stop-color="#429ba1"/>
+<stop offset="100%" stop-color="#192c47"/>
+</linearGradient>
+</defs>
+<g id="qt_anim_driver">
+<animateTransform xmlns="http://www.w3.org/2000/svg" attributeName="transform" type="translate" values="0 0; 0 -0.9; 0 0" dur="2.6s" repeatCount="indefinite" />
+<g id="chestplate_celestial">
+<g id="cottonShadingPolygons">
+<path d="M77 69l7-4 7 7 10-7 11 4q8 4 11 14l3 23-10 4-6-12-1 22 2 14.0 -13 7-11-3-17 4-5-5 5-31-5 11-11-4 5-25q2-11 13-16Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.55"/>
+<path d="M81 69l5-2 6 7 7-7 4 2-8 12-1 35-8 4 1-39Z" fill="#ddcfb3" stroke="#191d2c" stroke-width="0.9"/>
+<path d="M87 73l5 2 4-2-2 8-4 1Z" fill="#ffb79b"/>
+<path d="M90 82l4-1-1 18-3 5-3-5Z" fill="#ffb79b" stroke="#191d2c" stroke-width="0.6"/>
+<path d="M77 69l5-2 6 13-2 31-4-22-9-8 4-3-5-1Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1"/>
+<path d="M102 66l8 3-1 7-7 5 3 2-11 22 1-23Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1"/>
+<path d="M77 71l-2 5 6 2-4 3 7 7m22-18-1 5-7 5" fill="none" stroke="#b3eee0" stroke-width="0.85"/>
+<path d="M65 76l6-3-5 14-7 13-1 5-3-1 5-20Z" fill="#429ba1"/>
+<path d="M54 103l12 4-2 5-12-3Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.9"/>
+<path d="M115 105l10-3 2 5-11 4Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.9"/>
+<path d="M68 117l12-3-.4 3-12 5Z" fill="#192c47"/>
+<path d="M95 117l12-5 .3 3-12 6Z" fill="#192c47"/>
+<path d="M71 132l11-2m15 1 10-4" fill="none" stroke="#429ba1" stroke-width="1"/>
+<ellipse cx="89" cy="116" rx="1.1" ry="1.1" fill="#f6d2c4"/>
+<ellipse cx="88" cy="124" rx="1" ry="1" fill="#f6d2c4"/>
+<path d="M102 86l7-2 .5 5-7 2Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.65"/>
+<path d="M104 87l3-1" fill="none" stroke="#ffb79b" stroke-width="1"/>
+<path d="M60 86l4-1-2 7-4 1Z" fill="#192c47" stroke="#191d2c" stroke-width="0.65"/>
+<g transform="translate(61 89) scale(0.3)">
+<path d="M-7 0L-3 -5 0 -1 3 -6 7 -3 2 4 -1 1 -4 5Z" fill="#ffb79b"/>
+</g>
+<path d="M103 94l6-2m-5 4 5-1" fill="none" stroke="#70f4ec" stroke-width="0.7"/>
+<path d="M68 72l7-3 1 2-9 5Zm45-2 5 3 2 4-8-4Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.75"/>
+<path d="M68 123l11-5m18 7 10-5" fill="none" stroke="#70f4ec" stroke-width="1.15"/>
+<path d="M71 128l7-1-1 5-7 1Z" fill="#192c47" stroke="#191d2c" stroke-width="0.6"/>
+<g opacity=".85">
+<path d="M72 130l3-.5" fill="none" stroke="#fffadb" stroke-width="0.9"/>
+<animate attributeName="opacity" values=".65;1;.65" dur="3.7s" repeatCount="indefinite"/>
+</g>
+<g opacity=".85">
+<g >
+<path d="M103 87l3-1" fill="none" stroke="#70f4ec" stroke-width="0.85"/>
+</g>
+<animate attributeName="opacity" values=".65;1;.65" dur="3.65s" repeatCount="indefinite"/>
+</g>
+</g>
+</g>
+</g>
 </svg>

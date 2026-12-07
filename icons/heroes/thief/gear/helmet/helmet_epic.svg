@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220">
 <defs>
+        <linearGradient id="civicCowlepic" x1="0%" y1="0%" x2="95%" y2="84%">
+          <stop offset="0%" stop-color="#5c4d6e"/>
+          <stop offset="33%" stop-color="#392f4a"/>
+          <stop offset="67%" stop-color="#17202b"/>
+          <stop offset="100%" stop-color="#392f4a"/>
+        </linearGradient>
     <!-- Very dark PURPLE, typical for EPIC items -->
     <linearGradient id="hoodieDark" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#1A0A26"/> 
+        <stop offset="0%" stop-color="#1A0A26"/>
         <stop offset="100%" stop-color="#050208"/>
     </linearGradient>
-    
+
     <!-- Glowing Purple Strings -->
     <linearGradient id="stringGrad" x1="0" y1="0" x2="0" y2="1">
        <stop offset="0%" stop-color="#9C27B0"/>
@@ -20,7 +26,7 @@
         <stop offset="70%" stop-color="#AB47BC"/>
         <stop offset="100%" stop-color="#4A148C"/>
     </radialGradient>
-    
+
     <!-- String Glow Filter -->
     <filter id="stringGlow" x="-50%" y="-50%" width="200%" height="200%">
         <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="blur"/>
@@ -34,38 +40,54 @@
 <g transform="translate(90, 61) scale(0.22)">
     <!-- Main Hood Shape -->
     <path d="M0 -150 C-100 -150 -130 -50 -130 0 C-130 80 -80 100 -50 110 C-20 120 20 120 50 110 C80 100 130 80 130 0 C130 -50 100 -150 0 -150 Z" fill="url(#hoodieDark)"/>
-    
+
     <!-- Face Shadow -->
+    <!-- Stitched outer cowl, with the original animated eyes and cords inside. -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-126 -14 Q-128 -78 -64 -128 Q-30 -150 0 -151 Q47 -147 81 -112 L106 -80 Q62 -116 22 -115 L8 -106 -16 -112 Q-72 -105 -101 -55Z" fill="url(#civicCowlepic)"/>
+      <path d="M-129 -13 Q-100 -66 -53 -83 Q-21 -95 -4 -91 Q-44 -67 -61 -33 Q-75 1 -62 49 L-87 55 Q-113 36 -128 17Z" fill="url(#civicCowlepic)"/>
+      <path d="M129 -10 Q114 -65 53 -86 Q24 -95 8 -91 Q48 -66 64 -26 Q76 12 60 49 L89 54 Q115 30 127 14Z" fill="url(#civicCowlepic)"/>
+      <path d="M-126 22 Q-96 56 -60 53 L-42 73 -18 88 Q-48 103 -77 96 Q-112 73 -126 39Z" fill="url(#civicCowlepic)"/>
+      <path d="M126 25 Q99 56 60 53 L41 72 17 89 Q42 104 77 96 Q111 75 126 43Z" fill="url(#civicCowlepic)"/>
+      <path d="M-124 -13 Q-98 -68 -53 -82 M18 -92 Q76 -90 111 -52 M-115 50 Q-92 78 -61 80 M61 79 Q89 74 107 58" fill="none" stroke="#baa6ce" stroke-width="2.4"/>
+      <path d="M-52 -116 Q-15 -134 9 -125 L31 -115 M-109 19 L-86 30 M92 27 L108 15" fill="none" stroke="#baa6ce" stroke-width="2"/>
+      <path d="M-7 -139 L7 -140 17 -131 8 -120 -4 -122 -12 -130Z" fill="#392f4a" stroke="#baa6ce" stroke-width="2"/>
+      <path d="M-5 -130 L0 -126 9 -134" fill="none" stroke="#baa6ce" stroke-width="2.2"/>
+      <path d="M-99 -25 L-89 -38 M99 -25 L89 -38" fill="none" stroke="#baa6ce" stroke-width="2.5"/>
+      <path d="M-115 8 L-101 -6 -96 -5 M115 8 L101 -6 96 -5" fill="none" stroke="#c6a0e7" stroke-width="3"/>
+      <path d="M-84 -95 L-51 -114 -43 -110 -66 -99Z" fill="#5c4d6e" stroke="#baa6ce" stroke-width="1.7"/>
+      <path d="M81 -95 L50 -111 44 -109 65 -99Z" fill="#5c4d6e" stroke="#baa6ce" stroke-width="1.7"/>
+    </g>
     <ellipse cx="0" cy="10" rx="60" ry="70" fill="#000"/>
 
     <!-- Eyes Container -->
     <g transform="translate(0, -5)">
-        
+
         <!-- Left Eye -->
-        <g transform="translate(-22, 0)"> 
+        <g transform="translate(-22, 0)">
             <!-- Sclera (Whites) - slightly darkened for epic gloom -->
             <path d="M-15 0 Q0 -11 15 0 Q0 11 -15 0 Z" fill="#E1BEE7"/>
-            
+
             <!-- Iris & Pupil (Epic Purple) -->
             <g>
                 <!-- Fewer Saccades: Center -> Right -> Left -> Center -->
-                <animateTransform attributeName="transform" type="translate" 
-                    values="0,0; 0,0; 3,0; 3,0; -3,0; -3,0; 0,0; 0,0" 
-                    dur="12s" repeatCount="indefinite" 
+                <animateTransform attributeName="transform" type="translate"
+                    values="0,0; 0,0; 3,0; 3,0; -3,0; -3,0; 0,0; 0,0"
+                    dur="12s" repeatCount="indefinite"
                     keyTimes="0; 0.4; 0.41; 0.6; 0.61; 0.8; 0.81; 1"
                     calcMode="linear"/>
-                    
-                <circle cx="0" cy="0" r="7" fill="url(#humanIrisEpic)" /> 
-                <circle cx="0" cy="0" r="3" fill="#000" /> 
+
+                <circle cx="0" cy="0" r="7" fill="url(#humanIrisEpic)" />
+                <circle cx="0" cy="0" r="3" fill="#000" />
                 <circle cx="2" cy="-2" r="1.5" fill="#FFFFFF" opacity="0.9" />
             </g>
-            
+
             <!-- Eyelids (Narrow Squint) -->
             <!-- Top Lid lowered to y=-3 (was -5) -->
             <path fill="#000000">
-               <animate attributeName="d" 
-                    values="M-16 -3 Q0 -8 16 -3 L16 -20 L-16 -20 Z; 
-                            M-16 0 Q0 0 16 0 L16 -20 L-16 -20 Z; 
+               <animate attributeName="d"
+                    values="M-16 -3 Q0 -8 16 -3 L16 -20 L-16 -20 Z;
+                            M-16 0 Q0 0 16 0 L16 -20 L-16 -20 Z;
                             M-16 0 Q0 0 16 0 L16 -20 L-16 -20 Z;
                             M-16 -3 Q0 -8 16 -3 L16 -20 L-16 -20 Z;
                             M-16 -3 Q0 -8 16 -3 L16 -20 L-16 -20 Z"
@@ -75,9 +97,9 @@
             </path>
             <!-- Bottom lid raised to y=3 (was 5) -->
              <path fill="#000000">
-                <animate attributeName="d" 
-                    values="M-16 3 Q0 8 16 3 L16 20 L-16 20 Z; 
-                            M-16 0 Q0 0 16 0 L16 20 L-16 20 Z; 
+                <animate attributeName="d"
+                    values="M-16 3 Q0 8 16 3 L16 20 L-16 20 Z;
+                            M-16 0 Q0 0 16 0 L16 20 L-16 20 Z;
                             M-16 0 Q0 0 16 0 L16 20 L-16 20 Z;
                             M-16 3 Q0 8 16 3 L16 20 L-16 20 Z;
                             M-16 3 Q0 8 16 3 L16 20 L-16 20 Z"
@@ -88,12 +110,12 @@
         </g>
 
         <!-- Right Eye -->
-        <g transform="translate(22, 0)"> 
+        <g transform="translate(22, 0)">
             <path d="M-15 0 Q0 -11 15 0 Q0 11 -15 0 Z" fill="#E1BEE7"/>
             <g>
-                <animateTransform attributeName="transform" type="translate" 
-                    values="0,0; 0,0; 3,0; 3,0; -3,0; -3,0; 0,0; 0,0" 
-                    dur="12s" repeatCount="indefinite" 
+                <animateTransform attributeName="transform" type="translate"
+                    values="0,0; 0,0; 3,0; 3,0; -3,0; -3,0; 0,0; 0,0"
+                    dur="12s" repeatCount="indefinite"
                     keyTimes="0; 0.4; 0.41; 0.6; 0.61; 0.8; 0.81; 1"
                     calcMode="linear"/>
 
@@ -103,9 +125,9 @@
             </g>
              <!-- Top Lid -->
             <path fill="#000000">
-                  <animate attributeName="d" 
-                    values="M-16 -3 Q0 -8 16 -3 L16 -20 L-16 -20 Z; 
-                            M-16 0 Q0 0 16 0 L16 -20 L-16 -20 Z; 
+                  <animate attributeName="d"
+                    values="M-16 -3 Q0 -8 16 -3 L16 -20 L-16 -20 Z;
+                            M-16 0 Q0 0 16 0 L16 -20 L-16 -20 Z;
                             M-16 0 Q0 0 16 0 L16 -20 L-16 -20 Z;
                             M-16 -3 Q0 -8 16 -3 L16 -20 L-16 -20 Z;
                             M-16 -3 Q0 -8 16 -3 L16 -20 L-16 -20 Z"
@@ -115,9 +137,9 @@
             </path>
              <!-- Bottom Lid -->
             <path fill="#000000">
-                <animate attributeName="d" 
-                    values="M-16 3 Q0 8 16 3 L16 20 L-16 20 Z; 
-                            M-16 0 Q0 0 16 0 L16 20 L-16 20 Z; 
+                <animate attributeName="d"
+                    values="M-16 3 Q0 8 16 3 L16 20 L-16 20 Z;
+                            M-16 0 Q0 0 16 0 L16 20 L-16 20 Z;
                             M-16 0 Q0 0 16 0 L16 20 L-16 20 Z;
                             M-16 3 Q0 8 16 3 L16 20 L-16 20 Z;
                             M-16 3 Q0 8 16 3 L16 20 L-16 20 Z"
@@ -134,8 +156,8 @@
         <g>
             <!-- Heavy cord with sway -->
             <path d="M-40 60 Q-42 90 -38 130" fill="none" stroke="url(#stringGrad)" stroke-width="4" stroke-linecap="round">
-                <animate attributeName="d" 
-                    values="M-40 60 Q-42 90 -38 130; M-40 60 Q-38 90 -40 130; M-40 60 Q-42 90 -38 130" 
+                <animate attributeName="d"
+                    values="M-40 60 Q-42 90 -38 130; M-40 60 Q-38 90 -40 130; M-40 60 Q-42 90 -38 130"
                     dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
             </path>
             <!-- Metal Aglet (Tip) -->
@@ -148,8 +170,8 @@
         <!-- Right String -->
         <g>
             <path d="M40 60 Q38 95 42 135" fill="none" stroke="url(#stringGrad)" stroke-width="4" stroke-linecap="round">
-                 <animate attributeName="d" 
-                    values="M40 60 Q38 95 42 135; M40 60 Q42 95 40 135; M40 60 Q38 95 42 135" 
+                 <animate attributeName="d"
+                    values="M40 60 Q38 95 42 135; M40 60 Q42 95 40 135; M40 60 Q38 95 42 135"
                     dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
             </path>
              <!-- Metal Aglet (Tip) -->

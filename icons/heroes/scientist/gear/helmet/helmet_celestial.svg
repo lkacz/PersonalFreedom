@@ -1,35 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="cGogg5Case" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#8cd7e6"/>
-      <stop offset="45%" stop-color="#3d5a6a"/>
-      <stop offset="100%" stop-color="#29424e"/>
-    </linearGradient>
-    <linearGradient id="cGogg5Deep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3d5a6a"/>
-      <stop offset="100%" stop-color="#1a313c"/>
-    </linearGradient>
-    <linearGradient id="cGogg5Glass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#b8f3ff"/>
-      <stop offset="100%" stop-color="#29424e"/>
-    </linearGradient>
-    <radialGradient id="cGogg5Aura" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.5"/>
-      <stop offset="70%" stop-color="#00E5FF" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.0"/>
-    </radialGradient>
-  </defs>
-
-  <g id="helmet_celestial">
-    <path d="M67 44 Q90 39.5 113 44 L113 47 Q90 42.8 67 47 Z" fill="url(#cGogg5Deep)" stroke="#1a313c" stroke-width="0.9"/>
-    <rect x="78.6" y="40.6" width="10.4" height="8.2" rx="2.6" fill="url(#cGogg5Glass)" stroke="#1a313c" stroke-width="1" opacity="0.92"/>
-    <rect x="91" y="40.6" width="10.4" height="8.2" rx="2.6" fill="url(#cGogg5Glass)" stroke="#1a313c" stroke-width="1" opacity="0.92"/>
-    <path d="M89 44.4 L91 44.4" stroke="#1a313c" stroke-width="1.1"/>
-    <path d="M80.2 42.2 Q83 41 86 42" stroke="#ffffff" stroke-width="0.7" fill="none" opacity="0.65"/>
-    <path d="M92.6 42.2 Q95.4 41 98.4 42" stroke="#ffffff" stroke-width="0.7" fill="none" opacity="0.65"/>
-    <rect x="75.4" y="42.8" width="3.2" height="3.6" rx="0.8" fill="url(#cGogg5Case)" stroke="#1a313c" stroke-width="0.7"/>
-    <rect x="101.4" y="42.8" width="3.2" height="3.6" rx="0.8" fill="url(#cGogg5Case)" stroke="#1a313c" stroke-width="0.7"/>
-    <rect x="70.5" y="44.2" width="4.6" height="5" rx="1" fill="url(#cGogg5Deep)" stroke="#4dd9f0" stroke-width="0.8"/><circle cx="72.8" cy="46.7" r="0.9" fill="#4dd9f0"/><rect x="104.9" y="44.2" width="4.6" height="5" rx="1" fill="url(#cGogg5Deep)" stroke="#4dd9f0" stroke-width="0.8"/><circle cx="107.2" cy="46.7" r="0.9" fill="#4dd9f0"/><path d="M91.8 42.6 L98.6 42.6" stroke="#b2f4ff" stroke-width="0.6" opacity="0.7"><animateTransform attributeName="transform" type="translate" values="0 0;0 6;0 0" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0.25;0.7" dur="2.8s" repeatCount="indefinite"/></path><path d="M78.5 38.2 L78.5 40.2 M78.5 39.2 L80.3 38.2 M83.1 38.2 L84.9 40.2 M84.9 38.2 L83.1 40.2 M87.7 40.2 L87.7 38.2 L89.5 38.2 M92.3 38.2 L94.1 38.2 L92.3 40.2 L94.1 40.2 M96.9 38.2 L96.9 40.2 M96.9 39.2 L98.7 38.2" stroke="#00E5FF" stroke-width="0.55" fill="none" opacity="0.8" stroke-linecap="round"/><path d="M70 42 L66.5 38.5 L70.5 36.8" stroke="#00E5FF" stroke-width="1" fill="none"/><circle cx="70.8" cy="36.6" r="1.7" fill="url(#cGogg5Deep)" stroke="#00E5FF" stroke-width="0.8"/><circle cx="70.8" cy="36.6" r="0.6" fill="#b2f4ff"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/></circle><path d="M73 53.2 L107 53.2" stroke="#00E5FF" stroke-width="0.8" stroke-linecap="round" opacity="0.6"><animate attributeName="opacity" values="0.6;0.9;0.3;0.6" dur="2.6s" repeatCount="indefinite"/></path><circle cx="76" cy="38" r="0.6" fill="#b2f4ff" opacity="0.75"><animateTransform attributeName="transform" type="translate" values="0 0;0 -5" dur="2.5s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0.9;0" dur="2.5s" begin="0s" repeatCount="indefinite"/></circle><circle cx="103" cy="37" r="0.55" fill="#00E5FF" opacity="0.75"><animateTransform attributeName="transform" type="translate" values="0 0;0 -6" dur="3.1s" begin="0.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0.9;0" dur="3.1s" begin="0.9s" repeatCount="indefinite"/></circle><ellipse cx="90" cy="45" rx="27" ry="9.5" fill="url(#cGogg5Aura)" opacity="0.55"><animate attributeName="opacity" values="0.55;0.75;0.35;0.55" dur="4s" repeatCount="indefinite"/></ellipse><path d="M72 37.5 L81 35" stroke="#b2f4ff" stroke-width="0.45" opacity="0.5"/><path d="M81 35 L90 34.2" stroke="#b2f4ff" stroke-width="0.45" opacity="0.5"/><path d="M90 34.2 L99 35" stroke="#b2f4ff" stroke-width="0.45" opacity="0.5"/><path d="M99 35 L108 37.5" stroke="#b2f4ff" stroke-width="0.45" opacity="0.5"/><circle cx="72" cy="37.5" r="0.85" fill="#b2f4ff" opacity="0.85"><animate attributeName="opacity" values="0.85;0.3;0.85" dur="2.2s" repeatCount="indefinite"/></circle><circle cx="81" cy="35" r="0.85" fill="#b2f4ff" opacity="0.7"/><circle cx="90" cy="34.2" r="0.85" fill="#b2f4ff" opacity="0.85"><animate attributeName="opacity" values="0.85;0.3;0.85" dur="3.0s" repeatCount="indefinite"/></circle><circle cx="99" cy="35" r="0.85" fill="#b2f4ff" opacity="0.7"/><circle cx="108" cy="37.5" r="0.85" fill="#b2f4ff" opacity="0.85"><animate attributeName="opacity" values="0.85;0.3;0.85" dur="3.8000000000000003s" repeatCount="indefinite"/></circle><g><animateTransform attributeName="transform" type="rotate" values="0 90 45;360 90 45" dur="9s" repeatCount="indefinite"/><circle cx="114" cy="45" r="0.95" fill="#b2f4ff" opacity="0.9"/><circle cx="114" cy="45" r="1.9949999999999999" fill="#b2f4ff" opacity="0.25"/></g>
-  </g>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
+<defs>
+<linearGradient id="scientist_helmet_surface" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#98f1f6"/>
+  <stop offset="50%" stop-color="#77c0cc"/>
+  <stop offset="100%" stop-color="#344d60"/>
+</linearGradient>
+<linearGradient id="scientist_helmet_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#bcfcf4"/>
+  <stop offset="50%" stop-color="#56bdc3"/>
+  <stop offset="100%" stop-color="#344d60"/>
+</linearGradient>
+<linearGradient id="scientist_helmet_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#75889b"/>
+  <stop offset="50%" stop-color="#344d60"/>
+  <stop offset="100%" stop-color="#152636"/>
+</linearGradient>
+<radialGradient id="scientist_helmet_lens" cx="36%" cy="28%" r="77%">
+  <stop offset="0%" stop-color="#f5fff3"/>
+  <stop offset="33%" stop-color="#79f3fa"/>
+  <stop offset="67%" stop-color="#344d60"/>
+  <stop offset="100%" stop-color="#152636"/>
+</radialGradient>
+<linearGradient id="scientist_helmet_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#79f3fa"/>
+  <stop offset="50%" stop-color="#75889b"/>
+  <stop offset="100%" stop-color="#344d60"/>
+</linearGradient>
+<linearGradient id="scientist_helmet_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#bcfcf4"/>
+  <stop offset="50%" stop-color="#79f3fa"/>
+  <stop offset="100%" stop-color="#344d60"/>
+</linearGradient>
+<linearGradient id="scientist_helmet_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ecf7dd"/>
+  <stop offset="50%" stop-color="#b2d8d1"/>
+  <stop offset="100%" stop-color="#467684"/>
+</linearGradient>
+<linearGradient id="scientist_helmet_paper" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffefd0"/>
+  <stop offset="50%" stop-color="#d3ac75"/>
+  <stop offset="100%" stop-color="#886448"/>
+</linearGradient>
+</defs>
+<g id="helmet_celestial">
+<path d="M68 41 L69 30 75 25 86 24 97 27 108 26 113 31 111 42 106 43 104 35 99 34 92 38 78 39 75 44Z" fill="url(#scientist_helmet_shadow)" stroke="#152636" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70 32 l6 -5 11 -1 10 3 10 -1 2 4 -12 1 -9 -2 -11 3Z" fill="url(#scientist_helmet_surface)" stroke="#152636" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M73 35 L87 31 95 34 91 40 77 43 73 40Z" fill="url(#scientist_helmet_lens)" stroke="#152636" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M75 35 l10 -3 m-7 6 11 -3" fill="none" stroke="#bcfcf4" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M104 31 l6 -2 4 4 -2 10 -6 1 -2 -4Z" fill="url(#scientist_helmet_surface)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="109" cy="36" rx="3.2" ry="3.2" fill="#152636" stroke="#75889b" stroke-width="0.55"/>
+<ellipse cx="109" cy="36" rx="2.2" ry="2.2" fill="url(#scientist_helmet_lens)" stroke="none" stroke-width="1"/>
+<g opacity=".75">
+<ellipse cx="108.55" cy="35.3" rx="0.6" ry="0.6" fill="#efffff" stroke="none" stroke-width="1"/>
+<animate attributeName="opacity" values=".4;.95;.4" dur="4.3s" repeatCount="indefinite"/>
+</g>
+<ellipse cx="77" cy="29" rx="0.65" ry="0.65" fill="#152636" stroke="none" stroke-width="1"/>
+<ellipse cx="80" cy="29" rx="0.65" ry="0.65" fill="#152636" stroke="none" stroke-width="1"/>
+<ellipse cx="83" cy="29" rx="0.65" ry="0.65" fill="#152636" stroke="none" stroke-width="1"/>
+<path d="M106 29 l1 -7 5 -2 3 2 -2 9Z" fill="url(#scientist_helmet_enamel)" stroke="#152636" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="111" cy="24" rx="1.15" ry="1.15" fill="#152636" stroke="none" stroke-width="1"/>
+<ellipse cx="110.8" cy="23.7" rx="0.7014999999999999" ry="0.7014999999999999" fill="#d9ecee" stroke="none" stroke-width="1"/>
+<path d="M110.55 24.2l.9 -.4" fill="none" stroke="#344d60" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M69 37 l-4 -1 0 -7 7 -4 2 2 -4 4Z" fill="url(#scientist_helmet_surface)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M69 28 l-4 -6 -5 -1" fill="none" stroke="#75889b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="60" cy="21" rx="2.1" ry="2.1" fill="#152636" stroke="#75889b" stroke-width="0.55"/>
+<ellipse cx="60" cy="21" rx="1.1" ry="1.1" fill="url(#scientist_helmet_lens)" stroke="none" stroke-width="1"/>
+<g opacity=".75">
+<ellipse cx="59.55" cy="20.3" rx="0.6" ry="0.6" fill="#efffff" stroke="none" stroke-width="1"/>
+<animate attributeName="opacity" values=".4;.95;.4" dur="4.3s" repeatCount="indefinite"/>
+</g>
+<path d="M105 26 l1 -8 6 -4 4 2 -4 4 -1 7Z" fill="url(#scientist_helmet_inlay)" stroke="#152636" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M80 29 l6 -2 7 2" fill="none" stroke="#79f3fa" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M98 27 Q100 16 110 13 L119 14 114 17 107 17 104 26Z" fill="url(#scientist_helmet_surface)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M63 27 l-5 -3 1 -4 5 -3 3 1 -1 4Z" fill="url(#scientist_helmet_enamel)" stroke="#152636" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M114 16 l6 -6" fill="none" stroke="#bf935e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="120" cy="10" rx="2.65" ry="2.65" fill="#152636" stroke="#75889b" stroke-width="0.55"/>
+<ellipse cx="120" cy="10" rx="1.65" ry="1.65" fill="url(#scientist_helmet_lens)" stroke="none" stroke-width="1"/>
+<g opacity=".75">
+<ellipse cx="119.55" cy="9.3" rx="0.6" ry="0.6" fill="#efffff" stroke="none" stroke-width="1"/>
+<animate attributeName="opacity" values=".4;.95;.4" dur="4.3s" repeatCount="indefinite"/>
+</g>
+<ellipse cx="109" cy="19" rx="10.5" ry="4.5" fill="none" stroke="#79f3fa" stroke-width="0.7"/>
+<g transform="translate(102 18)">
+<path d="M0 -2 Q.25 -.25 2 0 Q.25 .25 0 2 Q-.25 .25 -2 0 Q-.25 -.25 0 -2Z" fill="#bcfcf4" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(69 31)">
+<path d="M0 -1.8 Q.25 -.25 1.8 0 Q.25 .25 0 1.8 Q-.25 .25 -1.8 0 Q-.25 -.25 0 -1.8Z" fill="#bcfcf4" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="helmet_signal">
+<animateTransform attributeName="transform" type="translate" values="0 0;.35 -.65;0 0" dur="4.45s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values=".4;.96;.4" dur="4.45s" repeatCount="indefinite"/>
+<g transform="translate(83 35)">
+<path d="M0 -2.45 Q.25 -.25 2.45 0 Q.25 .25 0 2.45 Q-.25 .25 -2.45 0 Q-.25 -.25 0 -2.45Z" fill="#bcfcf4" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
 </svg>

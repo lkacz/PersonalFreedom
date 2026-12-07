@@ -1,95 +1,26 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- EXCEPTIONAL Battle Standard - Violet arcane battle standard -->
+  <title>Battle Standard - Exceptional</title>
   <defs>
-    <linearGradient id="violetPole" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#9C64FF"/>
-      <stop offset="50%" style="stop-color:#C864FF"/>
-      <stop offset="100%" style="stop-color:#9C64FF"/>
-    </linearGradient>
-    <linearGradient id="violetFlag" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#C864FF"/>
-      <stop offset="100%" style="stop-color:#8040C0"/>
-    </linearGradient>
-    <linearGradient id="arcaneGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#E0B0FF"/>
-      <stop offset="100%" style="stop-color:#C864FF"/>
-    </linearGradient>
-    <filter id="magicGlow">
-      <feGaussianBlur stdDeviation="2" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="body" x2=".8" y2="1"><stop stop-color="#ea8956"/><stop offset=".46" stop-color="#ea8956"/><stop offset="1" stop-color="#1b2540"/></linearGradient>
+    <linearGradient id="bright" x2=".35" y2="1"><stop stop-color="#fff5df"/><stop offset=".48" stop-color="#ecfff7"/><stop offset="1" stop-color="#ea8956"/></linearGradient>
+    <linearGradient id="metal" x2=".67" y2="1"><stop stop-color="#aef6ea"/><stop offset=".25" stop-color="#ea8956"/><stop offset="1" stop-color="#863651"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#ea8956" stop-opacity=".48"/><stop offset="1" stop-color="#863651" stop-opacity="0"/></radialGradient>
+
   </defs>
-  
-  <!-- Arcane aura -->
-  <ellipse cx="32" cy="32" rx="26" ry="26" fill="#C864FF" opacity="0.12" filter="url(#magicGlow)"/>
-  
-  <!-- Floating runes - drifting with arcane energy -->
-  <text x="8" y="24" font-size="6" fill="#E0B0FF" opacity="0.5">
-    ✧
-    <animate attributeName="y" values="24;20;24;28;24" dur="5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.5;0.8;0.3;0.6;0.5" dur="5s" repeatCount="indefinite"/>
-  </text>
-  <text x="52" y="18" font-size="5" fill="#E0B0FF" opacity="0.4">
-    ✦
-    <animate attributeName="y" values="18;14;18;22;18" dur="6s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.4;0.7;0.2;0.5;0.4" dur="6s" repeatCount="indefinite"/>
-  </text>
-  <text x="10" y="48" font-size="4" fill="#E0B0FF" opacity="0.3">
-    ★
-    <animate attributeName="y" values="48;44;48;52;48" dur="7s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.3;0.6;0.1;0.4;0.3" dur="7s" repeatCount="indefinite"/>
-  </text>
-  
-  <!-- Pole (arcane crystal) -->
-  <rect x="28" y="8" width="4" height="50" fill="url(#violetPole)"/>
-  
-  <!-- Crystal finial -->
-  <polygon points="30,8 26,2 30,0 34,2 34,8" fill="#E0B0FF" stroke="#C864FF" stroke-width="0.5"/>
-  
-  <!-- Arcane rings on pole -->
-  <ellipse cx="30" cy="20" rx="3" ry="1" fill="#E0B0FF" opacity="0.6"/>
-  <ellipse cx="30" cy="35" rx="3" ry="1" fill="#E0B0FF" opacity="0.6"/>
-  <ellipse cx="30" cy="50" rx="3" ry="1" fill="#E0B0FF" opacity="0.6"/>
-  
-  <!-- Flag (flowing, ethereal) - waving in mystical wind -->
-  <path d="M34 10 Q50 14, 48 22 Q56 24, 52 32 Q58 36, 50 42 Q42 40, 34 44" 
-        fill="url(#violetFlag)" stroke="#8040C0" stroke-width="0.5">
-    <animate attributeName="d" values="M34 10 Q50 14, 48 22 Q56 24, 52 32 Q58 36, 50 42 Q42 40, 34 44;M34 10 Q48 16, 46 24 Q54 26, 50 34 Q56 38, 48 44 Q40 42, 34 44;M34 10 Q52 12, 50 20 Q58 22, 54 30 Q60 34, 52 40 Q44 38, 34 44;M34 10 Q50 14, 48 22 Q56 24, 52 32 Q58 36, 50 42 Q42 40, 34 44" dur="4s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Arcane symbol on flag - pulsing with magical power -->
-  <circle cx="44" cy="26" r="8" fill="none" stroke="#E0B0FF" stroke-width="1" opacity="0.8">
-    <animate attributeName="opacity" values="0.8;1;0.5;0.9;0.8" dur="3s" repeatCount="indefinite"/>
-    <animate attributeName="r" values="8;8.5;8;7.5;8" dur="3s" repeatCount="indefinite"/>
-  </circle>
-  <path d="M44 20 L44 32 M38 26 L50 26" stroke="#E0B0FF" stroke-width="1.5">
-    <animate attributeName="opacity" values="1;0.6;1;0.8;1" dur="3s" repeatCount="indefinite"/>
-  </path>
-  <circle cx="44" cy="26" r="3" fill="#E0B0FF" opacity="0.6">
-    <animate attributeName="opacity" values="0.6;0.9;0.4;0.7;0.6" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="r" values="3;3.5;3;2.5;3" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Energy wisps coming off - flowing magical currents -->
-  <path d="M48 12 Q54 10, 56 14" stroke="url(#arcaneGlow)" stroke-width="1" fill="none" opacity="0.6">
-    <animate attributeName="d" values="M48 12 Q54 10, 56 14;M48 12 Q56 8, 60 12;M48 12 Q54 10, 56 14" dur="3s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.6;0.9;0.3;0.6" dur="3s" repeatCount="indefinite"/>
-  </path>
-  <path d="M52 36 Q58 38, 56 44" stroke="url(#arcaneGlow)" stroke-width="1" fill="none" opacity="0.5">
-    <animate attributeName="d" values="M52 36 Q58 38, 56 44;M52 36 Q60 40, 58 48;M52 36 Q58 38, 56 44" dur="3.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.5;0.8;0.2;0.5" dur="3.5s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Ground base (arcane circle) -->
-  <ellipse cx="30" cy="58" rx="10" ry="3" fill="#8040C0"/>
-  <ellipse cx="30" cy="58" rx="7" ry="2" fill="none" stroke="#E0B0FF" stroke-width="0.5" opacity="0.6"/>
-  
-  <!-- Sparkles -->
-  <circle cx="56" cy="28" r="1" fill="white" opacity="0.9"/>
-  <circle cx="26" cy="6" r="0.8" fill="white" opacity="0.8"/>
-  <circle cx="48" cy="44" r="1.2" fill="#E0B0FF" opacity="0.7"/>
+  <g transform="translate(0 0) scale(1)">
+    <ellipse cx="32" cy="32" rx="32" ry="31" fill="url(#halo)"/>
+    <ellipse cx="32" cy="58" rx="23" ry="3" fill="#121b2c"/>
+
+<path d="M18 53l2-44 3-3 3 3-3 44 5 4-2 2H15l-1-2Z" fill="url(#bright)" stroke="#302245" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23 13Q36 9 44 15L56 15 50 25 54 37 42 39 36 34 22 38Z" fill="url(#body)" stroke="#ffbe8e" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 28q8-11 13-7-3-7-8-7 12 0 15 9l8 3-5 4-8-1-3 4-4-7Z" fill="url(#bright)"/>
+<path d="M24 15q8-4 14-1m-15 21q7-2 10-1m12 2 6-1m-31 13 1-7" fill="none" stroke="url(#bright)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="47" cy="24" rx="1.3" ry="1.2" fill="#242b44"/>
+
+    <path d="M23 36q3 10 5 2l9 1q8 11 22 0l-3 11-7-2-8 7-6-10-7 3Z" fill="url(#body)" stroke="#ffb5a8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 5.2q.5 3.3 3.8 3.8q-3.3 .5 -3.8 3.8q-.5 -3.3 -3.8 -3.8q3.3 -.5 3.8 -3.8Z" fill="url(#bright)"/>
+    <g opacity=".8">
+      <animate attributeName="opacity" values=".4;.88;.4" dur="3.7s" repeatCount="indefinite"/>
+      <path d="M59 7.25q.5 2.25 2.75 2.75q-2.25 .5 -2.75 2.75q-.5 -2.25 -2.75 -2.75q2.25 -.5 2.75 -2.75Z" fill="url(#bright)"/><path d="M7 20.35q.5 1.15 1.65 1.65q-1.15 .5 -1.65 1.65q-.5 -1.15 -1.65 -1.65q1.15 -.5 1.65 -1.65Z" fill="url(#bright)"/>
+    </g>
+  </g>
 </svg>

@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="e_mug" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Epic street champion weapon</title>
+<defs>
+<linearGradient id="e_mug" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#bda2d8"/>
       <stop offset="100%" stop-color="#7c5ea8"/>
     </linearGradient>
@@ -16,39 +16,64 @@
     <filter id="e_blur" x="-80%" y="-80%" width="260%" height="260%">
       <feGaussianBlur stdDeviation="1.2"/>
     </filter>
-  </defs>
-
-  <!-- Epic: purple mug with animated aura steam -->
-  <g id="weapon_epic" transform="translate(8 23) scale(1.08 1.08)">
-    <!-- Coffee table staging (epic: glass lounge table) -->
-    M3.8" rx="15.6" ry="2.85" fill="#000000" opacity="0.2"/>
-    <ellipse cx="118.5" cy="167.9" rx="15.2" ry="1.9" fill="#d58ce8" opacity="0.24"/>
-    <rect x="102.7" y="151.7" width="31.6" height="4.1" rx="1.15" fill="#5d4f73" stroke="#4a3568" stroke-width="0.68"/>
-    <rect x="103.2" y="152.2" width="30.6" height="2.2" rx="0.9" fill="#d9d1f0" opacity="0.52"/>
-    <rect x="106.1" y="155.9" width="2.55" height="12.9" rx="0.78" fill="#615574" stroke="#40344f" stroke-width="0.46"/>
-    <rect x="128.35" y="155.9" width="2.55" height="12.9" rx="0.78" fill="#615574" stroke="#40344f" stroke-width="0.46"/>
-    <path d="M108.7 162.2 L128.3 162.2" stroke="#d7b4ff" stroke-width="0.72" opacity="0.6"/>
-    <path d="M104.2 155.9 L133.0 155.9" stroke="#73e9ff" stroke-width="0.5" opacity="0.56"/>
-<ellipse cx="118.2" cy="159.9" rx="8.1" ry="2.6" fill="#000000" opacity="0.16"/>
-    <rect x="110.6" y="138.0" width="15.1" height="16.3" rx="2.55" fill="url(#e_mug)" stroke="#66458c" stroke-width="0.95"/>
-    <path d="M125.1 141.1 Q130.3 142.2 130.3 146.0 Q130.3 149.8 125.1 150.8" fill="none" stroke="#8f6bc0" stroke-width="1.22"/>
-    <path d="M125.1 142.5 Q127.8 143.3 127.8 146.0 Q127.8 148.7 125.1 149.6" fill="none" stroke="#d7b4ff" stroke-width="0.72" opacity="0.84"/>
-    <ellipse cx="118.1" cy="139.8" rx="5.4" ry="1.7" fill="url(#e_coffee)"/>
-    <circle cx="118.0" cy="146.7" r="1.85" fill="#f0dfff" opacity="0.9"/>
-    <path d="M114.8 135.0 Q113.7 131.8 115.7 129.4" fill="none" stroke="#d8b5ff" stroke-width="0.78" opacity="0.38">
-      <animate attributeName="opacity" values="0.2;0.75;0.2" dur="1.8s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -1.2;0 0" dur="1.8s" repeatCount="indefinite"/>
-    </path>
-    <path d="M120.9 135.0 Q121.8 132.1 119.8 129.8" fill="none" stroke="#d8b5ff" stroke-width="0.78" opacity="0.38">
-      <animate attributeName="opacity" values="0.2;0.75;0.2" dur="2.0s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -1.4;0 0" dur="2.0s" repeatCount="indefinite"/>
-    </path>
-    <circle cx="118.0" cy="146.7" r="3.5" fill="url(#e_glow)" opacity="0.5" filter="url(#e_blur)">
-      <animate attributeName="r" values="2.4;4.4;2.4" dur="1.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.28;0.86;0.28" dur="1.8s" repeatCount="indefinite"/>
-    </circle>
-    <path d="M112.9 149.2 L123.2 149.2" stroke="#f0d6ff" stroke-width="0.66" opacity="0">
-      <animate attributeName="opacity" values="0;0.95;0" dur="1.5s" repeatCount="indefinite"/>
-    </path>
-  </g>
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#d5a6bf"/>
+<stop offset="31%" stop-color="#8a659d"/>
+<stop offset="54%" stop-color="#593c68"/>
+<stop offset="88%" stop-color="#8a659d"/>
+<stop offset="100%" stop-color="#291f42"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0d3"/>
+<stop offset="31%" stop-color="#d5a6bf"/>
+<stop offset="54%" stop-color="#8a659d"/>
+<stop offset="88%" stop-color="#fff0d3"/>
+<stop offset="100%" stop-color="#593c68"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#d5a6bf"/>
+<stop offset="17%" stop-color="#8a659d"/>
+<stop offset="47%" stop-color="#593c68"/>
+<stop offset="84%" stop-color="#291f42"/>
+<stop offset="100%" stop-color="#593c68"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#f3cba4"/>
+<stop offset="57%" stop-color="#925957"/>
+<stop offset="75%" stop-color="#f3cba4"/>
+<stop offset="100%" stop-color="#925957"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#e99bf5"/>
+<stop offset="68%" stop-color="#8a659d"/>
+<stop offset="100%" stop-color="#291f42"/>
+</linearGradient>
+</defs>
+<g id="weapon_epic">
+<g transform="translate(125 132) rotate(-11) scale(1 1)">
+<path d="M-4.5 -16q.2-2 2-2l6-.3 2 1.4 .3 19-1.6 2.4-7 .7-2-1.8Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1.2"/>
+<path d="M-3 -15.5l7-.3v10.5l-7 .6Z" fill="#291f42" stroke="#191d2c" stroke-width="0.75"/>
+<path d="M-2 -14.4l5-.3v5.5l-5 2Z" fill="#e99bf5"/>
+<path d="M-2 -6l4-.2" fill="none" stroke="#d5a6bf" stroke-width="0.7"/>
+<ellipse cx="0.5" cy="3.5" rx="1.05" ry="1.05" fill="#f3cba4"/>
+</g>
+<g transform="translate(125 132) rotate(-11) scale(1 1)">
+<path d="M-2 -11l1-1 1.4 1.4 2-2.8" fill="none" stroke="#fff0d3" stroke-width="0.7"/>
+<path d="M-4 1l.5 4 1 .6.2-4Z" fill="#ffae8b"/>
+</g>
+<g transform="translate(125 132) rotate(-11) scale(1 1)">
+<path d="M-3 -18l-.5-5 .6-2 1.4 1 .5 6Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.65"/>
+<path d="M-3 -23l1-.2" fill="none" stroke="#e99bf5" stroke-width="1.05"/>
+</g>
+<g opacity=".85">
+<g >
+<g transform="translate(125 132) rotate(-11) scale(1 1)">
+<path d="M-2 -11l1-1 1 1 1-2" fill="none" stroke="#fff0d3" stroke-width="0.65"/>
+</g>
+</g>
+<animate attributeName="opacity" values=".65;1;.65" dur="3.3099999999999996s" repeatCount="indefinite"/>
+</g>
+</g>
 </svg>

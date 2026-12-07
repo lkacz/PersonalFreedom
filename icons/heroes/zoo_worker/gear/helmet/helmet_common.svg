@@ -19,6 +19,8 @@
 
   <!-- Zoo Worker helmet (common): The "Lousy Grey" Cap -->
   <g id="helmet_common" transform="translate(90 52) scale(0.34) translate(-90 -52)">
+    <g transform="translate(0 -20)">
+
     
     <!-- Hat Crown: Slightly misshapen/soft -->
     <path d="M70 70 C70 54 76 48 90 49 C104 48 110 54 110 70 L107 72 L73 72 Z" fill="url(#h_top_common)" stroke="#555555" stroke-width="0.9"/>
@@ -40,5 +42,6 @@
     <!-- Loose thread -->
     <path d="M114 75 Q 116 78 115 80" fill="none" stroke="#dddddd" stroke-width="0.4" stroke-dasharray="1,1"/>
 
+    </g>
   </g>
 </svg>

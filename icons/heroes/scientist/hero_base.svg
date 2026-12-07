@@ -1,81 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-
-  <defs>
-    <linearGradient id="coatGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f0f3f8"/>
-      <stop offset="100%" stop-color="#d8dde6"/>
-    </linearGradient>
-    <linearGradient id="innerGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#4a5872"/>
-      <stop offset="100%" stop-color="#2a364b"/>
-    </linearGradient>
-    <linearGradient id="pantsGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2a3951"/>
-      <stop offset="100%" stop-color="#172334"/>
-    </linearGradient>
-    <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f4d7c0"/>
-      <stop offset="100%" stop-color="#ddb193"/>
-    </linearGradient>
-    <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#5c544f"/>
-      <stop offset="100%" stop-color="#35302d"/>
-    </linearGradient>
-    <radialGradient id="shadowGrad" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#000" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-
-  <ellipse cx="90" cy="206" rx="40" ry="7" fill="url(#shadowGrad)"/>
-
-  <g id="hero_body">
-    <animateTransform attributeName="transform" type="translate" values="0 0;0 -0.8;0 0" dur="4.5s" repeatCount="indefinite"/>
-
-    <path d="M73 166 Q71 186 74 201 L84.5 201 Q85.5 179 82.5 166 Z" fill="url(#pantsGrad)"/>
-    <path d="M98 166 Q96 179 97 201 L107.5 201 Q110.5 184 107.2 166 Z" fill="url(#pantsGrad)"/>
-    <path d="M73 193 L85.5 193 L87 201 L71.5 201 Z" fill="#404b5c"/>
-    <path d="M96 193 L108.5 193 L110 201 L94.5 201 Z" fill="#404b5c"/>
-
-    <circle cx="69.5" cy="88" r="7" fill="#d8dee8"/>
-    <circle cx="110.5" cy="88" r="7" fill="#d8dee8"/>
-    <path d="M71 72 Q61 86 63 103 L68 166 L112 166 L117 103 Q119 86 109 72 Z" fill="url(#coatGrad)" stroke="#b6bdc9" stroke-width="0.9"/>
-    <path d="M79 78 L102 78 L104 152 L77 152 Z" fill="url(#innerGrad)"/>
-    <path d="M80 79 L85.8 92 M100 79 L94.2 92" stroke="#d7deea" stroke-width="1.1"/>
-    <path d="M90 79 L90 153" stroke="#1e2e45" stroke-width="1"/>
-    <path d="M76 160 L105 160 Q103 166 101 170 L80 170 Q77 166 76 160 Z" fill="#586070"/>
-    <rect x="88.5" y="160.4" width="3" height="7" rx="0.8" fill="#95a8bf"/>
-
-    <path d="M63 92 Q57 102 58 116 L59 145 Q59 151 63 151 Q67 151 68 145 L69 116 Q69 103 72 93 Z" fill="url(#coatGrad)" stroke="#b6bdc9" stroke-width="0.8"/>
-    <path d="M117 92 Q123 102 122 116 L121 145 Q121 151 117 151 Q113 151 112 145 L111 116 Q111 103 108 93 Z" fill="url(#coatGrad)" stroke="#b6bdc9" stroke-width="0.8"/>
-    <ellipse cx="60.5" cy="149" rx="3.5" ry="3.9" fill="url(#skinGrad)"/>
-    <ellipse cx="119.5" cy="149" rx="3.5" ry="3.9" fill="url(#skinGrad)"/>
-
-    <rect x="85.2" y="63.5" width="9.6" height="10" rx="3.8" fill="url(#skinGrad)"/>
-    <ellipse cx="90" cy="49" rx="13.2" ry="15.2" fill="url(#skinGrad)"/>
-    <path d="M77.2 45 Q82 34 90 33 Q99 34 102.8 45 L101.5 47.8 Q90 44 78.5 47.8 Z" fill="url(#hairGrad)"/>
-
-    <rect x="80.8" y="45.8" width="8" height="5.8" rx="1.4" fill="none" stroke="#cfeeff" stroke-width="0.9"/>
-    <rect x="91.2" y="45.8" width="8" height="5.8" rx="1.4" fill="none" stroke="#cfeeff" stroke-width="0.9"/>
-    <path d="M88.8 48.7 L91.2 48.7" stroke="#cfeeff" stroke-width="0.85"/>
-    <path d="M80.8 48.7 L79.3 48.1 M99.2 48.7 L100.7 48.1" stroke="#cfeeff" stroke-width="0.7" opacity="0.75"/>
-
-    <g id="eyes">
-      <animateTransform attributeName="transform" type="translate"
-        values="0 0; -0.5 0.1; 0.8 -0.2; 0 0; 0.3 0.1; 0 0"
-        keyTimes="0;0.13;0.24;0.57;0.75;1" dur="4.1s" repeatCount="indefinite"/>
-      <ellipse cx="85.1" cy="49.1" rx="1.8" ry="1.5" fill="#f4fbff">
-        <animate attributeName="ry" values="1.5;1.5;0.2;1.5;1.5;0.2;1.5" keyTimes="0;0.2;0.22;0.24;0.68;0.70;1" dur="5.1s" repeatCount="indefinite"/>
-      </ellipse>
-      <ellipse cx="94.9" cy="49.1" rx="1.8" ry="1.5" fill="#f4fbff">
-        <animate attributeName="ry" values="1.5;1.5;0.2;1.5;1.5;0.2;1.5" keyTimes="0;0.2;0.22;0.24;0.68;0.70;1" dur="5.1s" repeatCount="indefinite"/>
-      </ellipse>
-      <circle cx="85.1" cy="49.1" r="0.65" fill="#25313f"/>
-      <circle cx="94.9" cy="49.1" r="0.65" fill="#25313f"/>
-    </g>
-
-    <path d="M88.7 52.8 L89.4 56.8 L90.6 56.8 L91.3 52.8" fill="#b68770"/>
-    <path d="M86.1 59.2 Q90 60.6 93.9 59.2" stroke="#745345" stroke-width="0.9" fill="none" stroke-linecap="round"/>
-  </g>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
+<defs>
+<linearGradient id="scientist_base_surface" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#d9ecee"/>
+  <stop offset="50%" stop-color="#75889b"/>
+  <stop offset="100%" stop-color="#344d60"/>
+</linearGradient>
+<linearGradient id="scientist_base_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#bcfcf4"/>
+  <stop offset="50%" stop-color="#3a9297"/>
+  <stop offset="100%" stop-color="#344d60"/>
+</linearGradient>
+<linearGradient id="scientist_base_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#75889b"/>
+  <stop offset="50%" stop-color="#344d60"/>
+  <stop offset="100%" stop-color="#152636"/>
+</linearGradient>
+<radialGradient id="scientist_base_lens" cx="36%" cy="28%" r="77%">
+  <stop offset="0%" stop-color="#f5fff3"/>
+  <stop offset="33%" stop-color="#76cf96"/>
+  <stop offset="67%" stop-color="#344d60"/>
+  <stop offset="100%" stop-color="#152636"/>
+</radialGradient>
+<linearGradient id="scientist_base_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#76cf96"/>
+  <stop offset="50%" stop-color="#75889b"/>
+  <stop offset="100%" stop-color="#344d60"/>
+</linearGradient>
+<linearGradient id="coatGrad" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#fff2d6"/>
+  <stop offset="33%" stop-color="#e6e9e3"/>
+  <stop offset="67%" stop-color="#98b3b6"/>
+  <stop offset="100%" stop-color="#4c6676"/>
+</linearGradient>
+<linearGradient id="innerGrad" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#47616a"/>
+  <stop offset="50%" stop-color="#213949"/>
+  <stop offset="100%" stop-color="#142c36"/>
+</linearGradient>
+<linearGradient id="pantsGrad" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#566371"/>
+  <stop offset="50%" stop-color="#293848"/>
+  <stop offset="100%" stop-color="#191f33"/>
+</linearGradient>
+<linearGradient id="skinGrad" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#fae7cc"/>
+  <stop offset="50%" stop-color="#dbab8f"/>
+  <stop offset="100%" stop-color="#96605f"/>
+</linearGradient>
+<linearGradient id="hairGrad" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#f5eee4"/>
+  <stop offset="50%" stop-color="#bec8c8"/>
+  <stop offset="100%" stop-color="#5b717d"/>
+</linearGradient>
+<radialGradient id="shadowGrad" cx="36%" cy="28%" r="77%">
+  <stop offset="0%" stop-color="#253644"/>
+  <stop offset="50%" stop-color="#162430"/>
+  <stop offset="100%" stop-color="#09131d"/>
+</radialGradient>
+</defs>
+<ellipse cx="90" cy="206" rx="48" ry="3.5" fill="#0e1b28" stroke="none" stroke-width="1"/>
+<g id="hero_body">
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -0.65;0 0" dur="5s" repeatCount="indefinite"/>
+<path d="M72 135 L101 133 108 148 116 171 126 197 115 201 101 181 88 158 76 173 67 199 55 199 60 175 62 158Z" fill="url(#pantsGrad)" stroke="#152636" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62 183 L75 185 72 198 67 202 45 204 44 200 56 193Z" fill="url(#scientist_base_shadow)" stroke="#152636" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M114 186 L124 184 128 194 136 198 136 203 116 203 110 198Z" fill="url(#scientist_base_shadow)" stroke="#152636" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M47 201 l16 -2 m54 1 14 1" fill="none" stroke="#3a9297" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M59 188 l9 3 M115 190 l10 -2" fill="none" stroke="#d9ecee" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M69 72 L80 66 98 65 107 71 119 87 114 116 120 153 126 168 106 175 94 153 80 172 54 176 61 142 66 113 60 87Z" fill="url(#coatGrad)" stroke="#152636" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M76 78 L90 70 102 76 107 109 98 135 75 140 69 112Z" fill="url(#innerGrad)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M79 69 L84 78 78 100 83 117 71 108 72 97 66 90Z" fill="url(#coatGrad)" stroke="#152636" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M98 68 l11 6 4 14 -9 6 2 7 -14 22 3 -32Z" fill="url(#coatGrad)" stroke="#152636" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M66 119 Q69 130 77 132 L72 162 59 169Z" fill="#a7bfc1" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M105 115 l9 -9 -1 32 7 28 -12 6 -13 -24Z" fill="#9aafb3" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M63 151 l4 -19 7 -2 m30 -18 6 -9" fill="none" stroke="#d9ecee" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M71 125 L103 118 106 124 72 133Z" fill="#3a9297" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M76 125 l9 -3 2 5 -10 3Z" fill="url(#scientist_base_inlay)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M108 101 l6 -2 0 10 -7 2Z" fill="url(#coatGrad)" stroke="#152636" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M109 103 l5 -2" fill="none" stroke="#70f3d9" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 140 l9 -2 -1 11 -10 2Z" fill="url(#coatGrad)" stroke="#152636" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M68 134 l4 -1 M101 155 l7 13" fill="none" stroke="#3a9297" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M66 75 Q57 75 55 87 L50 110 44 136 53 141 60 131 68 106 74 86Z" fill="url(#coatGrad)" stroke="#152636" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 91 L60 96 54 116 49 127 49 119Z" fill="#91aaad" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 124 l9 3 M48 127 l8 3" fill="none" stroke="#3a9297" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M45 134 L53 135 55 142 52 148 48 147 45 150 42 147Z" fill="#394c53" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(180 0) scale(-1 1)">
+<path d="M66 75 Q57 75 55 87 L50 110 44 136 53 141 60 131 68 106 74 86Z" fill="url(#coatGrad)" stroke="#152636" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 91 L60 96 54 116 49 127 49 119Z" fill="#91aaad" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 124 l9 3 M48 127 l8 3" fill="none" stroke="#3a9297" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M45 134 L53 135 55 142 52 148 48 147 45 150 42 147Z" fill="#394c53" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M84 60 L96 59 98 71 91 78 82 71Z" fill="url(#skinGrad)" stroke="#152636" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M84 62 Q90 68 96 63 L96 68 89 72 83 69Z" fill="#b87e66" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M74 40 Q75 30 88 29 105 27 106 42 L104 53 99 59 91 65 84 62 76 55 74 49 71 48 70 43Z" fill="url(#skinGrad)" stroke="#152636" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M102 43 Q107 40 108 45 L105 51 101 51Z" fill="url(#skinGrad)" stroke="#152636" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M88 51 l-2 5 3 1 3 -1" fill="none" stroke="#9b6a61" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M85 59 q4 1 8 -1" fill="none" stroke="#773c43" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M97 56 l3 -2" fill="none" stroke="#fae7cc" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 46 L69 43 70 36 66 37 72 29 67 29 77 22 85 22 89 17 95 22 103 22 101 25 108 29 110 36 104 43 102 39 101 32 94 38 88 40 90 35 81 40 82 35 75 42 75 49Z" fill="url(#hairGrad)" stroke="#152636" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M73 34 q7 -9 15 -10 m4 3 7 -3 m-13 9 8 -5" fill="none" stroke="#fef6e6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M98 35 l4 -4 1 9 -4 6Z" fill="#536c72" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M75 43 l8 -1 m11 0 7 -2" fill="none" stroke="#152636" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="eyes">
+<animateTransform attributeName="transform" type="translate" values="0 0;0.45 0;0 0" dur="6s" repeatCount="indefinite"/>
+<path d="M78 47 q4 -3 8 -.5 -3 3 -7.5 1Z" fill="#fae7cc" stroke="#152636" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M92 46.5 q4 -3 8 -.8 -2 3 -7.5 1.5Z" fill="#fae7cc" stroke="#152636" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="82.4" cy="46.6" rx="1.3" ry="1.3" fill="#152636" stroke="none" stroke-width="1"/>
+<ellipse cx="96" cy="46.1" rx="1.3" ry="1.3" fill="#152636" stroke="none" stroke-width="1"/>
+<ellipse cx="82" cy="46" rx="0.42" ry="0.42" fill="#fff" stroke="none" stroke-width="1"/>
+<ellipse cx="95.6" cy="45.55" rx="0.42" ry="0.42" fill="#fff" stroke="none" stroke-width="1"/>
+</g>
+<path d="M71 43 l6 1 8 -1 4 1 4 -1 9 -1 4 1" fill="none" stroke="#3a9297" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M76 43 L86 42 88 46 84 49 78 49Z" fill="#c5f3e7" stroke="#152636" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M78 46 l4 -2 M81 47 l3 -2" fill="none" stroke="#fff" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M102 43 L106 42 107 46 104 48Z" fill="url(#scientist_base_inlay)" stroke="#152636" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M77 69 L82 67 89 75 86 80Z" fill="url(#coatGrad)" stroke="#152636" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M98 66 L103 69 95 81 90 75Z" fill="url(#coatGrad)" stroke="#152636" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M87 80 L93 77 96 84 89 88Z" fill="url(#scientist_base_inlay)" stroke="#152636" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
 </svg>

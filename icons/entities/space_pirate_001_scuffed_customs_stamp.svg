@@ -1,50 +1,22 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Scuffed Customs Stamp</title>
   <defs>
-    <linearGradient id="handleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#37474F" />
-      <stop offset="50%" stop-color="#546E7A" />
-      <stop offset="100%" stop-color="#263238" />
-    </linearGradient>
-    <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#D4AF37" />
-      <stop offset="40%" stop-color="#F4D03F" /> <!-- Shine -->
-      <stop offset="100%" stop-color="#8D6E63" /> <!-- Tarnished -->
-    </linearGradient>
+    <linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#ffd38e"/><stop offset=".31" stop-color="#7d78a3"/><stop offset="1" stop-color="#273552"/></linearGradient>
+    <linearGradient id="paint" x2=".65" y2="1"><stop stop-color="#b7899b"/><stop offset="1" stop-color="#503451"/></linearGradient>
+    <linearGradient id="edge" x2=".65" y2="1"><stop stop-color="#fff5df"/><stop offset=".67" stop-color="#ffd38e"/><stop offset="1" stop-color="#7d78a3"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#7d78a3" stop-opacity=".49"/><stop offset="1" stop-color="#7d78a3" stop-opacity="0"/></radialGradient>
   </defs>
-  <circle cx="256" cy="256" r="240" fill="#121820" stroke="#2C3E50" stroke-width="8" opacity="0.9" />
-  <g transform="translate(256, 410)" opacity="0.8">
-     <circle cx="-40" cy="10" r="16" fill="#D84315" opacity="0.6">
-        <animate attributeName="r" values="16;18;16" dur="4s" repeatCount="indefinite" />
-     </circle>
-     <path d="M20,0 Q30,-10 40,5 T60,10" fill="none" stroke="#BF360C" stroke-width="6" stroke-linecap="round" />
-     <circle cx="50" cy="-20" r="6" fill="#E64A19" />
-  </g>
-  <g transform="translate(256, 256)">
-    <animateTransform attributeName="transform" type="translate"
-      values="256,256; 256,290; 256,256" dur="3.6s" repeatCount="indefinite"
-      keyTimes="0; 0.15; 1" calcMode="spline" keySplines="0.1 0.9 0.2 1; 0.4 0 0.2 1" />
-    <rect x="-20" y="-80" width="40" height="120" fill="#263238" />
-    <path d="M-25,-70 L25,-60 L-25,-50 L25,-40 L-25,-30 L25,-20 L-25,-10 L25,0" stroke="#78909C" stroke-width="6" fill="none" stroke-linecap="round" />
-    <g transform="translate(0, 40)">
-      <path d="M-80,0 L80,0 L70,40 L-70,40 Z" fill="url(#brassGrad)" stroke="#5D4037" stroke-width="3" />
-      <rect x="-60" y="10" width="120" height="5" fill="#5D4037" opacity="0.3" rx="2" />
-      <rect x="-60" y="25" width="120" height="5" fill="#5D4037" opacity="0.3" rx="2" />
-      <circle cx="-70" cy="20" r="3" fill="#3E2723" />
-      <circle cx="70" cy="20" r="3" fill="#3E2723" />
-      <rect x="-70" y="40" width="140" height="10" fill="#D84315" />
-      <path d="M-40,50 Q-40,65 -40,70" stroke="#D84315" stroke-width="6" stroke-linecap="round">
-        <animate attributeName="d" values="M-40,50 Q-40,52 -40,55; M-40,50 Q-40,75 -40,85; M-40,50 Q-40,52 -40,55" dur="3.6s" repeatCount="indefinite" />
-      </path>
-    </g>
-    <g transform="translate(0, -100)">
-       <path d="M0,-80 C-60,-80 -70,-30 -70,-10 L-70,0 C-70,20 -50,30 0,30 C50,30 70,20 70,0 L70,-10 C70,-30 60,-80 0,-80 Z" fill="url(#handleGrad)" stroke="#102027" stroke-width="4" />
-       <path d="M-40,-50 Q0,-30 40,-50" fill="none" stroke="#263238" stroke-width="2" opacity="0.3" />
-       <path d="M-50,-20 Q0,0 50,-20" fill="none" stroke="#263238" stroke-width="2" opacity="0.3" />
-       <ellipse cx="30" cy="-30" rx="15" ry="20" fill="#000" opacity="0.2" transform="rotate(20)" />
-    </g>
-    <g opacity="0.6">
-        <path d="M-30,-90 L-20,-85" stroke="#CFD8DC" stroke-width="2" />
-        <path d="M50,10 L60,30" stroke="#FFF" stroke-width="1" />
+  <g transform="translate(0 0) scale(8)">
+    <ellipse cx="32" cy="32" rx="32" ry="31" fill="url(#halo)"/>
+    <ellipse cx="32" cy="58" rx="23" ry="3" fill="#121b2c"/>
+    <path d="M16 45l5-6 11-2 9 5 5 8-4 7H11l1-8Z" fill="url(#metal)" stroke="#e4a998" stroke-width="1.4"/>
+    <path d="M23 40l4-9q1-3-4-8-5-5-1-11 6-7 16-2 8 4 4 11-6 9-5 11l3 9Z" fill="url(#paint)" stroke="#bdd1e4" stroke-width="1.4"/>
+    <path d="M22 14q6-5 15 0l3 5-4 4-13-4Z" fill="url(#edge)"/>
+    <path d="M15 46l24-2 5 6-28 4Z" fill="url(#edge)"/>
+    <path d="M26 29l-2 5m10-9-2 9m-17 23h21m5-24 4 6" stroke="#f8d9b4" stroke-linecap="round" fill="none"/>
+    <g opacity=".8">
+      <animate attributeName="opacity" values=".4;.88;.4" dur="5.2s" repeatCount="indefinite"/>
+      <path d="M52 11v6m-3-3h6M10 28v4m-2-2h4" fill="none" stroke="url(#edge)" stroke-width="1.3" stroke-linecap="round"/>
     </g>
   </g>
 </svg>

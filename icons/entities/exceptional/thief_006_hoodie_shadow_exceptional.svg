@@ -29,7 +29,7 @@
   </defs>
 
   <!-- Background Space -->
-  <rect x="0" y="0" width="512" height="512" fill="#1A1A1A" rx="32" opacity="0"/> 
+  <rect x="0" y="0" width="512" height="512" fill="#394e69" rx="32" opacity="0"/>
 
   <g transform="translate(256, 256)">
     

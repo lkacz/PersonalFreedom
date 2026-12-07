@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="dWard1Weave" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Uncommon dreamweaver shield</title>
+<defs>
+<linearGradient id="dWard1Weave" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#7b8cb2"/>
       <stop offset="45%" stop-color="#46557a"/>
       <stop offset="100%" stop-color="#323d59"/>
@@ -9,23 +10,63 @@
       <stop offset="0%" stop-color="#46557a"/>
       <stop offset="100%" stop-color="#222b42"/>
     </linearGradient>
-  </defs>
-
-  <g id="shield_uncommon">
-    <circle cx="47" cy="119" r="16.5" fill="url(#dWard1Deep)" fill-opacity="0.35" stroke="url(#dWard1Weave)" stroke-width="3.4"/>
-    <circle cx="47" cy="119" r="16.5" fill="none" stroke="#222b42" stroke-width="0.8"/>
-    <path d="M47 119 L63.5 119.0 M47 119 L58.7 130.7 M47 119 L47.0 135.5 M47 119 L35.3 130.7 M47 119 L30.5 119.0 M47 119 L35.3 107.3 M47 119 L47.0 102.5 M47 119 L58.7 107.3" stroke="#9fb4d8" stroke-width="0.5" opacity="0.85"/>
-    <path d="M56.5 122.9 L50.9 128.4 L43.1 128.5 L37.6 122.9 L37.5 115.1 L43.1 109.6 L50.9 109.5 L56.4 115.1 Z" fill="none" stroke="#9fb4d8" stroke-width="0.5" opacity="0.8"/>
-    <path d="M52.0 119.0 L50.5 122.5 L47.0 124.0 L43.5 122.5 L42.0 119.0 L43.5 115.5 L47.0 114.0 L50.5 115.5 Z" fill="none" stroke="#9fb4d8" stroke-width="0.5" opacity="0.75"/>
-    <circle cx="47" cy="119" r="1.6" fill="#4CAF50" opacity="0.95"/>
-    <path d="M40 101.0 Q47 97.5 54 101.0" stroke="#9fb4d8" stroke-width="1" fill="none"/>
-    <g><animateTransform attributeName="transform" type="rotate" values="-3 38 132.0;3 38 132.0;-3 38 132.0" dur="4.2s" repeatCount="indefinite"/><path d="M38 132.0 L38 138.0" stroke="#9fb4d8" stroke-width="0.7"/><path d="M38 138.0 Q35.6 141.5 38 146.0 Q40.4 141.5 38 138.0 Z" fill="#4CAF50" opacity="0.9"/><path d="M38 139.5 L38 144.5" stroke="#222b42" stroke-width="0.4" opacity="0.8"/></g>
-    <g><animateTransform attributeName="transform" type="rotate" values="-3 47 134.5;3 47 134.5;-3 47 134.5" dur="5s" repeatCount="indefinite"/><path d="M47 134.5 L47 142.5" stroke="#9fb4d8" stroke-width="0.7"/><path d="M47 142.5 Q44.6 146.0 47 150.5 Q49.4 146.0 47 142.5 Z" fill="#a5d6a7" opacity="0.9"/><path d="M47 144.0 L47 149.0" stroke="#222b42" stroke-width="0.4" opacity="0.8"/></g>
-    <g><animateTransform attributeName="transform" type="rotate" values="-3 56 132.0;3 56 132.0;-3 56 132.0" dur="4.6s" repeatCount="indefinite"/><path d="M56 132.0 L56 138.0" stroke="#9fb4d8" stroke-width="0.7"/><path d="M56 138.0 Q53.6 141.5 56 146.0 Q58.4 141.5 56 138.0 Z" fill="#4CAF50" opacity="0.9"/><path d="M56 139.5 L56 144.5" stroke="#222b42" stroke-width="0.4" opacity="0.8"/></g>
-    <circle cx="38" cy="133.0" r="0.8" fill="#9fb4d8"/>
-    <circle cx="47" cy="135.5" r="0.8" fill="#9fb4d8"/>
-    <circle cx="56" cy="133.0" r="0.8" fill="#9fb4d8"/>
-    <circle cx="47" cy="119" r="14.1" fill="none" stroke="#9fb4d8" stroke-width="0.6" opacity="0.75"/>
-  </g>
-
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#afceab"/>
+<stop offset="31%" stop-color="#619188"/>
+<stop offset="54%" stop-color="#445766"/>
+<stop offset="88%" stop-color="#619188"/>
+<stop offset="100%" stop-color="#173132"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#e6f4c9"/>
+<stop offset="31%" stop-color="#afceab"/>
+<stop offset="54%" stop-color="#619188"/>
+<stop offset="88%" stop-color="#e6f4c9"/>
+<stop offset="100%" stop-color="#445766"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#afceab"/>
+<stop offset="17%" stop-color="#619188"/>
+<stop offset="47%" stop-color="#445766"/>
+<stop offset="84%" stop-color="#173132"/>
+<stop offset="100%" stop-color="#445766"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#d9c18c"/>
+<stop offset="57%" stop-color="#776147"/>
+<stop offset="75%" stop-color="#d9c18c"/>
+<stop offset="100%" stop-color="#776147"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#62c38a"/>
+<stop offset="68%" stop-color="#619188"/>
+<stop offset="100%" stop-color="#173132"/>
+</linearGradient>
+</defs>
+<g id="shield_uncommon">
+<ellipse cx="52" cy="123" rx="14.8" ry="16.8" fill="url(#brass)" stroke="#191d2c" stroke-width="1.3"/>
+<ellipse cx="52" cy="123" rx="12.100000000000001" ry="14.200000000000001" fill="url(#fabric)" stroke="#191d2c" stroke-width="0.9"/>
+<ellipse cx="52" cy="123" rx="10.8" ry="12.600000000000001" fill="none" stroke="#afceab" stroke-width="0.7"/>
+<path d="M52 112.2v21.6M41.2 123h21.6" fill="none" stroke="#619188" stroke-width="0.8"/>
+<path d="M0 -7.35A7.35 7.35 0 1 0 6.62 3.67 Q-5.14 1.47 0 -7.35Z" fill="#d9c18c" transform="translate(52 123)"/>
+<path d="M0 -2.3 Q0.30 -0.30 2.3 0 Q0.30 0.30 0 2.3 Q-0.30 0.30 -2.3 0 Q-0.30 -0.30 0 -2.3Z" fill="#e6f4c9" transform="translate(56 121)"/>
+<ellipse cx="50" cy="130" rx="1.15" ry="1.15" fill="#62c38a"/>
+<ellipse cx="59" cy="127" rx="1" ry="1" fill="#d9c18c"/>
+<g transform="translate(52 123) rotate(-32) scale(1 1)">
+<ellipse cx="0" cy="0" rx="16.8" ry="4.7" fill="none" stroke="#afceab" stroke-width="1.1"/>
+</g>
+<ellipse cx="40" cy="129" rx="1.8" ry="1.8" fill="#d9c18c"/>
+<g opacity=".85">
+<g >
+<g transform="translate(52 123) rotate(0) scale(1 1)">
+<path d="M0 -1.6 Q0.21 -0.21 1.6 0 Q0.21 0.21 0 1.6 Q-0.21 0.21 -1.6 0 Q-0.21 -0.21 0 -1.6Z" fill="#e6f4c9" transform="translate(-8 0)"/>
+<ellipse cx="0" cy="-10" rx="1.1" ry="1.1" fill="#62c38a"/>
+<animateTransform attributeName="transform" type="rotate" values="0;360" dur="19s" repeatCount="indefinite"/>
+</g>
+</g>
+<animate attributeName="opacity" values=".65;1;.65" dur="2.9699999999999998s" repeatCount="indefinite"/>
+</g>
+</g>
 </svg>

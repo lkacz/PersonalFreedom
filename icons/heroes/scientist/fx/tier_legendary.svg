@@ -1,27 +1,131 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <radialGradient id="cFxLeg" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#FF9800" stop-opacity="0.42"/>
-      <stop offset="60%" stop-color="#FF9800" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#FF9800" stop-opacity="0.0"/>
-    </radialGradient>
-  </defs>
-
-  <g id="fx_legendary">
-    <ellipse cx="90" cy="118" rx="58" ry="86" fill="url(#cFxLeg)"/>
-    <ellipse cx="90" cy="202" rx="46" ry="9" fill="#FF9800" opacity="0.32">
-      <animate attributeName="opacity" values="0.32;0.55;0.32" dur="2.8s" repeatCount="indefinite"/>
-    </ellipse>
-    <path d="M48 176 Q42 128 60 96 M132 176 Q138 128 120 96" stroke="#FF9800" stroke-width="1.25" fill="none" opacity="0.55"/>
-    <ellipse cx="58" cy="140" rx="6.5" ry="2.6" fill="none" stroke="#ffcc80" stroke-width="0.7" opacity="0.6">
-      <animateTransform attributeName="transform" type="rotate" values="0 58 140;360 58 140" dur="6s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="123" cy="128" rx="6.5" ry="2.6" fill="none" stroke="#ffcc80" stroke-width="0.7" opacity="0.55" transform="rotate(45 123 128)">
-      <animate attributeName="opacity" values="0.55;0.2;0.55" dur="3.4s" repeatCount="indefinite"/>
-    </ellipse>
-    <circle cx="62" cy="160" r="1.05" fill="#ffcc80" opacity="0.75"><animateTransform attributeName="transform" type="translate" values="0 0;0 -22" dur="3.3s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0.9;0" dur="3.3s" begin="0s" repeatCount="indefinite"/></circle>
-    <circle cx="118" cy="164" r="0.95" fill="#FF9800" opacity="0.75"><animateTransform attributeName="transform" type="translate" values="0 0;0 -24" dur="3.9s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0.9;0" dur="3.9s" begin="1.2s" repeatCount="indefinite"/></circle>
-    <circle cx="90" cy="186" r="0.85" fill="#ffcc80" opacity="0.75"><animateTransform attributeName="transform" type="translate" values="0 0;0 -18" dur="2.9s" begin="0.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0.9;0" dur="2.9s" begin="0.5s" repeatCount="indefinite"/></circle>
-  </g>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
+<defs>
+<radialGradient id="cFxLeg" cx="50%" cy="55%" r="52%">
+<stop offset="0%" stop-color="#ffd078" stop-opacity=".18"/>
+<stop offset="60%" stop-color="#ffd078" stop-opacity=".11"/>
+<stop offset="100%" stop-color="#ffd078" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g id="fx_legendary">
+<ellipse cx="90" cy="117" rx="66" ry="87" fill="url(#cFxLeg)" stroke="none" stroke-width="1"/>
+<g opacity=".38">
+<ellipse cx="90" cy="199" rx="48" ry="5" fill="none" stroke="#568fa4" stroke-width="0.8"/>
+<path d="M43 198 Q53 205 71 205 M108 206 Q131 204 140 199" fill="none" stroke="#ffd078" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+</g><g opacity=".5">
+<g opacity="0.7">
+<g transform="rotate(0 90 106)">
+<ellipse cx="90" cy="106" rx="64" ry="57" fill="none" stroke="#ffd078" stroke-width="0.95"/>
+</g>
+</g>
+<g transform="rotate(-5 90 106)">
+<path d="M90 43 v-4" fill="none" stroke="#ffebbb" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(13 90 106)">
+<path d="M90 43 v-1.9" fill="none" stroke="#568fa4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(31 90 106)">
+<path d="M90 43 v-1.9" fill="none" stroke="#568fa4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(49 90 106)">
+<path d="M90 43 v-1.9" fill="none" stroke="#568fa4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(67 90 106)">
+<path d="M90 43 v-4" fill="none" stroke="#ffebbb" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(85 90 106)">
+<path d="M90 43 v-1.9" fill="none" stroke="#568fa4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(103 90 106)">
+<path d="M90 43 v-1.9" fill="none" stroke="#568fa4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(121 90 106)">
+<path d="M90 43 v-1.9" fill="none" stroke="#568fa4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(139 90 106)">
+<path d="M90 43 v-4" fill="none" stroke="#ffebbb" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(157 90 106)">
+<path d="M90 43 v-1.9" fill="none" stroke="#568fa4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(175 90 106)">
+<path d="M90 43 v-1.9" fill="none" stroke="#568fa4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(193 90 106)">
+<path d="M90 43 v-1.9" fill="none" stroke="#568fa4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(211 90 106)">
+<path d="M90 43 v-4" fill="none" stroke="#ffebbb" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(229 90 106)">
+<path d="M90 43 v-1.9" fill="none" stroke="#568fa4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(247 90 106)">
+<path d="M90 43 v-1.9" fill="none" stroke="#568fa4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(265 90 106)">
+<path d="M90 43 v-1.9" fill="none" stroke="#568fa4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(283 90 106)">
+<path d="M90 43 v-4" fill="none" stroke="#ffebbb" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(301 90 106)">
+<path d="M90 43 v-1.9" fill="none" stroke="#568fa4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(319 90 106)">
+<path d="M90 43 v-1.9" fill="none" stroke="#568fa4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="rotate(337 90 106)">
+<path d="M90 43 v-1.9" fill="none" stroke="#568fa4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M36 72 L29 78 29 89 m0 30 1 11 7 11 M143 65 l9 11 2 10 m-3 32 -1 9 -9 13" fill="none" stroke="#ffd078" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g opacity="0.57">
+<g transform="rotate(36 90 106)">
+<ellipse cx="90" cy="106" rx="28" ry="79" fill="none" stroke="#ffd078" stroke-width="0.95"/>
+</g>
+</g>
+<g opacity="0.43">
+<g transform="rotate(-36 90 106)">
+<ellipse cx="90" cy="106" rx="28" ry="79" fill="none" stroke="#ffd078" stroke-width="0.95"/>
+</g>
+</g>
+<g transform="translate(48 52)">
+<g >
+<animateTransform attributeName="transform" type="translate" values="0 0;2 -2;0 0" dur="4.9s" repeatCount="indefinite"/>
+<ellipse cx="0" cy="0" rx="2.4" ry="1.5" fill="#ffebbb" stroke="none" stroke-width="1"/>
+<ellipse cx="-0.7" cy="-0.5" rx="0.7" ry="0.7" fill="#ffffff" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(147 131)">
+<g >
+<animateTransform attributeName="transform" type="translate" values="0 0;-1 3;0 0" dur="4.9s" repeatCount="indefinite"/>
+<ellipse cx="0" cy="0" rx="2.1" ry="2.1" fill="#ffd078" stroke="none" stroke-width="1"/>
+<g transform="translate(0 0)">
+<path d="M0 -2.8 Q.25 -.25 2.8 0 Q.25 .25 0 2.8 Q-.25 .25 -2.8 0 Q-.25 -.25 0 -2.8Z" fill="#ffebbb" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+<g opacity=".67">
+<path d="M30 88 h8 m-6 -3 v6 M140 139 h7 m-4 -3 v7" fill="none" stroke="#ffebbb" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g opacity="0.34">
+<g transform="rotate(-13 90 106)">
+<ellipse cx="90" cy="106" rx="51" ry="80" fill="none" stroke="#ffd078" stroke-width="0.95"/>
+</g>
+</g>
+<g opacity=".6">
+<path d="M25 92 v9 l4 4 v8 l-4 3 v8" fill="none" stroke="#568fa4" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M24 89 l1 -2 1 2 -1 2Z" fill="#ffebbb" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(180 0) scale(-1 1)">
+<path d="M25 92 v9 l4 4 v8 l-4 3 v8" fill="none" stroke="#568fa4" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M24 89 l1 -2 1 2 -1 2Z" fill="#ffebbb" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<g transform="translate(130 53)">
+<g >
+<animateTransform attributeName="transform" type="translate" values="0 0;2 2;0 0" dur="4.9s" repeatCount="indefinite"/>
+<ellipse cx="0" cy="0" rx="1.65" ry="1.65" fill="#ffebbb" stroke="none" stroke-width="1"/>
+</g>
+</g>
+</g>
 </svg>

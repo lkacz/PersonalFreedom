@@ -1,6 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
+    <linearGradient id="atelierclothzshielduncommon" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#a8b99a"/>
+      <stop offset="50%" stop-color="#5e7967"/>
+      <stop offset="100%" stop-color="#3e584d"/>
+    </linearGradient>
+    <linearGradient id="ateliermetalzshielduncommon" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#8d6546"/>
+      <stop offset="33%" stop-color="#dcb777"/>
+      <stop offset="67%" stop-color="#f4d49a"/>
+      <stop offset="100%" stop-color="#ad7850"/>
+    </linearGradient>
+    <linearGradient id="atelieredgezshielduncommon" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#d9d4b8"/>
+      <stop offset="50%" stop-color="#aeb6a1"/>
+      <stop offset="100%" stop-color="#758579"/>
+    </linearGradient>
+
+    <linearGradient id="atelierleatherzshielduncommon" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#a5825d"/>
+      <stop offset="50%" stop-color="#795e48"/>
+      <stop offset="100%" stop-color="#534338"/>
+    </linearGradient>
+  </defs>
+  <defs>
     <linearGradient id="s_wood_uncommon" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#8d6e63"/>
       <stop offset="20%" stop-color="#a1887f"/>
@@ -13,24 +37,32 @@
   <!-- Zoo Worker shield (uncommon): Pallet Sign -->
   <g id="shield_uncommon" transform="translate(95 132) scale(0.80) translate(-90 -126)">
     <!-- Shadow -->
-    <ellipse cx="55" cy="155" rx="22" ry="3.5" fill="#000000" opacity="0.2"/>
-    
-    <!-- Wooden Planks -->
-    <rect x="35" y="100" width="40" height="55" rx="2" fill="#5d4037"/> <!-- Backing -->
-    
-    <!-- Individual Planks -->
-    <rect x="36" y="102" width="38" height="10" fill="url(#s_wood_uncommon)" stroke="#4e342e" stroke-width="0.5"/>
-    <rect x="36" y="113" width="38" height="10" fill="url(#s_wood_uncommon)" stroke="#4e342e" stroke-width="0.5"/>
-    <rect x="36" y="124" width="38" height="10" fill="url(#s_wood_uncommon)" stroke="#4e342e" stroke-width="0.5"/>
-    <rect x="36" y="135" width="38" height="10" fill="url(#s_wood_uncommon)" stroke="#4e342e" stroke-width="0.5"/>
-    <rect x="36" y="146" width="38" height="8" fill="url(#s_wood_uncommon)" stroke="#4e342e" stroke-width="0.5"/>
-    
-    <!-- Cross Bracing (diagonal screws) -->
-    <circle cx="38" cy="106" r="1" fill="#3e2723"/> <circle cx="72" cy="106" r="1" fill="#3e2723"/>
-    <circle cx="38" cy="150" r="1" fill="#3e2723"/> <circle cx="72" cy="150" r="1" fill="#3e2723"/>
-    
-    <!-- Faded "ZOO" Paint -->
-    <path d="M45 115 L55 115 L45 125 L55 125" fill="none" stroke="#e57373" stroke-width="2.5" opacity="0.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="65" cy="120" r="4" fill="none" stroke="#e57373" stroke-width="2.5" opacity="0.7"/>
+    <!-- Reclaimed trail sign -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M36 102 L73 99 76 104 75 149 72 153 38 156 35 152Z" fill="url(#atelierleatherzshielduncommon)" stroke="#463e35" stroke-width="1.1"/>
+      <path d="M37 103 L73 101 74 108 72 110 38 111Z" fill="url(#atelierleatherzshielduncommon)" stroke="#463e35" stroke-width="0.65"/>
+      <path d="M40 107 q8 -3 13 -1 l9 -1 M63 103 l6 1" fill="none" stroke="url(#atelieredgezshielduncommon)" stroke-width="0.65"/>
+      <path d="M37 113 L73 111 74 118 72 120 38 121Z" fill="url(#atelierleatherzshielduncommon)" stroke="#463e35" stroke-width="0.65"/>
+      <path d="M40 117 q8 -3 13 -1 l9 -1 M63 113 l6 1" fill="none" stroke="url(#atelieredgezshielduncommon)" stroke-width="0.65"/>
+      <path d="M37 123 L73 121 74 128 72 130 38 131Z" fill="url(#atelierleatherzshielduncommon)" stroke="#463e35" stroke-width="0.65"/>
+      <path d="M40 127 q8 -3 13 -1 l9 -1 M63 123 l6 1" fill="none" stroke="url(#atelieredgezshielduncommon)" stroke-width="0.65"/>
+      <path d="M37 133 L73 131 74 138 72 140 38 141Z" fill="url(#atelierleatherzshielduncommon)" stroke="#463e35" stroke-width="0.65"/>
+      <path d="M40 137 q8 -3 13 -1 l9 -1 M63 133 l6 1" fill="none" stroke="url(#atelieredgezshielduncommon)" stroke-width="0.65"/>
+      <path d="M37 143 L73 141 74 148 72 150 38 151Z" fill="url(#atelierleatherzshielduncommon)" stroke="#463e35" stroke-width="0.65"/>
+      <path d="M40 147 q8 -3 13 -1 l9 -1 M63 143 l6 1" fill="none" stroke="url(#atelieredgezshielduncommon)" stroke-width="0.65"/>
+      <path d="M39 106 L43 105 47 146 42 150Z" fill="url(#atelierclothzshielduncommon)" stroke="#384b45" stroke-width="0.7"/>
+      <path d="M65 107 L70 104 70 146 65 149Z" fill="url(#atelierclothzshielduncommon)" stroke="#384b45" stroke-width="0.8"/>
+      <path d="M40 118 L61 116 61 112 73 121 61 131 61 126 41 130Z" fill="url(#ateliermetalzshielduncommon)" stroke="#463e35" stroke-width="0.75"/>
+      <g transform="translate(51 122) scale(0.51)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-7 8 Q0 8 2 4 Q3 2 0 0 L-4 -1 -7 -4 -3 -4 -5 -8 0 -6 3 -9 3 -6 6 -5 9 -3 8 -1 4 -1 2 -2 Q7 1 5 5 Q3 10 -7 8Z" fill="url(#atelierclothzshielduncommon)" stroke="#384b45" stroke-width="0.55"/>
+        <circle cx="4" cy="-4.1" r="0.72" fill="#384b45"/>
+        <path d="M-4 6 Q1 6 1 3" fill="none" stroke="#384b45" stroke-width="0.65"/>
+      </g>
+      <circle cx="41" cy="107" r="0.95" fill="url(#ateliermetalzshielduncommon)" stroke="#463e35" stroke-width="0.55"/>
+      <circle cx="44" cy="147" r="0.95" fill="url(#ateliermetalzshielduncommon)" stroke="#463e35" stroke-width="0.55"/>
+      <circle cx="68" cy="106" r="0.95" fill="url(#ateliermetalzshielduncommon)" stroke="#463e35" stroke-width="0.55"/>
+      <circle cx="68" cy="145" r="0.95" fill="url(#ateliermetalzshielduncommon)" stroke="#463e35" stroke-width="0.55"/>
+    </g>
+
   </g>
 </svg>

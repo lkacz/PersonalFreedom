@@ -1,6 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
+    <linearGradient id="atelierclothzcloakcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#79b6a5"/>
+      <stop offset="33%" stop-color="#447664"/>
+      <stop offset="67%" stop-color="#324d48"/>
+      <stop offset="100%" stop-color="#49594d"/>
+    </linearGradient>
+    <linearGradient id="ateliermetalzcloakcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#906447"/>
+      <stop offset="25%" stop-color="#d5a361"/>
+      <stop offset="50%" stop-color="#f6d79a"/>
+      <stop offset="75%" stop-color="#af7c4c"/>
+      <stop offset="100%" stop-color="#734f39"/>
+    </linearGradient>
+    <linearGradient id="atelieredgezcloakcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#f5dfb3"/>
+      <stop offset="50%" stop-color="#c8b18a"/>
+      <stop offset="100%" stop-color="#897b66"/>
+    </linearGradient>
+    <linearGradient id="atelierliningzcloakcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#518e9a"/>
+      <stop offset="50%" stop-color="#6b554c"/>
+      <stop offset="100%" stop-color="#4f4944"/>
+    </linearGradient>
+
+  </defs>
+  <defs>
     <linearGradient id="cl_outer_celestial" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#8b9a7a"/>
       <stop offset="100%" stop-color="#5f6f56"/>
@@ -16,17 +42,38 @@
 
   <!-- Zoo Worker cloak (celestial): Dawn Mantle -->
   <g id="cloak_celestial" transform="translate(90 118) scale(0.92) translate(-90 -118)">
-    <path d="M68 84 L112 84 L109 95 L105 149 L102 158 L90 161 L78 158 L75 149 L71 95 Z"
-          fill="url(#cl_outer_celestial)" fill-opacity="0.46" stroke="#4f5a47" stroke-width="0.92"/>
-    <path d="M72 87 L108 87 L104 156 L76 156 Z" fill="url(#cl_inner_celestial)" opacity="0.32"/>
-    <path d="M86.2 92 L79.2 156 L90 156 L90 92 Z" fill="#324232" opacity="0.24"/>
-    <path d="M93.8 92 L100.8 156 L90 156 L90 92 Z" fill="#324232" opacity="0.24"/>
-
-    <path d="M74.5 101 C78 99 84 99 88 100 M92 100 C96 99 102 99 105.5 101" stroke="#00E5FF" stroke-width="0.58" stroke-linecap="round" opacity="0.9"/>
-    <path d="M77 147 C82 145 98 145 103 147" stroke="#00E5FF" stroke-width="0.58" stroke-linecap="round" opacity="0.85"/>
-    <path d="M80 108 L80 120 M100 108 L100 120" stroke="#dbe7d1" stroke-width="0.52"/>
-    <path d="M84 114 C87 111 93 111 96 114" fill="none" stroke="#00E5FF" stroke-width="0.7"/>
-    <path d="M74 95 C79 90 85 91 90 96 C95 91 101 90 106 95" fill="none" stroke="#00E5FF" stroke-width="0.72"/>
+    <!-- Dawn flight mantle -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 164 L62 160 65 165 69 161 71 163 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloakcelestial)" stroke="#38483f" stroke-width="1.1"/>
+      <path d="M72 88 Q73 107 61 161 L65 165 68 159 Q76 119 79 94Z" fill="url(#atelierliningzcloakcelestial)"/>
+      <path d="M68 92 Q69 114 59 162 M69 159 Q73 136 74 126" fill="none" stroke="url(#atelieredgezcloakcelestial)" stroke-width="0.75"/>
+      <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloakcelestial)" stroke="#38483f" stroke-width="0.8"/>
+      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 164 L62 160 65 165 69 161 71 163 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloakcelestial)" stroke="#38483f" stroke-width="1.1"/>
+        <path d="M72 88 Q73 107 61 161 L65 165 68 159 Q76 119 79 94Z" fill="url(#atelierliningzcloakcelestial)"/>
+        <path d="M68 92 Q69 114 59 162 M69 159 Q73 136 74 126" fill="none" stroke="url(#atelieredgezcloakcelestial)" stroke-width="0.75"/>
+        <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloakcelestial)" stroke="#38483f" stroke-width="0.8"/>
+      </g>
+      <path d="M78 80 Q90 90 102 80" fill="none" stroke="url(#ateliermetalzcloakcelestial)" stroke-width="1"/>
+      <circle cx="78" cy="81" r="1.6" fill="url(#ateliermetalzcloakcelestial)"/>
+      <circle cx="101" cy="81" r="1.6" fill="url(#ateliermetalzcloakcelestial)"/>
+      <path d="M68 93 Q70 112 57 155 L55 157 59 143 59 138 Q67 104 64 96Z" fill="url(#atelierclothzcloakcelestial)" stroke="url(#ateliermetalzcloakcelestial)" stroke-width="0.75"/>
+      <path d="M63 154 Q69 133 71 123" fill="none" stroke="url(#ateliermetalzcloakcelestial)" stroke-width="0.85"/>
+      <path d="M69 85 L73 76 77 74 76 80 73 84Z" fill="url(#atelieredgezcloakcelestial)" stroke="url(#ateliermetalzcloakcelestial)" stroke-width="0.65"/>
+      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M68 93 Q70 112 57 155 L55 157 59 143 59 138 Q67 104 64 96Z" fill="url(#atelierclothzcloakcelestial)" stroke="url(#ateliermetalzcloakcelestial)" stroke-width="0.75"/>
+        <path d="M63 154 Q69 133 71 123" fill="none" stroke="url(#ateliermetalzcloakcelestial)" stroke-width="0.85"/>
+        <path d="M69 85 L73 76 77 74 76 80 73 84Z" fill="url(#atelieredgezcloakcelestial)" stroke="url(#ateliermetalzcloakcelestial)" stroke-width="0.65"/>
+      </g>
+      <path d="M65 141 L68 135 67 130 72 123" fill="none" stroke="#8aebee" stroke-width="0.9"/>
+      <circle cx="65" cy="141" r="1" fill="#8aebee"/>
+      <circle cx="72" cy="123" r="0.85" fill="#8aebee"/>
+      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M65 141 L68 135 67 130 72 123" fill="none" stroke="#8aebee" stroke-width="0.9"/>
+        <circle cx="65" cy="141" r="1" fill="#8aebee"/>
+        <circle cx="72" cy="123" r="0.85" fill="#8aebee"/>
+      </g>
+    </g>
 
     <circle cx="90" cy="116" r="5.6" fill="#00E5FF" opacity="0.12">
       <animate attributeName="opacity" values="0.08;0.34;0.08" dur="1.8s" repeatCount="indefinite"/>

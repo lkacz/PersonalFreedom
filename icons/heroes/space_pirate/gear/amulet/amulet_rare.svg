@@ -1,11 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
+  <defs>
+    <linearGradient id="atelierclothsamuletrare" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#526679"/>
+      <stop offset="33%" stop-color="#32455b"/>
+      <stop offset="67%" stop-color="#1d2b3e"/>
+      <stop offset="100%" stop-color="#273647"/>
+    </linearGradient>
+    <linearGradient id="ateliermetalsamuletrare" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#714f3e"/>
+      <stop offset="25%" stop-color="#d1ab6f"/>
+      <stop offset="50%" stop-color="#f4ddaa"/>
+      <stop offset="75%" stop-color="#a77754"/>
+      <stop offset="100%" stop-color="#58473f"/>
+    </linearGradient>
+    <linearGradient id="atelieredgesamuletrare" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#e1e6dd"/>
+      <stop offset="33%" stop-color="#a9c1c8"/>
+      <stop offset="67%" stop-color="#58788b"/>
+      <stop offset="100%" stop-color="#334256"/>
+    </linearGradient>
+    <linearGradient id="atelierliningsamuletrare" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#426c9c"/>
+      <stop offset="50%" stop-color="#4e414b"/>
+      <stop offset="100%" stop-color="#332f3d"/>
+    </linearGradient>
+
+  </defs>
 
   <g id="amulet_rare">
-    <path d="M86 90 Q90 86 94 90" stroke="#8394ac" stroke-width="1.1" fill="none"/>
-    <rect x="85" y="94" width="10" height="12" rx="2" fill="#223550" stroke="#101b2b" stroke-width="1"/>
-    <circle cx="90" cy="100" r="2.1" fill="#2196F3" opacity="0.96"/>
-    <circle cx="90" cy="100" r="6.8" fill="none" stroke="#2196F3" stroke-width="1.15" opacity="0.85"/><path d="M90 95.2 L92.4 99.4 L90 103.5 L87.6 99.4 Z" fill="#2196F3" opacity="0.92"/><path d="M84.5 100 L95.5 100" stroke="#2196F3" stroke-width="0.95" opacity="0.82"/>
-    
+    <!-- Gimballed navigator compass -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M79 80 Q82 91 90 96 Q99 91 101 80" fill="none" stroke="url(#ateliermetalsamuletrare)" stroke-width="1.15"/>
+      <circle cx="90" cy="99.5" r="6.1" fill="url(#atelierclothsamuletrare)" stroke="url(#ateliermetalsamuletrare)" stroke-width="1.2"/>
+      <circle cx="90" cy="99.5" r="4.7" fill="url(#atelierliningsamuletrare)" stroke="url(#atelieredgesamuletrare)" stroke-width="0.6"/>
+      <g transform="translate(90 99.5) scale(4.4)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="url(#ateliermetalsamuletrare)"/>
+      </g>
+      <circle cx="90" cy="99.5" r="1.05" fill="#7ab7e5"/>
+      <path d="M81 85 L83 89 M97 89 L99 85" fill="none" stroke="#7ab7e5" stroke-width="0.8"/>
+      <circle cx="90" cy="92.9" r="1.3" fill="url(#ateliermetalsamuletrare)"/>
+    </g>
+
   </g>
 
 </svg>

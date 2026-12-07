@@ -109,8 +109,8 @@
             
             <!-- Interior Flame Flicker -->
             <circle cx="0" cy="50" r="20" fill="#FFF" opacity="0.6" filter="url(#ironShadow)">
-                <animate attributeName="r" values="20; 22; 19; 21; 20" dur="0.15s" repeatCount="indefinite"/>
-                <animate attributeName="opacity" values="0.6; 0.8; 0.5; 0.7; 0.6" dur="0.15s" repeatCount="indefinite"/>
+                <animate attributeName="r" values="20; 22; 19; 21; 20" dur="0.24s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.6; 0.8; 0.5; 0.7; 0.6" dur="0.24s" repeatCount="indefinite"/>
             </circle>
 
             <!-- Brass Tail Cap -->

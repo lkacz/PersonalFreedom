@@ -16,6 +16,8 @@
 
   <!-- Zoo Worker helmet (celestial): Storm Brim -->
   <g id="helmet_celestial" transform="translate(90 52) scale(0.34) translate(-90 -52)">
+    <g transform="translate(0 -20)">
+
     <path d="M69 70 C69 56 78 48 90 48 C102 48 111 56 111 70 L107 72 L73 72 Z" fill="url(#h_top_celestial)" stroke="#415036" stroke-width="0.9"/>
     <path d="M66 72 L114 72 L112 78 L68 78 Z" fill="url(#h_brim_celestial)" stroke="#33281d" stroke-width="0.9"/>
     <rect x="74" y="58" width="32" height="5.3" rx="2.2" fill="#8a5f3e" stroke="#5f4028" stroke-width="0.7"/>
@@ -28,6 +30,7 @@
       <animate attributeName="r" values="1.8;3.8;1.8" dur="1.7s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0.2;0.9;0.2" dur="1.7s" repeatCount="indefinite"/>
     </circle>
+    </g>
   </g>
   </g>
 </svg>

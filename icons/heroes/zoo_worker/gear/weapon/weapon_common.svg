@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
+
+    <linearGradient id="ateliermetalzweaponcommon" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#916245"/>
+      <stop offset="33%" stop-color="#ddb478"/>
+      <stop offset="67%" stop-color="#f6dfaa"/>
+      <stop offset="100%" stop-color="#97704b"/>
+    </linearGradient>
+    <linearGradient id="atelieredgezweaponcommon" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#d8e1d3"/>
+      <stop offset="50%" stop-color="#a0b0aa"/>
+      <stop offset="100%" stop-color="#637e78"/>
+    </linearGradient>
+
+    <linearGradient id="atelierleatherzweaponcommon" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#aa7e52"/>
+      <stop offset="50%" stop-color="#805a3b"/>
+      <stop offset="100%" stop-color="#4a3830"/>
+    </linearGradient>
+  </defs>
+  <defs>
     <linearGradient id="c_wood" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#8f6b45"/>
       <stop offset="100%" stop-color="#5d432d"/>
@@ -13,13 +33,14 @@
 
   <!-- Zoo Worker weapon (common): Feed Hook -->
   <g id="weapon_common" transform="translate(90 122) scale(1.0) translate(-90 -122)">
-    <g transform="rotate(20 108 138)">
-      <rect x="106.3" y="102.4" width="3.8" height="36.4" rx="1.6" fill="url(#c_wood)" stroke="#4b3624" stroke-width="0.7"/>
-      <rect x="105.6" y="131.4" width="5.2" height="8.1" rx="1.4" fill="#5a4230" stroke="#3f2f22" stroke-width="0.6"/>
-      <rect x="106.0" y="134.0" width="4.4" height="1.2" rx="0.5" fill="#9E9E9E"/>
-
-      <path d="M108.1 101.9 C116.5 98.6 121.8 103.2 118.9 109.2 C116.2 114.8 108.0 114.2 106.7 109.3" fill="none" stroke="url(#c_metal)" stroke-width="2.0" stroke-linecap="round"/>
-      <path d="M107.8 103.8 C113.7 101.3 116.9 104.4 115.5 107.8" fill="none" stroke="#eef2ef" stroke-width="0.9" stroke-linecap="round" opacity="0.72"/>
+    <!-- Keeper's brass-collared feed hook -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M107 139 L108 124 117 100 120 102 112 126 111 139Z" fill="url(#atelierleatherzweaponcommon)" stroke="#463e35" stroke-width="0.9"/>
+      <path d="M115 105 L118 98 121 100 119 107Z" fill="url(#ateliermetalzweaponcommon)" stroke="#463e35" stroke-width="0.7"/>
+      <path d="M117 100 Q116 96 119 93 Q125 87 130 92 Q133 96 130 100 Q129 102 126 102 L126 100 Q130 99 129 95 Q128 92 125 93 Q120 94 120 99 L120 101Z" fill="url(#atelieredgezweaponcommon)" stroke="#463e35" stroke-width="1"/>
+      <path d="M119 97 Q121 91 127 92" fill="none" stroke="url(#ateliermetalzweaponcommon)" stroke-width="0.75"/>
+      <path d="M108.2 121.5 L113.4 121.3 113 128 110 131 107.5 129Z" fill="url(#atelierleatherzweaponcommon)" stroke="#463e35" stroke-width="0.7"/>
+      <path d="M108.8 124 L112.2 122.8 M108.5 127 L112 125.5" fill="none" stroke="url(#ateliermetalzweaponcommon)" stroke-width="0.8"/>
     </g>
   </g>
 </svg>

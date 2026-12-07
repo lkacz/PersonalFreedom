@@ -1,6 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
+    <linearGradient id="atelierclothzcloakuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#97aa7f"/>
+      <stop offset="33%" stop-color="#5c755f"/>
+      <stop offset="67%" stop-color="#324d48"/>
+      <stop offset="100%" stop-color="#49594d"/>
+    </linearGradient>
+    <linearGradient id="ateliermetalzcloakuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#906447"/>
+      <stop offset="25%" stop-color="#d5a361"/>
+      <stop offset="50%" stop-color="#f6d79a"/>
+      <stop offset="75%" stop-color="#af7c4c"/>
+      <stop offset="100%" stop-color="#734f39"/>
+    </linearGradient>
+    <linearGradient id="atelieredgezcloakuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#f5dfb3"/>
+      <stop offset="50%" stop-color="#c8b18a"/>
+      <stop offset="100%" stop-color="#897b66"/>
+    </linearGradient>
+    <linearGradient id="atelierliningzcloakuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#4c7864"/>
+      <stop offset="50%" stop-color="#6b554c"/>
+      <stop offset="100%" stop-color="#4f4944"/>
+    </linearGradient>
+
+  </defs>
+  <defs>
     <linearGradient id="cl_uncommon_leaf" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#4CAF50"/>
       <stop offset="100%" stop-color="#2E7D32"/>
@@ -8,15 +34,28 @@
   </defs>
   <!-- Nature Cloak: Green, Leaf Theme -->
   <g id="cloak_uncommon" transform="translate(90 118) scale(0.92) translate(-90 -118)">
-    <path d="M68 84 Q90 81 112 84 L109 95 L105 149 L102 158 Q90 163 78 158 L75 149 L71 95 Z"
-          fill="url(#cl_uncommon_leaf)" fill-opacity="0.5" stroke="#1B5E20" stroke-width="0.8"/>
+    <!-- Leaf-lined keeper cloak -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 151 L62 147 65 152 69 148 71 150 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloakuncommon)" stroke="#38483f" stroke-width="1.1"/>
+      <path d="M72 88 Q73 107 61 148 L65 152 68 146 Q76 119 79 94Z" fill="url(#atelierliningzcloakuncommon)"/>
+      <path d="M68 92 Q69 114 59 149 M69 146 Q73 136 74 126" fill="none" stroke="url(#atelieredgezcloakuncommon)" stroke-width="0.75"/>
+      <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloakuncommon)" stroke="#38483f" stroke-width="0.8"/>
+      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 151 L62 147 65 152 69 148 71 150 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloakuncommon)" stroke="#38483f" stroke-width="1.1"/>
+        <path d="M72 88 Q73 107 61 148 L65 152 68 146 Q76 119 79 94Z" fill="url(#atelierliningzcloakuncommon)"/>
+        <path d="M68 92 Q69 114 59 149 M69 146 Q73 136 74 126" fill="none" stroke="url(#atelieredgezcloakuncommon)" stroke-width="0.75"/>
+        <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloakuncommon)" stroke="#38483f" stroke-width="0.8"/>
+      </g>
+      <path d="M78 80 Q90 90 102 80" fill="none" stroke="url(#ateliermetalzcloakuncommon)" stroke-width="1"/>
+      <circle cx="78" cy="81" r="1.6" fill="url(#ateliermetalzcloakuncommon)"/>
+      <circle cx="101" cy="81" r="1.6" fill="url(#ateliermetalzcloakuncommon)"/>
+      <path d="M67 131 Q67 123 73 117 Q73 126 67 131Z" fill="url(#atelieredgezcloakuncommon)" stroke="#38483f" stroke-width="0.6"/>
+      <path d="M66 141 L71 122" fill="none" stroke="url(#atelieredgezcloakuncommon)" stroke-width="0.78"/>
+      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M67 131 Q67 123 73 117 Q73 126 67 131Z" fill="url(#atelieredgezcloakuncommon)" stroke="#38483f" stroke-width="0.6"/>
+        <path d="M66 141 L71 122" fill="none" stroke="url(#atelieredgezcloakuncommon)" stroke-width="0.78"/>
+      </g>
+    </g>
 
-    <path d="M90 84 Q94 118 90 158" stroke="#1B5E20" stroke-width="0.5" fill="none" opacity="0.4"/>
-    <path d="M90 102 L102 112" stroke="#1B5E20" stroke-width="0.5" fill="none" opacity="0.4"/>
-    <path d="M90 118 L78 129" stroke="#1B5E20" stroke-width="0.5" fill="none" opacity="0.4"/>
-    <path d="M90 136 L102 147" stroke="#1B5E20" stroke-width="0.5" fill="none" opacity="0.4"/>
-
-    <path d="M85.6 94.2 Q90 89.5 94.4 94.2 Q90 103.2 85.6 94.2"
-          fill="#81C784" fill-opacity="0.8" stroke="#2E7D32" stroke-width="0.5"/>
   </g>
 </svg>

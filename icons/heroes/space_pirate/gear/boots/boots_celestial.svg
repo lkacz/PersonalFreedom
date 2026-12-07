@@ -1,13 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
+  <defs>
+    <linearGradient id="atelierclothsbootscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#415367"/>
+      <stop offset="50%" stop-color="#283746"/>
+      <stop offset="100%" stop-color="#172631"/>
+    </linearGradient>
+    <linearGradient id="ateliermetalsbootscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#805239"/>
+      <stop offset="33%" stop-color="#dfb67a"/>
+      <stop offset="67%" stop-color="#f6ddab"/>
+      <stop offset="100%" stop-color="#9c7158"/>
+    </linearGradient>
+    <linearGradient id="atelieredgesbootscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#c8d6d4"/>
+      <stop offset="50%" stop-color="#8ba5b4"/>
+      <stop offset="100%" stop-color="#52657b"/>
+    </linearGradient>
+    <linearGradient id="atelierliningsbootscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#528a93"/>
+      <stop offset="50%" stop-color="#344a58"/>
+      <stop offset="100%" stop-color="#273747"/>
+    </linearGradient>
+    <linearGradient id="atelierleathersbootscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#7c5c4b"/>
+      <stop offset="50%" stop-color="#513e37"/>
+      <stop offset="100%" stop-color="#2a2930"/>
+    </linearGradient>
+  </defs>
 
   <g id="boots_celestial">
-    <path d="M44 188 L74 188 L76 202 L42 202 Z" fill="#324b6f" stroke="#1b2d48" stroke-width="1.2"/>
-    <path d="M104 188 L134 188 L136 202 L102 202 Z" fill="#324b6f" stroke="#1b2d48" stroke-width="1.2"/>
-    <path d="M42 201 L77 201 L79 209 L40 209 Z" fill="#1f2a3a" stroke="#101722" stroke-width="1"/>
-    <path d="M102 201 L137 201 L139 209 L100 209 Z" fill="#1f2a3a" stroke="#101722" stroke-width="1"/>
-    <path d="M46 192 L74 192" stroke="#00E5FF" stroke-width="1.3" opacity="0.92"/>
-    <path d="M106 192 L134 192" stroke="#00E5FF" stroke-width="1.3" opacity="0.92"/>
-    <path d="M45 194 L73 194 M106 194 L134 194" stroke="#5f789e" stroke-width="1" opacity="0.85"/><path d="M48 190 L44 192 L48 196 Z" fill="#00E5FF" opacity="0.85"/><path d="M132 190 L136 192 L132 196 Z" fill="#00E5FF" opacity="0.85"/><rect x="46.5" y="203.2" width="27" height="2.1" rx="1" fill="#00E5FF" opacity="0.88"/><rect x="106.5" y="203.2" width="27" height="2.1" rx="1" fill="#00E5FF" opacity="0.88"/><circle cx="60" cy="191.6" r="1.3" fill="#00E5FF"/><circle cx="120" cy="191.6" r="1.3" fill="#00E5FF"/><path d="M52 188 Q60 182 68 188" stroke="#00E5FF" stroke-width="0.95" fill="none" opacity="0.9"/><path d="M112 188 Q120 182 128 188" stroke="#00E5FF" stroke-width="0.95" fill="none" opacity="0.9"/><ellipse cx="60" cy="207" rx="12" ry="3.4" fill="none" stroke="#00E5FF" stroke-width="0.9" opacity="0.55"/><ellipse cx="120" cy="207" rx="12" ry="3.4" fill="none" stroke="#00E5FF" stroke-width="0.9" opacity="0.55"/>
+    <!-- Magnetic deck boot and peg ferrule -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M71 187 Q76 185 82 187 L82 198 85 202 84 207 67 207 66 204 70 200Z" fill="url(#atelierleathersbootscelestial)" stroke="#202633" stroke-width="1.1"/>
+      <path d="M70 188 L81 187 82 192 71 193Z" fill="url(#atelierclothsbootscelestial)" stroke="url(#ateliermetalsbootscelestial)" stroke-width="0.75"/>
+      <path d="M70 196 L81 196 80 201 69 203Z" fill="url(#atelierliningsbootscelestial)" stroke="url(#atelieredgesbootscelestial)" stroke-width="0.8"/>
+      <path d="M67 203 Q75 200 82 202 L85 204 84 207 67 207Z" fill="url(#atelierclothsbootscelestial)" stroke="url(#ateliermetalsbootscelestial)" stroke-width="0.75"/>
+      <path d="M71 205 L81 205" fill="none" stroke="#8aebee" stroke-width="1"/>
+      <path d="M101 188 L108 188 108 198 111 203 110 207 99 207 98 204 101 198Z" fill="url(#atelieredgesbootscelestial)" stroke="#293946" stroke-width="1.1"/>
+      <path d="M100 188 L109 188 109 192 100 193Z" fill="url(#ateliermetalsbootscelestial)" stroke="#423a36" stroke-width="0.65"/>
+      <path d="M101 197 L108 196 107 201 101 202Z" fill="url(#atelierliningsbootscelestial)" stroke="url(#ateliermetalsbootscelestial)" stroke-width="0.65"/>
+      <path d="M101 204 L108 204" fill="none" stroke="#8aebee" stroke-width="1.15"/>
+      <circle cx="76" cy="190" r="0.9" fill="#8aebee"/>
+      <circle cx="104" cy="190" r="0.85" fill="#8aebee"/>
+    </g>
+
   </g>
 
 </svg>

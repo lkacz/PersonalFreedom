@@ -1,13 +1,71 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
+  <defs>
+    <linearGradient id="atelierclothsgauntletscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#526679"/>
+      <stop offset="33%" stop-color="#32455b"/>
+      <stop offset="67%" stop-color="#1d2b3e"/>
+      <stop offset="100%" stop-color="#273647"/>
+    </linearGradient>
+    <linearGradient id="ateliermetalsgauntletscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#714f3e"/>
+      <stop offset="25%" stop-color="#d1ab6f"/>
+      <stop offset="50%" stop-color="#f4ddaa"/>
+      <stop offset="75%" stop-color="#a77754"/>
+      <stop offset="100%" stop-color="#58473f"/>
+    </linearGradient>
+    <linearGradient id="atelieredgesgauntletscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#e1e6dd"/>
+      <stop offset="33%" stop-color="#a9c1c8"/>
+      <stop offset="67%" stop-color="#58788b"/>
+      <stop offset="100%" stop-color="#334256"/>
+    </linearGradient>
+    <linearGradient id="atelierliningsgauntletscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#518e9a"/>
+      <stop offset="50%" stop-color="#4e414b"/>
+      <stop offset="100%" stop-color="#332f3d"/>
+    </linearGradient>
+    <linearGradient id="atelierleathersgauntletscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#815c4e"/>
+      <stop offset="50%" stop-color="#523c37"/>
+      <stop offset="100%" stop-color="#372e31"/>
+    </linearGradient>
+  </defs>
 
   <g id="gauntlets_celestial">
-    <path d="M38 133 L62 133 L61 156 L39 156 Z" fill="#324968" stroke="#1a2b45" stroke-width="1.15"/>
-    <path d="M118 133 L142 133 L141 156 L119 156 Z" fill="#324968" stroke="#1a2b45" stroke-width="1.15"/>
-    <path d="M44 134 L56 134 L56 128 Q50 126 44 128 Z" fill="#253957" stroke="#15243a" stroke-width="0.9"/>
-    <path d="M124 134 L136 134 L136 128 Q130 126 124 128 Z" fill="#253957" stroke="#15243a" stroke-width="0.9"/>
-    <rect x="42.5" y="150.4" width="15" height="2.8" rx="1.2" fill="#d0b388" opacity="0.92"/>
-    <rect x="122.5" y="150.4" width="15" height="2.8" rx="1.2" fill="#d0b388" opacity="0.92"/>
-    <path d="M40 143 L60 143 M120 143 L140 143" stroke="#4e678f" stroke-width="1" opacity="0.8"/><circle cx="49.5" cy="147" r="1.5" fill="#00E5FF"/><circle cx="130.5" cy="147" r="1.5" fill="#00E5FF"/><path d="M44 151 L56 151 M124 151 L136 151" stroke="#00E5FF" stroke-width="1.1" opacity="0.9"/><path d="M40 138 Q49 132 58 138" stroke="#00E5FF" stroke-width="1.05" fill="none" opacity="0.8"/><path d="M122 138 Q131 132 140 138" stroke="#00E5FF" stroke-width="1.05" fill="none" opacity="0.8"/><rect x="38" y="145.5" width="24" height="1.8" rx="0.9" fill="#00E5FF" opacity="0.85"/><rect x="118" y="145.5" width="24" height="1.8" rx="0.9" fill="#00E5FF" opacity="0.85"/><ellipse cx="50" cy="146" rx="8.5" ry="3.1" fill="none" stroke="#00E5FF" stroke-width="0.85" opacity="0.58"/><ellipse cx="130" cy="146" rx="8.5" ry="3.1" fill="none" stroke="#00E5FF" stroke-width="0.85" opacity="0.58"/>
+    <!-- Articulated hull-worker grips -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M52 119 L61 118 64 124 62 133 63 138 60 141 54 141 51 136 51 129Z" fill="url(#atelierleathersgauntletscelestial)" stroke="#1a2431" stroke-width="1.1"/>
+      <path d="M51 119 Q56 115 62 119 L63 124 60 128 52 127Z" fill="url(#atelierclothsgauntletscelestial)" stroke="url(#ateliermetalsgauntletscelestial)" stroke-width="0.9"/>
+      <path d="M52 127 L60 128 59 134 54 135 51 132Z" fill="url(#atelieredgesgauntletscelestial)" stroke="#1a2431" stroke-width="0.75"/>
+      <path d="M52 122 L60 121 M54 136 L55 139 M57 136 L58 139" fill="none" stroke="url(#ateliermetalsgauntletscelestial)" stroke-width="0.85"/>
+      <circle cx="58" cy="125" r="0.9" fill="#8aebee"/>
+      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M52 119 L61 118 64 124 62 133 63 138 60 141 54 141 51 136 51 129Z" fill="url(#atelierleathersgauntletscelestial)" stroke="#1a2431" stroke-width="1.1"/>
+        <path d="M51 119 Q56 115 62 119 L63 124 60 128 52 127Z" fill="url(#atelierclothsgauntletscelestial)" stroke="url(#ateliermetalsgauntletscelestial)" stroke-width="0.9"/>
+        <path d="M52 127 L60 128 59 134 54 135 51 132Z" fill="url(#atelieredgesgauntletscelestial)" stroke="#1a2431" stroke-width="0.75"/>
+        <path d="M52 122 L60 121 M54 136 L55 139 M57 136 L58 139" fill="none" stroke="url(#ateliermetalsgauntletscelestial)" stroke-width="0.85"/>
+        <circle cx="58" cy="125" r="0.9" fill="#8aebee"/>
+      </g>
+      <path d="M53 118 L57 114 60 118 57 121Z" fill="url(#atelierliningsgauntletscelestial)" stroke="url(#ateliermetalsgauntletscelestial)" stroke-width="0.7"/>
+      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M53 118 L57 114 60 118 57 121Z" fill="url(#atelierliningsgauntletscelestial)" stroke="url(#ateliermetalsgauntletscelestial)" stroke-width="0.7"/>
+      </g>
+      <path d="M51 125 L48 121 48 128 51 132Z" fill="url(#atelieredgesgauntletscelestial)" stroke="url(#ateliermetalsgauntletscelestial)" stroke-width="0.7"/>
+      <g transform="translate(56 130) scale(1.9)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#8aebee"/>
+      </g>
+      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M51 125 L48 121 48 128 51 132Z" fill="url(#atelieredgesgauntletscelestial)" stroke="url(#ateliermetalsgauntletscelestial)" stroke-width="0.7"/>
+        <g transform="translate(56 130) scale(1.9)" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#8aebee"/>
+        </g>
+      </g>
+      <path d="M50 117 Q56 112 62 116" fill="none" stroke="#8aebee" stroke-width="1.05"/>
+      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M50 117 Q56 112 62 116" fill="none" stroke="#8aebee" stroke-width="1.05"/>
+      </g>
+    </g>
+
   </g>
 
 </svg>

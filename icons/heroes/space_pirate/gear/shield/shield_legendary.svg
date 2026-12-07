@@ -1,5 +1,8 @@
 ﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.2"/>
+    </filter>
     <!-- Legendary Colors: Amber/Orange/Gold, Obsidian, Cyan Energy -->
     <linearGradient id="legendaryShell" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" style="stop-color:#555555"/> <!-- Glossy highlight -->

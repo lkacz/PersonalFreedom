@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 216) scale(1.26) translate(-256 -256)">
+
   <!-- Robot 008 Exceptional Redesign: Foundry Exosuit Aster (The Fusion Foundry) -->
   <!-- Evolution of "Walking Kiln" - From Coal/Fire to Plasma/Fusion -->
   <defs>
@@ -84,7 +86,7 @@
     <path d="M-60,-20 L-60,70 L0,90 L60,70 L60,-20 L0,-40 Z" fill="#000" stroke="#4fc3f7" stroke-width="2" />
     <path d="M-55,-15 L-55,68 L0,85 L55,68 L55,-15 L0,-35 Z" fill="url(#plasma-core)">
        <!-- Intense heat pulse -->
-       <animate attributeName="fill-opacity" values="0.9; 1; 0.9" dur="0.1s" repeatCount="indefinite" />
+       <animate attributeName="fill-opacity" values="0.9; 1; 0.9" dur="0.24s" repeatCount="indefinite" />
     </path>
     
     <!-- Window Grate (Vertical Bars) -->
@@ -119,5 +121,6 @@
       <animate attributeName="opacity" values="1; 0" dur="1.5s" repeatCount="indefinite" delay="0.2s" />
     </circle>
 
+  </g>
   </g>
 </svg>

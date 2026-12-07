@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 240) scale(1.25) translate(-256 -256)">
+
   <!-- Robot 004 Exceptional: Forklift Hound Atlas (Rescue & Logistics V2) -->
   <defs>
     <!-- Rescue White Gradient -->
@@ -108,5 +110,6 @@
           </path>
        </g>
     </g>
+  </g>
   </g>
 </svg>

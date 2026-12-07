@@ -1,15 +1,55 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
+  <defs>
+    <linearGradient id="atelierclothsshieldcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#526679"/>
+      <stop offset="33%" stop-color="#32455b"/>
+      <stop offset="67%" stop-color="#1d2b3e"/>
+      <stop offset="100%" stop-color="#273647"/>
+    </linearGradient>
+    <linearGradient id="ateliermetalsshieldcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#714f3e"/>
+      <stop offset="25%" stop-color="#d1ab6f"/>
+      <stop offset="50%" stop-color="#f4ddaa"/>
+      <stop offset="75%" stop-color="#a77754"/>
+      <stop offset="100%" stop-color="#58473f"/>
+    </linearGradient>
+    <linearGradient id="atelieredgesshieldcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#e1e6dd"/>
+      <stop offset="33%" stop-color="#a9c1c8"/>
+      <stop offset="67%" stop-color="#58788b"/>
+      <stop offset="100%" stop-color="#334256"/>
+    </linearGradient>
+    <linearGradient id="atelierliningsshieldcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#518e9a"/>
+      <stop offset="50%" stop-color="#4e414b"/>
+      <stop offset="100%" stop-color="#332f3d"/>
+    </linearGradient>
+
+  </defs>
   <g id="qt_anim_driver">
     <animateTransform attributeName="transform" type="translate" values="0 0; 0 -0.9; 0 0" dur="2.6s" repeatCount="indefinite"/>
 
-
   <g id="shield_celestial">
-    <path d="M33 103 L61 98 L65 122 L59 149 L36 147 L33 129 Z" fill="#2e476f" stroke="#13233a" stroke-width="1.2"/>
-    <path d="M33 103 L61 98 L65 122 L59 149 L36 147 L33 129 Z" fill="none" stroke="#00E5FF" stroke-width="1" opacity="0.95"/>
-    <path d="M37 106 L60 105" stroke="#a6c0e4" stroke-width="0.85" opacity="0.62"/>
-    <path d="M38 111 L59 111 M38 120 L59 120 M38 129 L59 129" stroke="#58739b" stroke-width="0.92" opacity="0.72"/><path d="M40 105 L58 102 L61 118 L57 143 L40 141 L38 125 Z" fill="none" stroke="#00E5FF" stroke-width="0.9" opacity="0.8"/><rect x="42" y="115" width="14" height="2.1" rx="1" fill="#00E5FF" opacity="0.85"><animate attributeName="y" values="115;138;115" dur="2.1s" repeatCount="indefinite"/></rect><path d="M47 126 L51 131 L56 122" stroke="#00E5FF" stroke-width="1.1" fill="none"/><circle cx="49.5" cy="111.5" r="2.3" fill="#17243a" stroke="#00E5FF" stroke-width="0.95"/><ellipse cx="49" cy="126" rx="17" ry="8.2" fill="none" stroke="#00E5FF" stroke-width="1" opacity="0.56"/><ellipse cx="49" cy="126" rx="11.5" ry="5.6" fill="none" stroke="#bcf7ff" stroke-width="0.85" opacity="0.58"/>
+    <!-- Starboard deflector with a wind rose -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M47 98 Q58 97 64 105 L62 126 Q59 140 51 149 Q39 143 33 132 L32 109Z" fill="url(#atelierclothsshieldcelestial)" stroke="url(#ateliermetalsshieldcelestial)" stroke-width="1.6"/>
+      <path d="M48 102 Q58 101 60 107 L57 128 51 143 44 136 36 122 36 110Z" fill="url(#atelierliningsshieldcelestial)" stroke="url(#atelieredgesshieldcelestial)" stroke-width="0.85"/>
+      <path d="M36 116 Q46 108 59 111 M39 131 Q48 136 57 130" fill="none" stroke="#8aebee" stroke-width="0.9"/>
+      <circle cx="48" cy="122" r="7.5" fill="url(#atelierclothsshieldcelestial)" stroke="url(#ateliermetalsshieldcelestial)" stroke-width="1.1"/>
+      <g transform="translate(48 122) scale(7)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#8aebee"/>
+      </g>
+      <circle cx="48" cy="122" r="1.5" fill="url(#ateliermetalsshieldcelestial)"/>
+      <path d="M37 110 L42 107 M52 138 L54 134" fill="none" stroke="url(#atelieredgesshieldcelestial)" stroke-width="1"/>
+      <circle cx="35" cy="109" r="0.85" fill="url(#ateliermetalsshieldcelestial)"/>
+      <circle cx="57" cy="104" r="0.85" fill="url(#ateliermetalsshieldcelestial)"/>
+      <circle cx="38" cy="130" r="0.85" fill="url(#ateliermetalsshieldcelestial)"/>
+      <circle cx="58" cy="126" r="0.85" fill="url(#ateliermetalsshieldcelestial)"/>
+      <circle cx="50" cy="145" r="0.85" fill="url(#ateliermetalsshieldcelestial)"/>
+    </g>
+
+    <rect x="42" y="115" width="14" height="2.1" rx="1" fill="#00E5FF" opacity="0.85"><animate attributeName="y" values="115;138;115" dur="2.1s" repeatCount="indefinite"/></rect>
   </g>
 
   </g>
 </svg>
-

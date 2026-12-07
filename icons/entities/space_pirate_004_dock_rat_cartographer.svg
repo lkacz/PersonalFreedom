@@ -2,8 +2,8 @@
   <defs>
     <!-- Palettes: Steel Gray, Ice Blue, Worn Leather -->
     <linearGradient id="ratFurGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#90A4AE" />
-      <stop offset="100%" stop-color="#546E7A" />
+      <stop offset="0%" stop-color="#c0cfe4" />
+      <stop offset="100%" stop-color="#6a7c92" />
     </linearGradient>
     <linearGradient id="tailGrad" x1="0%" y1="0%" x2="100%" y2="50%">
       <stop offset="0%" stop-color="#CFD8DC" />
@@ -28,7 +28,7 @@
   </defs>
 
   <!-- Background Context -->
-  <circle cx="256" cy="256" r="240" fill="#1C2128" stroke="#37474F" stroke-width="8" opacity="0.95" />
+  <circle cx="256" cy="256" r="240" fill="#1C2128" stroke="#37474F" stroke-width="10" opacity="0.72" />
 
   <!-- Shadow -->
   <ellipse cx="256" cy="420" rx="100" ry="20" fill="#000" opacity="0.5" />

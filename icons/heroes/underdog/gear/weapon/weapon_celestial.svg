@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="ce_mug" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Celestial street champion weapon</title>
+<defs>
+<linearGradient id="ce_mug" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#d4f8ff"/>
       <stop offset="100%" stop-color="#65cde5"/>
     </linearGradient>
@@ -16,51 +16,73 @@
     <filter id="ce_blur" x="-120%" y="-120%" width="340%" height="340%">
       <feGaussianBlur stdDeviation="1.6"/>
     </filter>
-  </defs>
-
-  <!-- Celestial: cosmic mug variant -->
-  <g id="weapon_celestial" transform="translate(8 23) scale(1.08 1.08)">
-    <!-- Coffee table staging (celestial: crystal-lit side table) -->
-    M3.8" rx="16.3" ry="3.0" fill="#000000" opacity="0.22"/>
-    <ellipse cx="118.5" cy="168.0" rx="15.7" ry="2.0" fill="#56ddff" opacity="0.22"/>
-    <rect x="102.1" y="151.4" width="32.8" height="4.35" rx="1.25" fill="#5fc4d9" stroke="#2f8294" stroke-width="0.74"/>
-    <rect x="102.9" y="152.1" width="31.2" height="1.2" rx="0.48" fill="#d9fbff" opacity="0.56"/>
-    <rect x="105.9" y="155.9" width="2.75" height="13.1" rx="0.82" fill="#4aa9bf" stroke="#2b6d7b" stroke-width="0.48"/>
-    <rect x="128.35" y="155.9" width="2.75" height="13.1" rx="0.82" fill="#4aa9bf" stroke="#2b6d7b" stroke-width="0.48"/>
-    <path d="M103.2 155.9 L133.8 155.9" stroke="#9ef3ff" stroke-width="0.62" opacity="0.64"/>
-    <circle cx="118.5" cy="158.0" r="1.3" fill="#eaffff" opacity="0.88"/>
-<ellipse cx="118.2" cy="160.0" rx="8.3" ry="2.7" fill="#000000" opacity="0.17"/>
-    <rect x="110.4" y="137.8" width="15.5" height="16.7" rx="2.7" fill="url(#ce_mug)" stroke="#3f9cb4" stroke-width="1.0"/>
-    <path d="M125.4 141.0 Q130.8 142.2 130.8 146.0 Q130.8 149.9 125.4 151.0" fill="none" stroke="#69d7f0" stroke-width="1.25"/>
-    <path d="M125.3 142.5 Q128.2 143.4 128.2 146.0 Q128.2 148.8 125.3 149.6" fill="none" stroke="#d6f8ff" stroke-width="0.78" opacity="0.86"/>
-    <ellipse cx="118.1" cy="139.8" rx="5.5" ry="1.75" fill="url(#ce_coffee)"/>
-
-    <circle cx="118.0" cy="146.8" r="2.2" fill="#e8fbff" opacity="0.95"/>
-    <path d="M116.8 146.9 L117.8 147.8 L119.1 146.0" fill="none" stroke="#2e7a8f" stroke-width="0.62" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M112.5 144.3 A5.5 3.8 0 0 1 123.5 144.3" fill="none" stroke="#92eeff" stroke-width="0.72" opacity="0.78"/>
-    <path d="M112.2 145.1 A5.8 4.1 0 0 1 123.8 145.1" fill="none" stroke="#7fdfff" stroke-width="0.55" opacity="0.7"/>
-
-    <path d="M114.8 134.9 Q113.2 131.5 115.5 128.2" fill="none" stroke="#c8f8ff" stroke-width="0.92" opacity="0.48">
-      <animate attributeName="opacity" values="0.2;0.95;0.2" dur="1.6s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.4;0 0" dur="1.6s" repeatCount="indefinite"/>
-    </path>
-    <path d="M118.0 134.1 Q119.4 130.8 117.2 127.6" fill="none" stroke="#e3fdff" stroke-width="0.88" opacity="0.45">
-      <animate attributeName="opacity" values="0.2;0.88;0.2" dur="1.9s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.7;0 0" dur="1.9s" repeatCount="indefinite"/>
-    </path>
-    <path d="M121.2 134.8 Q122.5 131.6 120.3 128.5" fill="none" stroke="#c8f8ff" stroke-width="0.92" opacity="0.48">
-      <animate attributeName="opacity" values="0.2;0.95;0.2" dur="1.7s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.3;0 0" dur="1.7s" repeatCount="indefinite"/>
-    </path>
-    <circle cx="113.3" cy="132.0" r="1.0" fill="#9ef3ff" opacity="0.0">
-      <animate attributeName="opacity" values="0;1;0" dur="1.2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="122.9" cy="131.6" r="1.0" fill="#9ef3ff" opacity="0.0">
-      <animate attributeName="opacity" values="0;0.9;0" dur="1.0s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="118.0" cy="146.8" r="4.5" fill="url(#ce_glow)" opacity="0.6" filter="url(#ce_blur)">
-      <animate attributeName="r" values="3.0;5.8;3.0" dur="1.9s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.25;0.95;0.25" dur="1.9s" repeatCount="indefinite"/>
-    </circle>
-  </g>
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#b3eee0"/>
+<stop offset="31%" stop-color="#429ba1"/>
+<stop offset="54%" stop-color="#2d5769"/>
+<stop offset="88%" stop-color="#429ba1"/>
+<stop offset="100%" stop-color="#192c47"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fffadb"/>
+<stop offset="31%" stop-color="#b3eee0"/>
+<stop offset="54%" stop-color="#429ba1"/>
+<stop offset="88%" stop-color="#fffadb"/>
+<stop offset="100%" stop-color="#2d5769"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#b3eee0"/>
+<stop offset="17%" stop-color="#429ba1"/>
+<stop offset="47%" stop-color="#2d5769"/>
+<stop offset="84%" stop-color="#192c47"/>
+<stop offset="100%" stop-color="#2d5769"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#f6d2c4"/>
+<stop offset="57%" stop-color="#8a70a1"/>
+<stop offset="75%" stop-color="#f6d2c4"/>
+<stop offset="100%" stop-color="#8a70a1"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#70f4ec"/>
+<stop offset="68%" stop-color="#429ba1"/>
+<stop offset="100%" stop-color="#192c47"/>
+</linearGradient>
+</defs>
+<g id="weapon_celestial">
+<g transform="translate(125 132) rotate(-11) scale(1 1)">
+<path d="M-4.5 -18q.2-2 2-2l6-.3 2 1.4 .3 19-1.6 2.4-7 .7-2-1.8Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1.2"/>
+<path d="M-3 -17.5l7-.3v10.5l-7 .6Z" fill="#192c47" stroke="#191d2c" stroke-width="0.75"/>
+<path d="M-2 -16.4l5-.3v5.5l-5 2Z" fill="#70f4ec"/>
+<path d="M-2 -8l4-.2" fill="none" stroke="#b3eee0" stroke-width="0.7"/>
+<ellipse cx="0.5" cy="3.5" rx="1.05" ry="1.05" fill="#f6d2c4"/>
+</g>
+<g transform="translate(125 132) rotate(-11) scale(1 1)">
+<path d="M-2 -13l1-1 1.4 1.4 2-2.8" fill="none" stroke="#fffadb" stroke-width="0.7"/>
+<path d="M-4 1l.5 4 1 .6.2-4Z" fill="#ffb79b"/>
+</g>
+<g transform="translate(125 132) rotate(-11) scale(1 1)">
+<path d="M-2 -19l-1-6 7-3 4 5-4 4Z" fill="#2d5769" stroke="#70f4ec" stroke-width="0.75" opacity=".9"/>
+<g opacity=".85">
+<g transform="translate(3 -23) scale(0.38)">
+<path d="M-7 0L-3 -5 0 -1 3 -6 7 -3 2 4 -1 1 -4 5Z" fill="#fffadb"/>
+</g>
+<animate attributeName="opacity" values=".65;1;.65" dur="3.7s" repeatCount="indefinite"/>
+</g>
+</g>
+<g transform="translate(125 132) rotate(-11) scale(1 1)">
+<path d="M-3 -20l-.5-5 .6-2 1.4 1 .5 6Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.65"/>
+<path d="M-3 -25l1-.2" fill="none" stroke="#70f4ec" stroke-width="1.05"/>
+</g>
+<g opacity=".85">
+<g >
+<g transform="translate(125 132) rotate(-11) scale(1 1)">
+<path d="M-2 -13l1-1 1 1 1-2" fill="none" stroke="#fffadb" stroke-width="0.65"/>
+</g>
+</g>
+<animate attributeName="opacity" values=".65;1;.65" dur="3.65s" repeatCount="indefinite"/>
+</g>
+</g>
 </svg>

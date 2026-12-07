@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>The unlikely champion</title>
+<defs>
+<linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#f7ede2"/>
       <stop offset="100%" stop-color="#eddcd2"/>
     </linearGradient>
@@ -24,318 +25,103 @@
       .muscle-line { fill: none; stroke: #c0a888; stroke-width: 0.45; opacity: 0.7; vector-effect: non-scaling-stroke; }
       .bone-hint { fill: none; stroke: #a09080; stroke-width: 0.35; stroke-dasharray: 2,2; vector-effect: non-scaling-stroke; }
     </style>
-  </defs>
-
-  <g id="hero_body" transform="translate(0 0)">
-    <animateTransform attributeName="transform" type="translate" values="0 0;0 -1;0 0" dur="4s" repeatCount="indefinite"/>
-    <g id="body" transform="translate(90, 40) scale(0.12)">
-
-    <!-- HEAD -->
-    <ellipse cx="0" cy="110" rx="52" ry="70" class="body-outline"/>
-    <ellipse cx="-18" cy="103" rx="9" ry="4" class="body-detail"/>
-    <ellipse cx="18" cy="103" rx="9" ry="4" class="body-detail"/>
-    <circle cx="-18" cy="103" r="3" fill="#5a4a3a" opacity="0.6"/>
-    <circle cx="18" cy="103" r="3" fill="#5a4a3a" opacity="0.6"/>
-    <path d="M-5,115 Q0,128 5,115" class="body-detail"/>
-    <path d="M-12,136 Q0,143 12,136" class="body-subtle"/>
-    <ellipse cx="-52" cy="110" rx="8" ry="16" class="body-outline"/>
-    <ellipse cx="52" cy="110" rx="8" ry="16" class="body-outline"/>
-    <path d="M-42,65 Q-30,45 0,40 Q30,45 42,65" class="body-subtle"/>
-
-    <!-- NECK -->
-    <rect x="-22" y="178" width="44" height="52" fill="url(#skinGrad)" stroke="none"/>
-    <path d="M-22,178 L-22,220 Q-22,230 -30,235" class="body-outline" fill="none"/>
-    <path d="M22,178 L22,220 Q22,230 30,235" class="body-outline" fill="none"/>
-    <path d="M-18,185 L-8,220" class="muscle-line"/>
-    <path d="M18,185 L8,220" class="muscle-line"/>
-    <path d="M-4,205 L0,200 L4,205" class="body-subtle"/>
-
-    <!-- TORSO -->
-    <path d="M-30,235 Q-60,230 -110,250 Q-130,258 -140,270
-             Q-135,285 -120,310
-             L-95,420 Q-82,468 -70,510
-             Q-64,535 -60,555
-             Q-58,570 -58,580
-             L58,580
-             Q58,570 60,555
-             Q64,535 70,510
-             Q82,468 95,420
-             L120,310 Q135,285 140,270
-             Q130,258 110,250 Q60,230 30,235"
-          fill="url(#skinGrad)" stroke="#5a4a3a" stroke-width="0.6" stroke-linejoin="round"/>
-
-    <!-- Clavicles -->
-    <path d="M-8,240 Q-50,235 -105,255" class="bone-hint" stroke-width="1"/>
-    <path d="M8,240 Q50,235 105,255" class="bone-hint" stroke-width="1"/>
-    <!-- Sternum -->
-    <line x1="0" y1="240" x2="0" y2="380" class="bone-hint"/>
-    <path d="M-4,380 L0,390 L4,380" class="bone-hint"/>
-    <!-- Pectoralis -->
-    <path d="M-15,260 Q-50,270 -90,300 Q-105,310 -110,280" class="muscle-line"/>
-    <path d="M15,260 Q50,270 90,300 Q105,310 110,280" class="muscle-line"/>
-    <!-- Nipples -->
-    <circle cx="-55" cy="320" r="3" fill="#c0a090" opacity="0.5"/>
-    <circle cx="55" cy="320" r="3" fill="#c0a090" opacity="0.5"/>
-    <!-- Rectus abdominis -->
-    <line x1="-8" y1="390" x2="-8" y2="555" class="muscle-line"/>
-    <line x1="8" y1="390" x2="8" y2="555" class="muscle-line"/>
-    <path d="M-8,415 Q0,418 8,415" class="muscle-line"/>
-    <path d="M-8,450 Q0,453 8,450" class="muscle-line"/>
-    <path d="M-8,485 Q0,488 8,485" class="muscle-line"/>
-    <!-- Costal margin -->
-    <path d="M-5,380 Q-30,385 -65,410" class="bone-hint"/>
-    <path d="M5,380 Q30,385 65,410" class="bone-hint"/>
-    <!-- Navel -->
-    <ellipse cx="0" cy="470" rx="5" ry="4" class="body-detail"/>
-    <!-- External obliques -->
-    <path d="M-65,410 Q-55,460 -55,520" class="muscle-line"/>
-    <path d="M65,410 Q55,460 55,520" class="muscle-line"/>
-
-    <!-- PELVIS — smooth from torso -->
-    <path d="M-58,580
-             Q-62,600 -68,625
-             Q-74,650 -76,670
-             Q-76,690 -72,705
-             L-70,715
-             Q-66,728 -60,738
-             Q-48,752 -25,758
-             Q-10,762 0,763
-             Q10,762 25,758
-             Q48,752 60,738
-             Q66,728 70,715
-             L72,705
-             Q76,690 76,670
-             Q74,650 68,625
-             Q62,600 58,580"
-          class="body-outline"/>
-    <!-- Iliac crest -->
-    <path d="M-55,585 Q-62,598 -68,615" class="bone-hint"/>
-    <path d="M55,585 Q62,598 68,615" class="bone-hint"/>
-    <!-- ASIS -->
-    <circle cx="-60" cy="612" r="2.5" fill="#a09080" opacity="0.5"/>
-    <circle cx="60" cy="612" r="2.5" fill="#a09080" opacity="0.5"/>
-    <!-- Inguinal ligament -->
-    <path d="M-60,618 Q-38,668 -18,698" class="muscle-line"/>
-    <path d="M60,618 Q38,668 18,698" class="muscle-line"/>
-    <!-- Hip joint circles -->
-    <circle cx="-68" cy="705" r="6" class="bone-hint" stroke-width="0.8"/>
-    <circle cx="68" cy="705" r="6" class="bone-hint" stroke-width="0.8"/>
-
-    <!-- LEFT THIGH — outer starts at pelvis width (76), seamless junction -->
-    <path d="M-76,710
-             Q-80,730 -84,760
-             Q-86,790 -86,830
-             Q-86,870 -80,910
-             Q-76,940 -68,960
-             Q-60,975 -52,978
-             L-44,978
-             Q-36,975 -30,958
-             Q-24,938 -22,910
-             L-20,865
-             Q-18,825 -18,785
-             Q-18,762 -22,755"
-          class="body-outline"/>
-    <path d="M-60,745 Q-67,830 -67,910" class="muscle-line"/>
-    <path d="M-34,810 Q-32,880 -36,950" class="muscle-line"/>
-    <path d="M-60,625 Q-44,760 -38,940" class="muscle-line" opacity="0.4"/>
-    <path d="M-52,730 Q-52,850 -52,940" class="muscle-line" opacity="0.35"/>
-
-    <!-- RIGHT THIGH — outer starts at pelvis width (76), seamless junction -->
-    <path d="M76,710
-             Q80,730 84,760
-             Q86,790 86,830
-             Q86,870 80,910
-             Q76,940 68,960
-             Q60,975 52,978
-             L44,978
-             Q36,975 30,958
-             Q24,938 22,910
-             L20,865
-             Q18,825 18,785
-             Q18,762 22,755"
-          class="body-outline"/>
-    <path d="M60,745 Q67,830 67,910" class="muscle-line"/>
-    <path d="M34,810 Q32,880 36,950" class="muscle-line"/>
-    <path d="M60,625 Q44,760 38,940" class="muscle-line" opacity="0.4"/>
-    <path d="M52,730 Q52,850 52,940" class="muscle-line" opacity="0.35"/>
-
-
-    <!-- BOXING SHORTS -->
-    <g id="boxing-shorts">
-      <!-- Waistband -->
-      <path d="M-88,566
-               Q-92,588 -88,610
-               Q-46,624 0,626
-               Q46,624 88,610
-               Q92,588 88,566
-               Q46,578 0,580
-               Q-46,578 -88,566 Z"
-            fill="url(#waistbandGrad)" stroke="#3f4758" stroke-width="0.8" stroke-linejoin="round"/>
-      <!-- Left panel -->
-      <path d="M-92,610
-               Q-96,650 -95,705
-               Q-94,748 -84,778
-               L-14,778
-               Q-4,748 -4,707
-               Q-4,658 -10,620
-               Q-52,634 -92,610 Z"
-            fill="url(#shortsGrad)" stroke="#293041" stroke-width="0.75" stroke-linejoin="round"/>
-      <!-- Right panel -->
-      <path d="M92,610
-               Q96,650 95,705
-               Q94,748 84,778
-               L14,778
-               Q4,748 4,707
-               Q4,658 10,620
-               Q52,634 92,610 Z"
-            fill="url(#shortsGrad)" stroke="#293041" stroke-width="0.75" stroke-linejoin="round"/>
-
-      <!-- Center panel to fully cover pelvis/midline -->
-      <path d="M-14,620
-               Q-4,658 -4,707
-               Q-4,748 -14,778
-               L14,778
-               Q4,748 4,707
-               Q4,658 14,620
-               Q0,626 -14,620 Z"
-            fill="url(#shortsGrad)" stroke="#293041" stroke-width="0.75" stroke-linejoin="round"/>
-
-      <!-- Center seam and waistband text -->
-      <path d="M0,626 L0,748" fill="none" stroke="#5e6780" stroke-width="0.7" opacity="0.9"/>
-      <text x="0" y="598" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
-            font-size="14" font-weight="700" fill="#e9edf5" letter-spacing="1.2">BOXING</text>
-
-      <!-- Leg openings -->
-      <path d="M-84,778 Q-50,744 -12,748" fill="none" stroke="#4e576c" stroke-width="1.1"/>
-      <path d="M84,778 Q50,744 12,748" fill="none" stroke="#4e576c" stroke-width="1.1"/>
-
-      <!-- Side folds -->
-      <path d="M-86,640 Q-74,692 -78,744" fill="none" stroke="#5a6379" stroke-width="0.55" opacity="0.8"/>
-      <path d="M86,640 Q74,692 78,744" fill="none" stroke="#5a6379" stroke-width="0.55" opacity="0.8"/>
-      <path d="M-20,640 Q-16,700 -20,760" fill="none" stroke="#5a6379" stroke-width="0.5" opacity="0.7"/>
-      <path d="M20,640 Q16,700 20,760" fill="none" stroke="#5a6379" stroke-width="0.5" opacity="0.7"/>
-    </g>
-
-
-    <!-- LEFT PATELLA -->
-    <ellipse cx="-52" cy="988" rx="17" ry="18" class="body-outline"/>
-    <ellipse cx="-52" cy="988" rx="12" ry="13" class="bone-hint"/>
-    <!-- RIGHT PATELLA -->
-    <ellipse cx="52" cy="988" rx="17" ry="18" class="body-outline"/>
-    <ellipse cx="52" cy="988" rx="12" ry="13" class="bone-hint"/>
-
-    <!-- LEFT LOWER LEG -->
-    <path d="M-66,1005
-             Q-68,1030 -66,1070
-             Q-64,1110 -60,1145
-             L-57,1185
-             Q-55,1215 -52,1235
-             Q-48,1250 -42,1253
-             L-38,1253
-             Q-32,1250 -30,1235
-             Q-28,1215 -28,1185
-             L-30,1145
-             Q-32,1110 -34,1070
-             Q-36,1030 -38,1005"
-          class="body-outline"/>
-    <circle cx="-50" cy="1015" r="3" class="bone-hint"/>
-    <path d="M-48,1020 L-46,1225" class="bone-hint"/>
-    <path d="M-64,1030 Q-70,1090 -64,1145" class="muscle-line"/>
-
-    <!-- RIGHT LOWER LEG -->
-    <path d="M66,1005
-             Q68,1030 66,1070
-             Q64,1110 60,1145
-             L57,1185
-             Q55,1215 52,1235
-             Q48,1250 42,1253
-             L38,1253
-             Q32,1250 30,1235
-             Q28,1215 28,1185
-             L30,1145
-             Q32,1110 34,1070
-             Q36,1030 38,1005"
-          class="body-outline"/>
-    <circle cx="50" cy="1015" r="3" class="bone-hint"/>
-    <path d="M48,1020 L46,1225" class="bone-hint"/>
-    <path d="M64,1030 Q70,1090 64,1145" class="muscle-line"/>
-
-    <!-- Malleoli -->
-    <circle cx="-34" cy="1248" r="5" class="bone-hint"/>
-    <circle cx="34" cy="1248" r="5" class="bone-hint"/>
-    <circle cx="-60" cy="1244" r="5" class="bone-hint"/>
-    <circle cx="60" cy="1244" r="5" class="bone-hint"/>
-
-    <!-- LEFT FOOT — angled outward (toes point left) -->
-    <path d="M-62,1250 Q-70,1258 -75,1272
-             Q-76,1288 -70,1298
-             L-38,1308 Q-28,1310 -24,1305
-             Q-22,1290 -27,1275
-             Q-30,1258 -32,1250"
-          class="body-outline"/>
-    <path d="M-70,1298 L-76,1312 M-62,1302 L-67,1318 M-54,1306 L-58,1320 M-46,1308 L-49,1320 M-38,1308 L-40,1318" class="body-subtle"/>
-
-    <!-- RIGHT FOOT — angled outward (toes point right) -->
-    <path d="M62,1250 Q70,1258 75,1272
-             Q76,1288 70,1298
-             L38,1308 Q28,1310 24,1305
-             Q22,1290 27,1275
-             Q30,1258 32,1250"
-          class="body-outline"/>
-    <path d="M70,1298 L76,1312 M62,1302 L67,1318 M54,1306 L58,1320 M46,1308 L49,1320 M38,1308 L40,1318" class="body-subtle"/>
-
-    <!-- UPPER ARMS -->
-    <!-- Left arm -->
-    <path d="M-140,270 Q-150,285 -158,315
-             L-168,385 Q-172,405 -170,425
-             L-165,445 Q-163,455 -158,465
-             Q-145,470 -135,465
-             L-128,445 Q-122,425 -120,405
-             L-118,325 Q-118,305 -120,315"
-          class="body-outline"/>
-    <path d="M-110,255 Q-140,264 -150,290 Q-155,305 -145,320" class="muscle-line"/>
-    <path d="M-140,345 Q-148,385 -152,425 Q-148,455 -145,465" class="muscle-line"/>
-
-    <!-- Right arm -->
-    <path d="M140,270 Q150,285 158,315
-             L168,385 Q172,405 170,425
-             L165,445 Q163,455 158,465
-             Q145,470 135,465
-             L128,445 Q122,425 120,405
-             L118,325 Q118,305 120,315"
-          class="body-outline"/>
-    <path d="M110,255 Q140,264 150,290 Q155,305 145,320" class="muscle-line"/>
-    <path d="M140,345 Q148,385 152,425 Q148,455 145,465" class="muscle-line"/>
-
-    <!-- FOREARMS + HANDS — seamless wrist transition -->
-    <!-- Left forearm flowing into hand, no wrist pinch -->
-    <path d="M-158,465 Q-162,485 -168,525
-             L-175,585 Q-178,615 -178,640
-             Q-180,660 -182,680
-             Q-183,700 -180,720 Q-175,740 -168,750
-             Q-162,755 -158,750
-             Q-150,730 -148,710
-             L-148,690 Q-147,660 -145,635
-             L-138,525 Q-136,490 -135,465"
-          class="body-outline"/>
-    <path d="M-160,463 Q-155,470 -148,465" class="bone-hint"/>
-    <!-- Fingers left -->
-    <path d="M-180,720 L-185,750 M-175,725 L-180,760 M-170,728 L-174,765 M-165,728 L-168,762 M-158,720 L-158,750" class="body-subtle"/>
-
-    <!-- Right forearm flowing into hand, no wrist pinch -->
-    <path d="M158,465 Q162,485 168,525
-             L175,585 Q178,615 178,640
-             Q180,660 182,680
-             Q183,700 180,720 Q175,740 168,750
-             Q162,755 158,750
-             Q150,730 148,710
-             L148,690 Q147,660 145,635
-             L138,525 Q136,490 135,465"
-          class="body-outline"/>
-    <path d="M160,463 Q155,470 148,465" class="bone-hint"/>
-    <!-- Fingers right -->
-    <path d="M180,720 L185,750 M175,725 L180,760 M170,728 L174,765 M165,728 L168,762 M158,720 L158,750" class="body-subtle"/>
-
-    </g>
-  </g>
+<linearGradient id="garment" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#77a3a2"/>
+<stop offset="32%" stop-color="#496f78"/>
+<stop offset="74%" stop-color="#343746"/>
+<stop offset="100%" stop-color="#252938"/>
+</linearGradient>
+<linearGradient id="trousers" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#67737a"/>
+<stop offset="45%" stop-color="#404a57"/>
+<stop offset="100%" stop-color="#272c3e"/>
+</linearGradient>
+<linearGradient id="linen" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#f2dfbe"/>
+<stop offset="45%" stop-color="#cfbca4"/>
+<stop offset="100%" stop-color="#888890"/>
+</linearGradient>
+<linearGradient id="scarf" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffd489"/>
+<stop offset="22%" stop-color="#e48a53"/>
+<stop offset="100%" stop-color="#a55545"/>
+</linearGradient>
+</defs>
+<ellipse cx="88" cy="202" rx="31" ry="3" fill="#141a29"/><g id="hero_body">
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -.65;0 0" dur="5.2s" repeatCount="indefinite"/>
+<g id="body">
+<g id="boxing-shorts">
+<path d="M72 126Q82 123 99 129L108 138 107 161 110 187 97 190 90 156 85 151 82 165 80 194 66 194 67 167 64 146Z" fill="url(#trousers)" stroke="#191d2c" stroke-width="1.8"/>
+<path d="M68 145L83 137 80 149 73 158 71 184 67 185Z" fill="#68747b"/>
+<path d="M93 145L102 145 100 164 105 183 99 184Z" fill="#56616e"/>
+<path d="M70 168l9-4m-9 7 8-4m18-5 7 3" fill="none" stroke="#888688" stroke-width="0.8"/>
+</g>
+<g transform="translate(73 196)">
+<path d="M-6 -19L7 -18 6 -4 10 1 11 5Q2 8 -11 5L-11 0 -7 -3Z" fill="#333541" stroke="#191d2c" stroke-width="1.4"/>
+<path d="M-10 2Q-4 -1 4 0L9 2 9 4 -9 4Z" fill="#66606a"/>
+<path d="M-7 6H10" fill="none" stroke="#d4af87" stroke-width="1"/>
+</g>
+<g transform="translate(104 195)">
+<path d="M-6 -19L7 -18 6 -4 10 1 11 5Q2 8 -11 5L-11 0 -7 -3Z" fill="#333541" stroke="#191d2c" stroke-width="1.4"/>
+<path d="M-10 2Q-4 -1 4 0L9 2 9 4 -9 4Z" fill="#66606a"/>
+<path d="M-7 6H10" fill="none" stroke="#d4af87" stroke-width="1"/>
+</g>
+<path d="M76 67Q82 64 89 66L102 65 111 69Q120 75 122 90L123 113 116 119 111 110 108 137 93 143 73 140 65 143 69 106 63 116 55 112 61 85Q64 72 76 67Z" fill="url(#garment)" stroke="#191d2c" stroke-width="1.7"/>
+<path d="M68 85Q71 78 76 77L73 95 66 108 59 109 62 99Z" fill="#839092"/>
+<path d="M111 73Q118 78 119 94L115 107 110 98 108 80Z" fill="#4a535e"/>
+<path d="M56 108L64 110 62 126 60 139 54 144 50 139 52 128Z" fill="#bd825d" stroke="#191d2c" stroke-width="1.2"/>
+<path d="M116 108L123 106 128 126 128 137 124 142 120 140 120 129Z" fill="#bd825d" stroke="#191d2c" stroke-width="1.25"/>
+<path d="M52 128l9 1-1 6-7 1Z" fill="#52535b"/>
+<path d="M119 126l8-2 2 6-8 2Z" fill="#52535b"/>
+<path d="M51 137l2 3m1-4 2 4m68-7 1 4" fill="none" stroke="#744c49" stroke-width="0.8"/>
+<path d="M78 70L85 66 96 67 103 70 105 121Q89 127 73 121Z" fill="url(#linen)" stroke="#191d2c" stroke-width="1"/>
+<path d="M75 67L82 68 81 78 78 96 77 121 66 124 68 96 64 91 66 76Z" fill="url(#garment)" stroke="#191d2c" stroke-width="1.4"/>
+<path d="M101 68L108 66 118 75 120 91 114 99 111 121 100 124 103 92Z" fill="url(#garment)" stroke="#191d2c" stroke-width="1.4"/>
+<path d="M76 68L83 63 88 67 82 81 78 88 73 80 76 76 72 76Z" fill="#648b91" stroke="#191d2c" stroke-width="1"/>
+<path d="M99 68l4-5 6 4 3 10-5-1 2 5-7 7Z" fill="#476c78" stroke="#191d2c" stroke-width="1"/>
+<path d="M69 103l7-1m28-1 6-2M70 82l-3 11m48-16 3 10" fill="none" stroke="#aac0aa" stroke-width="1.15"/>
+<path d="M68 125L109 120 110 127 68 134Z" fill="#41454c" stroke="#191d2c" stroke-width="0.9"/>
+<path d="M85 124l8-1 .6 5-8 1Z" fill="#d4a36a" stroke="#191d2c" stroke-width="0.9"/>
+<path d="M86 69l6 2 5-3-4 14-4 1Z" fill="url(#scarf)"/>
+<path d="M88 82l5 .6 1 18-4 5-3-5Z" fill="url(#scarf)" stroke="#191d2c" stroke-width="0.6"/>
+<path d="M67 77l6 1-1 4-6-1Z" fill="#de8b56"/>
+<path d="M78 132l-5 14-5 4m28-20 1 8m7 4 3 9" fill="none" stroke="#92a0a0" stroke-width="1"/>
+<path d="M73 127l5-1-2 5-4 1Z" fill="#90a298" stroke="#191d2c" stroke-width="0.7"/>
+<path d="M101 132l6-2 1 10-6 2Z" fill="#424754" stroke="#191d2c" stroke-width="0.75"/>
+<path d="M102 135l4-1m-36 40 6-3m-6 6 6-4m21-9 6 3" fill="none" stroke="#8d9292" stroke-width="0.8"/>
+<path d="M70 97l7-.8-.3 2-7 .6Z" fill="#dbc7a8"/>
+<path d="M104 117l4-1m-23-27 4 1" fill="none" stroke="#af997f" stroke-width="0.75"/>
+<path d="M85 59L86 67 81 72 92 78 103 70 97 64 97 55Z" fill="#9d6546" stroke="#191d2c" stroke-width="1.3"/>
+<path d="M87 61L98 54 97 65 91 69 85 67Z" fill="#704635"/>
+<path d="M77 40Q80 28 93 29 106 29 106 42L103 51 101 57 94 64 86 63 79 56 77 50Q72 50 73 44 73 41 77 42Z" fill="#9d6546" stroke="#191d2c" stroke-width="1.5"/>
+<path d="M77 42L82 39 85 42 95 39 104 42 102 51 99 53 99 56 94 60 87 59 81 54 79 48 76 48Z" fill="#d99465"/>
+<path d="M79 45L85 42 89 43 90 45 84 46Z" fill="#704635"/>
+<path d="M94 42L101 40 104 41 102 44 95 45Z" fill="#704635"/>
+<g id="eyes">
+<path d="M81 46Q85 43 88 46 84 48 81 46Z" fill="#f3e5cd"/>
+<path d="M94 45Q98 41 102 43 99 46 94 45Z" fill="#f3e5cd"/>
+<ellipse cx="85.7" cy="45.8" rx="1.55" ry="1.55" fill="#b6cba3"/>
+<ellipse cx="98.8" cy="43.7" rx="1.55" ry="1.55" fill="#b6cba3"/>
+<ellipse cx="86.1" cy="45.7" rx="0.85" ry="0.85" fill="#191d2c"/>
+<ellipse cx="99.1" cy="43.4" rx="0.85" ry="0.85" fill="#191d2c"/>
+<path d="M81 45.9Q85 43.4 88.2 45.5M94.5 44.9Q98.6 41.1 102 42.8" fill="none" stroke="#191d2c" stroke-width="1"/>
+<animateTransform attributeName="transform" type="translate" values="0 0;.3 0;0 0" dur="5.6s" repeatCount="indefinite"/>
+</g>
+<path d="M92.5 44L91 51 92.4 53 96 51.8 93.8 51Z" fill="#704635"/>
+<path d="M89 56Q93 57.4 97 54.5" fill="none" stroke="#704635" stroke-width="1.1"/>
+<path d="M82 42L84 40.5 89 42.7 88.5 44.1Z" fill="#261f2b"/>
+<path d="M94 41.7L98 39.4 102.6 39.6 102 40.7 95 43Z" fill="#261f2b"/>
+<g opacity="0">
+<path d="M80.4 45.7Q84 41.5 89 44.8L89 47.8 80.4 48Z" fill="#d99465"/>
+<path d="M94 44.9Q98 40.1 102.6 42.6L102.4 46 94 47Z" fill="#d99465"/>
+<path d="M81 46.5Q85 46.8 88 45.9m6.8-.6q4 0 7.1-2.1" fill="none" stroke="#704635" stroke-width="0.8"/>
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.66;.67;.68;.69;1" dur="5.6s" repeatCount="indefinite"/>
+</g>
+<path d="M76 46L73 42 69 43 71 38 67 37 71 32 68 30 74 28 73 24 79 24 82 20 88 22 93 18 97 21 102 19 105 23 110 23 108 28 112 31 107 35 108 39 104 39 103 35 97 38 97 34 91 39 90 35 84 39 81 37 79 44 79 49Z" fill="#261f2b" stroke="#191d2c" stroke-width="1.35"/>
+<path d="M74 29L81 24 82 27 89 23 91 25 97 22 95 26 88 28 84 30 84 28 77 32Z" fill="#785144"/>
+<path d="M76 35l4-3m18-4 5-2" fill="none" stroke="#a77655" stroke-width="1"/>
+<path d="M80 53l5 4-2 .4-3-1.6Z" fill="#aa644e"/>
+<ellipse cx="76.6" cy="49.5" rx="1.25" ry="1.25" fill="#efe6d1"/>
+</g>
+</g>
 </svg>

@@ -1,83 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Robot 003: Conveyor Cat Nori (Exceptional Rail-Runner Model) -->
+  <title>Conveyor Cat Nori - Exceptional</title>
   <defs>
-    <!-- Chrome Body Gradient -->
-    <linearGradient id="body-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fff" />
-      <stop offset="50%" stop-color="#a0a0a0" />
-      <stop offset="51%" stop-color="#606060" />
-      <stop offset="100%" stop-color="#c0c0c0" />
-    </linearGradient>
-
-    <!-- Neon Cyan Pulse -->
-    <linearGradient id="neon-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00ffff" stop-opacity="0.8">
-        <animate attributeName="stop-color" values="#00ffff; #e0ffff; #00ffff" dur="0.5s" repeatCount="indefinite" />
-      </stop>
-      <stop offset="100%" stop-color="#008b8b" stop-opacity="0.8" />
-    </linearGradient>
-
-    <!-- Scanner Beam -->
-    <linearGradient id="scanner-beam" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#00ffff" stop-opacity="0.6" />
-      <stop offset="100%" stop-color="#00ffff" stop-opacity="0" />
-    </linearGradient>
+    <linearGradient id="body" x2=".8" y2="1"><stop stop-color="#b37d6e"/><stop offset=".46" stop-color="#b37d6e"/><stop offset="1" stop-color="#1b2540"/></linearGradient>
+    <linearGradient id="bright" x2=".35" y2="1"><stop stop-color="#fff5df"/><stop offset=".48" stop-color="#ecfff7"/><stop offset="1" stop-color="#b37d6e"/></linearGradient>
+    <linearGradient id="metal" x2=".67" y2="1"><stop stop-color="#aef6ea"/><stop offset=".25" stop-color="#b37d6e"/><stop offset="1" stop-color="#3d6070"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#b37d6e" stop-opacity=".48"/><stop offset="1" stop-color="#3d6070" stop-opacity="0"/></radialGradient>
     
-    <!-- Motion Blur Filter -->
-    <filter id="speed-blur">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2,0" />
-    </filter>
   </defs>
-
-  <g transform="translate(256, 300)">
+  <g transform="translate(0 0) scale(8)">
+    <ellipse cx="32" cy="32" rx="32" ry="31" fill="url(#halo)"/>
+    <ellipse cx="32" cy="58" rx="23" ry="3" fill="#121b2c"/>
     
-    <!-- Hover Shadow/Rail Glow -->
-    <ellipse cx="0" cy="110" rx="100" ry="10" fill="#00ffff" opacity="0.3" filter="url(#speed-blur)">
-       <animate attributeName="opacity" values="0.3; 0.5; 0.3" dur="0.2s" repeatCount="indefinite" />
-    </ellipse>
+<path d="M12 48Q9 41 16 34L22 27l1-15 10 8 6-2 9-7 3 13 4 7-5 10 3 11H15Z" fill="url(#body)" stroke="#b6d5e0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 45q-8 1-7-10t12-12" fill="none" stroke="url(#bright)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 34q1-8 10-9l13-1 3 6-3 6H29Z" fill="url(#metal)" stroke="#acd8db" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="35" cy="30" rx="2.4" ry="2.2" fill="#d1fff1"/><ellipse cx="44" cy="29" rx="2.4" ry="2.2" fill="#d1fff1"/>
+<path d="M37 35q4 3 7-1m-24 8 5-5m14 14v-7m8 7v-7m-24-1h5m-6 4h6" fill="none" stroke="url(#bright)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 53H55l-5 6H16Z" fill="#213951" stroke="#89bfcc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <!-- Holographic Tail -->
-    <path d="M70,20 Q100,0 120,30" fill="none" stroke="url(#neon-cyan)" stroke-width="4" filter="url(#speed-blur)">
-      <animate attributeName="d" values="M70,20 Q100,0 120,30; M70,20 Q100,10 120,20; M70,20 Q100,0 120,30" dur="0.3s" repeatCount="indefinite" />
-    </path>
-
-    <!-- Main Body Group (Streamlined) -->
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-3; 0,0" dur="1s" repeatCount="indefinite" />
-      
-      <!-- Rear Leg -->
-      <path d="M40,30 L80,50 L80,80 L30,60" fill="#808080" />
-      
-      <!-- Body Shell -->
-      <path d="M-70,10 Q-30,-30 80,10 L80,50 Q-30,20 -70,50 Z" fill="url(#body-chrome)" stroke="#fff" stroke-width="2" />
-      
-      <!-- Speed Lines (Neon) -->
-      <path d="M-60,20 L60,30" fill="none" stroke="url(#neon-cyan)" stroke-width="3" />
-      
-      <!-- Front Leg -->
-      <path d="M-50,40 L-60,80 L-30,80 L-20,50" fill="#808080" />
-
-      <!-- Hover Pads (Feet) -->
-      <ellipse cx="-45" cy="85" rx="20" ry="5" fill="#00ffff" opacity="0.6" />
-      <ellipse cx="60" cy="85" rx="20" ry="5" fill="#00ffff" opacity="0.6" />
-
-      <!-- Head Unit -->
-      <g transform="translate(-70, 0)">
-         <!-- Streamlined Head -->
-         <path d="M-10,-10 L40,-10 L30,30 L-20,20 Z" fill="url(#body-chrome)" />
-         
-         <!-- Ear Fins -->
-         <path d="M0,-10 L-10,-40 L20,-10" fill="#c0c0c0" />
-         
-         <!-- Visor -->
-         <path d="M-10,5 L30,5 L25,15 L-15,15 Z" fill="#000" />
-         <rect x="-5" y="7" width="25" height="4" fill="#00ffff" />
-         
-         <!-- Scanner Beam Projection -->
-         <path d="M5,15 L-50,150 L60,150 L25,15" fill="url(#scanner-beam)" opacity="0.4">
-             <animate attributeName="opacity" values="0.2; 0.4; 0.2" dur="0.5s" repeatCount="indefinite" />
-         </path>
-      </g>
+    <path d="M24 14l5-8h14l5 8-9 3h-6Z" fill="url(#metal)" stroke="#b3fff5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 12.2q.5 3.3 3.8 3.8q-3.3 .5 -3.8 3.8q-.5 -3.3 -3.8 -3.8q3.3 -.5 3.8 -3.8Z" fill="url(#bright)"/><path d="M54 13.7q.5 2.8 3.3 3.3q-2.8 .5 -3.3 3.3q-.5 -2.8 -3.3 -3.3q2.8 -.5 3.3 -3.3Z" fill="url(#bright)"/>
+    <g opacity=".8">
+      <animate attributeName="opacity" values=".4;.88;.4" dur="3.7s" repeatCount="indefinite"/>
+      <path d="M59 7.25q.5 2.25 2.75 2.75q-2.25 .5 -2.75 2.75q-.5 -2.25 -2.75 -2.75q2.25 -.5 2.75 -2.75Z" fill="url(#bright)"/><path d="M7 20.35q.5 1.15 1.65 1.65q-1.15 .5 -1.65 1.65q-.5 -1.15 -1.65 -1.65q1.15 -.5 1.65 -1.65Z" fill="url(#bright)"/>
     </g>
   </g>
 </svg>

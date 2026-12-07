@@ -1,76 +1,38 @@
 <svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-  <!-- Celebration: Zoo Worker Dawn Farewell -->
-  <!-- Theme: Completion of the Zoo Worker Set. The Emberwing Dragon takes flight at sunrise. -->
-  
+  <title>Keeper of Ember Time</title>
   <defs>
-    <!-- Sky Gradient: Night to Dawn -->
-    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1A237E"/> <!-- Deep Blue -->
-      <stop offset="50%" stop-color="#7B1FA2"/> <!-- Purple -->
-      <stop offset="80%" stop-color="#FF5722"/> <!-- Orange -->
-      <stop offset="100%" stop-color="#FFC107"/> <!-- Gold -->
+    <clipPath id="frame"><rect x="4" y="4" width="142" height="138" rx="18"/></clipPath>
+    <linearGradient id="sky" x2="0.28" y2="1">
+      <stop stop-color="#414777"/><stop offset=".73" stop-color="#e98765"/><stop offset="1" stop-color="#29344d"/>
     </linearGradient>
-
-    <!-- Sun Glow -->
-    <radialGradient id="sunGrad" cx="50%" cy="100%" r="60%">
-      <stop offset="0%" stop-color="#FFF59D"/>
-      <stop offset="50%" stop-color="#FF9800"/>
-      <stop offset="100%" stop-color="#FF5722" stop-opacity="0"/>
-    </radialGradient>
+    <radialGradient id="haze"><stop stop-color="#ffd591" stop-opacity=".85"/><stop offset="1" stop-color="#e98765" stop-opacity="0"/></radialGradient>
+    <linearGradient id="light" x2=".28" y2="1"><stop stop-color="#fff5df"/><stop offset=".46" stop-color="#ffd591"/><stop offset="1" stop-color="#e98765"/></linearGradient>
+    <linearGradient id="cast" x2=".74" y2="1"><stop stop-color="#ffd591"/><stop offset=".30" stop-color="#559985"/><stop offset="1" stop-color="#152438"/></linearGradient>
   </defs>
+  <g transform="translate(0 0) scale(3.41333333)">
+    <g clip-path="url(#frame)">
+      <rect x="4" y="4" width="142" height="138" rx="18" fill="url(#sky)"/>
+      <ellipse cx="76" cy="61" rx="66" ry="56" fill="url(#haze)"/>
+      <path d="M27 21v5m-2.5-2.5h5m96 12v7m-3.5-3.5h7m-66-27v4m-2-2h4M19 49h.1m111 39h.1m5-62h.1m-47-10h.1" fill="none" stroke="#fff1d2" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
 
-  <!-- Sky Background -->
-  <rect width="512" height="512" fill="url(#skyGrad)" rx="20"/>
+  <ellipse cx="83" cy="65" rx="29" ry="25" fill="url(#light)"/>
+  <path d="M5 106Q27 79 48 92 62 106 82 96 116 73 145 100V140H5Z" fill="#425e68"/>
+  <path d="M6 124Q43 101 66 109 86 119 97 113 122 98 145 110V142H6Z" fill="#263d50"/>
+  <path d="M9 135V60Q12 32 27 22 23 38 29 39 41 27 52 32L32 50q12-3 22 4-20 2-28 15l-6 42Zm133 0V58q-3-28-18-40 3 12 1 21-14-12-20-8l17 17q-13-1-20 7 19 1 25 15l6 42Z" fill="url(#cast)" stroke="#70b6a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 113Q53 105 55 96L38 78 31 56l17 12 12 4 7 11 9-4 6-14 11-9 12-21-1 28-17 22 10 8 2 12-7 8-13 2-7-6-8 7-16 3 9-7Z" fill="url(#light)" stroke="#ffdc9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 68l13 13 7 8 4 2-2-7m20 2 12-18m-7 25 4 3" fill="none" stroke="#d07257" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M65 104q8-10 12-6l6 9-3 7-6-3-7 4Z" fill="#e2805d"/>
+  <ellipse cx="92" cy="94" rx="2" ry="1.7" fill="#553856"/>
+  <path d="M23 122q26-9 37-6m-23 13q18-6 40-4m16-2q19-7 38-5" fill="none" stroke="#93baa0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 39q1 3 4 4q-3 1 -4 4q-1 -3 -4 -4q3 -1 4 -4Z" fill="url(#light)"/><path d="M112 56q1 3 4 4q-3 1 -4 4q-1 -3 -4 -4q3 -1 4 -4Z" fill="url(#light)"/><path d="M110 92q1 4 5 5q-4 1 -5 5q-1 -4 -5 -5q4 -1 5 -5Z" fill="url(#light)"/>
 
-  <!-- Sun usually rising from bottom -->
-  <circle cx="256" cy="512" r="200" fill="url(#sunGrad)">
-    <animate attributeName="r" values="200;220;200" dur="5s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Clouds (Stylized) -->
-  <g fill="#FFF" opacity="0.2">
-      <ellipse cx="100" cy="100" rx="80" ry="20">
-          <animate attributeName="cx" from="-100" to="612" dur="20s" repeatCount="indefinite"/>
-      </ellipse>
-      <ellipse cx="400" cy="150" rx="100" ry="30">
-          <animate attributeName="cx" from="612" to="-100" dur="25s" repeatCount="indefinite"/>
-      </ellipse>
+      <path d="M4 110v12q0 20 20 20h102q20 0 20-20v-12l-3 10q-8 14-18 14H25q-14 0-18-14Z" fill="#1c223c"/>
+      <rect x="4.7" y="4.7" width="140.6" height="136.6" rx="17.5" fill="none" stroke="#ffd591" stroke-width="1.4" opacity=".82"/>
+      <path d="M14 21q1-9 13-11h17m61 126h22q7-1 11-7" fill="none" stroke="#ffd591" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g opacity=".6">
+      <animate attributeName="opacity" values=".4;.88;.4" dur="5s" repeatCount="indefinite"/>
+      <path d="M20 30q1 2 3 3q-2 1 -3 3q-1 -2 -3 -3q2 -1 3 -3Z" fill="url(#light)"/><path d="M131 53.3q1 1.7000000000000002 2.7 2.7q-1.7000000000000002 1 -2.7 2.7q-1 -1.7000000000000002 -2.7 -2.7q1.7000000000000002 -1 2.7 -2.7Z" fill="url(#light)"/>
+    </g>
   </g>
-
-  <!-- Landscape Silhouette (Zoo Park) -->
-  <path d="M0,512 L0,450 Q100,420 200,450 T400,430 L512,460 L512,512 Z" fill="#263238"/>
-  
-  <!-- Trees -->
-  <path d="M50,450 L30,400 L70,400 Z" fill="#263238"/>
-  <circle cx="50" cy="390" r="25" fill="#263238"/>
-  
-  <path d="M460,460 L440,380 L480,380 Z" fill="#263238"/>
-   <circle cx="460" cy="370" r="30" fill="#263238"/>
-
-  <!-- The Emberwing Dragon (Silhouette) Flying Away -->
-  <g transform="translate(256, 300)">
-      <animateTransform attributeName="transform" type="translate" values="256,300; 256,200" dur="3s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
-      <animateTransform attributeName="transform" type="scale" values="1; 0.5" dur="3s" fill="freeze" additive="sum"/>
-      
-      <!-- Dragon Shape -->
-      <path d="M0,0 Q-20,20 -40,-10 L-60,-20 Q-20,-40 0,-60 Q20,-40 60,-20 L40,-10 Q20,20 0,0" fill="#BF360C"/>
-      <animateMotion path="M0,0 Q50,-100 100,-200" dur="3s" fill="freeze"/>
-  </g>
-  
-  <!-- Confetti / Magic Sparkles -->
-  <g>
-    <circle cx="256" cy="256" r="2" fill="#FFF">
-        <animate attributeName="cy" values="256; 0" dur="2s" repeatCount="indefinite" begin="0ms"/>
-        <animate attributeName="opacity" values="1;0" dur="2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="200" cy="300" r="3" fill="#FFD700">
-        <animate attributeName="cy" values="300; 50" dur="2.5s" repeatCount="indefinite" begin="500ms"/>
-        <animate attributeName="opacity" values="1;0" dur="2.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="312" cy="280" r="2" fill="#FF5722">
-        <animate attributeName="cy" values="280; 20" dur="2.2s" repeatCount="indefinite" begin="200ms"/>
-        <animate attributeName="opacity" values="1;0" dur="2.2s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-
 </svg>

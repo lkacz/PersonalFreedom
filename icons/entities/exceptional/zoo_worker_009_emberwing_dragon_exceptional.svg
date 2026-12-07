@@ -6,21 +6,21 @@
   <defs>
     <!-- Deep Body Gradient (Pitch Black Obsidian) -->
     <linearGradient id="bodyGrad_ex" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1C1C1C"/> <!-- Very Dark Gray Highlight -->
-      <stop offset="40%" stop-color="#050505"/> <!-- Almost Black -->
-      <stop offset="100%" stop-color="#000000"/> <!-- Pitch Black -->
+      <stop offset="0%" stop-color="#697b8c"/> <!-- Very Dark Gray Highlight -->
+      <stop offset="40%" stop-color="#335d63"/> <!-- Almost Black -->
+      <stop offset="100%" stop-color="#192c47"/> <!-- Pitch Black -->
     </linearGradient>
 
     <!-- Belly Gradient (Dark Polished Steel) -->
     <linearGradient id="bellyGrad_ex" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#333333"/> <!-- Dark Steel -->
-      <stop offset="100%" stop-color="#0A0A0A"/> <!-- Charcoal -->
+      <stop offset="0%" stop-color="#507e7d"/> <!-- Dark Steel -->
+      <stop offset="100%" stop-color="#253752"/> <!-- Charcoal -->
     </linearGradient>
 
     <!-- Horn Gradient (Darker Wood/Bone) -->
     <linearGradient id="hornGrad_ex" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3E2723"/>
-      <stop offset="100%" stop-color="#000000"/>
+      <stop offset="0%" stop-color="#a4817a"/>
+      <stop offset="100%" stop-color="#192c47"/>
     </linearGradient>
 
     <!-- Molten Glass Gradient (Mystical Violet/Blue Fire) -->
@@ -70,8 +70,8 @@
             dur="3s" repeatCount="indefinite" calcMode="easeInOut"/>
 
       <!-- Tail (Curly/Spiked - Structural Change) -->
-      <path d="M-50,100 Q-90,120 -110,60 Q-130,-10 -60,-40" stroke="#000000" stroke-width="30" fill="none" stroke-linecap="round"/>
-      <path d="M-50,100 Q-90,120 -110,60 Q-130,-10 -60,-40" stroke="#0A0A0A" stroke-width="20" fill="none" stroke-linecap="round"/>
+      <path d="M-50,100 Q-90,120 -110,60 Q-130,-10 -60,-40" stroke="#192c47" stroke-width="30" fill="none" stroke-linecap="round"/>
+      <path d="M-50,100 Q-90,120 -110,60 Q-130,-10 -60,-40" stroke="#253752" stroke-width="20" fill="none" stroke-linecap="round"/>
       <!-- Tail Spikes -->
       <path d="M-110,60 L-130,50 M-90,100 L-110,100" stroke="#757575" stroke-width="6" stroke-linecap="round" fill="none"/>
 
@@ -79,13 +79,13 @@
       <g stroke="#111111" stroke-width="3" stroke-linejoin="round">
           <!-- Left Wing (Double Lobe) -->
           <g>
-            <animateTransform attributeName="transform" type="rotate" values="20 0 0; -10 0 0; 20 0 0" dur="0.12s" repeatCount="indefinite"/>
+            <animateTransform attributeName="transform" type="rotate" values="20 0 0; -10 0 0; 20 0 0" dur="0.24s" repeatCount="indefinite"/>
             <path d="M-50,-10 Q-120,-90 -150,-40 Q-140,-10 -110,10 Q-130,50 -90,40 Z" fill="#1A1A1A"/>
             <path d="M-50,-10 Q-120,-90 -150,-40 Q-140,-10 -110,10 Q-130,50 -90,40 Z" fill="url(#shadowOverlay_ex)" opacity="0.4"/>
           </g>
           <!-- Right Wing (Double Lobe) -->
           <g>
-             <animateTransform attributeName="transform" type="rotate" values="-20 0 0; 10 0 0; -20 0 0" dur="0.12s" repeatCount="indefinite"/>
+             <animateTransform attributeName="transform" type="rotate" values="-20 0 0; 10 0 0; -20 0 0" dur="0.24s" repeatCount="indefinite"/>
              <path d="M50,-10 Q120,-90 150,-40 Q140,-10 110,10 Q130,50 90,40 Z" fill="#1A1A1A"/>
              <path d="M50,-10 Q120,-90 150,-40 Q140,-10 110,10 Q130,50 90,40 Z" fill="url(#shadowOverlay_ex)" opacity="0.4"/>
           </g>
@@ -114,7 +114,7 @@
               <ellipse cx="0" cy="-5" rx="30" ry="25" fill="url(#bodyGrad_ex)"/>
               <ellipse cx="0" cy="-5" rx="30" ry="25" fill="url(#scalePattern_ex)" opacity="0.4"/>
               <!-- Foot -->
-              <path d="M-15,10 Q-5,20 15,10 L10,0 Q0,-5 -15,0 Z" fill="#0A0A0A"/>
+              <path d="M-15,10 Q-5,20 15,10 L10,0 Q0,-5 -15,0 Z" fill="#253752"/>
               <!-- Claws -->
               <path d="M-15,10 L-20,18 L-10,14" fill="#757575"/>
               <path d="M-5,12 L-5,20 L5,14" fill="#757575"/>
@@ -126,7 +126,7 @@
               <ellipse cx="0" cy="-5" rx="30" ry="25" fill="url(#bodyGrad_ex)"/>
               <ellipse cx="0" cy="-5" rx="30" ry="25" fill="url(#scalePattern_ex)" opacity="0.4"/>
               <!-- Foot -->
-              <path d="M15,10 Q5,20 -15,10 L-10,0 Q0,-5 15,0 Z" fill="#0A0A0A"/>
+              <path d="M15,10 Q5,20 -15,10 L-10,0 Q0,-5 15,0 Z" fill="#253752"/>
                <!-- Claws -->
               <path d="M15,10 L20,18 L10,14" fill="#757575"/>
               <path d="M5,12 L5,20 L-5,14" fill="#757575"/>
@@ -139,13 +139,13 @@
          <!-- Left Arm -->
          <path d="M-60,40 Q-50,60 -20,50" stroke="#424242" stroke-width="12" stroke-linecap="round" fill="none"/>
          <g transform="translate(-20, 50)">
-            <circle cx="0" cy="0" r="8" fill="#0A0A0A"/>
+            <circle cx="0" cy="0" r="8" fill="#253752"/>
             <path d="M-5,0 L5,5 L5,-5 Z" fill="#757575"/>
          </g>
          <!-- Right Arm -->
          <path d="M60,40 Q50,60 20,50" stroke="#424242" stroke-width="12" stroke-linecap="round" fill="none"/>
          <g transform="translate(20, 50)">
-             <circle cx="0" cy="0" r="8" fill="#0A0A0A"/>
+             <circle cx="0" cy="0" r="8" fill="#253752"/>
              <path d="M5,0 L-5,5 L-5,-5 Z" fill="#757575"/>
          </g>
       </g>
@@ -162,7 +162,7 @@
           <rect x="-80" y="-70" width="160" height="110" rx="50" fill="url(#highlightOverlay_ex)"/>
 
           <!-- Snout (Darker) -->
-          <ellipse cx="0" cy="15" rx="45" ry="30" fill="#0A0A0A" opacity="0.8"/>
+          <ellipse cx="0" cy="15" rx="45" ry="30" fill="#253752" opacity="0.8"/>
 
           <!-- Nostrils (Breathing Fire) -->
           <circle cx="-20" cy="15" r="4" fill="#000" opacity="0.6"/>
@@ -254,8 +254,8 @@
       <!-- HANDS & BLOWPIPE (Lowered) -->
       <g transform="translate(0, 70)">
           <!-- Arms -->
-          <path d="M-50,0 Q-25,25 0,10" fill="none" stroke="#0A0A0A" stroke-width="14" stroke-linecap="round"/>
-          <path d="M50,0 Q25,25 0,10" fill="none" stroke="#0A0A0A" stroke-width="14" stroke-linecap="round"/>
+          <path d="M-50,0 Q-25,25 0,10" fill="none" stroke="#253752" stroke-width="14" stroke-linecap="round"/>
+          <path d="M50,0 Q25,25 0,10" fill="none" stroke="#253752" stroke-width="14" stroke-linecap="round"/>
 
           <!-- Blowpipe (Shorter) -->
           <rect x="-5" y="-5" width="10" height="100" fill="#78909C" rx="2">

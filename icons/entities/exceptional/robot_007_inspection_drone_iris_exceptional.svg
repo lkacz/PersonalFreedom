@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 256) scale(1.14) translate(-256 -256)">
+
   <!-- Robot 007 Exceptional: Inspection Drone Iris (Omni-Eye) -->
   <defs>
     <!-- Forensic White Shell -->
@@ -94,5 +96,6 @@
     <rect x="-240" y="-60" width="40" height="20" fill="#00e5ff" fill-opacity="0.2" stroke="#00e5ff" stroke-width="1" />
     <text x="-235" y="-45" font-family="monospace" font-size="10" fill="#00e5ff">SCAN</text>
 
+  </g>
   </g>
 </svg>

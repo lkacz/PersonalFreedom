@@ -1,10 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
+  <defs>
+    <linearGradient id="atelierclothsamuletcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#526679"/>
+      <stop offset="33%" stop-color="#32455b"/>
+      <stop offset="67%" stop-color="#1d2b3e"/>
+      <stop offset="100%" stop-color="#273647"/>
+    </linearGradient>
+    <linearGradient id="ateliermetalsamuletcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#714f3e"/>
+      <stop offset="25%" stop-color="#d1ab6f"/>
+      <stop offset="50%" stop-color="#f4ddaa"/>
+      <stop offset="75%" stop-color="#a77754"/>
+      <stop offset="100%" stop-color="#58473f"/>
+    </linearGradient>
+    <linearGradient id="atelieredgesamuletcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#e1e6dd"/>
+      <stop offset="33%" stop-color="#a9c1c8"/>
+      <stop offset="67%" stop-color="#58788b"/>
+      <stop offset="100%" stop-color="#334256"/>
+    </linearGradient>
+    <linearGradient id="atelierliningsamuletcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#518e9a"/>
+      <stop offset="50%" stop-color="#4e414b"/>
+      <stop offset="100%" stop-color="#332f3d"/>
+    </linearGradient>
+
+  </defs>
 
   <g id="amulet_celestial">
-    <path d="M86 90 Q90 86 94 90" stroke="#8394ac" stroke-width="1.1" fill="none"/>
-    <rect x="85" y="94" width="10" height="12" rx="2" fill="#223550" stroke="#101b2b" stroke-width="1"/>
-    <circle cx="90" cy="100" r="2.1" fill="#00E5FF" opacity="0.96"/>
-    <circle cx="90" cy="100" r="6.8" fill="none" stroke="#00E5FF" stroke-width="1.15" opacity="0.85"/><path d="M90 95.2 L92.4 99.4 L90 103.5 L87.6 99.4 Z" fill="#00E5FF" opacity="0.92"/><path d="M84.5 100 L95.5 100" stroke="#00E5FF" stroke-width="0.95" opacity="0.82"/><circle cx="90" cy="100" r="10.4" fill="none" stroke="#00E5FF" stroke-width="0.9" opacity="0.45"><animateTransform attributeName="transform" type="rotate" values="0 90 100;360 90 100" dur="8s" repeatCount="indefinite"/></circle><path d="M82 100 L76 97 L78 104 Z" fill="#00E5FF" opacity="0.9"/><path d="M98 100 L104 97 L102 104 Z" fill="#00E5FF" opacity="0.9"/><ellipse cx="90" cy="100" rx="14.2" ry="5.2" fill="none" stroke="#00E5FF" stroke-width="0.9" opacity="0.58"/><ellipse cx="90" cy="100" rx="10.6" ry="3.8" fill="none" stroke="#bcf8ff" stroke-width="0.8" opacity="0.58"/>
+    <!-- Gimballed navigator compass -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M79 80 Q82 91 90 96 Q99 91 101 80" fill="none" stroke="url(#ateliermetalsamuletcelestial)" stroke-width="1.15"/>
+      <circle cx="90" cy="99.5" r="6.1" fill="url(#atelierclothsamuletcelestial)" stroke="url(#ateliermetalsamuletcelestial)" stroke-width="1.2"/>
+      <circle cx="90" cy="99.5" r="4.7" fill="url(#atelierliningsamuletcelestial)" stroke="url(#atelieredgesamuletcelestial)" stroke-width="0.6"/>
+      <g transform="translate(90 99.5) scale(4.4)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="url(#ateliermetalsamuletcelestial)"/>
+      </g>
+      <circle cx="90" cy="99.5" r="1.05" fill="#8aebee"/>
+      <path d="M81 85 L83 89 M97 89 L99 85" fill="none" stroke="#8aebee" stroke-width="0.8"/>
+      <circle cx="90" cy="92.9" r="1.3" fill="url(#ateliermetalsamuletcelestial)"/>
+      <path d="M84.5 98 L82 96 82.4 101 85 103 M95.5 98 L98 96 97.6 101 95 103" fill="url(#atelieredgesamuletcelestial)" stroke="url(#ateliermetalsamuletcelestial)" stroke-width="0.65"/>
+      <path d="M88.5 106 L90 110 91.5 106Z" fill="url(#atelieredgesamuletcelestial)" stroke="url(#ateliermetalsamuletcelestial)" stroke-width="0.6"/>
+      <g transform="translate(83 104) scale(1.3)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#8aebee"/>
+      </g>
+      <g transform="translate(98 96) scale(1.6)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#8aebee"/>
+      </g>
+    </g>
+
+    <circle cx="90" cy="100" r="10.4" fill="none" stroke="#00E5FF" stroke-width="0.9" opacity="0.45"><animateTransform attributeName="transform" type="rotate" values="0 90 100;360 90 100" dur="8s" repeatCount="indefinite"/></circle>
     <circle cx="90" cy="100" r="2.8" fill="#00E5FF" opacity="0.24"><animate attributeName="r" values="2.2;4.6;2.2" dur="2s" repeatCount="indefinite"/></circle>
   </g>
 

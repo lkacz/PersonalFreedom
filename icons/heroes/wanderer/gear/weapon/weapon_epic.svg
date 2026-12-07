@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="dStaff3Weave" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Epic dreamweaver weapon</title>
+<defs>
+<linearGradient id="dStaff3Weave" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#9a86c6"/>
       <stop offset="45%" stop-color="#473a68"/>
       <stop offset="100%" stop-color="#33294c"/>
@@ -14,17 +15,70 @@
       <stop offset="70%" stop-color="#9C27B0" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#9C27B0" stop-opacity="0.0"/>
     </radialGradient>
-  </defs>
-
-  <g id="weapon_epic" transform="rotate(-24 121 131)">
-    <rect x="118.4" y="120" width="3.9" height="44" rx="1.9" fill="url(#dStaff3Deep)" stroke="#221b36" stroke-width="0.9"/>
-    <path d="M118.6 126 Q116 124 116.4 121 M122.1 126 Q124.6 124 124.2 121" stroke="#c79be8" stroke-width="0.8" fill="none" opacity="0.85"/>
-    <path d="M129.5 118 A11.5 11.5 0 1 1 146.5 99.5 A9 9 0 1 0 129.5 118 Z"
-          fill="url(#dStaff3Weave)" stroke="#221b36" stroke-width="1"/>
-    <circle cx="137.5" cy="107.5" r="2.4" fill="#9C27B0" opacity="0.95"/>
-    <circle cx="136.7" cy="106.6" r="0.8" fill="#ffffff" opacity="0.85"/>
-    <rect x="118.9" y="161" width="2.9" height="3.8" rx="1.2" fill="url(#dStaff3Weave)" stroke="#221b36" stroke-width="0.6"/>
-    <path d="M118 132 L122.6 132 M118 156 L122.6 156" stroke="#c79be8" stroke-width="1.4" opacity="0.95"/><path d="M137.5 104.9 L138.228 106.772 L140.1 107.5 L138.228 108.228 L137.5 110.1 L136.772 108.228 L134.9 107.5 L136.772 106.772 Z" fill="#ce93d8" opacity="0.95"/><circle cx="137.5" cy="107.5" r="4.6" fill="none" stroke="#ce93d8" stroke-width="0.55" opacity="0.6"><animate attributeName="opacity" values="0.6;0.2;0.6" dur="2.6s" repeatCount="indefinite"/></circle><circle cx="146" cy="103" r="0.8" fill="#ce93d8" opacity="0.85"><animateTransform attributeName="transform" type="translate" values="0 0;5 -6" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.85;0" dur="2.8s" repeatCount="indefinite"/></circle><circle cx="143" cy="112" r="0.65" fill="#9C27B0" opacity="0.75"><animateTransform attributeName="transform" type="translate" values="0 0;6 -4" dur="3.4s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0" dur="3.4s" begin="1s" repeatCount="indefinite"/></circle>
-  </g>
-
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#d5a6bf"/>
+<stop offset="31%" stop-color="#8a659d"/>
+<stop offset="54%" stop-color="#533d79"/>
+<stop offset="88%" stop-color="#8a659d"/>
+<stop offset="100%" stop-color="#291f42"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0d3"/>
+<stop offset="31%" stop-color="#d5a6bf"/>
+<stop offset="54%" stop-color="#8a659d"/>
+<stop offset="88%" stop-color="#fff0d3"/>
+<stop offset="100%" stop-color="#533d79"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#d5a6bf"/>
+<stop offset="17%" stop-color="#8a659d"/>
+<stop offset="47%" stop-color="#533d79"/>
+<stop offset="84%" stop-color="#291f42"/>
+<stop offset="100%" stop-color="#533d79"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#f3cba4"/>
+<stop offset="57%" stop-color="#925957"/>
+<stop offset="75%" stop-color="#f3cba4"/>
+<stop offset="100%" stop-color="#925957"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#e99bf5"/>
+<stop offset="68%" stop-color="#8a659d"/>
+<stop offset="100%" stop-color="#291f42"/>
+</linearGradient>
+</defs>
+<g id="weapon_epic">
+<g transform="translate(125 132) rotate(13) scale(1 1)">
+<path d="M-1.6 15Q-2 6-1.7-5L-1.3 -57 -.1 -62 1.8 -57 1.3-5 1.4 14Z" fill="url(#brass)" stroke="#191d2c" stroke-width="1"/>
+<path d="M-2-9l4-.2v13l-4 .8Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="0.7"/>
+<path d="M-1.6-7l3.3 1m-3.4 2 3.3 1m-3.4 2 3.4 .7" fill="none" stroke="#f3cba4" stroke-width="0.8"/>
+<g transform="translate(0 15)">
+<path d="M0 -3 2.1 0 0 3 -2.1 0Z" fill="url(#brass)" stroke="#191d2c" stroke-width="0.8"/>
+<path d="M0 -2.1 1.428 0 0 2.1 -1.428 0Z" fill="url(#jewel)"/>
+<path d="M0 -2.1 0 0 -1.428 0Z" fill="#fff0d3"/>
+</g>
+<path d="M0 -54Q-12.2 -62 -8.2 -69Q-3.6799999999999997 -72 2.76 -71Q-9.2 -65 -1 -59Q4 -57 10.2 -65Q9.2 -57 0 -54Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="1.1"/>
+<path d="M0 -3.25 Q0.42 -0.42 3.25 0 Q0.42 0.42 0 3.25 Q-0.42 0.42 -3.25 0 Q-0.42 -0.42 0 -3.25Z" fill="#fff0d3" transform="translate(2 -64)"/>
+</g>
+<g transform="translate(125 132) rotate(13) scale(1 1)">
+<ellipse cx="0" cy="-63" rx="10.2" ry="7.199999999999999" fill="none" stroke="#f3cba4" stroke-width="0.9"/>
+<g transform="translate(0 -54)">
+<path d="M0 -3.5 2.8 0 0 3.5 -2.8 0Z" fill="url(#brass)" stroke="#191d2c" stroke-width="0.8"/>
+<path d="M0 -2.45 1.904 0 0 2.45 -1.904 0Z" fill="url(#jewel)"/>
+<path d="M0 -2.45 0 0 -1.904 0Z" fill="#fff0d3"/>
+</g>
+<path d="M-2 -50q-5 8-1 12t-3 11" fill="none" stroke="#e99bf5" stroke-width="1.2"/>
+</g>
+<g opacity=".85">
+<g >
+<g transform="translate(125 132) rotate(13) scale(1 1)">
+<path d="M0 -2 Q0.26 -0.26 2 0 Q0.26 0.26 0 2 Q-0.26 0.26 -2 0 Q-0.26 -0.26 0 -2Z" fill="#fff0d3" transform="translate(2 -64)"/>
+</g>
+</g>
+<animate attributeName="opacity" values=".65;1;.65" dur="3.3099999999999996s" repeatCount="indefinite"/>
+</g>
+</g>
 </svg>

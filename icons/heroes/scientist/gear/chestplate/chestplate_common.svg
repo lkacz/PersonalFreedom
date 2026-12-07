@@ -1,32 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="cCoat0Case" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#8a93a0"/>
-      <stop offset="45%" stop-color="#5a626e"/>
-      <stop offset="100%" stop-color="#3f4651"/>
-    </linearGradient>
-    <linearGradient id="cCoat0Deep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#5a626e"/>
-      <stop offset="100%" stop-color="#2b323c"/>
-    </linearGradient>
-    <linearGradient id="cCoat0Glass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#aebdc9"/>
-      <stop offset="100%" stop-color="#3f4651"/>
-    </linearGradient>
-  </defs>
-
-  <g id="chestplate_common">
-    <path d="M70 79 L110 79 Q115 86 115 97 L112 145 L68 145 L65 97 Q65 86 70 79 Z"
-          fill="url(#cCoat0Case)" stroke="#2b323c" stroke-width="1.05"/>
-    <path d="M76 83 L89 83 L89 143 L75.5 143 Z" fill="url(#cCoat0Deep)" opacity="0.55"/>
-    <path d="M104 83 L91 83 L91 143 L104.5 143 Z" fill="url(#cCoat0Deep)" opacity="0.55"/>
-    <path d="M76 83 L83.5 83 L78.5 94 L74.5 90 Z" fill="url(#cCoat0Case)" stroke="#2b323c" stroke-width="0.7"/>
-    <path d="M104 83 L96.5 83 L101.5 94 L105.5 90 Z" fill="url(#cCoat0Case)" stroke="#2b323c" stroke-width="0.7"/>
-    <path d="M90 83 L90 143" stroke="#2b323c" stroke-width="0.9" opacity="0.8"/>
-    <rect x="72.5" y="128" width="9.6" height="10" rx="1.2" fill="url(#cCoat0Deep)" stroke="#2b323c" stroke-width="0.7" opacity="0.9"/>
-    <rect x="97.9" y="128" width="9.6" height="10" rx="1.2" fill="url(#cCoat0Deep)" stroke="#2b323c" stroke-width="0.7" opacity="0.9"/>
-    <path d="M73 85 Q80 82.6 87 84.4" stroke="#8a93a0" stroke-width="0.7" fill="none" opacity="0.55"/>
-    <rect x="95" y="88" width="10" height="8.4" rx="1" fill="url(#cCoat0Deep)" stroke="#2b323c" stroke-width="0.7"/><path d="M97 88 L97 84.6 M99.6 88 L99.2 83.4 M102.2 88 L102.2 84.8" stroke="#9aa3b0" stroke-width="1"/><ellipse cx="80" cy="92" rx="3.4" ry="2.4" fill="#7a6a3f" opacity="0.5"/><ellipse cx="98" cy="124" rx="2.6" ry="1.9" fill="#3f5a46" opacity="0.45"/><path d="M76 110 L81 114" stroke="#2b323c" stroke-width="0.6" opacity="0.6" stroke-linecap="round"/><path d="M100 104 L104 107" stroke="#2b323c" stroke-width="0.6" opacity="0.6" stroke-linecap="round"/>
-  </g>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
+<defs>
+<linearGradient id="scientist_chestplate_surface" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#d5e9eb"/>
+  <stop offset="50%" stop-color="#75889b"/>
+  <stop offset="100%" stop-color="#344d60"/>
+</linearGradient>
+<linearGradient id="scientist_chestplate_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#bcfcf4"/>
+  <stop offset="50%" stop-color="#3a9297"/>
+  <stop offset="100%" stop-color="#344d60"/>
+</linearGradient>
+<linearGradient id="scientist_chestplate_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#75889b"/>
+  <stop offset="50%" stop-color="#344d60"/>
+  <stop offset="100%" stop-color="#152636"/>
+</linearGradient>
+<radialGradient id="scientist_chestplate_lens" cx="36%" cy="28%" r="77%">
+  <stop offset="0%" stop-color="#f5fff3"/>
+  <stop offset="33%" stop-color="#93b7b6"/>
+  <stop offset="67%" stop-color="#344d60"/>
+  <stop offset="100%" stop-color="#152636"/>
+</radialGradient>
+<linearGradient id="scientist_chestplate_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#93b7b6"/>
+  <stop offset="50%" stop-color="#75889b"/>
+  <stop offset="100%" stop-color="#344d60"/>
+</linearGradient>
+<linearGradient id="scientist_chestplate_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#bcfcf4"/>
+  <stop offset="50%" stop-color="#93b7b6"/>
+  <stop offset="100%" stop-color="#344d60"/>
+</linearGradient>
+<linearGradient id="scientist_chestplate_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ecf7dd"/>
+  <stop offset="50%" stop-color="#b2d8d1"/>
+  <stop offset="100%" stop-color="#467684"/>
+</linearGradient>
+<linearGradient id="scientist_chestplate_paper" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffefd0"/>
+  <stop offset="50%" stop-color="#d3ac75"/>
+  <stop offset="100%" stop-color="#886448"/>
+</linearGradient>
+</defs>
+<g id="chestplate_common">
+<path d="M74 77 L82 72 100 72 113 79 118 91 113 105 108 118 110 131 103 141 88 147 70 140 70 126 64 111 61 91Z" fill="url(#scientist_chestplate_surface)" stroke="#152636" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 87 L79 78 91 88 92 99 82 113 71 111Z" fill="url(#scientist_chestplate_cloak)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M95 83 L105 77 114 85 113 94 104 99 94 96Z" fill="url(#scientist_chestplate_shadow)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M68 113 L80 118 86 133 81 141 72 137Z" fill="url(#scientist_chestplate_shadow)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M88 128 L107 111 104 128 98 138 88 143Z" fill="url(#scientist_chestplate_cloak)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M69 85 l10 -5 6 4 M96 88 l8 -5 m-5 5 8 -5" fill="none" stroke="#d9ecee" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M83 112 l8 -9 11 1 -2 7 -12 12Z" fill="url(#scientist_chestplate_enamel)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M98 116 l9 -9 m-10 14 9 -9" fill="none" stroke="#93b7b6" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M71 131 l9 2 -1 5 -8 -2Z" fill="url(#scientist_chestplate_inlay)" stroke="#152636" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(75 106) scale(0.65)">
+<ellipse cx="0" cy="0" rx="5.4" ry="2.1" fill="none" stroke="#93b7b6" stroke-width="0.8"/>
+<g transform="rotate(58)">
+<ellipse cx="0" cy="0" rx="5.4" ry="2.1" fill="none" stroke="#93b7b6" stroke-width="0.8"/>
+</g>
+<g transform="rotate(-58)">
+<ellipse cx="0" cy="0" rx="5.4" ry="2.1" fill="none" stroke="#d9ecee" stroke-width="0.7"/>
+</g>
+<ellipse cx="0" cy="0" rx="1.3" ry="1.3" fill="#bcfcf4" stroke="none" stroke-width="1"/>
+</g>
+</g>
 </svg>

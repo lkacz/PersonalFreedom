@@ -1,65 +1,24 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Space Pirate 001: Scuffed Customs Stamp (Exceptional) - Holographic Forger -->
+  <title>Scuffed Customs Stamp - Exceptional</title>
   <defs>
-    <linearGradient id="chromeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#ECEFF1"/>
-      <stop offset="100%" style="stop-color:#90A4AE"/>
-    </linearGradient>
-    <linearGradient id="holoBeam" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#00E5FF;stop-opacity:0.8"/>
-      <stop offset="100%" style="stop-color:#00B0FF;stop-opacity:0"/>
-    </linearGradient>
-    <filter id="holoGlow">
-      <feGaussianBlur stdDeviation="1" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#b8f6e8"/><stop offset=".31" stop-color="#7d78a3"/><stop offset="1" stop-color="#273552"/></linearGradient>
+    <linearGradient id="paint" x2=".65" y2="1"><stop stop-color="#b7899b"/><stop offset="1" stop-color="#503451"/></linearGradient>
+    <linearGradient id="edge" x2=".65" y2="1"><stop stop-color="#fff5df"/><stop offset=".67" stop-color="#b8f6e8"/><stop offset="1" stop-color="#7d78a3"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#7d78a3" stop-opacity=".49"/><stop offset="1" stop-color="#7d78a3" stop-opacity="0"/></radialGradient>
   </defs>
-
-  <!-- Holographic Seal Projection (Rotating Base) -->
-  <!-- Robust Fix: Translate to center (32,54) and rotate around (0,0) using additive="sum" to preserve location -->
-  <g transform="translate(32, 54)">
-    <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="8s" repeatCount="indefinite" additive="sum"/>
-    <ellipse cx="0" cy="0" rx="20" ry="6" fill="none" stroke="#00E5FF" stroke-width="0.5" filter="url(#holoGlow)" opacity="0.6"/>
-    <circle cx="0" cy="0" r="4" fill="#00E5FF" opacity="0.4">
-       <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite"/>
-    </circle>
-    <!-- Projected Symbols -->
-    <path d="M-12 0 L-8 -2 L-8 2 Z M12 0 L8 -2 L8 2 Z" fill="#00E5FF" opacity="0.8"/>
-  </g>
-
-  <!-- Projection beams -->
-  <path d="M22 54 L32 38 L42 54 Z" fill="url(#holoBeam)" opacity="0.3">
-     <animate attributeName="opacity" values="0.3;0.6;0.3" dur="1.5s" repeatCount="indefinite"/>
-  </path>
-
-  <!-- Main Stamp Body (Floating/Suspended Tech) -->
-  <g>
-    <!-- Hover Animation -->
-    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-2; 0,0" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
-    
-    <!-- Base Module -->
-    <path d="M16 38 L48 38 L46 44 L18 44 Z" fill="#263238" stroke="#00E5FF" stroke-width="0.5"/>
-    
-    <!-- Emitter Lens -->
-    <ellipse cx="32" cy="44" rx="14" ry="2" fill="#00E5FF" filter="url(#holoGlow)"/>
-    
-    <!-- Handle Stem -->
-    <rect x="28" y="24" width="8" height="14" fill="url(#chromeGradient)"/>
-    
-    <!-- LED Indicators -->
-    <circle cx="32" cy="28" r="1.5" fill="#00E5FF">
-       <animate attributeName="fill" values="#00E5FF;#00B0FF;#00E5FF" dur="1s" repeatCount="indefinite"/>
-    </circle>
-
-    <!-- Handle Grip (Sleek) -->
-    <path d="M32 8 C 22 8, 18 16, 18 20 L18 22 C 18 24, 22 26, 32 26 C 42 26, 46 24, 46 22 L46 20 C 46 16, 42 8, 32 8 Z" fill="url(#chromeGradient)"/>
-    <ellipse cx="32" cy="8" rx="14" ry="4" fill="#CFD8DC"/>
-
-    <!-- Precision Edge Lighting -->
-    <path d="M18 20 Q32 22, 46 20" stroke="#00E5FF" stroke-width="0.5" fill="none" opacity="0.8"/>
+  <g transform="translate(0 0) scale(1)">
+    <ellipse cx="32" cy="32" rx="32" ry="31" fill="url(#halo)"/>
+    <ellipse cx="32" cy="58" rx="23" ry="3" fill="#121b2c"/>
+    <path d="M16 45l5-6 11-2 9 5 5 8-4 7H11l1-8Z" fill="url(#metal)" stroke="#e4a998" stroke-width="1.4"/>
+    <path d="M23 40l4-9q1-3-4-8-5-5-1-11 6-7 16-2 8 4 4 11-6 9-5 11l3 9Z" fill="url(#paint)" stroke="#bdd1e4" stroke-width="1.4"/>
+    <path d="M22 14q6-5 15 0l3 5-4 4-13-4Z" fill="url(#edge)"/>
+    <path d="M15 46l24-2 5 6-28 4Z" fill="url(#edge)"/>
+    <path d="M26 29l-2 5m10-9-2 9m-17 23h21m5-24 4 6" stroke="#f8d9b4" stroke-linecap="round" fill="none"/>
+    <path d="M36 6q14 0 16 11l-12-5m-1 44h14l5-6-13-3" fill="none" stroke="#a8e8ec" stroke-width="1.45" stroke-linecap="round"/>
+    <path d="M45 25l4-3 2 4 4-1-1 4-4 1-4-2Z" fill="#beffe7"/>
+    <g opacity=".8">
+      <animate attributeName="opacity" values=".4;.88;.4" dur="3.7s" repeatCount="indefinite"/>
+      <path d="M52 11v6m-3-3h6M10 28v4m-2-2h4" fill="none" stroke="url(#edge)" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
   </g>
 </svg>

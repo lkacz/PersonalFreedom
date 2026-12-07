@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-
-  <defs>
-    <linearGradient id="armorGrad" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>The vanguard</title>
+<defs>
+<linearGradient id="armorGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#5a6373"/>
       <stop offset="100%" stop-color="#303744"/>
     </linearGradient>
@@ -25,52 +25,101 @@
       <stop offset="0%" stop-color="#000" stop-opacity="0.35"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-  </defs>
-
-  <ellipse cx="90" cy="206" rx="42" ry="7" fill="url(#shadowGrad)"/>
-
-  <g id="hero_body">
-    <animateTransform attributeName="transform" type="translate" values="0 0;0 -0.6;0 0" dur="4.2s" repeatCount="indefinite"/>
-
-    <path d="M72 166 Q70 185 73 201 L86 201 Q87 178 84 166 Z" fill="url(#pantsGrad)"/>
-    <path d="M97 166 Q95 178 96 201 L109 201 Q112 184 108.5 166 Z" fill="url(#pantsGrad)"/>
-    <path d="M71 193 L86.5 193 L88 201 L69.8 201 Z" fill="#454d5a"/>
-    <path d="M95.5 193 L111 193 L112.5 201 L94.3 201 Z" fill="#454d5a"/>
-
-    <circle cx="68.5" cy="87.8" r="8.2" fill="#3d4653"/>
-    <circle cx="111.5" cy="87.8" r="8.2" fill="#3d4653"/>
-    <path d="M70 72 Q60 86 62 103 L67 166 L113 166 L118 103 Q120 86 110 72 Z" fill="url(#armorGrad)"/>
-    <path d="M78 78 L103 78 L105 152 L76 152 Z" fill="url(#innerGrad)"/>
-    <path d="M79 79 L85 92 M101 79 L95 92" stroke="#8f9caf" stroke-width="1"/>
-    <path d="M90 79 L90 153" stroke="#242f3f" stroke-width="1.1"/>
-    <path d="M76 160 L105 160 Q103 166 101 170 L80 170 Q77 166 76 160 Z" fill="#6b4a39"/>
-    <rect x="88.4" y="160.4" width="3.2" height="7.1" rx="0.8" fill="#b98b5e"/>
-
-    <path d="M62 92 Q56 102 57 116 L58 145 Q58 151 62 151 Q66 151 67 145 L68 116 Q68 103 71 93 Z" fill="url(#armorGrad)"/>
-    <path d="M118 92 Q124 102 123 116 L122 145 Q122 151 118 151 Q114 151 113 145 L112 116 Q112 103 109 93 Z" fill="url(#armorGrad)"/>
-    <ellipse cx="59.5" cy="149" rx="3.6" ry="3.9" fill="url(#skinGrad)"/>
-    <ellipse cx="120.5" cy="149" rx="3.6" ry="3.9" fill="url(#skinGrad)"/>
-
-    <rect x="85.2" y="63.5" width="9.6" height="10" rx="3.8" fill="url(#skinGrad)"/>
-    <ellipse cx="90" cy="49" rx="13.2" ry="15.2" fill="url(#skinGrad)"/>
-    <path d="M77.2 45 Q82 34 90 33 Q99 34 102.8 45 L101.5 47.8 Q90 44 78.5 47.8 Z" fill="url(#hairGrad)"/>
-
-    <g id="eyes">
-      <animateTransform attributeName="transform" type="translate"
-        values="0 0; -0.4 0.1; 0.7 -0.2; 0 0; 0.25 0.1; 0 0"
-        keyTimes="0;0.13;0.24;0.57;0.75;1" dur="4.2s" repeatCount="indefinite"/>
-      <ellipse cx="85.1" cy="49.2" rx="1.9" ry="1.5" fill="#f4fbff">
-        <animate attributeName="ry" values="1.5;1.5;0.2;1.5;1.5;0.2;1.5" keyTimes="0;0.2;0.22;0.24;0.68;0.70;1" dur="5s" repeatCount="indefinite"/>
-      </ellipse>
-      <ellipse cx="94.9" cy="49.2" rx="1.9" ry="1.5" fill="#f4fbff">
-        <animate attributeName="ry" values="1.5;1.5;0.2;1.5;1.5;0.2;1.5" keyTimes="0;0.2;0.22;0.24;0.68;0.70;1" dur="5s" repeatCount="indefinite"/>
-      </ellipse>
-      <circle cx="85.1" cy="49.2" r="0.65" fill="#25313f"/>
-      <circle cx="94.9" cy="49.2" r="0.65" fill="#25313f"/>
-    </g>
-
-    <path d="M88.7 52.8 L89.4 56.8 L90.6 56.8 L91.3 52.8" fill="#b68770"/>
-    <path d="M85.8 59.1 Q90 60.3 94.2 59.1" stroke="#744f3f" stroke-width="0.92" fill="none" stroke-linecap="round"/>
-  </g>
-
+<linearGradient id="garment" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#9a6952"/>
+<stop offset="32%" stop-color="#73503e"/>
+<stop offset="74%" stop-color="#343746"/>
+<stop offset="100%" stop-color="#252938"/>
+</linearGradient>
+<linearGradient id="trousers" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#67737a"/>
+<stop offset="45%" stop-color="#404a57"/>
+<stop offset="100%" stop-color="#272c3e"/>
+</linearGradient>
+<linearGradient id="linen" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#f2dfbe"/>
+<stop offset="45%" stop-color="#cfbca4"/>
+<stop offset="100%" stop-color="#888890"/>
+</linearGradient>
+<linearGradient id="scarf" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fee0a0"/>
+<stop offset="22%" stop-color="#d87651"/>
+<stop offset="100%" stop-color="#873944"/>
+</linearGradient>
+</defs>
+<ellipse cx="88" cy="202" rx="31" ry="3" fill="#141a29"/><g id="hero_body">
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -.65;0 0" dur="5.2s" repeatCount="indefinite"/>
+<path d="M72 126Q82 123 99 129L108 138 107 161 110 187 97 190 90 156 85 151 82 165 80 194 66 194 67 167 64 146Z" fill="url(#trousers)" stroke="#191d2c" stroke-width="1.8"/>
+<path d="M68 145L83 137 80 149 73 158 71 184 67 185Z" fill="#68747b"/>
+<path d="M93 145L102 145 100 164 105 183 99 184Z" fill="#56616e"/>
+<path d="M70 168l9-4m-9 7 8-4m18-5 7 3" fill="none" stroke="#888688" stroke-width="0.8"/>
+<g transform="translate(73 196)">
+<path d="M-6 -19L7 -18 6 -4 10 1 11 5Q2 8 -11 5L-11 0 -7 -3Z" fill="#333541" stroke="#191d2c" stroke-width="1.4"/>
+<path d="M-10 2Q-4 -1 4 0L9 2 9 4 -9 4Z" fill="#66606a"/>
+<path d="M-7 6H10" fill="none" stroke="#d4af87" stroke-width="1"/>
+</g>
+<g transform="translate(104 195)">
+<path d="M-6 -19L7 -18 6 -4 10 1 11 5Q2 8 -11 5L-11 0 -7 -3Z" fill="#333541" stroke="#191d2c" stroke-width="1.4"/>
+<path d="M-10 2Q-4 -1 4 0L9 2 9 4 -9 4Z" fill="#66606a"/>
+<path d="M-7 6H10" fill="none" stroke="#d4af87" stroke-width="1"/>
+</g>
+<path d="M76 67Q82 64 89 66L102 65 111 69Q120 75 122 90L123 113 116 119 111 110 108 137 93 143 73 140 65 143 69 106 63 116 55 112 61 85Q64 72 76 67Z" fill="url(#garment)" stroke="#191d2c" stroke-width="1.7"/>
+<path d="M68 85Q71 78 76 77L73 95 66 108 59 109 62 99Z" fill="#839092"/>
+<path d="M111 73Q118 78 119 94L115 107 110 98 108 80Z" fill="#4a535e"/>
+<path d="M56 108L64 110 62 126 60 139 54 144 50 139 52 128Z" fill="#c88762" stroke="#191d2c" stroke-width="1.2"/>
+<path d="M116 108L123 106 128 126 128 137 124 142 120 140 120 129Z" fill="#c88762" stroke="#191d2c" stroke-width="1.25"/>
+<path d="M52 128l9 1-1 6-7 1Z" fill="#52535b"/>
+<path d="M119 126l8-2 2 6-8 2Z" fill="#52535b"/>
+<path d="M51 137l2 3m1-4 2 4m68-7 1 4" fill="none" stroke="#744c49" stroke-width="0.8"/>
+<path d="M74 69L83 67 98 70 107 68 110 78 108 102 101 117 81 117 70 105 69 81Z" fill="url(#garment)" stroke="#191d2c" stroke-width="1.2"/>
+<path d="M70 80L75 71 83 68 84 73 73 91Z" fill="#b18a62"/>
+<path d="M79 74L91 82 105 71 106 78 92 90 77 80Z" fill="#53343a"/>
+<path d="M76 86Q86 91 92 97L105 84M74 95L90 103 104 92" fill="none" stroke="#ab8462" stroke-width="1"/>
+<path d="M70 115Q86 120 109 112L109 120Q87 129 68 123Z" fill="#523734" stroke="#191d2c" stroke-width="1.1"/>
+<path d="M77 124L89 126 87 149 77 153 72 147Z" fill="#9a5945" stroke="#191d2c" stroke-width="1"/>
+<path d="M91 125L106 120 113 141 104 147 94 144Z" fill="#68473e" stroke="#191d2c" stroke-width="1"/>
+<path d="M86 118l8-1 1 6-9 2Z" fill="#e7ba77" stroke="#191d2c" stroke-width="1"/>
+<path d="M104 71L111 72 80 124 75 123Z" fill="#81523d" stroke="#191d2c" stroke-width="1.1"/>
+<path d="M78 67L86 63 97 65 107 65 106 72 92 79 79 74Z" fill="url(#scarf)" stroke="#191d2c" stroke-width="1.4"/>
+<path d="M78 69Q72 72 63 69L48 60 51 68 44 68Q60 82 77 76Z" fill="url(#scarf)" stroke="#191d2c" stroke-width="1.1"/>
+<path d="M59 72l12 4m10-5 11 3 10-5" fill="none" stroke="#ffc181" stroke-width="0.9"/>
+<path d="M73 80l4-1 1 4-2 2-3-1Z" fill="#d4ac77" stroke="#191d2c" stroke-width="0.65"/>
+<path d="M94 96l6-9 4 2-6 10Z" fill="#ca9b66" stroke="#191d2c" stroke-width="0.8"/>
+<path d="M95 96l4-6 2 1-4 6Z" fill="#61473d"/>
+<path d="M77 130l-1 7m2 3-2 7m20-20 2 7m8 7-5 3" fill="none" stroke="#d39265" stroke-width="1"/>
+<path d="M81 148l5-3 2-14-2-.5Z" fill="#714b43"/>
+<path d="M70 177l6-4m-6 7 6-4m21-5 5 2" fill="none" stroke="#7b7f81" stroke-width="1"/>
+<path d="M85 59L86 67 81 72 92 78 103 70 97 64 97 55Z" fill="#a96143" stroke="#191d2c" stroke-width="1.3"/>
+<path d="M87 61L98 54 97 65 91 69 85 67Z" fill="#773d3c"/>
+<path d="M77 40Q80 28 93 29 106 29 106 42L103 51 101 57 94 64 86 63 79 56 77 50Q72 50 73 44 73 41 77 42Z" fill="#a96143" stroke="#191d2c" stroke-width="1.5"/>
+<path d="M77 42L82 39 85 42 95 39 104 42 102 51 99 53 99 56 94 60 87 59 81 54 79 48 76 48Z" fill="#e8a077"/>
+<path d="M79 45L85 42 89 43 90 45 84 46Z" fill="#773d3c"/>
+<path d="M94 42L101 40 104 41 102 44 95 45Z" fill="#773d3c"/>
+<g id="eyes">
+<path d="M81 46Q85 43 88 46 84 48 81 46Z" fill="#f3e5cd"/>
+<path d="M94 45Q98 41 102 43 99 46 94 45Z" fill="#f3e5cd"/>
+<ellipse cx="85.7" cy="45.8" rx="1.55" ry="1.55" fill="#bce2cc"/>
+<ellipse cx="98.8" cy="43.7" rx="1.55" ry="1.55" fill="#bce2cc"/>
+<ellipse cx="86.1" cy="45.7" rx="0.85" ry="0.85" fill="#191d2c"/>
+<ellipse cx="99.1" cy="43.4" rx="0.85" ry="0.85" fill="#191d2c"/>
+<path d="M81 45.9Q85 43.4 88.2 45.5M94.5 44.9Q98.6 41.1 102 42.8" fill="none" stroke="#191d2c" stroke-width="1"/>
+<animateTransform attributeName="transform" type="translate" values="0 0;.3 0;0 0" dur="5.6s" repeatCount="indefinite"/>
+</g>
+<path d="M92.5 44L91 51 92.4 53 96 51.8 93.8 51Z" fill="#773d3c"/>
+<path d="M89 56Q93 57.4 97 54.5" fill="none" stroke="#773d3c" stroke-width="1.1"/>
+<path d="M82 42L84 40.5 89 42.7 88.5 44.1Z" fill="#3d3031"/>
+<path d="M94 41.7L98 39.4 102.6 39.6 102 40.7 95 43Z" fill="#3d3031"/>
+<g opacity="0">
+<path d="M80.4 45.7Q84 41.5 89 44.8L89 47.8 80.4 48Z" fill="#e8a077"/>
+<path d="M94 44.9Q98 40.1 102.6 42.6L102.4 46 94 47Z" fill="#e8a077"/>
+<path d="M81 46.5Q85 46.8 88 45.9m6.8-.6q4 0 7.1-2.1" fill="none" stroke="#773d3c" stroke-width="0.8"/>
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.66;.67;.68;.69;1" dur="5.6s" repeatCount="indefinite"/>
+</g>
+<path d="M76 45L72 42 71 46 69 41 70 35 67 37 71 29 69 30 75 23 73 23 85 17 95 19 103 23 111 22 107 28 111 27 106 34 100 38 101 33 93 39 94 35 83 41 84 37 78 43 77 50Z" fill="#3d3031" stroke="#191d2c" stroke-width="1.4"/>
+<path d="M72 33Q79 21 91 21L101 25 86 24Z" fill="#b66c45"/>
+<path d="M77 32Q84 25 95 25M97 30L104 26" fill="none" stroke="#d1946a" stroke-width="0.9"/>
+<path d="M79 51L82 56 87 59 93 60 100 55 99 59 94 65 85 64 80 59Z" fill="#66403a"/>
+<path d="M101 43L97 49M102 44L98 49" fill="none" stroke="#f1bea2" stroke-width="0.6"/>
+<ellipse cx="76" cy="49" rx="1.2" ry="2.1" fill="#daac65"/>
+</g>
 </svg>

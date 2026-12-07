@@ -1,73 +1,27 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Thief 003: Lockpick Hairpin (Exceptional) - Sonic Master Key -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Lockpick Hairpin - Exceptional</title>
   <defs>
-    <!-- High Tech Gradient -->
-    <linearGradient id="sonicSteel" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ECEFF1"/>
-      <stop offset="50%" stop-color="#90A4AE"/>
-      <stop offset="100%" stop-color="#CFD8DC"/>
-    </linearGradient>
+    <linearGradient id="body" x2=".8" y2="1"><stop stop-color="#ad7995"/><stop offset=".46" stop-color="#ad7995"/><stop offset="1" stop-color="#1b2540"/></linearGradient>
+    <linearGradient id="bright" x2=".35" y2="1"><stop stop-color="#fff5df"/><stop offset=".48" stop-color="#ecfff7"/><stop offset="1" stop-color="#ad7995"/></linearGradient>
+    <linearGradient id="metal" x2=".67" y2="1"><stop stop-color="#aef6ea"/><stop offset=".25" stop-color="#ad7995"/><stop offset="1" stop-color="#52426d"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#ad7995" stop-opacity=".48"/><stop offset="1" stop-color="#52426d" stop-opacity="0"/></radialGradient>
     
-    <!-- Neon Glow -->
-    <filter id="neonBlur" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
-      <feFlood flood-color="#00E5FF" result="color"/>
-      <feComposite in="color" in2="blur" operator="in" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
   </defs>
-
-  <!-- Background Space -->
-  <rect x="0" y="0" width="512" height="512" fill="#1A1A1A" rx="32" opacity="0"/> 
-
-  <g transform="translate(256, 256)">
+  <g transform="translate(0 0) scale(8)">
+    <ellipse cx="32" cy="32" rx="32" ry="31" fill="url(#halo)"/>
+    <ellipse cx="32" cy="58" rx="23" ry="3" fill="#121b2c"/>
     
-    <!-- Glowing Keyhole (Target Acquired) -->
-    <path d="M-60,-60 A60,60 0 1,1 60,-60 L80,150 L-80,150 Z" stroke="#00E5FF" stroke-width="2" fill="none" opacity="0.5">
-        <animate attributeName="stroke-opacity" values="0.2; 0.8; 0.2" dur="2s" repeatCount="indefinite"/>
-    </path>
-    
-    <!-- Unlocking Pulse Waves -->
-    <circle cx="0" cy="-60" r="10" stroke="#00E5FF" fill="none" stroke-width="2" opacity="0">
-        <animate attributeName="r" values="10; 250" dur="1.5s" repeatCount="indefinite" begin="0s"/>
-        <animate attributeName="opacity" values="1; 0" dur="1.5s" repeatCount="indefinite" begin="0s"/>
-        <animate attributeName="stroke-width" values="5; 0" dur="1.5s" repeatCount="indefinite" begin="0s"/>
-    </circle>
-    <circle cx="0" cy="-60" r="10" stroke="#00E5FF" fill="none" stroke-width="2" opacity="0">
-        <animate attributeName="r" values="10; 250" dur="1.5s" repeatCount="indefinite" begin="0.5s"/>
-        <animate attributeName="opacity" values="1; 0" dur="1.5s" repeatCount="indefinite" begin="0.5s"/>
-         <animate attributeName="stroke-width" values="5; 0" dur="1.5s" repeatCount="indefinite" begin="0.5s"/>
-    </circle>
+<path d="M10 45l23-26q6-6 13-2l8 5 4-4-1 8-8 1-7-5-23 27q-4 4-7 1Z" fill="url(#bright)" stroke="#492e52" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 48l22-25q4-3 7-3l-6-2-4 1-23 26q-1 3 1 5Z" fill="url(#body)"/>
+<path d="M17 25q-4-13 4-18 5-4 13-1 9 4 6 15l-5 1q3-10-5-12-9-4-10 12Z" fill="url(#metal)" stroke="#cdbbda" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 23l21-4 5 7-18 18-10-9Z" fill="url(#body)" stroke="#e3b7cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 29q-3-3 1-5 4-1 4 4l4 6-5 3Z" fill="#2b274a"/>
+<path d="M33 29l8-8m-21 26 9-11" fill="none" stroke="url(#bright)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 
-
-    <!-- The Sonic Pick -->
-    <g transform="translate(0, -60)">
-        <!-- High Frequency Vibration -->
-        <animateTransform attributeName="transform" type="translate"
-            values="-1,0; 1,0; -1,0"
-            dur="0.05s"
-            repeatCount="indefinite"/>
-
-        <!-- Main Shaft -->
-        <path d="M0,0 L200,60" stroke="url(#sonicSteel)" stroke-width="14" stroke-linecap="round" filter="url(#neonBlur)"/>
-        
-        <!-- Tech Handle Details -->
-        <path d="M150,45 L150,55 M160,48 L160,58 M170,51 L170,61" stroke="#00E5FF" stroke-width="3" opacity="0.8"/>
-        
-        <!-- Active Tip (Scanning) -->
-        <circle cx="0" cy="0" r="5" fill="#00E5FF" filter="url(#neonBlur)">
-             <animate attributeName="r" values="4; 8; 4" dur="0.2s" repeatCount="indefinite"/>
-        </circle>
+    <path d="M15 51q9 5 18-2l10-17" fill="none" stroke="#9bdce3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 28q.5 3.5 4 4q-3.5 .5 -4 4q-.5 -3.5 -4 -4q3.5 -.5 4 -4Z" fill="url(#bright)"/><path d="M35 44q.5 2.5 3 3q-2.5 .5 -3 3q-.5 -2.5 -3 -3q2.5 -.5 3 -3Z" fill="url(#bright)"/>
+    <g opacity=".8">
+      <animate attributeName="opacity" values=".4;.88;.4" dur="3.7s" repeatCount="indefinite"/>
+      <path d="M59 7.25q.5 2.25 2.75 2.75q-2.25 .5 -2.75 2.75q-.5 -2.25 -2.75 -2.75q2.25 -.5 2.75 -2.75Z" fill="url(#bright)"/><path d="M7 20.35q.5 1.15 1.65 1.65q-1.15 .5 -1.65 1.65q-.5 -1.15 -1.65 -1.65q1.15 -.5 1.65 -1.65Z" fill="url(#bright)"/>
     </g>
-    
-    <!-- Digital Tension Gauge (Projected HUD) -->
-    <path d="M-100,100 Q0,150 100,100" fill="none" stroke="#00E5FF" stroke-width="2" stroke-dasharray="10,10" opacity="0.5"/>
-    <circle cx="0" cy="125" r="5" fill="#00E5FF">
-         <animate attributeName="cx" values="-50; 50; -50" dur="1s" repeatCount="indefinite"/>
-    </circle>
-
   </g>
 </svg>

@@ -1,106 +1,28 @@
 <svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <title>Storm Glass Incubator</title>
   <defs>
-    <!-- Glass Dome Gradient -->
-    <radialGradient id="glassDomeGrad" cx="30%" cy="30%" r="80%" fx="30%" fy="30%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
-      <stop offset="20%" stop-color="#e0f7fa" stop-opacity="0.4"/>
-      <stop offset="60%" stop-color="#b2ebf2" stop-opacity="0.2"/>
-      <stop offset="90%" stop-color="#80deea" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#4dd0e1" stop-opacity="0.8"/>
-    </radialGradient>
+    <linearGradient id="body" x2=".8" y2="1"><stop stop-color="#649186"/><stop offset=".46" stop-color="#34516f"/><stop offset="1" stop-color="#1b2540"/></linearGradient>
+    <linearGradient id="bright" x2=".35" y2="1"><stop stop-color="#fff5df"/><stop offset=".48" stop-color="#bffde1"/><stop offset="1" stop-color="#649186"/></linearGradient>
+    <linearGradient id="metal" x2=".67" y2="1"><stop stop-color="#bffde1"/><stop offset=".25" stop-color="#649186"/><stop offset="1" stop-color="#34516f"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#649186" stop-opacity=".48"/><stop offset="1" stop-color="#34516f" stop-opacity="0"/></radialGradient>
     
-    <!-- Heavy Brass Base Gradient -->
-    <linearGradient id="brassBaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#5d4037"/>
-      <stop offset="20%" stop-color="#8d6e63"/>
-      <stop offset="40%" stop-color="#d7ccc8"/>
-      <stop offset="60%" stop-color="#8d6e63"/>
-      <stop offset="100%" stop-color="#4e342e"/>
-    </linearGradient>
-
-    <!-- Storm Cloud Dark Gradient -->
-    <radialGradient id="cloudDark" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#455a64" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#263238" stop-opacity="0"/>
-    </radialGradient>
-    
-    <!-- Lightning Gradient -->
-    <linearGradient id="lightningGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#fff"/>
-      <stop offset="50%" stop-color="#80deea"/>
-      <stop offset="100%" stop-color="#fff"/>
-    </linearGradient>
-
-    <!-- Cloud Filter for Texture -->
-    <filter id="cloudFluctuation">
-      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="warp" />
-      <feDisplacementMap in="SourceGraphic" in2="warp" scale="20" />
-    </filter>
   </defs>
-
-  <!-- Background: Dark Lab Table -->
-  <rect width="512" height="512" fill="#1a1a1a" rx="20"/>
-  <circle cx="256" cy="400" r="140" fill="#000" fill-opacity="0.4" filter="url(#blur)"/>
-
-  <!-- Back of the Base -->
-  <path d="M156,400 L356,400 L356,430 C356,450 156,450 156,430 Z" fill="url(#brassBaseGrad)" opacity="0.6"/>
-
-  <!-- Storm Clouds Inside (Animated) -->
-  <g clip-path="url(#domeClip)">
-    <clipPath id="domeClip">
-      <path d="M156,400 L156,150 C156,70 356,70 356,150 L356,400 Z" />
-    </clipPath>
-
-    <!-- Layer 1: Background swirl -->
-    <circle cx="200" cy="250" r="80" fill="url(#cloudDark)">
-      <animateTransform attributeName="transform" type="translate" values="0,0; 20,10; 0,0" dur="8s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="310" cy="200" r="90" fill="url(#cloudDark)">
-      <animateTransform attributeName="transform" type="translate" values="0,0; -20,15; 0,0" dur="7s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="256" cy="300" r="100" fill="#37474f" opacity="0.7">
-       <animateTransform attributeName="transform" type="scale" values="1; 1.1; 1" dur="10s" repeatCount="indefinite"/>
-    </circle>
+  <g transform="translate(0 0) scale(8)">
+    <ellipse cx="32" cy="32" rx="32" ry="31" fill="url(#halo)"/>
+    <ellipse cx="32" cy="58" rx="23" ry="3" fill="#121b2c"/>
     
-    <!-- Lightning Bolts (Flickering) -->
-    <path d="M220,180 L250,230 L230,250 L260,320" stroke="url(#lightningGrad)" stroke-width="4" fill="none" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0;0.8;0;0;1;0" dur="3s" repeatCount="indefinite" />
-    </path>
-    <path d="M300,160 L280,220 L310,240 L280,300" stroke="url(#lightningGrad)" stroke-width="3" fill="none" opacity="0">
-      <animate attributeName="opacity" values="0;0;0;0;1;0;0;0.5;0;0" dur="4.2s" repeatCount="indefinite" />
-    </path>
-    
-    <!-- Layer 2: Foreground Clouds -->
-    <ellipse cx="256" cy="350" rx="120" ry="60" fill="#546e7a" opacity="0.6" filter="url(#cloudFluctuation)">
-      <animate attributeName="opacity" values="0.6;0.8;0.6" dur="5s" repeatCount="indefinite"/>
-    </ellipse>
+<path d="M13 50V24Q13 7 32 6q18 1 18 18v26Z" fill="url(#body)" stroke="#a7e8d8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 46V25q0-12 15-15 13 2 13 15v20Z" fill="url(#metal)" stroke="#c7eee4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 41q-6-9 2-16 7-9 13-2 4 6 0 14-4 9-15 4Z" fill="url(#bright)" stroke="#a2f5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M31 21l-3 8 8-1-4 9" fill="none" stroke="#2e6677" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 49l6-3h32l7 3v7l-8 3H17l-7-3Z" fill="url(#metal)" stroke="#a9e4d7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 51h34m-29-31q0-3 4-6m17 25v4" fill="none" stroke="url(#bright)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="32" cy="53.5" rx="3.7" ry="1.3" fill="#e3ffb9"/><path d="M54 20q.5 2.5 3 3q-2.5 .5 -3 3q-.5 -2.5 -3 -3q2.5 -.5 3 -3Z" fill="url(#bright)"/>
 
+
+    <g opacity=".8">
+      <animate attributeName="opacity" values=".4;.88;.4" dur="5.2s" repeatCount="indefinite"/>
+      <path d="M59 8.45q.5 1.05 1.55 1.55q-1.05 .5 -1.55 1.55q-.5 -1.05 -1.55 -1.55q1.05 -.5 1.55 -1.55Z" fill="url(#bright)"/><path d="M7 20.35q.5 1.15 1.65 1.65q-1.15 .5 -1.65 1.65q-.5 -1.15 -1.65 -1.65q1.15 -.5 1.65 -1.65Z" fill="url(#bright)"/>
+    </g>
   </g>
-
-  <!-- The Glass Vessel -->
-  <path d="M156,400 L156,150 C156,70 356,70 356,150 L356,400 Z" fill="url(#glassDomeGrad)" stroke="#4dd0e1" stroke-width="2" stroke-opacity="0.5"/>
-  
-  <!-- Highlights on Glass -->
-  <path d="M176,150 Q176,100 220,90" stroke="#fff" stroke-width="4" fill="none" opacity="0.8"/>
-  <path d="M336,160 Q336,300 336,350" stroke="#fff" stroke-width="3" fill="none" opacity="0.3"/>
-
-  <!-- Base (Foreground) -->
-  <path d="M146,400 L366,400 L366,420 L356,450 L156,450 L146,420 Z" fill="url(#brassBaseGrad)" stroke="#3e2723" stroke-width="2"/>
-  
-  <!-- Gauges/Dials on Base -->
-  <circle cx="256" cy="425" r="15" fill="#eceff1" stroke="#37474f" stroke-width="2"/>
-  <line x1="256" y1="425" x2="265" y2="418" stroke="#d50000" stroke-width="2">
-    <animateTransform attributeName="transform" type="rotate" from="0 256 425" to="60 256 425" dur="0.2s" values="0 256 425; 60 256 425; 10 256 425; 50 256 425; 0 256 425" repeatCount="indefinite" calcMode="discrete"/>
-  </line>
-
-  <!-- Condensation Drops on Glass -->
-  <circle cx="200" cy="200" r="2" fill="#fff" opacity="0.6">
-    <animate attributeName="cy" from="200" to="350" dur="2s" begin="0s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.6;0" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="300" cy="150" r="2" fill="#fff" opacity="0.6">
-    <animate attributeName="cy" from="150" to="300" dur="2.5s" begin="1s" repeatCount="indefinite"/>
-     <animate attributeName="opacity" values="0.6;0" dur="2.5s" repeatCount="indefinite"/>
-  </circle>
-
 </svg>

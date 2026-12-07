@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="shirtShadeRare" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Rare street champion chestplate</title>
+<defs>
+<linearGradient id="shirtShadeRare" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#58B5FF"/>
       <stop offset="100%" stop-color="#1775C9"/>
     </linearGradient>
@@ -11,32 +11,65 @@
     <filter id="shadowRare" x="-25%" y="-25%" width="150%" height="150%">
       <feDropShadow dx="0.6" dy="1.0" stdDeviation="0.8" flood-color="#000000" flood-opacity="0.28"/>
     </filter>
-  </defs>
-
-  <!-- Underdog rare tee -->
-  <g id="chestplate_rare" filter="url(#shadowRare)" transform="translate(0 -26) translate(90 110) scale(0.72 0.78) translate(-90 -110)">
-    <path d="M62 102 L68 92 L81 88 Q90 95.2 99 88 L112 92 L118 102 L110 108 L110 149 L70 149 L70 108 Z" fill="#2196F3" stroke="#1565C0" stroke-width="1.15"/>
-    <path d="M65 102 L70 94 L82 90 Q90 96.0 98 90 L110 94 L115 102 L108 106 L106.7 147.2 L73.3 147.2 L72 106 Z" fill="url(#shirtShadeRare)" opacity="0.58"/>
-    <path d="M72.2 107 L70.8 147 M107.8 107 L109.2 147" stroke="#CDEAFF" stroke-opacity="0.5" stroke-width="0.72"/>
-    <!-- Cotton fold shading (polygon facets) -->
-    <g id="cottonShadingPolygons">
-      <polygon points="74.2,113.0 84.6,121.2 80.2,140.8 71.6,132.6" fill="#000000" opacity="0.14"/>
-      <polygon points="77.2,138.6 90.8,145.2 104.4,138.8 90.6,141.4" fill="#000000" opacity="0.10"/>
-      <polygon points="96.2,109.6 106.0,115.2 103.6,123.2 94.0,118.2" fill="#FFFFFF" opacity="0.14"/>
-      <polygon points="100.6,112.2 105.6,126.2 101.8,143.0 95.8,126.2" fill="#000000" opacity="0.12"/>
-      <polygon points="79.0,120.6 86.8,126.4 83.6,137.4 76.0,132.4" fill="#FFFFFF" opacity="0.09"/>
-    </g>
-
-
-    <rect x="72.8" y="98.8" width="34.4" height="25.0" rx="6.2" fill="#EFF8FF" stroke="#2B6EA6" stroke-width="1.0"/>
-    <rect x="72.8" y="98.8" width="34.4" height="25.0" rx="6.2" fill="url(#fabricRare)"/>
-    <path d="M76.3 103.1 L104.0 120.1" stroke="#9DD7FF" stroke-opacity="0.52" stroke-width="1.0"/>
-    <text x="90" y="112.3" text-anchor="middle" fill="#13518D" font-size="6.5" font-weight="800" font-family="Segoe UI, Arial, sans-serif" textLength="23.6" lengthAdjust="spacingAndGlyphs">Rare find</text>
-
-    <!-- Mini magnifier icon -->
-    <circle cx="79.8" cy="117.7" r="2.0" fill="none" stroke="#13518D" stroke-width="0.75"/>
-    <path d="M81.2 119.1 L82.8 120.7" stroke="#13518D" stroke-width="0.75" stroke-linecap="round"/>
-    <circle cx="98.6" cy="117.7" r="0.95" fill="#FFC857"/>
-    <path d="M98.6 116.2 L98.6 119.2 M97.1 117.7 L100.1 117.7" stroke="#8A641A" stroke-width="0.36" stroke-linecap="round"/>
-  </g>
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#a6d9e3"/>
+<stop offset="31%" stop-color="#4a89ab"/>
+<stop offset="54%" stop-color="#264d73"/>
+<stop offset="88%" stop-color="#4a89ab"/>
+<stop offset="100%" stop-color="#182940"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#e5fbef"/>
+<stop offset="31%" stop-color="#a6d9e3"/>
+<stop offset="54%" stop-color="#4a89ab"/>
+<stop offset="88%" stop-color="#e5fbef"/>
+<stop offset="100%" stop-color="#264d73"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#a6d9e3"/>
+<stop offset="17%" stop-color="#4a89ab"/>
+<stop offset="47%" stop-color="#264d73"/>
+<stop offset="84%" stop-color="#182940"/>
+<stop offset="100%" stop-color="#264d73"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#f3d9ac"/>
+<stop offset="57%" stop-color="#7c6146"/>
+<stop offset="75%" stop-color="#f3d9ac"/>
+<stop offset="100%" stop-color="#7c6146"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#62caff"/>
+<stop offset="68%" stop-color="#4a89ab"/>
+<stop offset="100%" stop-color="#182940"/>
+</linearGradient>
+</defs>
+<g id="chestplate_rare">
+<g id="cottonShadingPolygons">
+<path d="M77 69l7-4 7 7 10-7 11 4q8 4 11 14l3 23-10 4-6-12-1 22 2 12.199999999999989 -13 7-11-3-17 4-5-5 5-31-5 11-11-4 5-25q2-11 13-16Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.55"/>
+<path d="M81 69l5-2 6 7 7-7 4 2-8 12-1 35-8 4 1-39Z" fill="#ddcfb3" stroke="#191d2c" stroke-width="0.9"/>
+<path d="M87 73l5 2 4-2-2 8-4 1Z" fill="#ffc477"/>
+<path d="M90 82l4-1-1 18-3 5-3-5Z" fill="#ffc477" stroke="#191d2c" stroke-width="0.6"/>
+<path d="M77 69l5-2 6 13-2 31-4-22-9-8 4-3-5-1Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1"/>
+<path d="M102 66l8 3-1 7-7 5 3 2-11 22 1-23Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1"/>
+<path d="M77 71l-2 5 6 2-4 3 7 7m22-18-1 5-7 5" fill="none" stroke="#a6d9e3" stroke-width="0.85"/>
+<path d="M65 76l6-3-5 14-7 13-1 5-3-1 5-20Z" fill="#4a89ab"/>
+<path d="M54 103l12 4-2 5-12-3Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.9"/>
+<path d="M115 105l10-3 2 5-11 4Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.9"/>
+<path d="M68 117l12-3-.4 3-12 5Z" fill="#182940"/>
+<path d="M95 117l12-5 .3 3-12 6Z" fill="#182940"/>
+<path d="M71 132l11-2m15 1 10-4" fill="none" stroke="#4a89ab" stroke-width="1"/>
+<ellipse cx="89" cy="116" rx="1.1" ry="1.1" fill="#f3d9ac"/>
+<ellipse cx="88" cy="124" rx="1" ry="1" fill="#f3d9ac"/>
+<path d="M102 86l7-2 .5 5-7 2Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.65"/>
+<path d="M104 87l3-1" fill="none" stroke="#ffc477" stroke-width="1"/>
+<path d="M60 86l4-1-2 7-4 1Z" fill="#182940" stroke="#191d2c" stroke-width="0.65"/>
+<g transform="translate(61 89) scale(0.3)">
+<path d="M-7 0L-3 -5 0 -1 3 -6 7 -3 2 4 -1 1 -4 5Z" fill="#ffc477"/>
+</g>
+<path d="M103 94l6-2m-5 4 5-1" fill="none" stroke="#62caff" stroke-width="0.7"/>
+</g>
+</g>
 </svg>

@@ -1,30 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="cHaz2Case" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#8fb0d4"/>
-      <stop offset="45%" stop-color="#4c5f76"/>
-      <stop offset="100%" stop-color="#354459"/>
-    </linearGradient>
-    <linearGradient id="cHaz2Deep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#4c5f76"/>
-      <stop offset="100%" stop-color="#232f40"/>
-    </linearGradient>
-    <linearGradient id="cHaz2Glass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#aed4f5"/>
-      <stop offset="100%" stop-color="#354459"/>
-    </linearGradient>
-  </defs>
-
-  <g id="cloak_rare" opacity="0.95">
-    <path d="M64 75 Q90 70 116 75 L124 92 L120 188 Q105 183 90 183 Q75 183 60 188 L56 92 Z"
-          fill="url(#cHaz2Case)" stroke="#232f40" stroke-width="1" opacity="0.55"/>
-    <path d="M66 92 Q64 138 63 182 M114 92 Q116 138 117 182" stroke="#232f40" stroke-width="0.75" fill="none" opacity="0.5"/>
-    <path d="M72 76 L78 74.8 L80 88 L73 90 Z M108 76 L102 74.8 L100 88 L107 90 Z" fill="url(#cHaz2Deep)" opacity="0.8"/>
-    <path d="M70 150 L61 189 L74 189 Z" fill="url(#cHaz2Deep)" opacity="0.5"/>
-    <path d="M110 150 L119 188 L106 189 Z" fill="url(#cHaz2Deep)" opacity="0.5"/>
-    <path d="M79 76 Q90 73.4 101 76 L100 80.6 Q90 78.4 80 80.6 Z" fill="url(#cHaz2Deep)" stroke="#232f40" stroke-width="0.7"/>
-    <circle cx="90" cy="78.5" r="1.4" fill="#2196F3" opacity="0.9"/>
-    <path d="M90 78 L90 182" stroke="#64a8e8" stroke-width="1" opacity="0.6"/><rect x="88.8" y="84" width="2.4" height="3.4" rx="0.7" fill="#64a8e8" opacity="0.9"/><path d="M61.5 172.5 L61.5 174.9 M61.5 173.7 L63.3 172.5 M65.9 172.5 L67.7 174.9 M67.7 172.5 L65.9 174.9 M70.3 174.9 L70.3 172.5 L72.1 172.5" stroke="#2196F3" stroke-width="0.55" fill="none" opacity="0.65" stroke-linecap="round"/><path d="M105.5 172.5 L105.5 174.9 M105.5 173.7 L107.3 172.5 M109.9 172.5 L111.7 174.9 M111.7 172.5 L109.9 174.9 M114.3 174.9 L114.3 172.5 L116.1 172.5" stroke="#2196F3" stroke-width="0.55" fill="none" opacity="0.65" stroke-linecap="round"/><path d="M62 110 Q60 140 61.5 172 M118 110 Q120 140 118.5 172" stroke="#64a8e8" stroke-width="0.9" fill="none" opacity="0.6"/>
-  </g>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
+<defs>
+<linearGradient id="scientist_cloak_surface" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#aad8f0"/>
+  <stop offset="50%" stop-color="#6f99b9"/>
+  <stop offset="100%" stop-color="#344d60"/>
+</linearGradient>
+<linearGradient id="scientist_cloak_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#bcfcf4"/>
+  <stop offset="50%" stop-color="#469db2"/>
+  <stop offset="100%" stop-color="#344d60"/>
+</linearGradient>
+<linearGradient id="scientist_cloak_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#75889b"/>
+  <stop offset="50%" stop-color="#344d60"/>
+  <stop offset="100%" stop-color="#152636"/>
+</linearGradient>
+<radialGradient id="scientist_cloak_lens" cx="36%" cy="28%" r="77%">
+  <stop offset="0%" stop-color="#f5fff3"/>
+  <stop offset="33%" stop-color="#64b9f4"/>
+  <stop offset="67%" stop-color="#344d60"/>
+  <stop offset="100%" stop-color="#152636"/>
+</radialGradient>
+<linearGradient id="scientist_cloak_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#64b9f4"/>
+  <stop offset="50%" stop-color="#75889b"/>
+  <stop offset="100%" stop-color="#344d60"/>
+</linearGradient>
+<linearGradient id="scientist_cloak_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#bcfcf4"/>
+  <stop offset="50%" stop-color="#64b9f4"/>
+  <stop offset="100%" stop-color="#344d60"/>
+</linearGradient>
+<linearGradient id="scientist_cloak_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ecf7dd"/>
+  <stop offset="50%" stop-color="#b2d8d1"/>
+  <stop offset="100%" stop-color="#467684"/>
+</linearGradient>
+<linearGradient id="scientist_cloak_paper" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffefd0"/>
+  <stop offset="50%" stop-color="#d3ac75"/>
+  <stop offset="100%" stop-color="#886448"/>
+</linearGradient>
+</defs>
+<g id="cloak_rare">
+<path d="M61 75 Q68 66 77 70 L81 77 75 94 70 127 66 152 58 175 43 182 48 161 51 129 54 97Z" fill="url(#scientist_cloak_cloak)" stroke="#152636" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M105 69 Q119 69 123 82 L127 110 128 144 135 171 121 163 115 152 107 110 99 84Z" fill="url(#scientist_cloak_cloak)" stroke="#152636" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 84 L68 73 65 93 58 120 52 164 48 175 52 133Z" fill="url(#scientist_cloak_shadow)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M109 76 L116 78 124 120 125 142 122 149Z" fill="url(#scientist_cloak_shadow)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M51 165 l6 -6 5 -19 m61 11 5 10 4 2" fill="none" stroke="#64b9f4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61 76 Q64 69 74 70 L80 76 76 82 66 79 58 85Z" fill="url(#scientist_cloak_surface)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M102 72 L112 70 121 77 122 85 115 82 107 80Z" fill="url(#scientist_cloak_surface)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62 88 l-6 28 -2 18 m64 -45 5 27" fill="none" stroke="#d9ecee" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="63" cy="77" rx="0.65" ry="0.65" fill="#152636" stroke="none" stroke-width="1"/>
+<ellipse cx="66" cy="77" rx="0.65" ry="0.65" fill="#152636" stroke="none" stroke-width="1"/>
+<ellipse cx="69" cy="77" rx="0.65" ry="0.65" fill="#152636" stroke="none" stroke-width="1"/>
+<path d="M54 103 L58 101 54 134 50 141Z" fill="url(#scientist_cloak_enamel)" stroke="#152636" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120 105 l4 20" fill="none" stroke="#64b9f4" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
 </svg>

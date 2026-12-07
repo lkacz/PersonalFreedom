@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="u_case" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Uncommon street champion shield</title>
+<defs>
+<linearGradient id="u_case" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#9ec69f"/>
       <stop offset="100%" stop-color="#5f845f"/>
     </linearGradient>
@@ -9,17 +9,56 @@
       <stop offset="0%" stop-color="#c7e2c6"/>
       <stop offset="100%" stop-color="#7ba17b"/>
     </linearGradient>
-  </defs>
-
-  <!-- Uncommon suitcase shield -->
-  <g id="shield_uncommon" transform="translate(-25 42) translate(62 149) scale(1.55 1.55) translate(-62 -149) rotate(-6 62 149)">
-    <ellipse cx="62.2" cy="160.3" rx="10.4" ry="2.85" fill="#000000" opacity="0.16"/>
-    <rect x="52.1" y="138.1" width="20.2" height="16.4" rx="2.45" fill="url(#u_case)" stroke="#416046" stroke-width="0.92"/>
-    <rect x="53.1" y="139.1" width="18.2" height="3.5" rx="1.0" fill="#d7efd7" opacity="0.58"/>
-    <rect x="58.4" y="134.7" width="7.2" height="3.1" rx="1.0" fill="url(#u_edge)" stroke="#4a6b4d" stroke-width="0.74"/>
-    <rect x="60.7" y="144.9" width="2.9" height="2.6" rx="0.5" fill="#eff9ef" stroke="#5f8a63" stroke-width="0.46"/>
-    <path d="M54.9 141.5 L57.0 141.5 M67.4 141.5 L69.5 141.5" stroke="#8fbb90" stroke-width="0.58"/>
-    <circle cx="55.0" cy="152.8" r="0.82" fill="#86b487"/>
-    <circle cx="69.5" cy="152.8" r="0.82" fill="#86b487"/>
-  </g>
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#afceab"/>
+<stop offset="31%" stop-color="#619188"/>
+<stop offset="54%" stop-color="#204d4a"/>
+<stop offset="88%" stop-color="#619188"/>
+<stop offset="100%" stop-color="#173132"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#e6f4c9"/>
+<stop offset="31%" stop-color="#afceab"/>
+<stop offset="54%" stop-color="#619188"/>
+<stop offset="88%" stop-color="#e6f4c9"/>
+<stop offset="100%" stop-color="#204d4a"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#afceab"/>
+<stop offset="17%" stop-color="#619188"/>
+<stop offset="47%" stop-color="#204d4a"/>
+<stop offset="84%" stop-color="#173132"/>
+<stop offset="100%" stop-color="#204d4a"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#d9c18c"/>
+<stop offset="57%" stop-color="#776147"/>
+<stop offset="75%" stop-color="#d9c18c"/>
+<stop offset="100%" stop-color="#776147"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#62c38a"/>
+<stop offset="68%" stop-color="#619188"/>
+<stop offset="100%" stop-color="#173132"/>
+</linearGradient>
+</defs>
+<g id="shield_uncommon">
+<g transform="translate(52 137) rotate(8) scale(1 1)">
+<path d="M-6-10v-4q0-3 3-3l7 .3q3 .2 3 3v3H4v-3h-7v4Z" fill="#173132" stroke="#191d2c" stroke-width="1"/>
+<path d="M-13.5 -11l25.0 -2 2 2v21l-2 2-25.0 2-3-3v-20Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1.4"/>
+<path d="M-12.5 -8l26.0 -2-.2 15-26.0 2Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="0.7"/>
+<path d="M-13.5 9l27.2 -2 .7 3-2 1.5-25.0 2Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.65"/>
+<path d="M-10.5 -6l8-1m7 12 7-1" fill="none" stroke="#afceab" stroke-width="0.8"/>
+<g transform="translate(0 -1) scale(0.62)">
+<path d="M-7 0L-3 -5 0 -1 3 -6 7 -3 2 4 -1 1 -4 5Z" fill="#efc17d"/>
+</g>
+<ellipse cx="10.5" cy="8.5" rx="0.9" ry="0.9" fill="#62c38a"/>
+</g>
+<g transform="translate(52 137) rotate(8) scale(1 1)">
+<path d="M-13.5 -11l4-1-1 4-3 1Zm23.0 17 4-.3 .4 5-4 .3Z" fill="#173132"/>
+<path d="M-9 9l4-.3" fill="none" stroke="#e6f4c9" stroke-width="0.75"/>
+</g>
+</g>
 </svg>

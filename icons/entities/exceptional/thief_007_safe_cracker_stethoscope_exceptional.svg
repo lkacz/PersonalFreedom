@@ -64,7 +64,7 @@
          <!-- Laser Scanning Beam -->
          <path d="M40,0 L-100,-80" stroke="#FF1744" stroke-width="2" opacity="0.8" filter="url(#laserGlow)">
               <animate attributeName="d" values="M40,0 L-100,-80; M40,0 L-100,80; M40,0 L-100,-80" dur="1.5s" repeatCount="indefinite"/>
-              <animate attributeName="stroke-opacity" values="0.8; 0.2; 0.8" dur="0.1s" repeatCount="indefinite"/>
+              <animate attributeName="stroke-opacity" values="0.8; 0.2; 0.8" dur="0.24s" repeatCount="indefinite"/>
          </path>
 
          <!-- Levitating Animation -->

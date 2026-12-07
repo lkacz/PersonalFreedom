@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 240) scale(1.25) translate(-256 -256)">
+
   <!-- Robot 004: Forklift Hound Atlas -->
   <defs>
     <!-- Industrial Blue-Gray Gradient -->
@@ -105,5 +107,6 @@
           <rect x="-40" y="70" width="80" height="10" fill="#222" /> <!-- Crossbar -->
        </g>
     </g>
+  </g>
   </g>
 </svg>

@@ -1,25 +1,61 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="common_sole" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Common street champion boots</title>
+<defs>
+<linearGradient id="common_sole" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#E8E8E8"/>
       <stop offset="100%" stop-color="#B5B5B5"/>
     </linearGradient>
-  </defs>
-
-  <!-- Common: most basic and least rounded -->
-  <g id="boots_common" transform="translate(90 194) scale(0.68 0.78) translate(-90 -200)">
-    <ellipse cx="76.4" cy="207.7" rx="10.9" ry="1.9" fill="#000000" opacity="0.13"/>
-    <ellipse cx="102.6" cy="207.7" rx="11.7" ry="2.0" fill="#000000" opacity="0.13"/>
-
-    <rect x="66.3" y="194.4" width="20.8" height="11.5" rx="1.4" fill="#9E9E9E" stroke="#6F6F6F" stroke-width="0.72"/>
-    <ellipse cx="85.2" cy="200.2" rx="2.2" ry="3.4" fill="#9E9E9E" stroke="#6F6F6F" stroke-width="0.62"/>
-    <rect x="65.9" y="203.2" width="22.0" height="3.1" rx="1.4" fill="url(#common_sole)" stroke="#8B8B8B" stroke-width="0.46"/>
-    <path d="M70.2 198.1 L82.4 198.1 M69.8 199.7 L82.0 199.7 M69.5 201.2 L81.7 201.2" stroke="#F3F3F3" stroke-width="0.5" stroke-linecap="round" opacity="0.74"/>
-
-    <rect x="91.1" y="194.4" width="22.6" height="11.5" rx="1.4" fill="#9E9E9E" stroke="#6F6F6F" stroke-width="0.72"/>
-    <ellipse cx="112.1" cy="200.2" rx="2.4" ry="3.5" fill="#9E9E9E" stroke="#6F6F6F" stroke-width="0.62"/>
-    <rect x="90.7" y="203.2" width="24.0" height="3.1" rx="1.4" fill="url(#common_sole)" stroke="#8B8B8B" stroke-width="0.46"/>
-    <path d="M95.1 198.1 L107.8 198.1 M95.4 199.7 L108.1 199.7 M95.8 201.2 L108.5 201.2" stroke="#F3F3F3" stroke-width="0.5" stroke-linecap="round" opacity="0.74"/>
-  </g>
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="31%" stop-color="#76869a"/>
+<stop offset="54%" stop-color="#35465b"/>
+<stop offset="88%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#eff1d9"/>
+<stop offset="31%" stop-color="#bdc8c6"/>
+<stop offset="54%" stop-color="#76869a"/>
+<stop offset="88%" stop-color="#eff1d9"/>
+<stop offset="100%" stop-color="#35465b"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="17%" stop-color="#76869a"/>
+<stop offset="47%" stop-color="#35465b"/>
+<stop offset="84%" stop-color="#1c2633"/>
+<stop offset="100%" stop-color="#35465b"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#d5a77c"/>
+<stop offset="57%" stop-color="#603d33"/>
+<stop offset="75%" stop-color="#d5a77c"/>
+<stop offset="100%" stop-color="#603d33"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#aa7458"/>
+<stop offset="68%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+</defs>
+<g id="boots_common">
+<g transform="translate(73 195) rotate(0) scale(1 1)">
+<path d="M-5 -12.0l6 1 3-2 3 1 1 8 3 3 1 5-4 3-18 1-5-3 1-4 5-2Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.35"/>
+<path d="M-15 2l6 1 7-.5 10-4 3 2-.3 4-6 2-16 .5-5-2Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.9"/>
+<path d="M-8-3l4-4 2 3 8-5-.1 3-8 6Z" fill="#dd9968" stroke="#191d2c" stroke-width="0.6"/>
+<path d="M-15-.1l5-3 4 1-3 3-6 .5Z" fill="url(#forged)"/>
+<path d="M-5-8l5 1m-6 2 5 1m-12 9 10 .2m3-.2 6-1.6" fill="none" stroke="#eff1d9" stroke-width="0.85"/>
+<path d="M5 -12.5l2-2 2 2-1 4-1-.3Z" fill="#dd9968"/>
+</g>
+<g transform="translate(104 194) rotate(0) scale(-1 1)">
+<path d="M-5 -12.0l6 1 3-2 3 1 1 8 3 3 1 5-4 3-18 1-5-3 1-4 5-2Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.35"/>
+<path d="M-15 2l6 1 7-.5 10-4 3 2-.3 4-6 2-16 .5-5-2Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.9"/>
+<path d="M-8-3l4-4 2 3 8-5-.1 3-8 6Z" fill="#dd9968" stroke="#191d2c" stroke-width="0.6"/>
+<path d="M-15-.1l5-3 4 1-3 3-6 .5Z" fill="url(#forged)"/>
+<path d="M-5-8l5 1m-6 2 5 1m-12 9 10 .2m3-.2 6-1.6" fill="none" stroke="#eff1d9" stroke-width="0.85"/>
+<path d="M5 -12.5l2-2 2 2-1 4-1-.3Z" fill="#dd9968"/>
+</g>
+</g>
 </svg>

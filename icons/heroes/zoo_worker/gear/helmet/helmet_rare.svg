@@ -18,6 +18,8 @@
 
   <!-- Zoo Worker helmet (rare): "Aqua Specialist Helmet" -->
   <g id="helmet_rare" transform="translate(90 52) scale(0.34) translate(-90 -52)">
+    <g transform="translate(0 -20)">
+
     
     <!-- Hat Crown: Structured & Reinforced -->
     <path d="M68 70 Q 66 48 90 44 Q 114 48 112 70 L 110 72 L 70 72 Z" fill="url(#h_top_rare)" stroke="#1a252f" stroke-width="1.2"/>
@@ -37,5 +39,6 @@
     <line x1="110" y1="65" x2="110" y2="50" stroke="#7f8c8d" stroke-width="1"/>
     <circle cx="110" cy="50" r="1.5" fill="#e74c3c"/>
 
+    </g>
   </g>
 </svg>

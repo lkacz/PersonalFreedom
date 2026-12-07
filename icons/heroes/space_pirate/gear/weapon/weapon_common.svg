@@ -1,14 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
+  <defs>
+
+    <linearGradient id="ateliermetalsweaponcommon" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#714f3e"/>
+      <stop offset="25%" stop-color="#d1ab6f"/>
+      <stop offset="50%" stop-color="#f4ddaa"/>
+      <stop offset="75%" stop-color="#a77754"/>
+      <stop offset="100%" stop-color="#58473f"/>
+    </linearGradient>
+    <linearGradient id="atelieredgesweaponcommon" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#e1e6dd"/>
+      <stop offset="33%" stop-color="#a9c1c8"/>
+      <stop offset="67%" stop-color="#58788b"/>
+      <stop offset="100%" stop-color="#334256"/>
+    </linearGradient>
+
+    <linearGradient id="atelierleathersweaponcommon" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#815c4e"/>
+      <stop offset="50%" stop-color="#523c37"/>
+      <stop offset="100%" stop-color="#372e31"/>
+    </linearGradient>
+  </defs>
 
   <g id="weapon_common" transform="rotate(-26 122 130)">
-    <rect x="115.5" y="126" width="10" height="35" rx="3" fill="#172337" stroke="#0d1522" stroke-width="1"/>
-    <rect x="117.1" y="133" width="6.8" height="2.4" rx="1" fill="#9E9E9E" opacity="0.96"/>
-    <rect x="117.1" y="143" width="6.8" height="2.4" rx="1" fill="#9E9E9E" opacity="0.78"/>
-    <rect x="118.8" y="158" width="3.4" height="5.2" rx="1.5" fill="#233a59"/>
-    <path d="M115.4 126 L125.6 126 L127 122 L114 122 Z" fill="#2e4667" stroke="#1b2c45" stroke-width="1"/>
-    <path d="M125 102 Q139 98 145 112 Q136 116 126 123 Z" fill="#5d7397" stroke="#263a56" stroke-width="1"/>
-    
-    
+    <!-- Bowed boarding tool with brass hand guard -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M117 129 L123 129 123 153 121 161 117 159 116 153Z" fill="url(#atelierleathersweaponcommon)" stroke="#1a2431" stroke-width="1"/>
+      <path d="M116 154 L123 153 124 157 121 162 118 162 116 159Z" fill="url(#ateliermetalsweaponcommon)" stroke="#1a2431" stroke-width="0.8"/>
+      <path d="M117 132 L122 130" fill="none" stroke="url(#ateliermetalsweaponcommon)" stroke-width="0.9"/>
+      <path d="M117 136 L122 134" fill="none" stroke="url(#ateliermetalsweaponcommon)" stroke-width="0.9"/>
+      <path d="M117 140 L122 138" fill="none" stroke="url(#ateliermetalsweaponcommon)" stroke-width="0.9"/>
+      <path d="M117 144 L122 142" fill="none" stroke="url(#ateliermetalsweaponcommon)" stroke-width="0.9"/>
+      <path d="M117 148 L122 146" fill="none" stroke="url(#ateliermetalsweaponcommon)" stroke-width="0.9"/>
+      <path d="M118 126 Q122 108 126 104 Q132 106 143 98 Q139 111 132 116 Q128 122 124 127Z" fill="url(#atelieredgesweaponcommon)" stroke="#1a2431" stroke-width="1.2"/>
+      <path d="M121 125 Q126 116 129 107 L141 100 Q132 115 124 126Z" fill="#bdcdd0"/>
+      <path d="M123 122 Q129 111 130 107" fill="none" stroke="#615956" stroke-width="0.85"/>
+      <path d="M110 128 Q115 123 121 122 L129 121 134 118 Q132 125 123 128 L123 131 116 131 115 128 111 131Z" fill="url(#ateliermetalsweaponcommon)" stroke="#1a2431" stroke-width="0.9"/>
+      <path d="M127 129 Q136 143 122 153" fill="none" stroke="url(#ateliermetalsweaponcommon)" stroke-width="1.65"/>
+      <circle cx="121" cy="127" r="1.5" fill="#615956"/>
+    </g>
+
   </g>
 
 </svg>

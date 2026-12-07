@@ -1,6 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
+    <linearGradient id="atelierclothzgauntletscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#79b6a5"/>
+      <stop offset="33%" stop-color="#447664"/>
+      <stop offset="67%" stop-color="#324d48"/>
+      <stop offset="100%" stop-color="#49594d"/>
+    </linearGradient>
+    <linearGradient id="ateliermetalzgauntletscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#906447"/>
+      <stop offset="25%" stop-color="#d5a361"/>
+      <stop offset="50%" stop-color="#f6d79a"/>
+      <stop offset="75%" stop-color="#af7c4c"/>
+      <stop offset="100%" stop-color="#734f39"/>
+    </linearGradient>
+    <linearGradient id="atelieredgezgauntletscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#f5dfb3"/>
+      <stop offset="50%" stop-color="#c8b18a"/>
+      <stop offset="100%" stop-color="#897b66"/>
+    </linearGradient>
+    <linearGradient id="atelierliningzgauntletscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#518e9a"/>
+      <stop offset="50%" stop-color="#6b554c"/>
+      <stop offset="100%" stop-color="#4f4944"/>
+    </linearGradient>
+    <linearGradient id="atelierleatherzgauntletscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#a77b51"/>
+      <stop offset="50%" stop-color="#75533d"/>
+      <stop offset="100%" stop-color="#503e36"/>
+    </linearGradient>
+  </defs>
+  <defs>
     <linearGradient id="g_glove_celestial" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#8f6a44"/>
       <stop offset="100%" stop-color="#5e442d"/>
@@ -16,15 +46,41 @@
 
   <!-- Zoo Worker gauntlets (celestial): Scaleproof Gloves -->
   <g id="gauntlets_celestial" transform="translate(90 128) scale(1.0) translate(-90 -128)">
-    <ellipse cx="72.6" cy="141.0" rx="3.2" ry="2.1" fill="#2b2118" opacity="0.28"/>
-    <ellipse cx="107.4" cy="141.0" rx="3.2" ry="2.1" fill="#2b2118" opacity="0.28"/>
+    <!-- Scaleproof gauntlets -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M65 111 L71 111 72 117 71 120 71.8 124 70 127 67 128 65 126 64 121Z" fill="url(#atelierleatherzgauntletscelestial)" stroke="#514638" stroke-width="0.85"/>
+      <path d="M65 111 L71 110 72 114 70 116 64 115Z" fill="url(#atelierclothzgauntletscelestial)" stroke="#38483f" stroke-width="0.68"/>
+      <path d="M65 113 L71 112 M66 124 L66.5 126 M68.5 124 L69 126" fill="none" stroke="url(#atelieredgezgauntletscelestial)" stroke-width="0.6"/>
+      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M65 111 L71 111 72 117 71 120 71.8 124 70 127 67 128 65 126 64 121Z" fill="url(#atelierleatherzgauntletscelestial)" stroke="#514638" stroke-width="0.85"/>
+        <path d="M65 111 L71 110 72 114 70 116 64 115Z" fill="url(#atelierclothzgauntletscelestial)" stroke="#38483f" stroke-width="0.68"/>
+        <path d="M65 113 L71 112 M66 124 L66.5 126 M68.5 124 L69 126" fill="none" stroke="url(#atelieredgezgauntletscelestial)" stroke-width="0.6"/>
+      </g>
+      <path d="M65 116 L70 116 70 121 67 123 65 120Z" fill="url(#atelierliningzgauntletscelestial)" stroke="#514638" stroke-width="0.6"/>
+      <circle cx="68" cy="118" r="0.72" fill="#8aebee"/>
+      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M65 116 L70 116 70 121 67 123 65 120Z" fill="url(#atelierliningzgauntletscelestial)" stroke="#514638" stroke-width="0.6"/>
+        <circle cx="68" cy="118" r="0.72" fill="#8aebee"/>
+      </g>
+      <path d="M65.5 118 L68 119 70.5 117.5 M66 120 L68.1 121 70 119.5" fill="none" stroke="url(#ateliermetalzgauntletscelestial)" stroke-width="0.6"/>
+      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M65.5 118 L68 119 70.5 117.5 M66 120 L68.1 121 70 119.5" fill="none" stroke="url(#ateliermetalzgauntletscelestial)" stroke-width="0.6"/>
+      </g>
+      <path d="M64.5 111 L66 107 68 109 71 106 71 111 68 113Z" fill="url(#atelierclothzgauntletscelestial)" stroke="url(#ateliermetalzgauntletscelestial)" stroke-width="0.6"/>
+      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M64.5 111 L66 107 68 109 71 106 71 111 68 113Z" fill="url(#atelierclothzgauntletscelestial)" stroke="url(#ateliermetalzgauntletscelestial)" stroke-width="0.6"/>
+      </g>
+      <path d="M65 113 L67 114 M68 113 L70 112" fill="none" stroke="#8aebee" stroke-width="0.7"/>
+      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M65 113 L67 114 M68 113 L70 112" fill="none" stroke="#8aebee" stroke-width="0.7"/>
+      </g>
+      <path d="M63.5 114 L62 111 62.5 117 65 120Z" fill="url(#atelieredgezgauntletscelestial)" stroke="url(#ateliermetalzgauntletscelestial)" stroke-width="0.55"/>
+      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M63.5 114 L62 111 62.5 117 65 120Z" fill="url(#atelieredgezgauntletscelestial)" stroke="url(#ateliermetalzgauntletscelestial)" stroke-width="0.55"/>
+      </g>
+    </g>
 
-    <rect x="69.6" y="136.2" width="6.1" height="4.5" rx="1.2" fill="url(#g_glove_celestial)" stroke="#453221" stroke-width="0.55"/>
-    <rect x="69.4" y="139.8" width="6.5" height="1.2" rx="0.5" fill="url(#g_cuff_celestial)" opacity="0.95"/>
-
-    <rect x="104.3" y="136.2" width="6.1" height="4.5" rx="1.2" fill="url(#g_glove_celestial)" stroke="#453221" stroke-width="0.55"/>
-    <rect x="104.1" y="139.8" width="6.5" height="1.2" rx="0.5" fill="url(#g_cuff_celestial)" opacity="0.95"/>
-    <path d="M70.6 138.0 L73.8 138.0 M105.6 138.0 L108.8 138.0" stroke="#d9c49f" stroke-width="0.38"/><circle cx="71.6" cy="137.4" r="0.9" fill="#00E5FF"/><circle cx="106.8" cy="137.4" r="0.9" fill="#00E5FF"/><path d="M70.8 136.8 L74.8 136.8 M105.2 136.8 L109.2 136.8" stroke="#00E5FF" stroke-width="0.55"/><path d="M72.8 139.8 L74.1 141.2 L72.8 142.6 M107.2 139.8 L105.9 141.2 L107.2 142.6" fill="none" stroke="#00E5FF" stroke-width="0.55"/><circle cx="71.9" cy="141.0" r="1.35" fill="#00E5FF" opacity="0.3"><animate attributeName="opacity" values="0.1;0.7;0.1" dur="1.6s" repeatCount="indefinite"/></circle>
+    <circle cx="71.9" cy="141.0" r="1.35" fill="#00E5FF" opacity="0.3"><animate attributeName="opacity" values="0.1;0.7;0.1" dur="1.6s" repeatCount="indefinite"/></circle>
     <circle cx="106.1" cy="141.0" r="1.35" fill="#00E5FF" opacity="0.3"><animate attributeName="opacity" values="0.1;0.7;0.1" dur="1.6s" repeatCount="indefinite"/></circle>
   </g>
   </g>

@@ -1,12 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-    <!-- Thief Base V10: Sophisticated Smiley
-         - Flat Deep Black Silhouette (#050505)
-         - No visible ears
-         - Eyes/Eye Slit REMOVED (Full Balaclava)
-         - Detailed "State of the Art" Shaded Smiley Face on chest
-    -->
+    <!-- Night patrol uniform. The closed balaclava leaves the expression to the equipped hood. -->
     <defs>
+    <linearGradient id="patrolInk" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#424958"/>
+      <stop offset="33%" stop-color="#232a39"/>
+      <stop offset="67%" stop-color="#101724"/>
+      <stop offset="100%" stop-color="#282730"/>
+    </linearGradient>
+    <linearGradient id="patrolSilk" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#59616b"/>
+      <stop offset="50%" stop-color="#313542"/>
+      <stop offset="100%" stop-color="#161b27"/>
+    </linearGradient>
+    <linearGradient id="patrolSteel" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#6b7583"/>
+      <stop offset="33%" stop-color="#b4c1c8"/>
+      <stop offset="67%" stop-color="#575967"/>
+      <stop offset="100%" stop-color="#303441"/>
+    </linearGradient>
+    <linearGradient id="patrolMask" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#434452"/>
+      <stop offset="33%" stop-color="#232636"/>
+      <stop offset="67%" stop-color="#131723"/>
+      <stop offset="100%" stop-color="#222632"/>
+    </linearGradient>
         <!-- Metallic Smiley Gradients -->
         <radialGradient id="smileyFaceGrad" cx="50%" cy="40%" r="60%">
             <stop offset="0%" stop-color="#888"/>
@@ -62,7 +80,7 @@
             <!-- Left Arm -->
             <path d="M65 85 Q62 90 60 100 Q58 110 58 115 L67 112 Q68 102 67 92 Q67 87 65 85 Z" fill="#050505"/>
             <path d="M58 115 Q56 128 62 140 L70 138 Q68 125 67 112 Z" fill="#050505"/>
-            
+
             <!-- Left Hand (Detailed - Poly Light) -->
             <!-- Base Hand -->
             <path d="M60 136 Q58 140 60 145 Q62 148 66 148 Q70 148 71 144 Q72 140 70 136 Z" fill="url(#skinGrad)"/>
@@ -75,7 +93,7 @@
             <path d="M60.2 151.0 Q61 150.5 61.8 151.0 L61.6 152.0 Q60.8 152.5 60.2 152.0 Z" fill="#FFE"/>
             <path d="M63.2 153.0 Q64 152.5 64.8 153.0 L64.6 154.0 Q63.8 154.5 63.2 154.0 Z" fill="#FFE"/>
             <path d="M66.2 152.0 Q67 151.5 67.8 152.0 L67.6 153.0 Q66.8 153.5 66.2 153.0 Z" fill="#FFE"/>
-            
+
             <!-- Geometry & Highlights (Polygonal Style) -->
             <!-- Knuckle Plane (Light) -->
             <polygon points="62,138 65,137 68,138 67,141 63,141" fill="#FFF" opacity="0.4"/>
@@ -100,7 +118,7 @@
             <!-- Right Arm -->
             <path d="M115 85 Q118 90 120 100 Q122 110 122 115 L113 112 Q112 102 113 92 Q113 87 115 85 Z" fill="#050505"/>
             <path d="M122 115 Q124 128 118 140 L110 138 Q112 125 113 112 Z" fill="#050505"/>
-            
+
             <!-- Right Hand (Detailed - Poly Light) -->
             <!-- Base Hand -->
             <path d="M120 136 Q122 140 120 145 Q118 148 114 148 Q110 148 109 144 Q108 140 110 136 Z" fill="url(#skinGrad)"/>
@@ -113,7 +131,7 @@
             <path d="M118.2 151.0 Q119 150.5 119.8 151.0 L119.6 152.0 Q118.8 152.5 118.2 152.0 Z" fill="#FFE"/>
             <path d="M115.2 153.0 Q116 152.5 116.8 153.0 L116.6 154.0 Q115.8 154.5 115.2 154.0 Z" fill="#FFE"/>
             <path d="M112.2 152.0 Q113 151.5 113.8 152.0 L113.6 153.0 Q112.8 153.5 112.2 153.0 Z" fill="#FFE"/>
-            
+
             <!-- Geometry & Highlights (Polygonal Style) -->
             <!-- Knuckle Plane (Light) -->
             <polygon points="118,138 115,137 112,138 113,141 117,141" fill="#FFF" opacity="0.4"/>
@@ -146,9 +164,32 @@
             <!-- Full smooth shadow head -->
             <path d="M78 50 C78 35, 102 35, 102 50 C102 65, 98 75, 90 78 C82 75, 78 65, 78 50 Z" fill="#050505"/>
 
+    <!-- The night patrol uniform -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M68 141 L92 140 86 164 82 192 78 204 62 202 63 187 65 168Z" fill="url(#patrolInk)" stroke="#0f1521" stroke-width="1.2"/>
+      <path d="M87 141 L109 141 Q115 163 110 187 L107 202 90 202 88 182 84 169Z" fill="url(#patrolInk)" stroke="#0d1320" stroke-width="1.2"/>
+      <path d="M68 160 L77 157 82 159 80 168 69 171 66 167Z" fill="url(#patrolSilk)"/>
+      <path d="M91 166 L106 161 108 166 106 174 95 176Z" fill="url(#patrolSilk)"/>
+      <path d="M70 148 L67 157 M68 174 L64 191 M104 149 L106 154 M96 180 L93 191" fill="none" stroke="#657581" stroke-width="0.75"/>
+      <path d="M63 192 L81 192 82 199 79 206 60 207 59 204 61 201Z" fill="url(#patrolSilk)" stroke="#101522" stroke-width="1"/>
+      <path d="M91 192 L108 191 109 199 113 203 112 207 90 207 88 203Z" fill="url(#patrolSilk)" stroke="#101522" stroke-width="1"/>
+      <path d="M61 204 L77 204 M94 204 L110 204 M67 196 L78 196 M94 196 L104 195" fill="none" stroke="#84939f" stroke-width="0.75"/>
+      <path d="M75 77 L83 73 89 78 97 73 107 79 114 84 117 101 112 123 113 141 117 151 104 147 99 150 89 143 78 151 65 148 69 130 64 105 64 87Z" fill="url(#patrolInk)" stroke="#0d1320" stroke-width="1.3"/>
+      <path d="M65 84 Q61 85 59 101 L58 114 57 125 60 136 69 136 69 128 67 115 71 95Z" fill="url(#patrolInk)" stroke="#141924" stroke-width="0.9"/>
+      <path d="M109 81 Q118 83 119 98 L121 111 122 127 120 136 111 136 111 125 112 116 107 98Z" fill="url(#patrolInk)" stroke="#101620" stroke-width="0.9"/>
+      <path d="M72 81 L80 75 89 80 88 92 82 92 84 96 78 110 76 95Z" fill="url(#patrolSilk)" stroke="#83909b" stroke-width="0.7"/>
+      <path d="M96 75 L107 79 108 85 100 96 97 94 93 102 89 107 93 86Z" fill="url(#patrolSilk)" stroke="#74818c" stroke-width="0.7"/>
+      <path d="M61 114 Q65 111 67 112 M112 114 Q116 111 120 113 M62 132 L68 131 M113 131 L119 132" fill="none" stroke="#6a7081" stroke-width="0.85"/>
+      <path d="M69 126 Q89 131 111 125 L111 130 Q91 135 69 131Z" fill="#403b42" stroke="#131a21" stroke-width="0.7"/>
+      <path d="M83 129 L93 129 92 134 83 133Z" fill="url(#patrolSteel)" stroke="#202733" stroke-width="0.75"/>
+      <path d="M75 122 L80 117 M104 116 L109 119 M72 145 L80 140 M98 139 L108 144" fill="none" stroke="#a18c7f" stroke-width="0.75"/>
+      <path d="M82 69 L96 69 101 76 95 83 87 86 78 79Z" fill="url(#patrolMask)" stroke="#161923" stroke-width="0.8"/>
+      <path d="M78 52 Q77 40 86 38 Q99 34 102 47 L101 60 Q100 71 91 77 Q83 73 80 65Z" fill="url(#patrolMask)" stroke="#121723" stroke-width="1.1"/>
+      <path d="M80 51 Q79 43 87 40 Q93 37 98 43 M80 59 Q81 67 85 70 M98 63 L96 68" fill="none" stroke="#777c8b" stroke-width="0.68"/>
+      <path d="M91 40 Q96 46 95 55 M84 70 L91 74 95 71" fill="none" stroke="#454a59" stroke-width="0.65"/>
+      <path d="M65 91 L67 88 68.5 90.5 65.5 94Z" fill="#b97e72"/>
+      <path d="M72 104 L76 106 M100 102 L106 99" fill="none" stroke="#7c828e" stroke-width="0.6"/>
+    </g>
         </g>
     </g>
 </svg>
-
-
-

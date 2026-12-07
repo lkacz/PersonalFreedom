@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="c_band" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Common street champion helmet</title>
+<defs>
+<linearGradient id="c_band" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#7d8794"/>
       <stop offset="100%" stop-color="#4c5662"/>
     </linearGradient>
@@ -9,15 +9,58 @@
       <stop offset="0%" stop-color="#8f9aa7"/>
       <stop offset="100%" stop-color="#5e6976"/>
     </linearGradient>
-  </defs>
-
-  <!-- Common headphones: simple over-ear -->
-  <g id="helmet_common" transform="translate(90 52) scale(0.68 0.68) translate(-90 -64)">
-    <path d="M78.8 60.2 Q90.0 52.0 101.2 60.2" fill="none" stroke="url(#c_band)" stroke-width="2.3" stroke-linecap="round"/>
-    <path d="M80.6 61.4 Q90.0 55.1 99.4 61.4" fill="none" stroke="#a8b1bb" stroke-width="0.7" opacity="0.62"/>
-    <rect x="76.0" y="62.8" width="5.4" height="11.2" rx="2.0" fill="url(#c_pad)" stroke="#434d58" stroke-width="0.75"/>
-    <rect x="98.6" y="62.8" width="5.4" height="11.2" rx="2.0" fill="url(#c_pad)" stroke="#434d58" stroke-width="0.75"/>
-    <circle cx="78.7" cy="68.4" r="1.0" fill="#c4ccd4" opacity="0.72"/>
-    <circle cx="101.3" cy="68.4" r="1.0" fill="#c4ccd4" opacity="0.72"/>
-  </g>
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="31%" stop-color="#76869a"/>
+<stop offset="54%" stop-color="#35465b"/>
+<stop offset="88%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#eff1d9"/>
+<stop offset="31%" stop-color="#bdc8c6"/>
+<stop offset="54%" stop-color="#76869a"/>
+<stop offset="88%" stop-color="#eff1d9"/>
+<stop offset="100%" stop-color="#35465b"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#bdc8c6"/>
+<stop offset="17%" stop-color="#76869a"/>
+<stop offset="47%" stop-color="#35465b"/>
+<stop offset="84%" stop-color="#1c2633"/>
+<stop offset="100%" stop-color="#35465b"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#d5a77c"/>
+<stop offset="57%" stop-color="#603d33"/>
+<stop offset="75%" stop-color="#d5a77c"/>
+<stop offset="100%" stop-color="#603d33"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#aa7458"/>
+<stop offset="68%" stop-color="#76869a"/>
+<stop offset="100%" stop-color="#1c2633"/>
+</linearGradient>
+</defs>
+<g id="helmet_common">
+<path d="M72 45Q72 22 91 22 108 22 109 40" fill="none" stroke="#1c2633" stroke-width="3.8"/>
+<path d="M73 40Q76 24 88 23" fill="none" stroke="#d5a77c" stroke-width="0.9"/>
+<g transform="translate(74 46) rotate(0) scale(1 1)">
+<path d="M-3-7l4-1 2 4 .3 9-3 3-4-1-2-4v-6Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1.2"/>
+<path d="M-1-6l2 .4 .5 11-2 .9Z" fill="#1c2633"/>
+<path d="M-4-3v5" fill="none" stroke="#bdc8c6" stroke-width="1.15"/>
+<ellipse cx="-2" cy="3" rx="1" ry="1" fill="#aa7458"/>
+</g>
+<g transform="translate(107 41) rotate(0) scale(-1 1)">
+<path d="M-3-7l4-1 2 4 .3 9-3 3-4-1-2-4v-6Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1.2"/>
+<path d="M-1-6l2 .4 .5 11-2 .9Z" fill="#1c2633"/>
+<path d="M-4-3v5" fill="none" stroke="#bdc8c6" stroke-width="1.15"/>
+<ellipse cx="-2" cy="3" rx="1" ry="1" fill="#aa7458"/>
+</g>
+<path d="M74 51q1 7 11 8" fill="none" stroke="#191d2c" stroke-width="2.1"/>
+<path d="M74 51q1 7 11 8" fill="none" stroke="#bdc8c6" stroke-width="0.9"/>
+<path d="M83 58l4-1 2 1-1 2-4 .2Z" fill="#1c2633" stroke="#191d2c" stroke-width="0.7"/>
+</g>
 </svg>

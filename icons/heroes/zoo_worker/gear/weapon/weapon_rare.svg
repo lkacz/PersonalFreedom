@@ -1,6 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
+    <linearGradient id="atelierclothzweaponrare" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#b2b68b"/>
+      <stop offset="50%" stop-color="#708766"/>
+      <stop offset="100%" stop-color="#475f54"/>
+    </linearGradient>
+    <linearGradient id="ateliermetalzweaponrare" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#916245"/>
+      <stop offset="33%" stop-color="#ddb478"/>
+      <stop offset="67%" stop-color="#f6dfaa"/>
+      <stop offset="100%" stop-color="#97704b"/>
+    </linearGradient>
+    <linearGradient id="atelieredgezweaponrare" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#d8e1d3"/>
+      <stop offset="50%" stop-color="#a0b0aa"/>
+      <stop offset="100%" stop-color="#637e78"/>
+    </linearGradient>
+
+    <linearGradient id="atelierleatherzweaponrare" x1="0%" y1="0%" x2="95%" y2="84%">
+      <stop offset="0%" stop-color="#aa7e52"/>
+      <stop offset="50%" stop-color="#805a3b"/>
+      <stop offset="100%" stop-color="#4a3830"/>
+    </linearGradient>
+  </defs>
+  <defs>
     <linearGradient id="r_barrel" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#b8c6cd"/>
       <stop offset="100%" stop-color="#7e8d95"/>
@@ -13,14 +37,16 @@
 
   <!-- Zoo Worker weapon (rare): Calming Baton -->
   <g id="weapon_rare" transform="translate(90 122) scale(1.0) translate(-90 -122)">
-    <g transform="rotate(18 108 138)">
-      <rect x="106.2" y="104.2" width="4.2" height="32.2" rx="2.0" fill="url(#r_barrel)" stroke="#66757d" stroke-width="0.68"/>
-      <rect x="105.4" y="127.8" width="5.8" height="11.0" rx="1.7" fill="url(#r_grip)" stroke="#3f3024" stroke-width="0.6"/>
-      <rect x="106.0" y="132.2" width="4.6" height="1.3" rx="0.5" fill="#2196F3"/>
-
-      <rect x="105.5" y="109.6" width="5.6" height="14.0" rx="2.2" fill="#9ab8cc" opacity="0.45"/>
-      <circle cx="108.3" cy="116.8" r="2.2" fill="#d8ecfb" stroke="#2196F3" stroke-width="0.72"/>
-      <path d="M107.6 116.9 C108.1 116.0 109.2 116.4 109.1 117.4 C109.0 118.1 108.1 118.5 107.5 117.8 C106.8 117.0 107.1 116.1 108.0 115.9" fill="none" stroke="#2196F3" stroke-width="0.56" stroke-linecap="round"/>
+    <!-- River tuning baton -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M109 137 L108 132 115 102 120 98 123 102 114 132 112 137Z" fill="url(#atelieredgezweaponrare)" stroke="#384b45" stroke-width="1"/>
+      <path d="M116 101 L119 91 122 90 124 93 122 103 119 108 114 107Z" fill="url(#atelierclothzweaponrare)" stroke="#384b45" stroke-width="1"/>
+      <path d="M116 103 Q114 98 117 92 L119 87 120 88 118 98 119 102Z" fill="url(#atelieredgezweaponrare)" stroke="#384b45" stroke-width="0.8"/>
+      <path d="M121 102 L124 94 124 87 126 89 Q129 95 125 103Z" fill="url(#atelieredgezweaponrare)" stroke="#384b45" stroke-width="0.8"/>
+      <circle cx="120" cy="103.5" r="2.1" fill="#7ab7e5" stroke="#384b45" stroke-width="0.7"/>
+      <path d="M116 108 L121 107 M115 111 L119 110" fill="none" stroke="url(#ateliermetalzweaponrare)" stroke-width="0.8"/>
+      <path d="M108.2 121.5 L113.4 121.3 113 128 110 131 107.5 129Z" fill="url(#atelierleatherzweaponrare)" stroke="#463e35" stroke-width="0.7"/>
+      <path d="M108.8 124 L112.2 122.8 M108.5 127 L112 125.5" fill="none" stroke="url(#ateliermetalzweaponrare)" stroke-width="0.8"/>
     </g>
   </g>
 </svg>

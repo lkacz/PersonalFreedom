@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="wAmu1Plate" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Uncommon vanguard amulet</title>
+<defs>
+<linearGradient id="wAmu1Plate" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#8b99ac"/>
       <stop offset="45%" stop-color="#56657a"/>
       <stop offset="100%" stop-color="#3a4658"/>
@@ -9,17 +10,50 @@
       <stop offset="0%" stop-color="#56657a"/>
       <stop offset="100%" stop-color="#26313f"/>
     </linearGradient>
-  </defs>
-
-  <g id="amulet_uncommon">
-    <path d="M83 88.5 Q90 84.5 97 88.5" stroke="#8b99ac" stroke-width="1.1" fill="none" opacity="0.95"/>
-    <path d="M85.5 89.7 Q90 87 94.5 89.7" stroke="#26313f" stroke-width="0.6" fill="none" opacity="0.7"/>
-    <path d="M90 92.8 L95.8 96.4 L95.8 103.6 L90 107.2 L84.2 103.6 L84.2 96.4 Z"
-          fill="url(#wAmu1Plate)" stroke="#26313f" stroke-width="1"/>
-    <path d="M90 95.6 L93.4 97.8 L93.4 102.2 L90 104.4 L86.6 102.2 L86.6 97.8 Z" fill="url(#wAmu1Deep)"/>
-    <path d="M90 97.2 L92 100 L90 102.8 L88 100 Z" fill="#4CAF50" opacity="0.98"/>
-    <path d="M89.2 97.9 L90 99 L89 99.8 Z" fill="#a5d6a7" opacity="0.9"/>
-    <path d="M90 94.2 L94.6 97 L94.6 103 L90 105.8 L85.4 103 L85.4 97 Z" fill="none" stroke="#79c47d" stroke-width="0.9" opacity="0.9"/>
-  </g>
-
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#afceab"/>
+<stop offset="31%" stop-color="#619188"/>
+<stop offset="54%" stop-color="#32595b"/>
+<stop offset="88%" stop-color="#619188"/>
+<stop offset="100%" stop-color="#173132"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#e6f4c9"/>
+<stop offset="31%" stop-color="#afceab"/>
+<stop offset="54%" stop-color="#619188"/>
+<stop offset="88%" stop-color="#e6f4c9"/>
+<stop offset="100%" stop-color="#32595b"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#afceab"/>
+<stop offset="17%" stop-color="#619188"/>
+<stop offset="47%" stop-color="#32595b"/>
+<stop offset="84%" stop-color="#173132"/>
+<stop offset="100%" stop-color="#32595b"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#d9c18c"/>
+<stop offset="57%" stop-color="#776147"/>
+<stop offset="75%" stop-color="#d9c18c"/>
+<stop offset="100%" stop-color="#776147"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#62c38a"/>
+<stop offset="68%" stop-color="#619188"/>
+<stop offset="100%" stop-color="#173132"/>
+</linearGradient>
+</defs>
+<g id="amulet_uncommon">
+<path d="M78 68q3 13 13 25 12-15 14-26" fill="none" stroke="#191d2c" stroke-width="2.8"/>
+<path d="M78 68q3 13 13 25 12-15 14-26" fill="none" stroke="#d9c18c" stroke-width="1.2"/>
+<ellipse cx="91" cy="93.8" rx="2" ry="2.7" fill="none" stroke="#d9c18c" stroke-width="1.1"/>
+<path d="M91 95l6 3-1 5-5 6-6-6-1-5Z" fill="url(#brass)" stroke="#191d2c" stroke-width="1.1"/>
+<g transform="translate(91 101)">
+<path d="M0 -4.9 3.7 0 0 4.9 -3.7 0Z" fill="url(#brass)" stroke="#191d2c" stroke-width="0.8"/>
+<path d="M0 -3.43 2.516 0 0 3.43 -2.516 0Z" fill="url(#jewel)"/>
+<path d="M0 -3.43 0 0 -2.516 0Z" fill="#e6f4c9"/>
+</g>
+</g>
 </svg>

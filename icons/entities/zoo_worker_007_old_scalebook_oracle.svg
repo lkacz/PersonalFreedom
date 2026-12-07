@@ -1,185 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Zoo Worker 007: Old Scalebook Oracle (Refined) -->
+  <title>Old Scalebook Oracle</title>
   <defs>
-    <!-- 1. Worn Field Leather -->
-    <linearGradient id="fieldLeather" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4E342E"/>
-      <stop offset="100%" stop-color="#3E2723"/>
-    </linearGradient>
+    <linearGradient id="body" x2=".8" y2="1"><stop stop-color="#c18a5d"/><stop offset=".46" stop-color="#675066"/><stop offset="1" stop-color="#1b2540"/></linearGradient>
+    <linearGradient id="bright" x2=".35" y2="1"><stop stop-color="#fff5df"/><stop offset=".48" stop-color="#f6dab7"/><stop offset="1" stop-color="#c18a5d"/></linearGradient>
+    <linearGradient id="metal" x2=".67" y2="1"><stop stop-color="#f6dab7"/><stop offset=".25" stop-color="#c18a5d"/><stop offset="1" stop-color="#675066"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#c18a5d" stop-opacity=".48"/><stop offset="1" stop-color="#675066" stop-opacity="0"/></radialGradient>
     
-    <filter id="leatherRoughness">
-      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="4" result="noise"/>
-      <feColorMatrix
-        in="noise"
-        type="matrix"
-        values="0 0 0 0 0.84 0 0 0 0 0.80 0 0 0 0 0.76 0 0 0 0.22 0"
-        result="roughTint"/>
-      <feBlend in="SourceGraphic" in2="roughTint" mode="multiply"/>
-    </filter>
-
-    <!-- 2. Aged Paper -->
-    <linearGradient id="paperStack" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#EFEBE9"/>
-      <stop offset="10%" stop-color="#D7CCC8"/>
-      <stop offset="50%" stop-color="#EFEBE9"/>
-      <stop offset="100%" stop-color="#D7CCC8"/>
-    </linearGradient>
-
-    <!-- 3. Chameleon Skin -->
-    <linearGradient id="chamBody" x1="0%" y1="0%" x2="100%" y2="50%">
-        <stop offset="0%" stop-color="#DCEDC8"/> <!-- Pale Green -->
-        <stop offset="50%" stop-color="#AED581"/> <!-- Light Green -->
-        <stop offset="100%" stop-color="#558B2F"/> <!-- Dark Green Shadow -->
-    </linearGradient>
-
-    <!-- 4. Stripes -->
-    <linearGradient id="chamStripes" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#FFF59D"/>
-        <stop offset="100%" stop-color="#FFB74D"/>
-    </linearGradient>
-
-    <!-- 5. Gold Foil -->
-    <linearGradient id="goldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#FFECB3"/>
-        <stop offset="50%" stop-color="#FFC107"/>
-        <stop offset="100%" stop-color="#FF6F00"/>
-    </linearGradient>
-
-    <filter id="dropShadow" x="-50%" y="-50%" width="200%" height="200%">
-      <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#000000" flood-opacity="0.5"/>
-    </filter>
   </defs>
-
-  <g transform="translate(256, 256)">
+  <g transform="translate(0 0) scale(8)">
+    <ellipse cx="32" cy="32" rx="32" ry="31" fill="url(#halo)"/>
+    <ellipse cx="32" cy="58" rx="23" ry="3" fill="#121b2c"/>
     
-    <!-- Floating Animation -->
-    <g>
-        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-8; 0,0" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
+<path d="M10 50V17l7-7 21-4 15 8v34l-20 11Z" fill="url(#body)" stroke="#e5b284" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 18l21-5 12 5v25l-19 10-14-6Z" fill="url(#metal)" stroke="#f2c186" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 33q4-12 10-10 8 4 1 11l-4 1 4 4-9 1-4-6Z" fill="url(#bright)" stroke="#a45b62" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="35" cy="28" rx="1.5" ry="1.5" fill="#482d55"/>
+<path d="M12 48l15 7m-8-33 10-3m11 1 6 3m-6 17 6-4" fill="none" stroke="url(#bright)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M53 22q.5 3.5 4 4q-3.5 .5 -4 4q-.5 -3.5 -4 -4q3.5 -.5 4 -4Z" fill="url(#bright)"/>
 
-        <!-- BOOK BODY -->
-        <g transform="rotate(-5)" filter="url(#dropShadow)">
-            <!-- Back Cover -->
-            <rect x="-110" y="-135" width="220" height="270" rx="4" fill="#3E2723"/>
-            
-            <!-- Pages -->
-            <rect x="-105" y="-130" width="210" height="260" rx="2" fill="url(#paperStack)"/>
-            <g stroke="#A1887F" stroke-width="1" opacity="0.6">
-                <line x1="-105" y1="-120" x2="105" y2="-120"/>
-                <line x1="-105" y1="-110" x2="105" y2="-110"/>
-                <line x1="-105" y1="-80" x2="105" y2="-80"/>
-                <line x1="-105" y1="120" x2="105" y2="120"/>
-            </g>
 
-            <!-- Front Cover -->
-            <rect x="-115" y="-140" width="220" height="270" rx="4" fill="url(#fieldLeather)"/>
-            <rect x="-115" y="-140" width="220" height="270" rx="4" fill="#000" opacity="0.2" filter="url(#leatherRoughness)"/>
-            
-            <!-- Spine -->
-            <path d="M-115,-140 Q-135,0 -115,130 L-130,130 Q-150,0 -130,-140 Z" fill="#4E342E"/>
-            <path d="M-125,-140 V130" stroke="#3E2723" stroke-width="1" opacity="0.5"/>
-            
-            <!-- Corner Protectors -->
-            <path d="M65,-140 L105,-140 L105,-100 Z" fill="#8D6E63" opacity="0.8"/>
-            <path d="M68,-138 L103,-138 L103,-103 Z" fill="url(#goldFoil)" opacity="0.6"/>
-            <circle cx="95" cy="-130" r="2" fill="#3E2723"/>
-
-            <path d="M65,130 L105,130 L105,90 Z" fill="#8D6E63" opacity="0.8"/>
-            <path d="M68,128 L103,128 L103,93 Z" fill="url(#goldFoil)" opacity="0.6"/>
-            <circle cx="95" cy="120" r="2" fill="#3E2723"/>
-
-            <!-- THE SURPRISE: Just the Eye of the Oracle on the Cover -->
-            <g transform="translate(0, 0)">
-                <!-- Eye Turret (Detailed 3D Cone structure) -->
-                <!-- Positioned where the head was (-20, -75) -->
-                <g transform="translate(-20, -75)">
-                    
-                    <!-- 1. Base Cone (Widest, darkest green shadow) -->
-                    <!-- Fixed heavy base -->
-                    <circle cx="0" cy="0" r="22" fill="#33691E"/>
-                    <circle cx="0" cy="0" r="21" fill="#AED581"/> 
-                    
-                    <!-- Texture on base -->
-                    <circle cx="0" cy="0" r="21" fill="#6D4C41" opacity="0.3"/>
-
-                    <!-- 2. Lower Turret Layer (Moves slightly) -->
-                    <g>
-                        <animateTransform attributeName="transform" type="translate" 
-                            values="0,0; 0,0; 1,-1; 1,-1; -1,1; -1,1; 1.5,0.5; 1.5,0.5; -0.5,-1.5; -0.5,-1.5; 0,0" 
-                            keyTimes="0; 0.15; 0.16; 0.35; 0.36; 0.6; 0.61; 0.75; 0.76; 0.95; 1"
-                            dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        
-                        <circle cx="0" cy="0" r="18" fill="#7CB342" stroke="#558B2F" stroke-width="0.5"/>
-                         <!-- Scale details -->
-                        <circle cx="0" cy="0" r="16" stroke="#AED581" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5"/>
-                    </g>
-                    
-                    <!-- 3. Mid Turret Layer (Moves more for parallax) -->
-                    <g>
-                        <animateTransform attributeName="transform" type="translate" 
-                            values="0,0; 0,0; 2,-2; 2,-2; -2,2; -2,2; 3,1; 3,1; -1,-3; -1,-3; 0,0" 
-                            keyTimes="0; 0.15; 0.16; 0.35; 0.36; 0.6; 0.61; 0.75; 0.76; 0.95; 1"
-                            dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        
-                        <circle cx="0" cy="0" r="14" fill="#8BC34A"/>
-                        <circle cx="0" cy="0" r="14" stroke="#33691E" stroke-width="0.5" opacity="0.3"/>
-                        <circle cx="0" cy="0" r="12" stroke="#DCEDC8" stroke-width="0.5" stroke-dasharray="1,2" opacity="0.6"/>
-                    </g>
-
-                    <!-- 4. Upper Turret Layer (Moves even more) -->
-                    <g>
-                        <animateTransform attributeName="transform" type="translate" 
-                             values="0,0; 0,0; 3,-3; 3,-3; -3,3; -3,3; 4.5,1.5; 4.5,1.5; -1.5,-4.5; -1.5,-4.5; 0,0" 
-                             keyTimes="0; 0.15; 0.16; 0.35; 0.36; 0.6; 0.61; 0.75; 0.76; 0.95; 1"
-                             dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        
-                        <circle cx="0" cy="0" r="10" fill="#AED581"/>
-                        <circle cx="0" cy="0" r="9" stroke="#33691E" stroke-width="0.5" opacity="0.4"/>
-                    </g>
-
-                    <!-- 5. Eyelid Lip & Pupil (Moves most - Extreme Perspective) -->
-                    <g>
-                        <!-- Parallax Movement: Strongest at the tip -->
-                        <!-- Saccadic motion: Irregular holds, instantaneous snaps (0.01 duration) -->
-                        <animateTransform attributeName="transform" type="translate" 
-                             values="0,0; 0,0; 5,-5; 5,-5; -5,5; -5,5; 7,3; 7,3; -3,-7; -3,-7; 0,0" 
-                             keyTimes="0; 0.15; 0.16; 0.35; 0.36; 0.6; 0.61; 0.75; 0.76; 0.95; 1"
-                             dur="4s" repeatCount="indefinite" calcMode="linear"/>
-
-                        <!-- The Lip -->
-                        <circle cx="0" cy="0" r="6" fill="#DCEDC8"/> 
-                        <circle cx="0" cy="0" r="6" stroke="#558B2F" stroke-width="0.5"/>
-                        
-                        <!-- Inner Shadow to fake depth of hole -->
-                        <circle cx="0" cy="0" r="4.5" fill="#33691E"/>
-
-                        <!-- The Pupil (The "Black Hole") -->
-                        <circle cx="0" cy="0" r="3" fill="#111"/>
-                        <!-- Tiny highlight on black pupil for wetness -->
-                        <circle cx="-1" cy="-1" r="0.8" fill="#FFF" opacity="0.4"/>
-                    </g>
-                </g>
-            </g>
-
-            <!-- Title Plate -->
-            <rect x="-80" y="80" width="120" height="30" rx="3" fill="#3E2723"/>
-            <rect x="-80" y="80" width="120" height="30" rx="3" fill="url(#goldFoil)" opacity="0.15"/>
-            <rect x="-77" y="83" width="114" height="24" rx="2" fill="none" stroke="url(#goldFoil)" stroke-width="1"/>
-            <line x1="-70" y1="95" x2="30" y2="95" stroke="url(#goldFoil)" stroke-width="2"/>
-            <line x1="-70" y1="100" x2="10" y2="100" stroke="url(#goldFoil)" stroke-width="2"/>
-        </g>
-
-        <!-- Tongue -->
-        <g transform="translate(10, 0)">
-            <path d="M90,-100 L110,-100" stroke="#EF5350" stroke-width="5" stroke-linecap="round" opacity="0">
-                <animate attributeName="d" values="M90,-100 L100,-100; M90,-100 L160,-120; M90,-100 L100,-100; M90,-100 L100,-100" dur="5s" repeatCount="indefinite" keyTimes="0; 0.1; 0.2; 1" begin="1s"/>
-                <animate attributeName="opacity" values="0; 1; 1; 0; 0" dur="5s" repeatCount="indefinite" keyTimes="0; 0.05; 0.2; 0.25; 1" begin="1s"/>
-            </path>
-             <circle cx="160" cy="-120" r="3" fill="#212121" opacity="1">
-                <animate attributeName="opacity" values="1; 1; 0; 0; 1" dur="5s" repeatCount="indefinite" keyTimes="0; 0.6; 0.61; 0.99; 1"/>
-                <animate attributeName="cx" values="160; 162; 160; 158; 160" dur="0.2s" repeatCount="indefinite"/>
-                <animate attributeName="cy" values="-120; -118; -120; -121; -120" dur="1.5s" repeatCount="indefinite"/>
-            </circle>
-        </g>
+    <g opacity=".8">
+      <animate attributeName="opacity" values=".4;.88;.4" dur="5.2s" repeatCount="indefinite"/>
+      <path d="M59 8.45q.5 1.05 1.55 1.55q-1.05 .5 -1.55 1.55q-.5 -1.05 -1.55 -1.55q1.05 -.5 1.55 -1.55Z" fill="url(#bright)"/><path d="M7 20.35q.5 1.15 1.65 1.65q-1.15 .5 -1.65 1.65q-.5 -1.15 -1.65 -1.65q1.15 -.5 1.65 -1.65Z" fill="url(#bright)"/>
     </g>
   </g>
 </svg>

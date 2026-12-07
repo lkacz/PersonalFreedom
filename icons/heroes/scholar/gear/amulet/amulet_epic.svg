@@ -1,33 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="sWatch3Cloth" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#9b8fc9"/>
-      <stop offset="45%" stop-color="#4b4674"/>
-      <stop offset="100%" stop-color="#353055"/>
-    </linearGradient>
-    <linearGradient id="sWatch3Deep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#4b4674"/>
-      <stop offset="100%" stop-color="#25213d"/>
-    </linearGradient>
-    <radialGradient id="sWatch3Aura" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#9C27B0" stop-opacity="0.5"/>
-      <stop offset="70%" stop-color="#9C27B0" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#9C27B0" stop-opacity="0.0"/>
-    </radialGradient>
-  </defs>
-
-  <g id="amulet_epic">
-    <path d="M82 88 Q86 92.5 90 92.8 Q94 92.5 98 88" stroke="#b167d6" stroke-width="1.1" fill="none" opacity="0.95"/>
-    <circle cx="82" cy="88" r="0.9" fill="#b167d6"/>
-    <circle cx="98" cy="88" r="0.9" fill="#b167d6"/>
-    <rect x="88.9" y="92.4" width="2.2" height="2.2" rx="0.6" fill="#b167d6"/>
-    <circle cx="90" cy="101" r="6.2" fill="url(#sWatch3Cloth)" stroke="#25213d" stroke-width="1"/>
-    <circle cx="90" cy="101" r="4.6" fill="#e9e2ce" opacity="0.95"/>
-    <path d="M90 97.4 L90 98.6 M93.6 101 L92.4 101 M90 104.6 L90 103.4 M86.4 101 L87.6 101"
-          stroke="#25213d" stroke-width="0.6" opacity="0.9"/>
-    <path d="M90 101 L90 98.2 M90 101 L92 101" stroke="#25213d" stroke-width="0.8" stroke-linecap="round"/>
-    <circle cx="90" cy="101" r="0.7" fill="#25213d"/>
-    <circle cx="90" cy="101" r="7.6" fill="none" stroke="#b167d6" stroke-width="0.9" opacity="0.95"/><path d="M90 101 L90 96.4" stroke="#ce93d8" stroke-width="0.9" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 90 101;360 90 101" dur="12s" repeatCount="indefinite"/></path><path d="M90 101 L93.2 101" stroke="#ce93d8" stroke-width="0.7" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 90 101;360 90 101" dur="60s" repeatCount="indefinite"/></path><path d="M84.8 96 L83 94.2 M95.2 96 L97 94.2 M84.8 106 L83 107.8 M95.2 106 L97 107.8" stroke="#9C27B0" stroke-width="0.7" opacity="0.85"/>
-  </g>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
+<defs>
+<linearGradient id="scholar_amulet_surface" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#cda8c0"/>
+  <stop offset="50%" stop-color="#9b7b99"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_amulet_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffdf94"/>
+  <stop offset="50%" stop-color="#b7a2ad"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_amulet_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#775747"/>
+  <stop offset="50%" stop-color="#423146"/>
+  <stop offset="100%" stop-color="#211d31"/>
+</linearGradient>
+<radialGradient id="scholar_amulet_lens" cx="36%" cy="28%" r="77%">
+  <stop offset="0%" stop-color="#f5fff3"/>
+  <stop offset="33%" stop-color="#c7a6fd"/>
+  <stop offset="67%" stop-color="#423146"/>
+  <stop offset="100%" stop-color="#211d31"/>
+</radialGradient>
+<linearGradient id="scholar_amulet_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#c7a6fd"/>
+  <stop offset="50%" stop-color="#775747"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_amulet_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffdf94"/>
+  <stop offset="50%" stop-color="#c7a6fd"/>
+  <stop offset="100%" stop-color="#423146"/>
+</linearGradient>
+<linearGradient id="scholar_amulet_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#7c5656"/>
+  <stop offset="50%" stop-color="#553340"/>
+  <stop offset="100%" stop-color="#312539"/>
+</linearGradient>
+<linearGradient id="scholar_amulet_paper" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#ffefd0"/>
+  <stop offset="50%" stop-color="#d3ac75"/>
+  <stop offset="100%" stop-color="#886448"/>
+</linearGradient>
+</defs>
+<g id="amulet_epic">
+<path d="M78 77 Q75 89 89 96 M103 78 Q105 89 92 96" fill="none" stroke="#211d31" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M78 77 Q75 89 89 96 M103 78 Q105 89 92 96" fill="none" stroke="#bf935e" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="81" cy="89" rx="1.4" ry="1.4" fill="url(#scholar_amulet_inlay)" stroke="none" stroke-width="1"/>
+<ellipse cx="99" cy="90" rx="1.3" ry="1.3" fill="url(#scholar_amulet_inlay)" stroke="none" stroke-width="1"/>
+<path d="M84 96 q-5 -3 -5 -6 -3 8 4 11Z" fill="url(#scholar_amulet_inlay)" stroke="#211d31" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(180 0) scale(-1 1)">
+<path d="M84 96 q-5 -3 -5 -6 -3 8 4 11Z" fill="url(#scholar_amulet_inlay)" stroke="#211d31" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<ellipse cx="90" cy="100" rx="7.2" ry="7.2" fill="url(#scholar_amulet_inlay)" stroke="#211d31" stroke-width="1.1"/>
+<ellipse cx="90" cy="100" rx="5.2" ry="5.2" fill="url(#scholar_amulet_shadow)" stroke="#e9cf9e" stroke-width="0.7"/>
+<path d="M85 102 q3 -6 9 -5 m-7 -1 5 8" fill="none" stroke="#bf935e" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M93 95 L91 101 86 104 89 99Z" fill="url(#scholar_amulet_enamel)" stroke="#ffdf94" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="90" cy="100" rx="1.3" ry="1.3" fill="#ffdf94" stroke="none" stroke-width="1"/>
+<path d="M88 107 l2 3 2 -3Z" fill="url(#scholar_amulet_inlay)" stroke="#211d31" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="90" cy="100" rx="2.35" ry="2.35" fill="#211d31" stroke="#775747" stroke-width="0.55"/>
+<ellipse cx="90" cy="100" rx="1.35" ry="1.35" fill="url(#scholar_amulet_lens)" stroke="none" stroke-width="1"/>
+<g opacity=".75">
+<ellipse cx="89.55" cy="99.3" rx="0.6" ry="0.6" fill="#efffff" stroke="none" stroke-width="1"/>
+<animate attributeName="opacity" values=".4;.95;.4" dur="4.3s" repeatCount="indefinite"/>
+</g>
+<ellipse cx="82" cy="91" rx="1.4" ry="1.4" fill="url(#scholar_amulet_lens)" stroke="#211d31" stroke-width="0.45"/>
+<g transform="translate(180 0) scale(-1 1)">
+<ellipse cx="82" cy="91" rx="1.4" ry="1.4" fill="url(#scholar_amulet_lens)" stroke="#211d31" stroke-width="0.45"/>
+</g>
+<g transform="translate(90 111)">
+<path d="M0 -2.6L1.6640000000000001 0 0 2.6 -1.6640000000000001 0Z" fill="url(#scholar_amulet_inlay)" stroke="#211d31" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="amulet_signal">
+<animateTransform attributeName="transform" type="translate" values="0 0;.35 -.65;0 0" dur="3.95s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values=".4;.96;.4" dur="3.95s" repeatCount="indefinite"/>
+<g transform="translate(90 100)">
+<path d="M0 -1.55 Q.25 -.25 1.55 0 Q.25 .25 0 1.55 Q-.25 .25 -1.55 0 Q-.25 -.25 0 -1.55Z" fill="#ffdf94" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
 </svg>

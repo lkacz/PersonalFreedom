@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
-  <defs>
-    <linearGradient id="wCloak4Plate" x1="0" y1="0" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220" stroke-linecap="round" stroke-linejoin="round">
+<title>Legendary vanguard cloak</title>
+<defs>
+<linearGradient id="wCloak4Plate" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#d9ab66"/>
       <stop offset="45%" stop-color="#6b5638"/>
       <stop offset="100%" stop-color="#4a3a24"/>
@@ -14,19 +15,63 @@
       <stop offset="70%" stop-color="#FF9800" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#FF9800" stop-opacity="0.0"/>
     </radialGradient>
-  </defs>
-
-  <g id="cloak_legendary" opacity="0.96">
-    <path d="M64 75 Q90 70 116 75 L124 92 L120 188 Q105 183 90 183 Q75 183 60 188 L56 92 Z"
-          fill="url(#wCloak4Plate)" stroke="#332715" stroke-width="1" opacity="0.62"/>
-    <path d="M64 78 L77 74.5 L78 86 L66 90 Z" fill="url(#wCloak4Deep)" opacity="0.9"/>
-    <path d="M116 78 L103 74.5 L102 86 L114 90 Z" fill="url(#wCloak4Deep)" opacity="0.9"/>
-    <path d="M66 92 Q63 138 62.5 182 M114 92 Q117 138 117.5 182" stroke="#332715" stroke-width="0.8" fill="none" opacity="0.55"/>
-    <path d="M70 150 L61 189 L74 189 Z" fill="url(#wCloak4Deep)" opacity="0.6"/>
-    <path d="M110 150 L119 188 L106 189 Z" fill="url(#wCloak4Deep)" opacity="0.6"/>
-    <path d="M78 76.5 Q90 73.5 102 76.5 L101 81 Q90 78.6 79 81 Z" fill="url(#wCloak4Deep)" stroke="#332715" stroke-width="0.7"/>
-    <circle cx="90" cy="78.6" r="1.6" fill="#FF9800" opacity="0.95"/>
-    <path d="M58 96 Q57 140 60.5 184 M122 96 Q123 140 119.5 184" stroke="#ffb74d" stroke-width="0.9" fill="none" opacity="0.7"/><path d="M60.5 178.5 L60.5 180.9 M60.5 179.7 L62.3 178.5 M64.5 178.5 L66.3 180.9 M66.3 178.5 L64.5 180.9 M68.5 180.9 L68.5 178.5 L70.3 178.5 M72.5 178.5 L74.3 178.5 L72.5 180.9 L74.3 180.9" stroke="#FF9800" stroke-width="0.55" fill="none" opacity="0.7" stroke-linecap="round"/><path d="M104.5 178.5 L104.5 180.9 M104.5 179.7 L106.3 178.5 M108.5 178.5 L110.3 180.9 M110.3 178.5 L108.5 180.9 M112.5 180.9 L112.5 178.5 L114.3 178.5 M116.5 178.5 L118.3 178.5 L116.5 180.9 L118.3 180.9" stroke="#FF9800" stroke-width="0.55" fill="none" opacity="0.7" stroke-linecap="round"/><path d="M62 128 Q66 121 71.5 124 Q69 126.5 70 129.5 Q74.5 128.5 75.5 133 Q71 132 69 134.5 Q66.5 138 63 136.5 Q65.5 132.5 62 128 Z" fill="none" stroke="#FF9800" stroke-width="0.85" opacity="0.85"/><path d="M59 100 L59 178" stroke="#FF9800" stroke-width="0.8" stroke-linecap="round" opacity="0.525"><animate attributeName="opacity" values="0.525;0.8;0.25;0.525" dur="3.4s" repeatCount="indefinite"/></path><path d="M121 100 L121 178" stroke="#FF9800" stroke-width="0.8" stroke-linecap="round" opacity="0.525"><animate attributeName="opacity" values="0.525;0.25;0.8;0.525" dur="3.4s" repeatCount="indefinite"/></path><circle cx="64" cy="160" r="0.7" fill="#ffcc80" opacity="0.75"><animateTransform attributeName="transform" type="translate" values="0 0;0 -10" dur="3.2s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0.9;0" dur="3.2s" begin="0s" repeatCount="indefinite"/></circle><circle cx="117" cy="154" r="0.6" fill="#FF9800" opacity="0.75"><animateTransform attributeName="transform" type="translate" values="0 0;0 -9" dur="2.7s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0.9;0" dur="2.7s" begin="1.2s" repeatCount="indefinite"/></circle>
-  </g>
-
+<linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#efd198"/>
+<stop offset="31%" stop-color="#b88047"/>
+<stop offset="54%" stop-color="#7c5235"/>
+<stop offset="88%" stop-color="#b88047"/>
+<stop offset="100%" stop-color="#392a2e"/>
+</linearGradient>
+<linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff3c6"/>
+<stop offset="31%" stop-color="#efd198"/>
+<stop offset="54%" stop-color="#b88047"/>
+<stop offset="88%" stop-color="#fff3c6"/>
+<stop offset="100%" stop-color="#7c5235"/>
+</linearGradient>
+<linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#efd198"/>
+<stop offset="17%" stop-color="#b88047"/>
+<stop offset="47%" stop-color="#7c5235"/>
+<stop offset="84%" stop-color="#392a2e"/>
+<stop offset="100%" stop-color="#7c5235"/>
+</linearGradient>
+<linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="24%" stop-color="#ffe49d"/>
+<stop offset="57%" stop-color="#813c2e"/>
+<stop offset="75%" stop-color="#ffe49d"/>
+<stop offset="100%" stop-color="#813c2e"/>
+</linearGradient>
+<linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="26%" stop-color="#ffb749"/>
+<stop offset="68%" stop-color="#b88047"/>
+<stop offset="100%" stop-color="#392a2e"/>
+</linearGradient>
+</defs>
+<g id="cloak_legendary">
+<path d="M82 68Q66 67 60 79L55 103Q57 124 44 167L54 161 56 168 67 157Q72 125 73 106L69 87Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.5"/>
+<path d="M103 66Q117 66 123 86L126 121 139 176L129 171 124 180 113 164Q108 115 110 82Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.5"/>
+<path d="M64 88Q64 123 52 163m68-64q1 23 12 60" fill="none" stroke="#b88047" stroke-width="1.3"/>
+<path d="M73 73l10-9 8 5 10-6 12 7-10 4-11-3-13 7Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1"/>
+<ellipse cx="78" cy="73" rx="2.4" ry="2.4" fill="#ffe49d"/>
+<ellipse cx="105" cy="71" rx="2" ry="2" fill="#ffe49d"/>
+<path d="M47 164l8-5 2 5 8-7m50 6 9 13 5-8 6 4" fill="none" stroke="#ffe49d" stroke-width="1.8"/>
+<g transform="translate(60 149) scale(0.5)">
+<path d="M-8 -7L-3 -4 -1 -9 1 -7 6 -8 3 -5 8 -4 5 -1 1 0 -2 -1 -3 2 0 4 4 3 2 6 -1 8 -5 5 -5 2 -2 -3 -5 -4Z" fill="url(#brass)" stroke="#191d2c" stroke-width="0.45"/>
+<path d="M-1 -5l3 -.3-1.6 1.6Z" fill="#ffb749"/>
+</g>
+<g transform="translate(122 157) scale(0.6)">
+<path d="M-8 -7L-3 -4 -1 -9 1 -7 6 -8 3 -5 8 -4 5 -1 1 0 -2 -1 -3 2 0 4 4 3 2 6 -1 8 -5 5 -5 2 -2 -3 -5 -4Z" fill="url(#brass)" stroke="#191d2c" stroke-width="0.45"/>
+<path d="M-1 -5l3 -.3-1.6 1.6Z" fill="#ffb749"/>
+</g>
+<path d="M62 88l-2 7m55-12 3 7" fill="none" stroke="#ffe49d" stroke-width="0.7"/>
+<g opacity=".85">
+<g >
+<path d="M55 163l3-4m64 9 2 2" fill="none" stroke="#ffb749" stroke-width="1"/>
+</g>
+<animate attributeName="opacity" values=".65;1;.65" dur="3.48s" repeatCount="indefinite"/>
+</g>
+</g>
 </svg>

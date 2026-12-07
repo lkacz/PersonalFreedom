@@ -1,94 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150" width="150" height="150">
+  <title>Corporate Legend</title>
   <defs>
-    <!-- Victory glow -->
-    <radialGradient id="victoryGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FF8C00">
-        <animate attributeName="stop-color" values="#FF8C00;#FF4500;#FF8C00" dur="2s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="100%" stop-color="#3F1F0F"/>
-    </radialGradient>
-    
-    <!-- Trophy shine -->
-    <linearGradient id="trophyShine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFD700">
-        <animate attributeName="offset" values="0%;30%;0%" dur="2s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="50%" stop-color="#FFA500"/>
-      <stop offset="100%" stop-color="#FF8C00"/>
+    <clipPath id="frame"><rect x="4" y="4" width="142" height="138" rx="18"/></clipPath>
+    <linearGradient id="sky" x2="0.28" y2="1">
+      <stop stop-color="#243b74"/><stop offset=".73" stop-color="#897aca"/><stop offset="1" stop-color="#29344d"/>
     </linearGradient>
-    
-    <!-- Star burst -->
-    <radialGradient id="starBurst" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#FFD700"/>
-    </radialGradient>
+    <radialGradient id="haze"><stop stop-color="#ffda83" stop-opacity=".85"/><stop offset="1" stop-color="#897aca" stop-opacity="0"/></radialGradient>
+    <linearGradient id="light" x2=".28" y2="1"><stop stop-color="#fff5df"/><stop offset=".46" stop-color="#ffda83"/><stop offset="1" stop-color="#897aca"/></linearGradient>
+    <linearGradient id="cast" x2=".74" y2="1"><stop stop-color="#ffda83"/><stop offset=".30" stop-color="#9983b9"/><stop offset="1" stop-color="#152438"/></linearGradient>
   </defs>
-  
-  <!-- Background victory aura -->
-  <circle cx="75" cy="75" r="65" fill="url(#victoryGlow)" opacity="0.4">
-    <animate attributeName="r" values="60;68;60" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Rising fist -->
-  <path d="M55 90 L55 60 Q55 45 65 45 L85 45 Q95 45 95 60 L95 90 L95 100 L55 100 Z" 
-        fill="#DEB887" stroke="#8B4513" stroke-width="2">
-    <animateTransform attributeName="transform" type="translate" values="0,0;0,-8;0,0" dur="1.5s" repeatCount="indefinite"/>
-  </path>
-  <!-- Fist details -->
-  <line x1="65" y1="55" x2="65" y2="75" stroke="#8B4513" stroke-width="1" opacity="0.5">
-    <animateTransform attributeName="transform" type="translate" values="0,0;0,-8;0,0" dur="1.5s" repeatCount="indefinite"/>
-  </line>
-  <line x1="75" y1="55" x2="75" y2="75" stroke="#8B4513" stroke-width="1" opacity="0.5">
-    <animateTransform attributeName="transform" type="translate" values="0,0;0,-8;0,0" dur="1.5s" repeatCount="indefinite"/>
-  </line>
-  <line x1="85" y1="55" x2="85" y2="75" stroke="#8B4513" stroke-width="1" opacity="0.5">
-    <animateTransform attributeName="transform" type="translate" values="0,0;0,-8;0,0" dur="1.5s" repeatCount="indefinite"/>
-  </line>
-  
-  <!-- Victory stars radiating -->
-  <polygon points="30,30 33,38 42,38 35,43 38,52 30,47 22,52 25,43 18,38 27,38" fill="url(#starBurst)">
-    <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/>
-    <animateTransform attributeName="transform" type="scale" from="0.5" to="1.2" dur="1.5s" repeatCount="indefinite"/>
-  </polygon>
-  <polygon points="120,25 122,31 129,31 124,35 126,42 120,38 114,42 116,35 111,31 118,31" fill="#FFD700">
-    <animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite"/>
-  </polygon>
-  <polygon points="25,90 27,95 33,95 29,98 30,104 25,101 20,104 21,98 17,95 23,95" fill="#FF8C00">
-    <animate attributeName="opacity" values="0;1;0" dur="1.3s" repeatCount="indefinite"/>
-  </polygon>
-  <polygon points="125,85 127,90 133,90 129,93 130,99 125,96 120,99 121,93 117,90 123,90" fill="url(#starBurst)">
-    <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
-  </polygon>
-  
-  <!-- Lightning bolts -->
-  <path d="M40 50 L45 65 L40 65 L48 85" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round">
-    <animate attributeName="opacity" values="0;1;0" dur="0.8s" repeatCount="indefinite"/>
-  </path>
-  <path d="M110 55 L105 70 L110 70 L102 90" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round">
-    <animate attributeName="opacity" values="0;1;0" dur="0.9s" repeatCount="indefinite" begin="0.4s"/>
-  </path>
-  
-  <!-- Flames beneath -->
-  <ellipse cx="75" cy="115" rx="30" ry="10" fill="#FF4500" opacity="0.6">
-    <animate attributeName="rx" values="25;35;25" dur="0.8s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.4;0.7;0.4" dur="0.8s" repeatCount="indefinite"/>
-  </ellipse>
-  <path d="M55 115 Q60 100 65 115 Q70 95 75 115 Q80 100 85 115 Q90 95 95 115" fill="#FF8C00" opacity="0.5">
-    <animate attributeName="d" 
-             values="M55 115 Q60 100 65 115 Q70 95 75 115 Q80 100 85 115 Q90 95 95 115;
-                     M55 115 Q58 95 65 115 Q72 100 75 115 Q78 95 85 115 Q92 100 95 115;
-                     M55 115 Q60 100 65 115 Q70 95 75 115 Q80 100 85 115 Q90 95 95 115" 
-             dur="0.6s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Victory banner -->
-  <rect x="25" y="120" width="100" height="20" rx="3" fill="#FF4500" stroke="#FFD700" stroke-width="2"/>
-  <polygon points="25,125 15,130 25,135" fill="#CC3700"/>
-  <polygon points="125,125 135,130 125,135" fill="#CC3700"/>
-  
-  <!-- Text -->
-  <text x="75" y="135" text-anchor="middle" font-family="Impact" font-size="12" fill="#FFFFFF">
-    UNSTOPPABLE
-    <animate attributeName="fill" values="#FFFFFF;#FFD700;#FFFFFF" dur="1.5s" repeatCount="indefinite"/>
-  </text>
+  <g transform="translate(0 0) scale(1)">
+    <g clip-path="url(#frame)">
+      <rect x="4" y="4" width="142" height="138" rx="18" fill="url(#sky)"/>
+      <ellipse cx="76" cy="61" rx="66" ry="56" fill="url(#haze)"/>
+      <path d="M27 21v5m-2.5-2.5h5m96 12v7m-3.5-3.5h7m-66-27v4m-2-2h4M19 49h.1m111 39h.1m5-62h.1m-47-10h.1" fill="none" stroke="#fff1d2" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+
+  <path d="M4 110V70h14V55h13v23h16V45H65v20h12v-8h8V42h17v24h15V57h17v20h13v62H4Z" fill="#302846"/>
+  <path d="M6 140V105h18V79h19v33h13V74h22V59h15v46h22V85h16v26h14v29Z" fill="#162c49"/>
+  <path d="M51 54v15m7-15v25m-29 12v18m6-18v19m25-23v24m7-25v14m15-35v17m5-18v18m40 9v15m-7-13v15m-106 0v12m119-6v10" fill="none" stroke="#c0858d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 119V74L62 66H118l14 8v45Z" fill="#131b39" stroke="#c08a91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9 121h132v14H9Z" fill="url(#cast)"/>
+  <path d="M11 125h126" fill="none" stroke="#f9ca91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 81Q40 77 41 67v-9q0-12 14-14h26q13 2 13 14v9q0 11-7 14L83 98H52Z" fill="url(#light)" stroke="#402f5d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41 62h51l-4 8H46z" fill="#dc9966"/>
+  <path d="M89 67Q114 58 109 77 105 88 89 88l2-7q13-2 13-9 0-5-14 3Z" fill="url(#cast)" stroke="#ffe199" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="67" cy="56" rx="25" ry="7" fill="#614167" stroke="#fff0b0" stroke-width="1.8"/>
+  <path d="M55 49Q55 42 63 40T71 30m1 19Q86 39 82 29" fill="none" stroke="#f8e6e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M59 81l6 6 12-15" fill="none" stroke="#59446e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 103l15-14 25 8 19 13-16 12-39-5Z" fill="url(#cast)" stroke="#d8cbec" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 100l21 8m-23-4 15 5m-20 1 11 4" fill="none" stroke="#fff4cc" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 40q1 5 6 6q-5 1 -6 6q-1 -5 -6 -6q5 -1 6 -6Z" fill="url(#light)"/><path d="M35 59q1 3 4 4q-3 1 -4 4q-1 -3 -4 -4q3 -1 4 -4Z" fill="url(#light)"/><path d="M99 44q1 2 3 3q-2 1 -3 3q-1 -2 -3 -3q2 -1 3 -3Z" fill="url(#light)"/>
+
+      <path d="M4 110v12q0 20 20 20h102q20 0 20-20v-12l-3 10q-8 14-18 14H25q-14 0-18-14Z" fill="#1c223c"/>
+      <rect x="4.7" y="4.7" width="140.6" height="136.6" rx="17.5" fill="none" stroke="#ffda83" stroke-width="1.4" opacity=".82"/>
+      <path d="M14 21q1-9 13-11h17m61 126h22q7-1 11-7" fill="none" stroke="#ffda83" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g opacity=".6">
+      <animate attributeName="opacity" values=".4;.88;.4" dur="5s" repeatCount="indefinite"/>
+      <path d="M20 30q1 2 3 3q-2 1 -3 3q-1 -2 -3 -3q2 -1 3 -3Z" fill="url(#light)"/><path d="M131 53.3q1 1.7000000000000002 2.7 2.7q-1.7000000000000002 1 -2.7 2.7q-1 -1.7000000000000002 -2.7 -2.7q1.7000000000000002 -1 2.7 -2.7Z" fill="url(#light)"/>
+    </g>
+  </g>
 </svg>

@@ -3,7 +3,7 @@
     <!-- Palettes: Cyber Chrome, Hologram Blue, Void Purple -->
     <linearGradient id="cyberFur" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#E0E0E0" />
-      <stop offset="50%" stop-color="#90A4AE" />
+      <stop offset="50%" stop-color="#c0cfe4" />
       <stop offset="100%" stop-color="#455A64" />
     </linearGradient>
     <linearGradient id="holoBeam" x1="0%" y1="0%" x2="0%" y2="100%">
