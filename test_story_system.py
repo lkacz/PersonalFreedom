@@ -270,7 +270,7 @@ def test_chapter_7_endings():
     
     # Before 3 decisions, chapter 7 should say "not complete"
     ch7 = get_chapter_content(7, test_adhd)
-    assert "not yet complete" in ch7.get("content", "").lower() or "not made all" in ch7.get("content", "").lower(), \
+    assert "0/3" in ch7["content"], \
         "Chapter 7 should show incomplete message before 3 decisions"
     print("  ✓ Chapter 7 shows incomplete message without 3 decisions")
     
@@ -289,7 +289,7 @@ def test_chapter_7_endings():
         assert actual_path == path, f"Expected path {path}, got {actual_path}"
         
         ch7 = get_chapter_content(7, test_adhd)
-        assert "not yet complete" not in ch7.get("content", "").lower(), \
+        assert STORY_DATA["warrior"]["chapters"][6]["endings"][path]["title"] in ch7["content"], \
             f"Path {path}: Chapter 7 should show ending"
         assert len(ch7.get("content", "")) > 100, f"Path {path}: Ending content should be substantial"
     

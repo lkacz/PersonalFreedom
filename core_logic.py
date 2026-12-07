@@ -16,6 +16,11 @@ import logging
 import math
 import tempfile
 import shutil
+import threading
+from contextlib import contextmanager
+from io import StringIO
+from ipaddress import ip_address
+from typing import Iterator
 from typing import TYPE_CHECKING, Any, Callable, Dict, Optional, TypedDict
 from urllib.parse import urlsplit
 
@@ -25,7 +30,7 @@ except ImportError:
     bcrypt = None  # type: ignore[assignment]
 
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta
 from app_utils import get_app_data_dir
 from user_manager import UserManager
 
@@ -87,6 +92,93 @@ HOSTS_PATH = os.path.join(system_root, r"System32\drivers\etc\hosts")
 REDIRECT_IP = "127.0.0.1"
 MARKER_START = "# === Personal Liberty BLOCK START ==="
 MARKER_END = "# === Personal Liberty BLOCK END ==="
+SESSION_MARKER = "# Personal Liberty session: "
+OWNER_MARKER = "# Personal Liberty owner: "
+HOSTS_MUTEX_NAME = r"Global\PersonalLiberty_HostsTransaction"
+_local_hosts_lock = threading.RLock()
+
+
+@contextmanager
+def _hosts_transaction() -> Iterator[None]:
+    """Serialize hosts edits and their recovery records, including cleanup_hosts.ps1."""
+    if sys.platform != "win32":
+        with _local_hosts_lock:
+            yield
+        return
+
+    from ctypes import wintypes
+
+    api = ctypes.WinDLL("kernel32", use_last_error=True)
+    api.CreateMutexW.argtypes = [wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR]
+    api.CreateMutexW.restype = wintypes.HANDLE
+    api.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+    api.WaitForSingleObject.restype = wintypes.DWORD
+    api.ReleaseMutex.argtypes = api.CloseHandle.argtypes = [wintypes.HANDLE]
+    handle = api.CreateMutexW(None, False, HOSTS_MUTEX_NAME)
+    if not handle:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        result = api.WaitForSingleObject(handle, 3000)
+        if result == 0x102:  # WAIT_TIMEOUT
+            raise OSError("Another hosts update is in progress. Please retry.")
+        if result not in (0, 0x80):  # WAIT_OBJECT_0 / WAIT_ABANDONED
+            raise ctypes.WinError(ctypes.get_last_error())
+        try:
+            yield
+        finally:
+            api.ReleaseMutex(handle)
+    finally:
+        api.CloseHandle(handle)
+
+
+def _strip_managed_lines(text: str, owner: Optional[str] = None,
+                         owners: Optional[dict[str, tuple[int, str]]] = None) -> str:
+    """Drop complete managed sections, retaining every other line verbatim."""
+    retained: list[str] = []
+    section: list[str] = []
+    bom = "\ufeff" if text.startswith("\ufeff") else ""
+    for line in StringIO(text[len(bom):], newline=""):
+        marker = line.rstrip("\r\n")
+        if marker == MARKER_START and not section:
+            section.append(line)
+        elif marker == MARKER_END and section:
+            session = ""
+            if len(section) >= 2 and section[1].startswith(SESSION_MARKER):
+                session = section[1][len(SESSION_MARKER):].strip()
+            if owners is not None and session and len(section) >= 3 and section[2].startswith(OWNER_MARKER):
+                pid, _, started = section[2][len(OWNER_MARKER):].strip().partition(" ")
+                if pid.isascii() and pid.isdecimal() and len(pid) <= 10:
+                    owners[session] = int(pid), started
+            if owner and session != owner:
+                retained.extend(section)
+                retained.append(line)
+            section.clear()
+        elif marker in (MARKER_START, MARKER_END):
+            raise OSError("The hosts file contains mismatched Personal Liberty markers.")
+        elif section:
+            section.append(line)
+        else:
+            retained.append(line)
+    if section:
+        raise OSError("The hosts file contains an incomplete Personal Liberty block.")
+    return bom + "".join(retained)
+
+
+def _clean_hosts_bytes(raw: bytes, owner: Optional[str] = None,
+                       owners: Optional[dict[str, tuple[int, str]]] = None) -> bytes:
+    # Older releases could append ASCII entries to a UTF-16 file. Remove those
+    # first, then handle sections that an external editor converted to UTF-16.
+    clean = raw
+    if MARKER_START.encode() in raw or MARKER_END.encode() in raw:
+        clean = _strip_managed_lines(raw.decode("utf-8", "surrogateescape"), owner, owners).encode("utf-8", "surrogateescape")
+    if clean.startswith((b"\xff\xfe", b"\xfe\xff")):
+        encoding = "utf-16-le" if clean.startswith(b"\xff\xfe") else "utf-16-be"
+        if any(marker.encode(encoding) in clean for marker in (MARKER_START, MARKER_END)):
+            try:
+                clean = _strip_managed_lines(clean.decode(encoding), owner, owners).encode(encoding)
+            except UnicodeError as error:
+                raise OSError("The hosts file has invalid UTF-16 data.") from error
+    return clean
 
 # Config file paths
 APP_DIR = get_app_data_dir()
@@ -437,14 +529,18 @@ class BlockerCore:
                     config = json.load(f)
                     if not isinstance(config, dict):
                         raise ValueError("Expected a JSON object in profile settings.")
-                    self.blacklist = self._custom_blacklist(config)
-                    self.whitelist = config.get('whitelist', [])
+                    self.blacklist = self._normalized_rules(self._custom_blacklist(config))
+                    self.whitelist = self._normalized_rules(config.get('whitelist', []))
                     # Merge loaded categories with current defaults (for new categories)
                     default_categories = {cat: True for cat in SITE_CATEGORIES}
                     loaded_categories = config.get('categories_enabled', {})
                     if not isinstance(loaded_categories, dict):
                         loaded_categories = {}
-                    self.categories_enabled = {**default_categories, **loaded_categories}
+                    self.categories_enabled = {
+                        **default_categories,
+                        **{name: enabled for name, enabled in loaded_categories.items()
+                           if name in SITE_CATEGORIES and isinstance(enabled, bool)},
+                    }
                     self.password_hash = config.get('password_hash')
                     # Validate numeric config values to prevent crashes from corrupted config
                     self.pomodoro_work = self._pomodoro_minutes(config.get('pomodoro_work'), 25, 120)
@@ -457,7 +553,7 @@ class BlockerCore:
                     self.last_session_duration = duration if type(duration) is int and 5 <= duration <= 240 else 25
                     notify = config.get('last_notify_mode')
                     self.last_notify_mode = notify if notify in ('none', 'dialog', 'sound', 'both') else 'both'
-                    self.schedules = config.get('schedules', [])
+                    self.schedules = self._load_schedules(config.get('schedules', []), strict=strict)
                     self.priorities = config.get('priorities', [])
                     self.show_priorities_on_startup = config.get('show_priorities_on_startup', False)
                     self.ask_priority_on_session_start = config.get('ask_priority_on_session_start', True)
@@ -1077,9 +1173,20 @@ class BlockerCore:
         """
         if self.is_blocking:
             return None
+        try:
+            with _hosts_transaction():
+                return self._orphaned_session()
+        except OSError as error:
+            logger.warning("Could not check for an abandoned hosts update: %s", error)
+            return None
+
+    def _orphaned_session(self) -> Optional[Dict[str, Any]]:
         # Hosts entries are system-wide. A crash may belong to another profile
         # or an older version that failed to write a journal.
-        has_blocks = self._has_active_blocks()
+        owners: dict[str, tuple[int, str]] = {}
+        has_blocks = self._has_active_blocks(owners)
+        if any(self._session_owner_running(pid, started) for pid, started in owners.values()):
+            return None
         unknown = {"unknown": True, "start_time": "unknown"}
         orphaned = None
         paths = dict.fromkeys((
@@ -1099,13 +1206,18 @@ class BlockerCore:
                 state = unknown
 
             old_pid = state.get("pid")
-            if isinstance(old_pid, int) and old_pid > 0 and self._session_owner_running(
+            if has_blocks is False:
+                # The transaction lock prevents this from clearing a journal
+                # between another instance's journal write and its hosts write.
+                self._clear_session_state_file(path)
+                continue
+            if owners and state.get("session_id") not in owners:
+                continue
+            if not owners and isinstance(old_pid, int) and old_pid > 0 and self._session_owner_running(
                 old_pid, state.get("start_time")
             ):
                 return None
-            if has_blocks is False:
-                self._clear_session_state_file(path)
-            elif orphaned is None or orphaned.get("unknown"):
+            if orphaned is None or orphaned.get("unknown"):
                 orphaned = state
 
         return orphaned or (unknown if has_blocks else None)
@@ -1170,24 +1282,37 @@ class BlockerCore:
             # On Windows, check if process exists
             if sys.platform == 'win32':
                 import ctypes
-                kernel32 = ctypes.windll.kernel32
+                from ctypes import wintypes
+                kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+                kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+                kernel32.OpenProcess.restype = wintypes.HANDLE
+                kernel32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+                kernel32.WaitForSingleObject.restype = wintypes.DWORD
+                kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
                 SYNCHRONIZE = 0x00100000
                 handle = kernel32.OpenProcess(SYNCHRONIZE, False, pid)
                 if handle:
-                    kernel32.CloseHandle(handle)
-                    return True
-                return False
+                    try:
+                        return bool(kernel32.WaitForSingleObject(handle, 0) != 0)
+                    finally:
+                        kernel32.CloseHandle(handle)
+                return ctypes.get_last_error() == 5  # access denied, possibly a live owner
             else:
                 os.kill(pid, 0)
                 return True
-        except (OSError, PermissionError):
+        except PermissionError:
+            return True
+        except (OSError, OverflowError):
             return False
 
-    def _has_active_blocks(self) -> Optional[bool]:
+    def _has_active_blocks(self, owners: Optional[dict[str, tuple[int, str]]] = None) -> Optional[bool]:
         """Return whether hosts markers are present, or None if unreadable."""
         try:
-            with open(HOSTS_PATH, 'r', encoding='utf-8', errors='surrogateescape') as f:
-                return any(line.rstrip('\r\n') in (MARKER_START, MARKER_END) for line in f)
+            raw = Path(HOSTS_PATH).read_bytes()
+            try:
+                return _clean_hosts_bytes(raw, owners=owners) != raw
+            except OSError:  # an incomplete or damaged section still requires attention
+                return True
         except OSError as e:
             logger.debug("Could not check hosts file for active blocks: %s", e)
             return None
@@ -1197,10 +1322,7 @@ class BlockerCore:
         
         Returns tuple (success, message)
         """
-        success, message = self.emergency_cleanup()
-        if success:
-            self.check_orphaned_session()
-        return success, message
+        return self._cleanup_hosts(recover=True)
 
     def session_streak_options(self, today: str) -> tuple[int, int]:
         """Return the ordinary next streak and the percent chance of saving a broken streak."""
@@ -1319,23 +1441,26 @@ class BlockerCore:
             return self.bypass_logger.get_insights()
         return []
 
-    def set_password(self, password: Optional[str]) -> None:
+    def set_password(self, password: Optional[str]) -> bool:
         """Set a password for strict mode using bcrypt
 
         Args:
             password: The password to set, or None to remove password
         """
+        if self.is_blocking and self.mode == BlockMode.STRICT:
+            return False
+        previous = self.password_hash
         if password:
-            if bcrypt:
-                salt = bcrypt.gensalt()
-                hashed = bcrypt.hashpw(password.encode('utf-8'), salt)
-                self.password_hash = hashed.decode('utf-8')
-            else:
-                logger.error("bcrypt not found, cannot set secure password")
-                return
+            encoded = password.encode('utf-8')
+            if bcrypt is None or len(encoded) > 72:
+                return False
+            self.password_hash = bcrypt.hashpw(encoded, bcrypt.gensalt()).decode('utf-8')
         else:
             self.password_hash = None
-        self.save_config()
+        if self.save_config():
+            return True
+        self.password_hash = previous
+        return False
 
     def verify_password(self, password: str) -> bool:
         """Verify the password"""
@@ -1350,13 +1475,8 @@ class BlockerCore:
                 )
                 return bool(result)
             else:
-                # bcrypt not available but password hash exists - this is a problem
-                # Log warning but allow access to prevent permanent lockout
-                logger.warning(
-                    "bcrypt not installed but password hash exists. "
-                    "Install bcrypt for password protection: pip install bcrypt"
-                )
-                return True  # Allow access rather than permanent lockout
+                logger.warning("Cannot verify the stored password because bcrypt is unavailable.")
+                return False
         except Exception as e:
             logger.error(f"Password verification error: {e}")
             return False
@@ -1386,54 +1506,65 @@ class BlockerCore:
     def _flush_dns(self) -> None:
         """Flush DNS cache safely"""
         try:
-            subprocess.run(['ipconfig', '/flushdns'], capture_output=True,
+            subprocess.run([os.path.join(system_root, 'System32', 'ipconfig.exe'), '/flushdns'],
+                           capture_output=True, check=True, timeout=5,
                            creationflags=subprocess.CREATE_NO_WINDOW)
         except Exception as e:
             logger.debug(f"DNS flush failed (non-critical): {e}")
 
-    def _write_hosts_file(self, content: str) -> None:
-        """Atomically replace the hosts file contents.
-
-        Writes to a temp file in the same directory and swaps it in with
-        os.replace so a crash mid-write can never truncate the system
-        hosts file. Raises on failure (callers handle PermissionError etc.).
-        """
+    def _write_hosts_file(self, content: str | bytes, *, expected: Optional[bytes] = None) -> None:
+        """Replace the file atomically, retaining its Windows access permissions."""
         hosts_dir = os.path.dirname(HOSTS_PATH)
         fd, temp_path = tempfile.mkstemp(dir=hosts_dir, prefix='hosts.', suffix='.tmp')
         try:
-            with os.fdopen(fd, 'w', encoding='utf-8', errors='surrogateescape', newline='') as f:
-                f.write(content)
-            os.replace(temp_path, HOSTS_PATH)
-        except Exception:
-            try:
-                os.unlink(temp_path)
-            except OSError:
-                pass
-            raise
+            with os.fdopen(fd, 'wb') as f:
+                f.write(content.encode('utf-8', 'surrogateescape') if isinstance(content, str) else content)
+                f.flush()
+                os.fsync(f.fileno())
+            # Other hosts editors do not participate in our transaction mutex.
+            if expected is not None and Path(HOSTS_PATH).read_bytes() != expected:
+                raise OSError("The hosts file changed during this update. Retry to include the latest edits.")
+            if sys.platform == "win32":
+                from ctypes import wintypes
+                replace = ctypes.WinDLL("kernel32", use_last_error=True).ReplaceFileW
+                replace.argtypes = [wintypes.LPCWSTR] * 3 + [wintypes.DWORD, wintypes.LPVOID, wintypes.LPVOID]
+                replace.restype = wintypes.BOOL
+                backup = temp_path + ".bak"
+                if not replace(os.fspath(HOSTS_PATH), temp_path, backup, 0, None, None):
+                    error = ctypes.WinError(ctypes.get_last_error())
+                    if os.path.exists(backup) and not os.path.exists(HOSTS_PATH):
+                        os.replace(backup, HOSTS_PATH)
+                    raise error
+                try:
+                    os.unlink(backup)
+                except OSError:
+                    logger.warning("Could not remove temporary hosts backup at %s", backup)
+            else:
+                shutil.copymode(HOSTS_PATH, temp_path)
+                os.replace(temp_path, HOSTS_PATH)
+        finally:
+            Path(temp_path).unlink(missing_ok=True)
 
-    def _remove_hosts_blocks(self) -> None:
-        """Remove application-owned sections while preserving the other lines."""
-        with open(HOSTS_PATH, 'r', encoding='utf-8', errors='surrogateescape', newline='') as f:
-            lines = f.readlines()
+    def _remove_hosts_blocks(self, owner: Optional[str] = None) -> bool:
+        raw = Path(HOSTS_PATH).read_bytes()
+        owners: dict[str, tuple[int, str]] = {}
+        clean = _clean_hosts_bytes(raw, owner, owners)
+        if owner is None:
+            for session, (pid, started) in owners.items():
+                if session != self.session_id and self._session_owner_running(pid, started):
+                    raise OSError("Another running session owns these hosts entries.")
+        if raw == clean:
+            return False
+        self._write_hosts_file(clean, expected=raw)
+        return True
 
-        retained = []
-        in_block = False
-        for line in lines:
-            marker = line.rstrip('\r\n')
-            if marker == MARKER_START and not in_block:
-                in_block = True
-            elif marker == MARKER_END and in_block:
-                in_block = False
-            elif marker in (MARKER_START, MARKER_END):
-                raise OSError("The hosts file contains mismatched Personal Liberty markers.")
-            elif not in_block:
-                retained.append(line)
-        if in_block:
-            raise OSError("The hosts file contains an incomplete Personal Liberty block.")
-        if len(retained) != len(lines):
-            self._write_hosts_file(''.join(retained))
+    def _normalized_rules(self, entries: object) -> list[str]:
+        if not isinstance(entries, list):
+            return []
+        return list(dict.fromkeys(host for entry in entries
+                                  if (host := self._normalize_site(entry, keep_www=True))))
 
-    def get_effective_blacklist(self):
+    def get_effective_blacklist(self) -> list[str]:
         """Get the effective blacklist considering categories and whitelist"""
         effective = set()
 
@@ -1441,10 +1572,10 @@ class BlockerCore:
             if enabled and category in SITE_CATEGORIES:
                 effective.update(SITE_CATEGORIES[category])
 
-        effective.update(self.blacklist)
-        effective -= set(self.whitelist)
+        effective.update(self._normalized_rules(self.blacklist))
+        effective.difference_update(self._normalized_rules(self.whitelist))
 
-        return list(effective)
+        return sorted(effective)
 
     def block_sites(self, duration_seconds: int = 0, *, mode: Optional[str] = None) -> tuple[bool, str]:
         """Add blocked sites to hosts file (full mode) or start monitoring (light mode)
@@ -1462,6 +1593,8 @@ class BlockerCore:
             return False, "No sites to block! Add some sites in the Sites or Categories tab first."
 
         selected_mode = self.mode if mode is None else mode
+        if selected_mode == BlockMode.STRICT and (not self.password_hash or bcrypt is None):
+            return False, "Strict Mode needs a working password. Set a password in Settings first."
         enforcement_mode = self.enforcement_mode
         if enforcement_mode == EnforcementMode.LIGHT:
             self.mode = selected_mode
@@ -1474,50 +1607,61 @@ class BlockerCore:
         if not self.is_admin():
             return False, "Administrator privileges required!\\n\\nPlease restart the app as administrator:\\n• Right-click the app → Run as administrator\\n• Or use the 'run_as_admin.bat' script\\n\\n💡 Tip: Switch to Light Mode in Settings if you prefer not to run as admin."
 
-        # Request user permission for hosts file modification (GUI only, handled at UI layer)
-        # This check is performed in the UI before calling this method
-        
         try:
-            with open(HOSTS_PATH, 'r', encoding='utf-8', errors='surrogateescape', newline='') as f:
-                lines = f.readlines()
-            if any(line.rstrip('\r\n') in (MARKER_START, MARKER_END) for line in lines):
-                return False, "Previous blocks are still in place. Use Emergency Cleanup to remove them first."
+            with _hosts_transaction():
+                raw = Path(HOSTS_PATH).read_bytes()
+                if b'\x00' in raw or raw.startswith((b'\xff\xfe', b'\xfe\xff')):
+                    return False, "Full Mode needs an ASCII or UTF-8 hosts file. Check its encoding first."
+                if _clean_hosts_bytes(raw) != raw:
+                    return False, "Previous blocks are still in place. Use Emergency Cleanup to remove them first."
 
-            newline = '\r\n' if any(line.endswith('\r\n') for line in lines) else '\n'
-            content = ''.join(lines)
-            if content and not content.endswith(('\n', '\r')):
-                content += newline
+                targets = set(sites_to_block)
+                conflicts = set()
+                for line in raw.removeprefix(b'\xef\xbb\xbf').decode('utf-8', 'surrogateescape').splitlines():
+                    fields = line.partition('#')[0].lower().split()
+                    aliases = targets.intersection(name.removesuffix('.') for name in fields[1:])
+                    if aliases:
+                        try:
+                            address = ip_address(fields[0])
+                        except ValueError:
+                            continue
+                        if not (address.is_loopback or address.is_unspecified):
+                            conflicts.update(aliases)
+                if conflicts:
+                    return False, "Existing hosts mappings conflict with these sites: " + ", ".join(sorted(conflicts))
 
-            block_entries = [MARKER_START]
-            for site in sites_to_block:
-                clean_site = site.strip().lower()
-                if clean_site and self._is_valid_hostname(clean_site):
-                    block_entries.append(f"{REDIRECT_IP} {clean_site}")
-            block_entries.extend((MARKER_END, ''))
-
-            self.session_id = str(uuid.uuid4())
-            try:
-                self.save_session_state(duration_seconds, mode=selected_mode)
-            except OSError as e:
-                self.session_id = None
-                logger.warning("Could not save crash recovery state: %s", e)
-                return False, f"Could not save the crash recovery record: {e}"
-
-            try:
-                self._write_hosts_file(content + newline.join(block_entries))
-            except Exception:
-                self.session_id = None
-                self.clear_session_state()
-                raise
-
-            self.mode = selected_mode
-            self.active_enforcement_mode = enforcement_mode
-            self.is_blocking = True
+                newline = '\r\n' if b'\r\n' in raw else '\n'
+                # Insert before an unterminated final line so removing the block
+                # restores the exact original bytes, including its EOF and BOM.
+                insertion = max(raw.rfind(b'\n'), raw.rfind(b'\r')) + 1
+                if insertion == 0 and raw.startswith(b'\xef\xbb\xbf'):
+                    insertion = 3
+                self.session_id = str(uuid.uuid4())
+                started = datetime.now().astimezone().isoformat()
+                block_entries = [MARKER_START, SESSION_MARKER + self.session_id, f"{OWNER_MARKER}{os.getpid()} {started}"]
+                for site in sites_to_block:
+                    block_entries.extend((f"{REDIRECT_IP} {site}", f"::1 {site}"))
+                block_entries.extend((MARKER_END, ''))
+                try:
+                    self.save_session_state(duration_seconds, mode=selected_mode)
+                except OSError as e:
+                    self.session_id = None
+                    return False, f"Could not save the crash recovery record: {e}"
+                try:
+                    self._write_hosts_file(raw[:insertion] + newline.join(block_entries).encode('ascii') + raw[insertion:],
+                                           expected=raw)
+                except Exception:
+                    self.session_id = None
+                    self.clear_session_state()
+                    raise
+                self.mode = selected_mode
+                self.active_enforcement_mode = enforcement_mode
+                self.is_blocking = True
             self._flush_dns()
 
             if self.bypass_logger:
                 try:
-                    self.bypass_logger.start_server()
+                    self.bypass_logger.start_server(blocked_sites=sites_to_block)
                 except Exception:
                     logger.exception("Could not start the bypass attempt logger")
 
@@ -1541,7 +1685,7 @@ class BlockerCore:
             return True, "Session ended!"
 
         if self.mode == BlockMode.STRICT and not force:
-            if self.password_hash and not self.verify_password(password or ""):
+            if not self.password_hash or not self.verify_password(password or ""):
                 return False, "Incorrect password!"
 
         if self.active_enforcement_mode == EnforcementMode.LIGHT:
@@ -1551,7 +1695,7 @@ class BlockerCore:
             self.end_time = None
             return True, "Session ended!"
 
-        return self.emergency_cleanup()
+        return self._cleanup_hosts(owner=self.session_id)
 
     def add_site(self, site):
         """Add a site to the blacklist"""
@@ -1562,19 +1706,31 @@ class BlockerCore:
         if base is None:
             return False
 
-        additions = [host for host in (base, f"www.{base}") if host not in sites]
+        additions = [host for host in (base, f"www.{base}") if len(host) <= 253 and host not in sites]
         if not additions:
             return False
         sites.extend(additions)
-        self.save_config()
-        return True
+        if self.save_config():
+            return True
+        del sites[-len(additions):]
+        return False
 
     def remove_site(self, site):
         """Remove a site from the blacklist"""
-        if site in self.blacklist:
-            self.blacklist.remove(site)
-            self.save_config()
+        return self.remove_sites([site])
+
+    def remove_sites(self, sites: list[str], *, whitelist: bool = False) -> bool:
+        """Persist a multi-selection as one profile edit, preserving exact-host rules."""
+        existing = self.whitelist if whitelist else self.blacklist
+        selected = set(sites)
+        remaining = [entry for entry in existing if entry not in selected]
+        if remaining == existing:
+            return False
+        previous = existing[:]
+        existing[:] = remaining
+        if self.save_config():
             return True
+        existing[:] = previous
         return False
 
     def add_to_whitelist(self, site):
@@ -1583,11 +1739,7 @@ class BlockerCore:
 
     def remove_from_whitelist(self, site):
         """Remove a site from whitelist"""
-        if site in self.whitelist:
-            self.whitelist.remove(site)
-            self.save_config()
-            return True
-        return False
+        return self.remove_sites([site], whitelist=True)
 
     def emergency_cleanup(self) -> tuple[bool, str]:
         """
@@ -1597,19 +1749,38 @@ class BlockerCore:
         - Clears DNS cache
         Returns tuple (success, message)
         """
+        return self._cleanup_hosts()
+
+    def _cleanup_hosts(self, owner: Optional[str] = None, *, recover: bool = False) -> tuple[bool, str]:
         if not self.is_admin():
             return False, "Administrator privileges required!"
 
         try:
-            self._remove_hosts_blocks()
+            with _hosts_transaction():
+                if recover and (self.is_blocking or self._orphaned_session() is None):
+                    return False, "No abandoned session to recover. The hosts file was left alone."
+                hosts_changed = self._remove_hosts_blocks(owner)
+                if owner is None:
+                    self.clear_session_state()
+                else:
+                    # Preserve a replacement session's journal even when both
+                    # instances share the same profile.
+                    try:
+                        journal = json.loads(self.session_state_path.read_text(encoding="utf-8"))
+                        if isinstance(journal, dict) and journal.get("session_id") == owner:
+                            self.clear_session_state()
+                    except FileNotFoundError:
+                        pass
+                    except (OSError, ValueError) as error:
+                        logger.warning("Could not verify session journal ownership: %s", error)
+                self.is_blocking = False
+                self.active_enforcement_mode = None
+                self.session_id = None
+                self.end_time = None
+                if recover:
+                    self._orphaned_session()
         except OSError as e:
             return False, f"Could not clean the hosts file: {e}"
-
-        self.is_blocking = False
-        self.active_enforcement_mode = None
-        self.session_id = None
-        self.end_time = None
-        self.clear_session_state()
 
         try:
             if self.bypass_logger:
@@ -1617,8 +1788,9 @@ class BlockerCore:
         except Exception as e:
             logger.warning("Could not stop the bypass attempt logger: %s", e)
 
-        self._flush_dns()
-        return True, "System cleanup complete! All blocks removed."
+        if hosts_changed:
+            self._flush_dns()
+        return True, "Session ended!" if owner else "System cleanup complete! All blocks removed."
 
     def export_config(self, filepath):
         """Export configuration to file"""
@@ -1644,12 +1816,19 @@ class BlockerCore:
             address = urlsplit(site if site.startswith(('https://', 'http://')) else '//' + site)
             if address.username is not None or (address.port is None and address.netloc.endswith(':')):
                 return None
-            site = (address.hostname or '').rstrip('.')
-        except ValueError:
+            site = (address.hostname or '').removesuffix('.')
+            if not site.isascii():
+                ascii_host = site.encode('idna').decode('ascii')
+                # The standard codec can map distinct names to plain ASCII.
+                # Only keep a conversion that identifies the original hostname.
+                if ascii_host.encode('ascii').decode('idna') != site:
+                    return None
+                site = ascii_host
+        except (ValueError, UnicodeError):
             return None
         if not keep_www:
             site = site.removeprefix('www.')
-        if not site or not self._is_valid_hostname(site):
+        if not site or site.rsplit('.', 1)[-1].isdigit() or not self._is_valid_hostname(site):
             return None
         return site
 
@@ -1699,96 +1878,124 @@ class BlockerCore:
             logger.warning(f"Failed to import config: {e}")
             return False
 
-    def add_schedule(self, days, start_time, end_time):
-        """Add a blocking schedule.
-        
-        Args:
-            days: List of weekday integers (0=Monday, 6=Sunday)
-            start_time: Start time as "HH:MM" string
-            end_time: End time as "HH:MM" string
-            
-        Returns:
-            Schedule ID string, or None if validation fails
-        """
-        # Validate days
-        if not isinstance(days, list) or not days:
-            logger.warning("Invalid schedule: days must be a non-empty list")
-            return None
-        if not all(isinstance(d, int) and 0 <= d <= 6 for d in days):
-            logger.warning("Invalid schedule: days must be integers 0-6")
-            return None
-        
-        # Validate time format (HH:MM)
-        import re
-        time_pattern = re.compile(r'^([01]?\d|2[0-3]):([0-5]\d)$')
-        if not isinstance(start_time, str) or not isinstance(end_time, str):
-            logger.warning("Invalid schedule: start_time/end_time must be strings")
-            return None
-        if not time_pattern.match(start_time):
-            logger.warning(f"Invalid schedule: start_time '{start_time}' not in HH:MM format")
-            return None
-        if not time_pattern.match(end_time):
-            logger.warning(f"Invalid schedule: end_time '{end_time}' not in HH:MM format")
-            return None
-        
-        # Normalize times to zero-padded HH:MM format
-        start_parts = start_time.split(':')
-        end_parts = end_time.split(':')
-        start_time = f"{int(start_parts[0]):02d}:{start_parts[1]}"
-        end_time = f"{int(end_parts[0]):02d}:{end_parts[1]}"
-        
-        schedule = {
-            'id': str(uuid.uuid4())[:8],
-            'days': days,
-            'start_time': start_time,
-            'end_time': end_time,
-            'enabled': True
-        }
-        self.schedules.append(schedule)
-        self.save_config()
-        return schedule['id']
+    @staticmethod
+    def _schedule_time(value: object) -> str:
+        if not isinstance(value, str) or not re.fullmatch(r"(?:[01]?[0-9]|2[0-3]):[0-5][0-9]", value):
+            raise ValueError("Schedule times must use HH:MM.")
+        return value.zfill(5)
 
-    def remove_schedule(self, schedule_id):
-        """Remove a schedule"""
-        self.schedules = [s for s in self.schedules if s.get('id') != schedule_id]
-        self.save_config()
+    @classmethod
+    def _normalize_schedule(cls, rule: object, *, legacy: bool = False) -> dict[str, Any]:
+        if not isinstance(rule, dict):
+            raise ValueError("Expected a schedule object.")
+        days = rule.get("days")
+        if not isinstance(days, list) or not days or not all(type(day) is int and 0 <= day < 7 for day in days):
+            raise ValueError("A schedule needs at least one valid weekday.")
+        enabled = rule.get("enabled", True)
+        if not isinstance(enabled, bool):
+            raise ValueError("Invalid schedule enabled flag.")
 
-    def toggle_schedule(self, schedule_id):
-        """Toggle a schedule on/off"""
-        for s in self.schedules:
-            if s.get('id') == schedule_id:
-                s['enabled'] = not s.get('enabled', True)
-                self.save_config()
-                return s['enabled']
+        start = cls._schedule_time(rule.get("start_time"))
+        end = cls._schedule_time(rule.get("end_time"))
+        if start == end:
+            if not legacy:
+                raise ValueError("The start and end times must be different.")
+            # Older versions treated identical times as a single active minute.
+            minute = (int(start[:2]) * 60 + int(start[3:]) + 1) % 1440
+            end = f"{minute // 60:02d}:{minute % 60:02d}"
+
+        identifier = rule.get("id")
+        if not isinstance(identifier, str) or not identifier:
+            identifier = uuid.uuid4().hex
+        return {**rule, "id": identifier, "days": sorted(set(days)), "start_time": start, "end_time": end, "enabled": enabled}
+
+    def _load_schedules(self, value: object, *, strict: bool) -> list[dict[str, Any]]:
+        if not isinstance(value, list):
+            if strict:
+                raise ValueError("Expected a list of blocking schedules.")
+            logger.warning("Ignoring invalid blocking schedule list.")
+            return []
+        schedules = []
+        ids: set[str] = set()
+        for rule in value:
+            try:
+                schedule = self._normalize_schedule(rule, legacy=True)
+            except ValueError as exc:
+                if strict:
+                    raise
+                logger.warning("Ignoring invalid blocking schedule: %s", exc)
+                continue
+            if schedule["id"] in ids:
+                schedule["id"] = uuid.uuid4().hex
+            schedules.append(schedule)
+            ids.add(schedule["id"])
+        return schedules
+
+    def _save_schedules(self, updated: list[dict[str, Any]]) -> bool:
+        previous = self.schedules
+        self.schedules = updated
+        if self.save_config():
+            return True
+        self.schedules = previous
+        return False
+
+    def add_schedule(self, days: list[int], start_time: str, end_time: str) -> Optional[str]:
+        try:
+            rule = self._normalize_schedule({"days": days, "start_time": start_time, "end_time": end_time})
+        except ValueError as exc:
+            logger.warning("Invalid blocking schedule: %s", exc)
+            return None
+        return str(rule["id"]) if self._save_schedules([*self.schedules, rule]) else None
+
+    def remove_schedule(self, schedule_id: str) -> bool:
+        remaining = [rule for rule in self.schedules if rule["id"] != schedule_id]
+        return len(remaining) < len(self.schedules) and self._save_schedules(remaining)
+
+    def toggle_schedule(self, schedule_id: str) -> Optional[bool]:
+        updated = self.schedules.copy()
+        for index, rule in enumerate(updated):
+            if rule["id"] == schedule_id:
+                enabled = not rule["enabled"]
+                updated[index] = {**rule, "enabled": enabled}
+                return enabled if self._save_schedules(updated) else None
         return None
 
-    def is_scheduled_block_time(self):
-        """Check if current time is within any active schedule"""
-        now = datetime.now()
-        current_day = now.weekday()
-        yesterday = (current_day - 1) % 7  # Handle Sunday -> Saturday wrap
-        current_time = now.strftime("%H:%M")
-
-        for schedule in self.schedules:
-            if not schedule.get('enabled', True):
+    def get_scheduled_block_end(self, now: Optional[datetime] = None) -> Optional[datetime]:
+        """End of the continuous active period in local time (end minute excluded)."""
+        if not self.schedules:
+            return None
+        now = now or datetime.now()
+        day_minutes = 24 * 60
+        week_minutes = 7 * day_minutes
+        current = now.weekday() * day_minutes + now.hour * 60 + now.minute
+        windows = []
+        for rule in self.schedules:
+            if not rule["enabled"]:
                 continue
-            
-            start = schedule.get('start_time', '00:00')
-            end = schedule.get('end_time', '23:59')
-            schedule_days = schedule.get('days', [])
-            
-            # Handle overnight schedules (e.g., 22:00 to 06:00)
-            if start <= end:
-                # Normal case: same day schedule
-                if current_day in schedule_days and start <= current_time <= end:
-                    return True
-            else:
-                # Overnight case: crosses midnight
-                # Two conditions to check:
-                # 1. Today is in schedule_days AND current_time >= start (pre-midnight portion)
-                # 2. Yesterday is in schedule_days AND current_time <= end (post-midnight portion)
-                if current_day in schedule_days and current_time >= start:
-                    return True
-                if yesterday in schedule_days and current_time <= end:
-                    return True
-        return False
+            start_time, end_time = rule["start_time"], rule["end_time"]
+            start = int(start_time[:2]) * 60 + int(start_time[3:])
+            end = int(end_time[:2]) * 60 + int(end_time[3:])
+            duration = (end - start) % day_minutes
+            for day in rule["days"]:
+                start_of_window = day * day_minutes + start
+                windows.append((start_of_window, start_of_window + duration))
+
+        # Merge touching windows, including Sunday night into the following week.
+        # A continuous seven days repeats indefinitely.
+        windows.sort()
+        covered_until = current
+        for offset in (-week_minutes, 0, week_minutes):
+            for start, end in windows:
+                if start + offset > covered_until:
+                    break
+                covered_until = max(covered_until, end + offset)
+            if covered_until < offset + week_minutes:
+                break
+        if covered_until == current:
+            return None
+        if covered_until - current >= week_minutes:
+            return datetime.max.replace(tzinfo=now.tzinfo)
+        return now.replace(second=0, microsecond=0) + timedelta(minutes=covered_until - current)
+
+    def is_scheduled_block_time(self) -> bool:
+        return self.get_scheduled_block_end() is not None

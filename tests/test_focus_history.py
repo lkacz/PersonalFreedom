@@ -61,7 +61,7 @@ def test_perfect_session_uses_the_profile_monitor_even_after_cleanup(profile, mo
     timer = SimpleNamespace(blocker=profile, _phase_enforcement=EnforcementMode.FULL)
     logger = profile.bypass_logger
     # Use the normal start/stop paths without opening a socket or starting a thread.
-    monkeypatch.setattr("bypass_logger.HTTPServer", Mock())
+    monkeypatch.setattr("bypass_logger.ReminderHTTPServer", Mock())
     monkeypatch.setattr("bypass_logger.threading.Thread", Mock())
     assert not ui.TimerTab._is_perfect_session(timer)
     assert logger.start_server()
@@ -85,7 +85,7 @@ def test_failed_monitor_start_cannot_certify_a_clean_session(profile, monkeypatc
     server = Mock()
     thread = Mock()
     thread.start.side_effect = RuntimeError("thread unavailable")
-    monkeypatch.setattr("bypass_logger.HTTPServer", lambda *args: server)
+    monkeypatch.setattr("bypass_logger.ReminderHTTPServer", lambda *args: server)
     monkeypatch.setattr("bypass_logger.threading.Thread", lambda **kwargs: thread)
     assert not profile.bypass_logger.start_server()
     assert profile.bypass_logger.session_was_clean is None

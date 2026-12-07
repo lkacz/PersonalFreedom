@@ -202,3 +202,41 @@ def test_running_timer_keeps_original_priority(timer, monkeypatch):
     tab._start_session()
     assert tab.session_is_strategic and tab.session_priority_title == "Writing"
     assert tab.pending_priority is None
+
+
+def test_failed_light_monitor_keeps_timer_idle(timer, monkeypatch):
+    tab, _ = timer
+    error = Mock()
+    monkeypatch.setattr(ui, "show_error", error)
+    tab._start_browser_monitor = Mock(side_effect=RuntimeError("monitor unavailable"))
+    tab._start_session()
+    assert not tab.timer_running and not tab.blocker.is_blocking
+    assert not tab.qt_timer.isActive()
+    assert "monitor unavailable" in error.call_args.args[-1]
+
+
+def test_permission_dialog_cannot_start_a_second_timer(timer, monkeypatch):
+    tab, _ = timer
+    tab.blocker.enforcement_mode = EnforcementMode.FULL
+    tab.blocker.block_sites = Mock(return_value=(True, "started"))
+
+    def approve(**kwargs):
+        tab._start_session()
+        return True
+
+    monkeypatch.setattr(ui, "request_system_permission", approve)
+    tab._start_session()
+    tab.blocker.block_sites.assert_called_once()
+    assert tab.timer_running
+
+
+def test_declined_full_permission_does_not_restart_pomodoro_work(timer, monkeypatch):
+    tab, _ = timer
+    tab.blocker.enforcement_mode = EnforcementMode.FULL
+    tab.blocker.block_sites = Mock()
+    tab.pomodoro_total_work_time = 1500
+    tab._show_priority_time_log = Mock()
+    monkeypatch.setattr(ui, "request_system_permission", lambda **kwargs: False)
+    tab._start_pomodoro_work()
+    assert not tab.timer_running
+    tab.blocker.block_sites.assert_not_called()

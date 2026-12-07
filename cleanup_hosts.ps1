@@ -14,6 +14,7 @@ $ErrorActionPreference = "Stop"
 # Markers used by the application
 $MARKER_START = "# === Personal Liberty BLOCK START ==="
 $MARKER_END = "# === Personal Liberty BLOCK END ==="
+$hostsMutexName = 'Global\PersonalLiberty_HostsTransaction'
 $script:EdgeCleanupBlockedByRunningEdge = $false
 
 # Hosts file path
@@ -23,6 +24,24 @@ function Write-Log {
     param([string]$Message)
     if (-not $Silent) {
         Write-Host $Message
+    }
+}
+
+function Test-SessionOwnerRunning([int]$OwnerPid, [string]$Started) {
+    try {
+        $process = [Diagnostics.Process]::GetProcessById($OwnerPid)
+    } catch [ArgumentException] {
+        return $false
+    }
+
+    try {
+        $sessionTime = [DateTimeOffset]::Parse($Started, [Globalization.CultureInfo]::InvariantCulture)
+        return $process.StartTime.ToUniversalTime() -le $sessionTime.UtcDateTime
+    } catch {
+        # If Windows denies access to a live process, preserve its blocks.
+        return $true
+    } finally {
+        $process.Dispose()
     }
 }
 
@@ -37,6 +56,10 @@ function Remove-ManagedLines([string]$Content) {
         } elseif ([string]::Equals($line, $MARKER_END, [StringComparison]::Ordinal)) {
             if (-not $inside) { throw "Unmatched Personal Liberty end marker." }
             $inside = $false
+        } elseif ($inside -and $line -cmatch '^# Personal Liberty owner: ([1-9][0-9]*) (.+)$') {
+            if (Test-SessionOwnerRunning ([int]$Matches[1]) $Matches[2]) {
+                throw "A running Personal Liberty session owns these entries. End it before cleanup."
+            }
         } elseif (-not $inside) {
             $null = $result.Append($match.Value)
         }
@@ -47,7 +70,18 @@ function Remove-ManagedLines([string]$Content) {
 
 function Remove-PersonalLibertyBlocks([string]$Path = $hostsPath) {
     $temporary = $null
+    $mutex = $null
+    $ownsMutex = $false
     try {
+        # Serialize the complete read/replace with the Python session manager.
+        $mutex = [Threading.Mutex]::new($false, $hostsMutexName)
+        try {
+            $ownsMutex = $mutex.WaitOne(3000)
+        } catch [Threading.AbandonedMutexException] {
+            $ownsMutex = $true
+        }
+        if (-not $ownsMutex) { throw 'Another hosts update is in progress. Retry cleanup.' }
+
         try {
             $bytes = [IO.File]::ReadAllBytes($Path)
         } catch [IO.FileNotFoundException] {
@@ -84,6 +118,9 @@ function Remove-PersonalLibertyBlocks([string]$Path = $hostsPath) {
         $temporary = Join-Path ([IO.Path]::GetDirectoryName($Path)) ([IO.Path]::GetRandomFileName())
         $backup = "$Path.pf_backup_$([Guid]::NewGuid().ToString('N'))"
         [IO.File]::WriteAllBytes($temporary, $encoding.GetBytes($clean))
+        if (-not [string]::Equals($encoding.GetString([IO.File]::ReadAllBytes($Path)), $raw, [StringComparison]::Ordinal)) {
+            throw 'The hosts file changed during cleanup. Retry to include the latest edits.'
+        }
         # ReplaceFile preserves the destination ACL and backs up the original
         # as part of the same operation. Failure leaves the original in place.
         [IO.File]::Replace($temporary, $Path, $backup)
@@ -94,8 +131,13 @@ function Remove-PersonalLibertyBlocks([string]$Path = $hostsPath) {
         Write-Log "Error cleaning hosts file: $_"
         return $false
     } finally {
-        if ($temporary -and [IO.File]::Exists($temporary)) {
-            [IO.File]::Delete($temporary)
+        try {
+            if ($temporary -and [IO.File]::Exists($temporary)) {
+                [IO.File]::Delete($temporary)
+            }
+        } finally {
+            if ($ownsMutex) { $mutex.ReleaseMutex() }
+            if ($mutex) { $mutex.Dispose() }
         }
     }
 }
@@ -126,8 +168,12 @@ function Clear-EdgeNetworkState {
         if ($edgeProcesses) {
             if ($ForceCloseEdge) {
                 Write-Log "Closing Microsoft Edge..."
-                $edgeProcesses | Stop-Process -Force -ErrorAction SilentlyContinue
-                Start-Sleep -Seconds 2
+                $edgeProcesses | Stop-Process -Force -ErrorAction Stop
+                $edgeProcesses | Wait-Process -Timeout 5 -ErrorAction SilentlyContinue
+                if (Get-Process -Name "msedge" -ErrorAction SilentlyContinue) {
+                    $script:EdgeCleanupBlockedByRunningEdge = $true
+                    return $false
+                }
             } else {
                 Write-Log "Microsoft Edge is still running."
                 Write-Log "Close Edge and run again, or add -ForceCloseEdge to close it automatically."
@@ -142,8 +188,7 @@ function Clear-EdgeNetworkState {
             return $true
         }
 
-        $timestamp = Get-Date -Format 'yyyyMMdd_HHmmss'
-        $backupRoot = Join-Path $env:TEMP "PersonalLiberty_EdgeNetworkBackup_$timestamp"
+        $backupRoot = Join-Path $env:TEMP ("PersonalLiberty_EdgeNetworkBackup_" + [Guid]::NewGuid().ToString('N'))
         $patterns = @(
             "Network Persistent State",
             "Network Persistent State*.TMP",
@@ -188,30 +233,6 @@ function Clear-EdgeNetworkState {
     }
 }
 
-function Remove-StartupShortcut {
-    try {
-        # Remove startup folder shortcut
-        $startupPath = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Startup\PersonalLiberty.lnk"
-        if (Test-Path $startupPath) {
-            Remove-Item $startupPath -Force
-            Write-Log "Removed startup shortcut."
-        }
-        
-        # Remove No-UAC desktop shortcut
-        $desktopPath = Join-Path ([Environment]::GetFolderPath("Desktop")) "Personal Liberty (No UAC).lnk"
-        if (Test-Path $desktopPath) {
-            Remove-Item $desktopPath -Force
-            Write-Log "Removed No-UAC desktop shortcut."
-        }
-        
-        return $true
-    }
-    catch {
-        Write-Log "Warning: Could not remove shortcuts: $_"
-        return $false
-    }
-}
-
 # Allow tests to call the same cleanup routine on a temporary hosts file.
 if ($MyInvocation.InvocationName -eq '.') { return }
 
@@ -232,14 +253,13 @@ if ($Uninstall) {
     exit 0
 }
 
-$startupClean = Remove-StartupShortcut
 $dnsClean = Clear-DnsCache
 $edgeClean = Clear-EdgeNetworkState
-if ($startupClean -and $dnsClean -and $edgeClean) {
+if ($dnsClean -and $edgeClean) {
     Write-Log "Cleanup completed successfully."
     exit 0
 }
-if ($startupClean -and $dnsClean -and $script:EdgeCleanupBlockedByRunningEdge) {
+if ($dnsClean -and $script:EdgeCleanupBlockedByRunningEdge) {
     Write-Log "Close Edge and rerun with -ClearEdgeNetworkState."
     exit 2
 }

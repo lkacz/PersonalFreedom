@@ -118,7 +118,6 @@ except ImportError:
 # Import enhanced dialogs
 from item_drop_dialog import EnhancedItemDropDialog
 from level_up_dialog import EnhancedLevelUpDialog
-from emergency_cleanup_dialog import EmergencyCleanupDialog, show_emergency_cleanup_dialog
 from styled_dialog import (
     StyledDialog, StyledMessageBox, StyledInputDialog,
     styled_info, styled_warning, styled_error, styled_question, styled_input,
@@ -210,7 +209,7 @@ def request_system_permission(parent, action: str, title: str, description: str,
         True if user grants permission, False otherwise
     """
     # Check if user previously approved this action
-    if blocker.system_permissions.get(action, False):
+    if blocker.system_permissions.get(action) is True:
         return True
     
     # Create custom dialog with comprehensive info
@@ -349,7 +348,9 @@ def request_system_permission(parent, action: str, title: str, description: str,
     # Save preference if "don't ask again" is checked AND user allowed
     if dont_ask_checkbox.isChecked() and result == QtWidgets.QDialog.Accepted:
         blocker.system_permissions[action] = True
-        blocker.save_config()
+        if not blocker.save_config():
+            blocker.system_permissions.pop(action, None)
+            show_warning(parent, "Preference Not Saved", "Permission applies this time. The app could not save your preference.")
     
     return result == QtWidgets.QDialog.Accepted
 
@@ -1263,7 +1264,7 @@ class EnforcementModeDialog(StyledDialog):
         mode_layout.addWidget(self.full_radio)
         
         full_desc = QtWidgets.QLabel(
-            "• Blocks sites at the system level — <b>impossible to bypass</b>\n"
+            "• Redirects listed domains on apps that use the Windows hosts file\n"
             "• Requires running as Administrator\n"
             "• Best for serious focus sessions and building discipline\n"
             "• Modifies Windows hosts file (automatically cleaned on uninstall)"
@@ -1341,8 +1342,16 @@ class EnforcementModeDialog(StyledDialog):
         else:
             self._selected_mode = EnforcementMode.FULL
         
+        previous = self.blocker.enforcement_mode
         self.blocker.enforcement_mode = self._selected_mode
-        self.blocker.save_config()
+        if self.is_first_run:
+            self.blocker.adhd_buster["enforcement_mode_configured"] = True
+        if not self.blocker.save_config():
+            self.blocker.enforcement_mode = previous
+            if self.is_first_run:
+                self.blocker.adhd_buster.pop("enforcement_mode_configured", None)
+            show_error(self, "Mode Not Saved", "Could not save your blocking mode to the profile.")
+            return
         self.accept()
 
     def get_selected_mode(self) -> str:
@@ -1497,7 +1506,7 @@ class OnboardingModeDialog(StyledDialog):
         
         super().__init__(
             parent=parent,
-            title="Choose Gamification Mode",
+            title="Wybierz tryb gry",
             header_icon="🎮",
             min_width=420,
             max_width=520,
@@ -1522,18 +1531,18 @@ class OnboardingModeDialog(StyledDialog):
 
     def _build_content(self, layout: QtWidgets.QVBoxLayout) -> None:
         info = QtWidgets.QLabel(
-            "How would you like to play today?\n\n"
-            "• Story: each story has its own hero, gear, and decisions.\n"
-            "• Hero only: level up a free hero, no story.\n"
-            "• Disabled: no gamification for this session."
+            "Jak chcesz dzisiaj grać?\n\n"
+            "• Opowieść — poznajesz bohatera, zbierasz sprzęt i podejmujesz decyzje.\n"
+            "• Sam bohater — rozwijasz postać i zbierasz sprzęt.\n"
+            "• Wyłączony — prowadzisz sesję bez gry."
         )
         info.setWordWrap(True)
         info.setStyleSheet("color: #E0E0E0; line-height: 1.4;")
         layout.addWidget(info)
 
-        self.story_radio = QtWidgets.QRadioButton("📖 Story mode")
-        self.hero_only_radio = QtWidgets.QRadioButton("⚔️ Hero only (no story)")
-        self.disabled_radio = QtWidgets.QRadioButton("❌ Disabled")
+        self.story_radio = QtWidgets.QRadioButton("📖 Opowieść")
+        self.hero_only_radio = QtWidgets.QRadioButton("⚔️ Sam bohater")
+        self.disabled_radio = QtWidgets.QRadioButton("❌ Wyłączony")
 
         mode_group = QtWidgets.QButtonGroup(self)
         for btn in (self.story_radio, self.hero_only_radio, self.disabled_radio):
@@ -1545,7 +1554,7 @@ class OnboardingModeDialog(StyledDialog):
             for story_id, info_data in AVAILABLE_STORIES.items():
                 self.story_combo.addItem(info_data.get("title", story_id), story_id)
         else:
-            self.story_combo.addItem("The Focus Warrior", "warrior")
+            self.story_combo.addItem("Wojownik", "warrior")
         layout.addWidget(self.story_combo)
 
         self.story_radio.toggled.connect(self._on_mode_changed)
@@ -1553,9 +1562,9 @@ class OnboardingModeDialog(StyledDialog):
         self.disabled_radio.toggled.connect(self._on_mode_changed)
 
         # Don't ask again checkbox
-        self.dont_ask_checkbox = QtWidgets.QCheckBox("Don't ask again on startup")
+        self.dont_ask_checkbox = QtWidgets.QCheckBox("Zapamiętaj mój wybór")
         self.dont_ask_checkbox.setToolTip(
-            "You can always change your mode from the ADHD Buster dialog (Story Settings)"
+            "Tryb możesz zmienić w zakładce Opowieści."
         )
         self.dont_ask_checkbox.setStyleSheet("color: #888888; font-size: 11px; margin-top: 10px;")
         layout.addWidget(self.dont_ask_checkbox)
@@ -1564,8 +1573,8 @@ class OnboardingModeDialog(StyledDialog):
         
         # Buttons
         self.add_button_row(layout, [
-            ("Cancel", "default", self.reject),
-            ("Start", "primary", self.accept),
+            ("Anuluj", "default", self.reject),
+            ("Zacznij", "primary", self.accept),
         ])
 
         current_mode = get_story_mode(self.blocker.adhd_buster)
@@ -2838,6 +2847,33 @@ class FocusChartWidget(QtWidgets.QWidget):
         super().mouseDoubleClickEvent(event)
 
 
+def _allow_hosts_changes(parent, blocker) -> bool:
+    if blocker.enforcement_mode != EnforcementMode.FULL:
+        return True
+    return request_system_permission(
+        parent=parent, blocker=blocker, action="modify_hosts",
+        title="Modify System Hosts File",
+        description="Full Mode blocks the selected domains using the Windows hosts file.",
+        details="Administrator access is required to add the app's entries to the system hosts file.",
+        persistence_info="The entries are removed when the blocking period ends.",
+        revert_info="If a session is interrupted, use crash recovery or Emergency Cleanup.",
+    )
+
+
+def _activate_enforcement(window, blocker, mode, duration_seconds=0):
+    if getattr(window, "_shutdown_recorded", False) is True:
+        return False, "System shutdown is in progress."
+    success, message = blocker.block_sites(duration_seconds=duration_seconds, mode=mode)
+    if success and blocker.active_enforcement_mode == EnforcementMode.LIGHT and hasattr(window, "_start_browser_monitor"):
+        try:
+            window._start_browser_monitor()
+        except Exception as exc:
+            logger.exception("Could not start browser monitoring")
+            blocker.unblock_sites(force=True)
+            return False, f"Browser monitoring could not start: {exc}"
+    return success, message
+
+
 def _session_clock() -> float:
     """Measure elapsed time across Windows sleep and delayed UI events."""
     if hasattr(time, "CLOCK_BOOTTIME"):
@@ -3589,7 +3625,7 @@ class TimerTab(QtWidgets.QWidget):
     def _set_action_btn_start_style(self) -> None:
         """Set the action button to Start style (green, modern)."""
         self.action_btn.setText("▶  Start Focus Session")
-        self.action_btn.setToolTip("Click to start your focus session. Sites will be blocked until complete.")
+        self.action_btn.setToolTip("Start a focus session using your selected enforcement mode.")
         self.action_btn.setStyleSheet("""
             QPushButton {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
@@ -3689,6 +3725,8 @@ class TimerTab(QtWidgets.QWidget):
         """Toggle between starting and stopping a session."""
         if self.timer_running:
             self._stop_session()
+        elif self.blocker.is_blocking and self.blocker.mode == BlockMode.SCHEDULED:
+            self.window()._stop_scheduled_early()
         else:
             self._start_session()
 
@@ -3734,18 +3772,16 @@ class TimerTab(QtWidgets.QWidget):
         self.timer_label.setText(self._format_time(self.remaining_seconds))
         if self.timer_running:
             self._set_action_btn_stop_style()
-            self.status_label.setText("🔒 BLOCKING")
+        elif self.blocker.is_blocking and self.blocker.mode == BlockMode.SCHEDULED:
+            self._set_action_btn_stop_style()
+            self.action_btn.setText("⏹  Stop Scheduled Period")
+            self.session_progress.hide()
+            self.session_status.hide()
+            self.status_label.setText("🔔 Scheduled monitoring" if self.blocker.active_enforcement_mode == EnforcementMode.LIGHT
+                                      else "🔒 Scheduled blocking")
         else:
             self._set_action_btn_start_style()
-            if self.blocker.is_blocking and self.blocker.mode == BlockMode.SCHEDULED:
-                status = (
-                    "🔔 Scheduled monitoring"
-                    if self.blocker.active_enforcement_mode == EnforcementMode.LIGHT
-                    else "🔒 Scheduled blocking"
-                )
-                self.status_label.setText(status)
-            else:
-                self.status_label.setText("Ready to focus")
+            self.status_label.setText("Ready to focus")
 
     # === Timer control ===
     def _start_session(self) -> None:
@@ -3756,6 +3792,13 @@ class TimerTab(QtWidgets.QWidget):
             show_warning(self, "Session Active", "Another blocking session is already active.")
             return
         
+        self._settling_session = True
+        try:
+            self._begin_focus_session()
+        finally:
+            self._settling_session = False
+
+    def _begin_focus_session(self) -> None:
         priority = self.pending_priority
         if priority is None and self.blocker.ask_priority_on_session_start:
             today = datetime.now().strftime("%A")
@@ -3767,13 +3810,8 @@ class TimerTab(QtWidgets.QWidget):
                 if dialog.selected_priority:
                     priority = (dialog.selected_priority, dialog.is_strategic)
         
-        # Set immediately to prevent race condition from double-clicks
-        self.timer_running = True
-        self.session_start = None
-        
         total_minutes = self.duration_slider.value()
         if total_minutes <= 0:
-            self.timer_running = False  # Reset on validation failure
             show_warning(self, "Invalid Duration", "Please set a time greater than 0 minutes.")
             return
 
@@ -3791,46 +3829,11 @@ class TimerTab(QtWidgets.QWidget):
         else:
             total_seconds = total_minutes * 60
 
-        # Request permission for system changes (only in FULL enforcement mode)
-        if self.blocker.enforcement_mode == EnforcementMode.FULL:
-            permission_granted = request_system_permission(
-                parent=self,
-                action="modify_hosts",
-                title="Modify System Hosts File",
-                description=(
-                    "To block distracting websites, this app needs to modify your Windows hosts file. "
-                    "This is a standard technique used by parental control and productivity software."
-                ),
-                details=(
-                    "• File location: C:\\Windows\\System32\\drivers\\etc\\hosts\n"
-                    "• Action: Add entries that redirect blocked sites to 127.0.0.1\n"
-                    "• Blocked sites will show 'connection refused' in your browser\n"
-                    "• Requires administrator privileges (already granted)"
-                ),
-                persistence_info=(
-                    "TEMPORARY — Changes are automatically removed when:\n"
-                    "• Your focus session ends normally\n"
-                    "• You click Stop to end the session early\n"
-                    "• The app is closed or crashes (cleanup on next startup)"
-                ),
-                revert_info=(
-                    "If changes persist after app issues:\n"
-                    "1. Open Notepad as Administrator\n"
-                    "2. Open: C:\\Windows\\System32\\drivers\\etc\\hosts\n"
-                    "3. Delete lines between '# === Personal Liberty BLOCK START ===' "
-                    "and '# === Personal Liberty BLOCK END ==='\n"
-                    "4. Save the file\n"
-                    "Or run the included 'cleanup_hosts.ps1' script as Administrator."
-                ),
-                blocker=self.blocker
-            )
-            if not permission_granted:
-                self.timer_running = False  # Reset if permission denied
-                return
-
-        success, message = self.blocker.block_sites(duration_seconds=total_seconds, mode=mode)
+        if not _allow_hosts_changes(self, self.blocker):
+            return
+        self._light_distractions = None
+        success, message = _activate_enforcement(self.window(), self.blocker, mode, total_seconds)
         if not success:
-            self.timer_running = False  # Reset on blocking failure
             show_error(self, "Cannot Start Session", message)
             return
 
@@ -3855,7 +3858,6 @@ class TimerTab(QtWidgets.QWidget):
     def _start_phase_timer(self, seconds: int) -> None:
         self._phase_started_at = time.time()
         self._phase_enforcement = self.blocker.active_enforcement_mode
-        self._light_distractions = None
         self.session_total_seconds = seconds
         self.remaining_seconds = seconds
         self.session_start = _session_clock()
@@ -3912,6 +3914,9 @@ class TimerTab(QtWidgets.QWidget):
             show_warning(self, "Unblock Failed", message)
             return False
 
+        main_window = self.window()
+        if hasattr(main_window, "_skip_current_schedule"):
+            main_window._skip_current_schedule()
         self._settling_session = True
         try:
             self._finish_interrupted_session(show_encounter=not exiting)
@@ -5431,7 +5436,11 @@ class TimerTab(QtWidgets.QWidget):
         """Start a Pomodoro work session."""
         total_seconds = max(1, round(self.blocker.pomodoro_work * 60))
 
-        success, message = self.blocker.block_sites(duration_seconds=total_seconds, mode=BlockMode.POMODORO)
+        if not _allow_hosts_changes(self, self.blocker):
+            self._end_pomodoro_session()
+            return
+        self._light_distractions = None
+        success, message = _activate_enforcement(self.window(), self.blocker, BlockMode.POMODORO, total_seconds)
         if not success:
             show_error(self, "Blocking Failed", message)
             self._end_pomodoro_session()
@@ -5566,7 +5575,7 @@ class SitesTab(QtWidgets.QWidget):
 
         io_note = QtWidgets.QLabel(
             "Import merges site lists and applies the categories in the file. "
-            "Use Backup & Restore to transfer an entire profile."
+            "Changes to site rules apply when the next block starts."
         )
         io_note.setStyleSheet("color: #9aa0a6; font-size: 11px;")
         io_note.setWordWrap(True)
@@ -5581,25 +5590,34 @@ class SitesTab(QtWidgets.QWidget):
             self.white_list.addItem(site)
 
     def _add_black(self) -> None:
-        site = self.black_entry.text().strip()
-        if site and self.blocker.add_site(site):
-            self._refresh_lists()
-            self.black_entry.clear()
+        self._add_rule(self.black_entry, self.blocker.add_site)
 
     def _remove_black(self) -> None:
-        for item in self.black_list.selectedItems():
-            self.blocker.remove_site(item.text())
-        self._refresh_lists()
+        self._remove_rules(self.black_list, whitelist=False)
 
     def _add_white(self) -> None:
-        site = self.white_entry.text().strip()
-        if site and self.blocker.add_to_whitelist(site):
-            self._refresh_lists()
-            self.white_entry.clear()
+        self._add_rule(self.white_entry, self.blocker.add_to_whitelist)
 
     def _remove_white(self) -> None:
-        for item in self.white_list.selectedItems():
-            self.blocker.remove_from_whitelist(item.text())
+        self._remove_rules(self.white_list, whitelist=True)
+
+    def _add_rule(self, entry: QtWidgets.QLineEdit, add: Callable[[str], bool]) -> None:
+        site = entry.text().strip()
+        if not site:
+            return
+        if not add(site):
+            show_warning(self, "Site Not Added", "Check that the hostname is valid, is new to this list, and that your profile can be saved.")
+            return
+        entry.clear()
+        self._refresh_lists()
+
+    def _remove_rules(self, widget: QtWidgets.QListWidget, *, whitelist: bool) -> None:
+        sites = [item.text() for item in widget.selectedItems()]
+        if not sites:
+            return
+        if not self.blocker.remove_sites(sites, whitelist=whitelist):
+            show_warning(self, "Sites Not Removed", "Could not save this change to your profile.")
+            return
         self._refresh_lists()
 
     def _import_sites(self) -> None:
@@ -5644,7 +5662,7 @@ class CategoriesTab(QtWidgets.QWidget):
     def _build_ui(self) -> None:
         layout = QtWidgets.QVBoxLayout(self)
         
-        layout.addWidget(QtWidgets.QLabel("Enable/disable entire categories of sites:"))
+        layout.addWidget(QtWidgets.QLabel("Choose the categories to include when the next block starts."))
         add_tab_help_button(layout, "categories", self)
 
         scroll = QtWidgets.QScrollArea()
@@ -5675,8 +5693,13 @@ class CategoriesTab(QtWidgets.QWidget):
         self._update_total()
 
     def _toggle(self, category: str, checked: bool) -> None:
+        previous = self.blocker.categories_enabled.get(category, True)
         self.blocker.categories_enabled[category] = checked
-        self.blocker.save_config()
+        if not self.blocker.save_config():
+            self.blocker.categories_enabled[category] = previous
+            self.refresh()
+            show_warning(self, "Category Not Saved", "Could not save this change to your profile.")
+            return
         self._update_total()
 
     def _show_sites(self, category: str) -> None:
@@ -5698,6 +5721,8 @@ class CategoriesTab(QtWidgets.QWidget):
 
 class ScheduleTab(QtWidgets.QWidget):
     """Schedule tab - automatic blocking schedules."""
+
+    schedules_changed = QtCore.Signal()
 
     def __init__(self, blocker: BlockerCore, parent: Optional[QtWidgets.QWidget] = None) -> None:
         super().__init__(parent)
@@ -5782,8 +5807,11 @@ class ScheduleTab(QtWidgets.QWidget):
             return
         start = self.start_time.time().toString("HH:mm")
         end = self.end_time.time().toString("HH:mm")
-        self.blocker.add_schedule(days, start, end)
+        if not self.blocker.add_schedule(days, start, end):
+            show_warning(self, "Schedule Not Saved", "Choose different start and end times and check that the profile can be saved.")
+            return
         self._refresh_table()
+        self.schedules_changed.emit()
 
     def _selected_id(self) -> Optional[str]:
         row = self.table.currentRow()
@@ -5795,14 +5823,20 @@ class ScheduleTab(QtWidgets.QWidget):
     def _toggle_schedule(self) -> None:
         sid = self._selected_id()
         if sid:
-            self.blocker.toggle_schedule(sid)
+            if self.blocker.toggle_schedule(sid) is None:
+                show_warning(self, "Schedule Not Saved", "Could not change this schedule.")
+                return
             self._refresh_table()
+            self.schedules_changed.emit()
 
     def _delete_schedule(self) -> None:
         sid = self._selected_id()
         if sid:
-            self.blocker.remove_schedule(sid)
+            if not self.blocker.remove_schedule(sid):
+                show_warning(self, "Schedule Not Saved", "Could not remove this schedule.")
+                return
             self._refresh_table()
+            self.schedules_changed.emit()
 
 
 # ============================================================================
@@ -9016,7 +9050,7 @@ class SettingsTab(QtWidgets.QWidget):
         
         enforce_layout.addWidget(self.enforce_full_radio)
         full_desc = QtWidgets.QLabel(
-            "   • Blocks sites at system level - impossible to bypass\n"
+            "   • Redirects listed domains on apps that use the Windows hosts file\n"
             "   • Requires running the app as Administrator\n"
             "   • Best for serious focus sessions"
         )
@@ -9182,28 +9216,51 @@ class SettingsTab(QtWidgets.QWidget):
         if isinstance(main_window, FocusBlockerWindow):
             main_window._switch_user()
 
+    def _authorize_password_change(self) -> bool:
+        if not self._profile_data_change_allowed():
+            return False
+        if not self.blocker.password_hash:
+            return True
+        current, ok = QtWidgets.QInputDialog.getText(
+            self, "Strict Mode Password", "Enter current password:", QtWidgets.QLineEdit.Password
+        )
+        if not ok:
+            return False
+        if not self.blocker.verify_password(current):
+            show_warning(self, "Incorrect Password", "The password you entered is incorrect.")
+            return False
+        return True
+
     def _set_password(self) -> None:
+        blocker = self.blocker
+        if not self._authorize_password_change():
+            return
         pwd, ok = QtWidgets.QInputDialog.getText(self, "Set Password", "Enter new password:", QtWidgets.QLineEdit.Password)
         if not ok or not pwd:
             return
         confirm, ok = QtWidgets.QInputDialog.getText(self, "Confirm", "Confirm password:", QtWidgets.QLineEdit.Password)
-        if ok and pwd == confirm:
-            self.blocker.set_password(pwd)
-            self._update_pwd_status()
-            show_info(self, "Password Set", "Your password has been set successfully!")
-        else:
+        if not ok or self.blocker is not blocker or not self._profile_data_change_allowed():
+            return
+        if pwd != confirm:
             show_warning(self, "Password Mismatch", "The passwords you entered don't match. Please try again.")
+            return
+        if not blocker.set_password(pwd):
+            show_error(self, "Password Not Saved", "Could not save this password. Check its length (up to 72 UTF-8 bytes), bcrypt availability and profile write access.")
+            return
+        self._update_pwd_status()
+        show_info(self, "Password Set", "Your password has been set successfully!")
 
     def _remove_password(self) -> None:
-        if not self.blocker.password_hash:
+        blocker = self.blocker
+        if not blocker.password_hash:
             show_info(self, "Info", "No password set")
             return
-        pwd, ok = QtWidgets.QInputDialog.getText(self, "Remove Password", "Enter current password:", QtWidgets.QLineEdit.Password)
-        if ok and self.blocker.verify_password(pwd or ""):
-            self.blocker.set_password(None)
-            self._update_pwd_status()
-        else:
-            show_warning(self, "Incorrect Password", "The password you entered is incorrect.")
+        if not self._authorize_password_change() or self.blocker is not blocker or not self._profile_data_change_allowed():
+            return
+        if not blocker.set_password(None):
+            show_error(self, "Password Not Removed", "Could not save the change to your profile.")
+            return
+        self._update_pwd_status()
 
     def _save_pomodoro(self) -> None:
         self.blocker.pomodoro_work = self.pomo_work_spin.value()
@@ -9346,57 +9403,7 @@ class SettingsTab(QtWidgets.QWidget):
             self.setCursor(QtCore.Qt.ArrowCursor)
 
     def _emergency_cleanup(self) -> None:
-        """Emergency cleanup with enhanced confirmation dialog."""
-        # Extra warning for strict/hardcore modes
-        mode = getattr(self.blocker, 'mode', None)
-        if mode in (BlockMode.STRICT, BlockMode.HARDCORE) and self.blocker.is_blocking:
-            reply = show_question(
-                self, "⚠️ Active Session Detected",
-                f"You have an active {mode.upper()} session!\n\n"
-                "Emergency cleanup will bypass the protection you set.\n"
-                "This defeats the purpose of using a strict mode.\n\n"
-                "Are you SURE you want to proceed?",
-                QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
-                QtWidgets.QMessageBox.No
-            )
-            if reply != QtWidgets.QMessageBox.Yes:
-                return
-        
-        # Gather impact data
-        impact_data = {
-            "items_count": 0,
-            "power_lost": 0,
-            "progress_percent": 0,
-            "coins_refund": 0,
-            "items_affected": []
-        }
-        
-        # Calculate impact from inventory
-        if GAMIFICATION_AVAILABLE:
-            inventory = self.blocker.adhd_buster.get("inventory", [])
-            impact_data["items_count"] = len(inventory)
-            impact_data["power_lost"] = self.blocker.adhd_buster.get("total_power", 0)
-            impact_data["items_affected"] = inventory[:20]  # Show first 20
-            
-            # Calculate progress percentage
-            total_xp = self.blocker.adhd_buster.get("total_xp", 0)
-            if total_xp > 0:
-                impact_data["progress_percent"] = min(100, int((total_xp / 10000) * 100))
-        
-        # Show enhanced confirmation dialog
-        confirmed = show_emergency_cleanup_dialog("emergency_cleanup", impact_data, self)
-        
-        if not confirmed:
-            return
-        
-        success, message = self.blocker.emergency_cleanup()
-        if success:
-            main_win = self.window()
-            if isinstance(main_win, FocusBlockerWindow):
-                main_win._after_emergency_cleanup()
-            show_info(self, "Cleanup Complete", message)
-        else:
-            show_error(self, "Cleanup Failed", message)
+        self.window()._emergency_cleanup()
 
     def _factory_reset(self) -> None:
         """Delete the current profile's data after multiple confirmations."""
@@ -9486,11 +9493,11 @@ class SettingsTab(QtWidgets.QWidget):
         current_mode = self.blocker.enforcement_mode
         
         if current_mode == EnforcementMode.LIGHT:
-            mode_text = "🔔 <b>Light Mode</b> active — notifications only, no system changes"
+            mode_text = "🔔 <b>Light Mode</b> selected — browser reminders during focus periods"
             status_style = "color: #F59E0B; padding: 8px; background: rgba(245, 158, 11, 0.1); border-radius: 4px;"
         else:
             if is_admin:
-                mode_text = "🔒 <b>Full Mode</b> active — sites blocked at system level ✅"
+                mode_text = "🔒 <b>Full Mode</b> selected — hosts-file blocking during focus periods"
                 status_style = "color: #10B981; padding: 8px; background: rgba(16, 185, 129, 0.1); border-radius: 4px;"
             else:
                 mode_text = (
@@ -9513,11 +9520,18 @@ class SettingsTab(QtWidgets.QWidget):
 
     def _toggle_enforcement_mode(self, full_mode_checked: bool) -> None:
         """Toggle between Full and Light enforcement modes."""
-        if full_mode_checked:
-            self.blocker.enforcement_mode = EnforcementMode.FULL
-        else:
-            self.blocker.enforcement_mode = EnforcementMode.LIGHT
-        self.blocker.save_config()
+        previous = self.blocker.enforcement_mode
+        selected = EnforcementMode.FULL if full_mode_checked else EnforcementMode.LIGHT
+        if selected == previous:
+            return
+        self.blocker.enforcement_mode = selected
+        if not self.blocker.save_config():
+            self.blocker.enforcement_mode = previous
+            with QtCore.QSignalBlocker(self.enforce_full_radio):
+                button = self.enforce_full_radio if previous == EnforcementMode.FULL else self.enforce_light_radio
+                button.setChecked(True)
+            show_error(self, "Mode Not Saved", "Could not save your blocking mode to the profile.")
+            return
         
         # Update status label
         self._update_enforcement_status()
@@ -9545,8 +9559,12 @@ class SettingsTab(QtWidgets.QWidget):
         )
         
         if confirm == QtWidgets.QMessageBox.Yes:
+            previous = self.blocker.system_permissions
             self.blocker.system_permissions = {}
-            self.blocker.save_config()
+            if not self.blocker.save_config():
+                self.blocker.system_permissions = previous
+                show_error(self, "Permissions Not Reset", "Could not save the permission change to the profile.")
+                return
             show_info(self, "Permissions Reset", 
                      "All permission prompts have been reset.\n"
                      "You will be asked for approval next time the app needs system access.")
@@ -27384,9 +27402,9 @@ class ADHDBusterTab(QtWidgets.QWidget):
 
             story_indicator_layout.addStretch()
             
-            self.go_to_story_btn = QtWidgets.QPushButton("📖 Go to Story Tab")
+            self.go_to_story_btn = QtWidgets.QPushButton("📖 Przejdź do opowieści")
             self.go_to_story_btn.setStyleSheet("padding: 5px 15px;")
-            self.go_to_story_btn.setToolTip("Open the Story tab to change stories, read chapters, and track progress")
+            self.go_to_story_btn.setToolTip("Wybierz opowieść, przeczytaj rozdział lub sprawdź postępy.")
             self.go_to_story_btn.clicked.connect(self._go_to_story_tab)
             story_indicator_layout.addWidget(self.go_to_story_btn)
             
@@ -28873,7 +28891,7 @@ class ADHDBusterTab(QtWidgets.QWidget):
             self.hero_title_lbl.setText(f"<b style='font-size:18px;'>🦸 {hero_name}</b>")
 
         if hasattr(self, 'story_indicator_lbl'):
-            self.story_indicator_lbl.setText(f"📜 Story: <b>{story_info.get('title', current_story)}</b>")
+            self.story_indicator_lbl.setText(f"📜 Opowieść: <b>{story_info.get('title', current_story)}</b>")
 
         if hasattr(self, 'story_switch_combo'):
             self.story_switch_combo.blockSignals(True)
@@ -32663,15 +32681,15 @@ class StoryTab(QtWidgets.QWidget):
         layout.setSpacing(15)
         
         # === Story Mode Selection ===
-        mode_group = QtWidgets.QGroupBox("📜 Story Mode")
+        mode_group = QtWidgets.QGroupBox("📜 Tryb gry")
         mode_layout = QtWidgets.QVBoxLayout(mode_group)
         
         if GAMIFICATION_AVAILABLE:
             mode_bar = QtWidgets.QHBoxLayout()
-            mode_bar.addWidget(QtWidgets.QLabel("Mode:"))
-            self.mode_story_radio = QtWidgets.QRadioButton("Story")
-            self.mode_hero_radio = QtWidgets.QRadioButton("Hero Only")
-            self.mode_disabled_radio = QtWidgets.QRadioButton("Disabled")
+            mode_bar.addWidget(QtWidgets.QLabel("Tryb"))
+            self.mode_story_radio = QtWidgets.QRadioButton("Opowieść")
+            self.mode_hero_radio = QtWidgets.QRadioButton("Sam bohater")
+            self.mode_disabled_radio = QtWidgets.QRadioButton("Wyłączony")
             mode_group_btns = QtWidgets.QButtonGroup(self)
             for btn in (self.mode_story_radio, self.mode_hero_radio, self.mode_disabled_radio):
                 mode_group_btns.addButton(btn)
@@ -32695,9 +32713,9 @@ class StoryTab(QtWidgets.QWidget):
             
             # Mode description
             mode_desc = QtWidgets.QLabel(
-                "<i>Story: Full story progression with chapters • "
-                "Hero Only: Just the character and gear • "
-                "Disabled: No gamification features</i>"
+                "<i>Opowieść — bohater i rozdziały • "
+                "Sam bohater — postać i ekwipunek • "
+                "Wyłączony — sesje bez gry</i>"
             )
             mode_desc.setStyleSheet("color: #666; font-size: 11px;")
             mode_desc.setWordWrap(True)
@@ -32706,7 +32724,7 @@ class StoryTab(QtWidgets.QWidget):
         layout.addWidget(mode_group)
         
         # === Story Selection ===
-        story_group = QtWidgets.QGroupBox("📖 Choose Your Story")
+        story_group = QtWidgets.QGroupBox("📖 Wybierz opowieść")
         story_layout = QtWidgets.QVBoxLayout(story_group)
         
         if GAMIFICATION_AVAILABLE:
@@ -32725,7 +32743,7 @@ class StoryTab(QtWidgets.QWidget):
                 self.story_combo.addItem(f"{lock_icon}{story_info['title']}", story_id)
                 tooltip = story_info['description']
                 if is_locked:
-                    tooltip += "\n\n🔒 Costs 100 coins to unlock"
+                    tooltip += "\n\n🔒 Pełna opowieść kosztuje 100 monet."
                 self.story_combo.setItemData(i, tooltip, QtCore.Qt.ToolTipRole)
                 if story_id == current_story:
                     current_idx = i
@@ -32735,8 +32753,8 @@ class StoryTab(QtWidgets.QWidget):
             story_select_bar.addWidget(self.story_combo)
             
             # Restart Story button
-            self.restart_story_btn = QtWidgets.QPushButton("🔄 Restart Story")
-            self.restart_story_btn.setToolTip("Reset this story's hero - lose all gear, progress, and decisions")
+            self.restart_story_btn = QtWidgets.QPushButton("🔄 Zacznij od nowa")
+            self.restart_story_btn.setToolTip("Zacznij z nowym bohaterem. Stracisz jego sprzęt, postępy i decyzje z tej opowieści.")
             self.restart_story_btn.setStyleSheet("color: #c62828;")
             self.restart_story_btn.clicked.connect(self._on_restart_story)
             story_select_bar.addWidget(self.restart_story_btn)
@@ -32754,7 +32772,7 @@ class StoryTab(QtWidgets.QWidget):
         layout.addWidget(story_group)
         
         # === Story Progress ===
-        progress_group = QtWidgets.QGroupBox("📊 Story Progress")
+        progress_group = QtWidgets.QGroupBox("📊 Postępy w opowieści")
         progress_layout = QtWidgets.QVBoxLayout(progress_group)
         
         if GAMIFICATION_AVAILABLE:
@@ -32770,7 +32788,7 @@ class StoryTab(QtWidgets.QWidget):
             
             # Progress bar for next chapter
             progress_bar_layout = QtWidgets.QHBoxLayout()
-            progress_bar_layout.addWidget(QtWidgets.QLabel("Progress to Next Chapter:"))
+            progress_bar_layout.addWidget(QtWidgets.QLabel("Do następnego rozdziału"))
             self.chapter_progress_bar = QtWidgets.QProgressBar()
             self.chapter_progress_bar.setMinimum(0)
             self.chapter_progress_bar.setMaximum(100)
@@ -32796,23 +32814,23 @@ class StoryTab(QtWidgets.QWidget):
         layout.addWidget(progress_group)
         
         # === Chapter Selection ===
-        chapter_group = QtWidgets.QGroupBox("📚 Chapters")
+        chapter_group = QtWidgets.QGroupBox("📚 Rozdziały")
         chapter_layout = QtWidgets.QVBoxLayout(chapter_group)
         
         chapter_bar = QtWidgets.QHBoxLayout()
-        chapter_bar.addWidget(QtWidgets.QLabel("Select Chapter:"))
+        chapter_bar.addWidget(QtWidgets.QLabel("Wybierz rozdział"))
         self.chapter_combo = NoScrollComboBox()
         self.chapter_combo.setMinimumWidth(300)
         
         if GAMIFICATION_AVAILABLE:
             self._refresh_story_chapter_list()
         else:
-            self.chapter_combo.addItem("Story unavailable", 0)
+            self.chapter_combo.addItem("Opowieść jest niedostępna", 0)
         
         chapter_bar.addWidget(self.chapter_combo)
-        read_btn = QtWidgets.QPushButton("📖 Read Chapter")
-        read_btn.clicked.connect(self._read_story_chapter)
-        chapter_bar.addWidget(read_btn)
+        self.read_btn = QtWidgets.QPushButton("📖 Czytaj")
+        self.read_btn.clicked.connect(self._read_story_chapter)
+        chapter_bar.addWidget(self.read_btn)
         chapter_bar.addStretch()
         chapter_layout.addLayout(chapter_bar)
         
@@ -32883,49 +32901,49 @@ class StoryTab(QtWidgets.QWidget):
         if hasattr(self, 'story_progress_lbl'):
             if is_preview:
                 self.story_progress_lbl.setText(
-                    f"👁️ PREVIEW MODE  |  📖 Chapter 1 FREE  |  💰 Unlock for full story"
+                    f"👁️ Fragment  |  📖 Rozdział 1 za darmo  |  💰 Pełna opowieść za 100 monet"
                 )
                 self.story_progress_lbl.setStyleSheet("color: #ff9800; font-weight: bold;")
             else:
                 chapters_read = len(progress.get('chapters_read', []))
                 self.story_progress_lbl.setText(
-                    f"📚 Read: {chapters_read}/{progress['total_chapters']}  |  "
-                    f"🔓 Unlocked: {len(progress['unlocked_chapters'])}/{progress['total_chapters']}  |  "
-                    f"⚡ Decisions: {progress['decisions_made']}/3"
+                    f"📚 Przeczytane: {chapters_read}/{progress['total_chapters']}  |  "
+                    f"🔓 Odblokowane: {len(progress['unlocked_chapters'])}/{progress['total_chapters']}  |  "
+                    f"⚡ Decyzje: {progress['decisions_made']}/3"
                 )
                 self.story_progress_lbl.setStyleSheet("")
         
         if hasattr(self, 'story_next_lbl'):
             if is_preview:
                 self.story_next_lbl.setText(
-                    "💡 Read Chapter 1 to try this story, then unlock to continue the adventure!"
+                    "Pierwszy rozdział możesz przeczytać za darmo."
                 )
                 self.story_next_lbl.setStyleSheet("color: #2196f3;")
             elif progress.get('next_readable_chapter'):
                 next_ch = progress['next_readable_chapter']
                 # Find chapter title
-                next_title = f"Chapter {next_ch}"
+                next_title = f"Rozdział {next_ch}"
                 for ch in progress['chapters']:
                     if ch['number'] == next_ch:
                         next_title = ch['title']
                         break
                 self.story_next_lbl.setText(
-                    f"📖 Next: {next_title}"
+                    f"📖 Dalej: {next_title}"
                 )
                 self.story_next_lbl.setStyleSheet("color: #4caf50;")
             elif progress['next_threshold']:
                 self.story_next_lbl.setText(
-                    f"🔒 Next chapter unlocks at {progress['next_threshold']} power "
-                    f"({progress['power_to_next']} more needed)"
+                    f"🔒 Następny rozdział od mocy {progress['next_threshold']} "
+                    f"(brakuje {progress['power_to_next']} pkt)"
                 )
                 self.story_next_lbl.setStyleSheet("color: #666;")
             else:
                 chapters_read = len(progress.get('chapters_read', []))
                 if chapters_read >= progress['total_chapters']:
-                    self.story_next_lbl.setText("✨ You have completed the story!")
+                    self.story_next_lbl.setText("✨ Koniec opowieści!")
                     self.story_next_lbl.setStyleSheet("color: #f1c40f; font-weight: bold;")
                 else:
-                    self.story_next_lbl.setText("✨ You have unlocked the entire story!")
+                    self.story_next_lbl.setText("✨ Wszystkie rozdziały są już dostępne.")
                     self.story_next_lbl.setStyleSheet("color: #4caf50; font-weight: bold;")
         
         # Update progress bar
@@ -32940,7 +32958,7 @@ class StoryTab(QtWidgets.QWidget):
                 self.chapter_progress_bar.setFormat(f"{percentage}%")
             else:
                 self.chapter_progress_bar.setValue(100)
-                self.chapter_progress_bar.setFormat("Complete!")
+                self.chapter_progress_bar.setFormat("100%")
     
     def _refresh_story_chapter_list(self) -> None:
         """Refresh the story chapter dropdown to reflect reading progress and decisions."""
@@ -32950,6 +32968,7 @@ class StoryTab(QtWidgets.QWidget):
         from gamification import get_story_progress
         progress = get_story_progress(self.blocker.adhd_buster)
         
+        selected = self.chapter_combo.currentData()
         self.chapter_combo.clear()
         for ch in progress["chapters"]:
             # Determine status emoji
@@ -32984,13 +33003,17 @@ class StoryTab(QtWidgets.QWidget):
             elif not ch["can_read"]:
                 tooltip += f"\n⏳ {ch['read_blocked_reason']}"
             elif not ch["is_read"]:
-                tooltip += "\n📖 Ready to read!"
+                tooltip += "\n📖 Możesz już czytać"
             else:
-                tooltip += "\n✅ Already read"
+                tooltip += "\n✅ Rozdział przeczytany"
                 if ch.get("decision_pending"):
-                    tooltip += "\n⚡ Decision pending!"
+                    tooltip += "\n⚡ W tym rozdziale czeka jeszcze wybór."
             self.chapter_combo.setItemData(self.chapter_combo.count() - 1, tooltip, QtCore.Qt.ToolTipRole)
     
+        current = progress["next_readable_chapter"] or selected
+        if current:
+            self.chapter_combo.setCurrentIndex(self.chapter_combo.findData(current))
+
     def _refresh_story_combo(self) -> None:
         """Refresh story combo to show updated lock status."""
         if not GAMIFICATION_AVAILABLE or not hasattr(self, 'story_combo'):
@@ -33011,9 +33034,9 @@ class StoryTab(QtWidgets.QWidget):
             self.story_combo.addItem(f"{lock_icon}{story_info['title']}", story_id)
             tooltip = story_info['description']
             if is_locked:
-                tooltip += "\n\n👁️ PREVIEW: Chapter 1 FREE!\n💰 Unlock full story: 100 coins"
+                tooltip += "\n\n👁️ Pierwszy rozdział za darmo.\n💰 Pełna opowieść kosztuje 100 monet."
             else:
-                tooltip += "\n\n📖 UNLOCKED: Full story access"
+                tooltip += "\n\n📖 Masz dostęp do pełnej opowieści."
             self.story_combo.setItemData(i, tooltip, QtCore.Qt.ToolTipRole)
             if story_id == current_story:
                 current_idx = i
@@ -33050,6 +33073,7 @@ class StoryTab(QtWidgets.QWidget):
             self.story_combo.setEnabled(story_mode)
         if hasattr(self, 'chapter_combo'):
             self.chapter_combo.setEnabled(story_mode)
+            self.read_btn.setEnabled(story_mode)
     
     # === Action Handlers ===
     
@@ -33075,14 +33099,14 @@ class StoryTab(QtWidgets.QWidget):
             if is_preview:
                 # Preview mode - can read Chapter 1 for free
                 reply = show_question(
-                    self, "Preview Story",
-                    f"📖 Preview '{story_title}'\n\n"
-                    f"Chapter 1 is FREE to read!\n"
-                    f"Unlock the full story (100 coins) to:\n"
-                    f"  • Progress to chapters 2-7\n"
-                    f"  • Make story decisions\n"
-                    f"  • Discover all 8 endings\n\n"
-                    f"Try Chapter 1 now?",
+                    self, "Fragment opowieści",
+                    f"📖 {story_title}\n\n"
+                    f"Pierwszy rozdział jest bezpłatny.\n"
+                    f"Pełna opowieść kosztuje 100 monet i obejmuje\n"
+                    f"  • rozdziały od 2 do 7\n"
+                    f"  • trzy decyzje\n"
+                    f"  • osiem możliwych zakończeń\n\n"
+                    f"Przejść do pierwszego rozdziału?",
                     QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No
                 )
                 if reply != QtWidgets.QMessageBox.Yes:
@@ -33090,11 +33114,11 @@ class StoryTab(QtWidgets.QWidget):
                     return
             else:
                 reply = show_question(
-                    self, "Switch Story?",
-                    f"Each story has its own hero with separate gear and progress.\n\n"
-                    f"Switching will load your hero for this story.\n"
-                    f"(Your current hero's progress will be saved.)\n\n"
-                    f"Switch to the new story?",
+                    self, "Zmienić opowieść?",
+                    f"Każda opowieść ma własnego bohatera i ekwipunek.\n\n"
+                    f"Wczytasz bohatera z wybranej opowieści.\n"
+                    f"Obecne postępy zostaną zapisane.\n\n"
+                    f"Przejść do „{story_title}”?",
                     QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No
                 )
                 if reply != QtWidgets.QMessageBox.Yes:
@@ -33121,14 +33145,14 @@ class StoryTab(QtWidgets.QWidget):
         story_title = story_info.get("title", story_id)
         
         reply = show_question(
-            self, "⚠️ Restart Story?",
-            f"Are you sure you want to RESTART '{story_title}'?\n\n"
-            f"This will DELETE:\n"
-            f"  ❌ All gear and inventory for this story\n"
-            f"  ❌ All story decisions and progress\n"
-            f"  ❌ All chapters unlocked\n\n"
-            f"Your hero will start from Chapter 1 with nothing.\n\n"
-            f"This CANNOT be undone!",
+            self, "⚠️ Zacząć od nowa?",
+            f"Zacząć opowieść „{story_title}” od początku?\n\n"
+            f"Utracisz\n"
+            f"  ❌ cały ekwipunek tego bohatera\n"
+            f"  ❌ decyzje i postępy w tej opowieści\n"
+            f"  ❌ odblokowane rozdziały\n\n"
+            f"Bohater zacznie od pierwszego rozdziału bez wyposażenia.\n\n"
+            f"Tej operacji nie można cofnąć.",
             QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
             QtWidgets.QMessageBox.No
         )
@@ -33137,9 +33161,9 @@ class StoryTab(QtWidgets.QWidget):
             return
         
         confirm = show_question(
-            self, "Final Confirmation",
-            f"Type of restart: FULL RESET\n\n"
-            f"Really delete all progress for '{story_title}'?",
+            self, "Potwierdzenie",
+            f"Rozpoczynasz grę od nowa.\n\n"
+            f"Usunąć wszystkie postępy w opowieści „{story_title}”?",
             QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
             QtWidgets.QMessageBox.No
         )
@@ -33158,13 +33182,13 @@ class StoryTab(QtWidgets.QWidget):
             self._refresh_all()
             
             show_info(
-                self, "Story Restarted",
-                f"'{story_title}' has been reset!\n\n"
-                f"Your hero begins anew at Chapter 1.\n"
-                f"Good luck on your fresh journey! 🌟"
+                self, "Nowy początek",
+                f"Opowieść „{story_title}” zaczyna się od nowa.\n\n"
+                f"Możesz już przeczytać pierwszy rozdział.\n"
+                f"Powodzenia! 🌟"
             )
         else:
-            show_error(self, "Error", "Failed to restart story. Please try again.")
+            show_error(self, "Błąd", "Nie udało się rozpocząć opowieści od nowa.")
     
     def _on_mode_radio_changed(self) -> None:
         """Handle mode radio button change."""
@@ -33224,12 +33248,12 @@ class StoryTab(QtWidgets.QWidget):
         
         # Check sequential reading requirement FIRST
         if chapter_info and not chapter_info.get("can_read"):
-            reason = chapter_info.get("read_blocked_reason", "Cannot read this chapter yet")
+            reason = chapter_info.get("read_blocked_reason", "Ten rozdział jest jeszcze niedostępny.")
             show_warning(
-                self, "📚 Read in Order",
-                f"You need to read chapters in sequence.\n\n"
+                self, "📚 Rozdział niedostępny",
+                f"Rozdziały czyta się po kolei.\n\n"
                 f"⏳ {reason}\n\n"
-                f"Stories are meant to be experienced in order so decisions from earlier chapters can affect later events."
+                f"Wcześniejsze decyzje wpływają na dalsze wydarzenia."
             )
             return
         
@@ -33245,27 +33269,27 @@ class StoryTab(QtWidgets.QWidget):
             
             if current_coins < STORY_UNLOCK_COST:
                 show_warning(
-                    self, "🔒 Story Preview Mode",
-                    f"You're previewing '{story_title}'.\n\n"
-                    f"Chapter 1 is FREE! To continue to Chapter {chapter_num}:\n\n"
-                    f"  💰 Unlock cost: {STORY_UNLOCK_COST} coins\n"
-                    f"  💵 You have: {current_coins} coins\n"
-                    f"  📈 Need: {STORY_UNLOCK_COST - current_coins} more coins\n\n"
-                    f"Complete focus sessions to earn coins!"
+                    self, "🔒 Fragment opowieści",
+                    f"Czytasz fragment „{story_title}”.\n\n"
+                    f"Pierwszy rozdział jest bezpłatny. Aby przejść do rozdziału {chapter_num}, odblokuj opowieść.\n\n"
+                    f"  💰 Cena: {STORY_UNLOCK_COST} monet\n"
+                    f"  💵 Twoje monety: {current_coins}\n"
+                    f"  📈 Brakujące monety: {STORY_UNLOCK_COST - current_coins}\n\n"
+                    f"Monety zdobędziesz podczas sesji skupienia."
                 )
                 return
             
             # Offer to unlock
             reply = show_question(
-                self, "🔓 Unlock Full Story?",
-                f"Unlock '{story_title}' for {STORY_UNLOCK_COST} coins?\n\n"
-                f"This unlocks:\n"
-                f"  ✅ All 7 chapters\n"
-                f"  ✅ 3 story decisions\n"
-                f"  ✅ 8 unique endings\n"
-                f"  ✅ Full hero progression\n\n"
-                f"You have: {current_coins} coins\n"
-                f"After unlock: {current_coins - STORY_UNLOCK_COST} coins",
+                self, "🔓 Odblokować całą opowieść?",
+                f"Odblokować „{story_title}” za {STORY_UNLOCK_COST} monet?\n\n"
+                f"W pełnej opowieści czekają\n"
+                f"  ✅ 7 rozdziałów odblokowywanych wraz z mocą\n"
+                f"  ✅ 3 decyzje\n"
+                f"  ✅ 8 możliwych zakończeń\n"
+                f"  ✅ rozwój bohatera\n\n"
+                f"Twoje monety: {current_coins}\n"
+                f"Po zakupie: {current_coins - STORY_UNLOCK_COST}",
                 QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No
             )
             if reply != QtWidgets.QMessageBox.Yes:
@@ -33274,7 +33298,7 @@ class StoryTab(QtWidgets.QWidget):
             # Unlock the story
             if self._game_state:
                 if not self._game_state.spend_coins(STORY_UNLOCK_COST):
-                    show_error(self, "Error", "Failed to spend coins.")
+                    show_error(self, "Błąd", "Nie udało się pobrać monet.")
                     return
             else:
                 self.blocker.adhd_buster["coins"] = current_coins - STORY_UNLOCK_COST
@@ -33285,7 +33309,7 @@ class StoryTab(QtWidgets.QWidget):
                 self.blocker.adhd_buster["unlocked_stories"].append(story_id)
             self.blocker.save_config()
             
-            show_info(self, "Story Unlocked! 🎉", f"You've unlocked '{story_title}'!\n\nEnjoy the full adventure!")
+            show_info(self, "Opowieść odblokowana 🎉", f"Możesz kontynuować „{story_title}”.")
             self._refresh_story_combo()
             # Continue to show the chapter
         
@@ -33293,22 +33317,24 @@ class StoryTab(QtWidgets.QWidget):
         chapter_data = get_chapter_content(chapter_num, self.blocker.adhd_buster)
         
         if not chapter_data:
-            show_error(self, "Error", "Chapter not found!")
+            show_error(self, "Błąd", "Nie znaleziono rozdziału.")
             return
         
         if not chapter_data.get("unlocked"):
             show_warning(
-                self, "Chapter Locked",
-                f"This chapter requires {chapter_data.get('threshold', 0)} power to unlock.\n\n"
-                f"Current power: {progress['power']}\n"
-                f"Power needed: {chapter_data.get('power_needed', 0)} more\n"
-                f"Keep building your hero's power!"
+                self, "Rozdział niedostępny",
+                f"Ten rozdział wymaga mocy {chapter_data.get('threshold', 0)}.\n\n"
+                f"Twoja moc: {progress['power']}\n"
+                f"Brakuje {chapter_data.get('power_needed', 0)} pkt mocy.\n"
+                f"Rozwijaj swojego bohatera."
             )
             return
         
         # Convert markdown-style formatting to HTML
         def markdown_to_html(text: str) -> str:
             import re
+            from html import escape
+            text = escape(text)
             # Convert **bold** to <b>bold</b>
             text = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', text)
             # Convert *italic* to <i>italic</i>
@@ -33319,7 +33345,7 @@ class StoryTab(QtWidgets.QWidget):
             return f'<p>{text}</p>'
         
         # Use styled frameless dialog
-        dialog = StyledDialog(self, f"📖 {story_info.get('title', 'Story')} - Chapter {chapter_num}")
+        dialog = StyledDialog(self, f"📖 {story_info.get('title', 'Opowieść')} · rozdział {chapter_num}")
         dialog.setMinimumSize(650, 550)
         layout = dialog._content_layout
         
@@ -33351,7 +33377,7 @@ class StoryTab(QtWidgets.QWidget):
         content_layout.setContentsMargins(10, 10, 10, 10)
         
         # Use personalized content from get_chapter_content (includes gear and decision variations)
-        raw_content = chapter_data.get("content", "No content available.")
+        raw_content = chapter_data.get("content", "Treść niedostępna.")
         html_content = markdown_to_html(raw_content)
         content_lbl = QtWidgets.QLabel(html_content)
         content_lbl.setWordWrap(True)
@@ -33363,7 +33389,6 @@ class StoryTab(QtWidgets.QWidget):
         """)
         content_lbl.setTextFormat(QtCore.Qt.TextFormat.RichText)
         content_layout.addWidget(content_lbl)
-        content_layout.addStretch()
         
         content_scroll.setWidget(content_widget)
         layout.addWidget(content_scroll)
@@ -33372,7 +33397,8 @@ class StoryTab(QtWidgets.QWidget):
         decision_container = QtWidgets.QWidget()
         decision_container_layout = QtWidgets.QVBoxLayout(decision_container)
         decision_container_layout.setContentsMargins(0, 0, 0, 0)
-        layout.addWidget(decision_container)
+        content_layout.addWidget(decision_container)
+        content_layout.addStretch()
         
         # Store references for inline update after decision
         dialog._decision_container = decision_container
@@ -33393,7 +33419,7 @@ class StoryTab(QtWidgets.QWidget):
             teaser_lbl.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
             layout.addWidget(teaser_lbl)
         
-        close_btn = QtWidgets.QPushButton("Close")
+        close_btn = QtWidgets.QPushButton("Zamknij")
         close_btn.setStyleSheet("""
             QPushButton {
                 padding: 10px 30px;
@@ -33442,17 +33468,17 @@ class StoryTab(QtWidgets.QWidget):
         """)
         decision_layout = QtWidgets.QVBoxLayout(decision_frame)
         
-        decision_title = QtWidgets.QLabel("<h3 style='color: #f1c40f;'>⚡ A Pivotal Decision</h3>")
+        decision_title = QtWidgets.QLabel("<h3 style='color: #f1c40f;'>Twój wybór</h3>")
         decision_title.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         decision_layout.addWidget(decision_title)
         
-        decision_prompt = QtWidgets.QLabel(decision_info.get("prompt", "What will you do?"))
+        decision_prompt = QtWidgets.QLabel(decision_info.get("prompt", "Co robisz?"))
         decision_prompt.setWordWrap(True)
         decision_prompt.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         decision_prompt.setStyleSheet("font-size: 13px; padding: 10px; color: #fff;")
         decision_layout.addWidget(decision_prompt)
         
-        btn_layout = QtWidgets.QHBoxLayout()
+        btn_layout = QtWidgets.QVBoxLayout()
         for option_key, option_data in decision_info.get("choices", {}).items():
             btn = QtWidgets.QPushButton(option_data.get("label", option_key))
             btn.setStyleSheet("""
@@ -33471,11 +33497,15 @@ class StoryTab(QtWidgets.QWidget):
             """)
             btn.clicked.connect(lambda checked, ok=option_key, ch=chapter_num, d=dialog: self._make_story_decision(ch, ok, d))
             btn_layout.addWidget(btn)
+            stakes = QtWidgets.QLabel(option_data["description"])
+            stakes.setWordWrap(True)
+            stakes.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+            btn_layout.addWidget(stakes)
         decision_layout.addLayout(btn_layout)
         
         warning_lbl = QtWidgets.QLabel(
             "<p style='color: #e74c3c; font-size: 11px; text-align: center;'>"
-            "⚠️ <b>Warning:</b> This choice is permanent and will affect your story!</p>"
+            "Gra zapamięta ten wybór.</p>"
         )
         warning_lbl.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         decision_layout.addWidget(warning_lbl)
@@ -33515,21 +33545,21 @@ class StoryTab(QtWidgets.QWidget):
             
             if current_coins < STORY_UNLOCK_COST:
                 show_warning(
-                    self, "🔒 Preview Mode",
-                    f"Decisions require unlocking the full story.\n\n"
-                    f"💰 Unlock cost: {STORY_UNLOCK_COST} coins\n"
-                    f"💵 You have: {current_coins} coins\n"
-                    f"📈 Need: {STORY_UNLOCK_COST - current_coins} more coins"
+                    self, "🔒 Fragment opowieści",
+                    f"Aby podjąć decyzję, odblokuj pełną opowieść.\n\n"
+                    f"💰 Cena: {STORY_UNLOCK_COST} monet\n"
+                    f"💵 Twoje monety: {current_coins}\n"
+                    f"📈 Brakujące monety: {STORY_UNLOCK_COST - current_coins}"
                 )
                 dialog._decision_in_progress = False
                 return
             
             reply = show_question(
-                self, "🔓 Unlock to Decide?",
-                f"Unlock '{story_title}' for {STORY_UNLOCK_COST} coins?\n\n"
-                f"This unlocks decisions and all chapters!\n\n"
-                f"You have: {current_coins} coins\n"
-                f"After: {current_coins - STORY_UNLOCK_COST} coins",
+                self, "🔓 Odblokować opowieść?",
+                f"Odblokować „{story_title}” za {STORY_UNLOCK_COST} monet?\n\n"
+                f"Kolejne rozdziały otwierają się wraz ze wzrostem mocy.\n\n"
+                f"Twoje monety: {current_coins}\n"
+                f"Po zakupie: {current_coins - STORY_UNLOCK_COST}",
                 QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No
             )
             if reply != QtWidgets.QMessageBox.Yes:
@@ -33538,7 +33568,7 @@ class StoryTab(QtWidgets.QWidget):
             
             if self._game_state:
                 if not self._game_state.spend_coins(STORY_UNLOCK_COST):
-                    show_error(self, "Error", "Failed to spend coins.")
+                    show_error(self, "Błąd", "Nie udało się pobrać monet.")
                     dialog._decision_in_progress = False
                     return
             else:
@@ -33561,6 +33591,7 @@ class StoryTab(QtWidgets.QWidget):
             
             self.blocker.save_config()
             self._refresh_story_chapter_list()
+            self._update_story_progress_labels()
             
             # Update game state with story from result
             if self._game_state:
@@ -33588,16 +33619,10 @@ class StoryTab(QtWidgets.QWidget):
                 outcome_layout.setContentsMargins(5, 5, 5, 5)
                 
                 # Compact decision header with choice inline
-                choice_text = f"<p style='font-size: 12px; color: #2ecc71; margin: 0;'><b>✅ You chose:</b> {result.get('choice_label', option_key)}</p>"
+                choice_text = f"<p style='font-size: 12px; color: #2ecc71; margin: 0;'><b>✅ Twój wybór:</b> {result.get('choice_label', option_key)}</p>"
                 choice_lbl = QtWidgets.QLabel(choice_text)
                 choice_lbl.setWordWrap(True)
                 outcome_layout.addWidget(choice_lbl)
-                
-                # Outcome/consequence (more subtle)
-                outcome_text = result.get('outcome', 'Your choice will shape the story...')
-                outcome_lbl = QtWidgets.QLabel(f"<p style='font-size: 11px; color: #999; font-style: italic; margin: 2px 0 0 0;'>{outcome_text}</p>")
-                outcome_lbl.setWordWrap(True)
-                outcome_layout.addWidget(outcome_lbl)
                 
                 dialog._decision_container_layout.addWidget(outcome_frame)
                 
@@ -33625,7 +33650,7 @@ class StoryTab(QtWidgets.QWidget):
                         dialog._decision_container_layout.addWidget(teaser)
         else:
             dialog._decision_in_progress = False
-            show_error(self, "Error", result.get("error", "Failed to make decision."))
+            show_error(self, "Błąd", result.get("error", "Nie udało się zapisać decyzji."))
 
 
 class DevTab(QtWidgets.QWidget):
@@ -36234,7 +36259,16 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         
         # Browser monitor for Light Mode (notifications instead of blocking)
         self.browser_monitor = None
-        
+        self._schedule_timer = QtCore.QTimer(self)
+        self._schedule_timer.setSingleShot(True)
+        self._schedule_timer.setTimerType(QtCore.Qt.TimerType.PreciseTimer)
+        self._schedule_timer.timeout.connect(self._check_scheduled_blocking)
+        self._checking_schedule = False
+        self._active_schedule_end: Optional[datetime] = None
+        self._dismissed_schedule_end: Optional[datetime] = None
+        self._approved_schedule_end: Optional[datetime] = None
+        self._schedule_error = ""
+
         # Track last city construction contribution for reward dialog display
         self._last_city_contribution = None
         
@@ -36460,7 +36494,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
 
         if GAMIFICATION_AVAILABLE:
             specs.append({"attr": "adhd_tab", "title": self._get_hero_tab_title()})
-            specs.append({"attr": "story_tab", "title": with_label(TAB_EMOJI["story"], "Story")})
+            specs.append({"attr": "story_tab", "title": with_label(TAB_EMOJI["story"], "Opowieści")})
 
         specs.append({"attr": "eye_tab", "title": with_label(TAB_EMOJI["eyes"], "Eyes")})
         specs.append({"attr": "hydration_tab", "title": with_label(TAB_EMOJI["water"], "Water")})
@@ -36597,6 +36631,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
             tab = StatsTab(self.blocker, self)
         elif tab_attr == "schedule_tab":
             tab = ScheduleTab(self.blocker, self)
+            tab.schedules_changed.connect(self._schedule_edited)
         elif tab_attr == "categories_tab":
             tab = CategoriesTab(self.blocker, self)
         elif tab_attr == "sites_tab":
@@ -36697,10 +36732,6 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         # First run without installer setting - show mode selection dialog
         dialog = EnforcementModeDialog(self.blocker, self, is_first_run=True)
         dialog.exec()
-        
-        # Mark as configured so we don't ask again
-        adhd_buster["enforcement_mode_configured"] = True
-        self.blocker.save_config()
         
         # Show user profile dialog for age/sex-specific health norms
         self._show_user_profile_first_run()
@@ -36955,6 +36986,8 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         try:
             new_blocker = BlockerCore(username=new_username)
             self._stop_browser_monitor()
+            self._dismissed_schedule_end = self._approved_schedule_end = self._active_schedule_end = None
+            self._schedule_error = ""
 
             # Update username
             self.username = new_username
@@ -37163,6 +37196,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
             if self.tray_icon is not None:
                 self.tray_icon.setToolTip(f"Personal Liberty - {new_username}")
             
+            self._schedule_timer.start(0)
             logger.info(f"Successfully switched to user profile: {new_username}")
             return True
             
@@ -37547,52 +37581,92 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         )
         show_info(self, "💰 Coin Economy", message)
 
+    def _schedule_edited(self) -> None:
+        self._dismissed_schedule_end = self._approved_schedule_end = None
+        self._schedule_error = ""
+        self._schedule_timer.start(0)
+
+    def _skip_current_schedule(self) -> None:
+        self._dismissed_schedule_end = self.blocker.get_scheduled_block_end()
+
+    def _stop_scheduled_early(self) -> None:
+        blocker = self.blocker
+        session_id = blocker.session_id
+        if show_question(self, "End Scheduled Block", "Stop enforcement for the rest of this scheduled period?",
+                         QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
+                         QtWidgets.QMessageBox.No) != QtWidgets.QMessageBox.Yes:
+            return
+        if blocker is self.blocker and blocker.is_blocking and blocker.session_id == session_id:
+            if self._finish_scheduled_block():
+                self._skip_current_schedule()
+            else:
+                show_warning(self, "Cleanup Failed", "The scheduled block is still active. You can try stopping it again.")
+
     def _check_scheduled_blocking(self) -> None:
-        """Start or stop scheduled enforcement independently of the countdown."""
+        """Apply the current profile's schedule, including after a suspended event loop."""
+        if self._checking_schedule:
+            return
+        self._checking_schedule = True
         blocker = self.blocker
         try:
-            if not blocker.is_scheduled_block_time():
-                if blocker.is_blocking and blocker.mode == BlockMode.SCHEDULED:
-                    self._finish_scheduled_block()
+            end = blocker.get_scheduled_block_end()
+            if blocker.is_blocking and blocker.mode == BlockMode.SCHEDULED:
+                # After sleep, an old window can have ended and a new one already begun.
+                if end and self._active_schedule_end and datetime.now() < self._active_schedule_end:
+                    self._active_schedule_end = end
+                    return
+                if not self._finish_scheduled_block():
+                    return
+
+            if end is None:
+                self._dismissed_schedule_end = self._approved_schedule_end = None
+                self._schedule_error = ""
+                return
+            if (self._dismissed_schedule_end and datetime.now() < self._dismissed_schedule_end) or self._is_session_busy():
                 return
 
-            if self._is_session_busy():
-                return
+            if blocker.enforcement_mode == EnforcementMode.FULL and end != self._approved_schedule_end:
+                allowed = _allow_hosts_changes(self, blocker)
+                if self.blocker is not blocker or self._is_session_busy() or blocker.get_scheduled_block_end() != end:
+                    return
+                if not allowed:
+                    self._dismissed_schedule_end = end
+                    return
+                self._approved_schedule_end = end
 
-            result = show_question(
-                self, "Scheduled Block",
-                "You have a blocking schedule active now.\nStart blocking?"
-            )
-            if (result != QtWidgets.QMessageBox.Yes or self.blocker is not blocker
-                    or self._is_session_busy() or not blocker.is_scheduled_block_time()):
-                return
-
-            success, message = blocker.block_sites(mode=BlockMode.SCHEDULED)
+            success, message = _activate_enforcement(self, blocker, BlockMode.SCHEDULED)
             if not success:
-                show_warning(self, "Scheduled Block Could Not Start", message)
+                if message != self._schedule_error:
+                    self._schedule_error = message
+                    show_warning(self, "Scheduled Block Could Not Start", message)
                 return
-            self._start_browser_monitor()
+            self._schedule_error = ""
+            self._active_schedule_end = end
             self._update_tray_icon(blocking=True)
             self.timer_tab._update_timer_display()
         finally:
-            QtCore.QTimer.singleShot(60000, self._check_scheduled_blocking)
+            self._checking_schedule = False
+            if not getattr(self, "_shutdown_recorded", False):
+                now = datetime.now()
+                self._schedule_timer.start(60000 - now.second * 1000 - now.microsecond // 1000)
 
-    def _finish_scheduled_block(self) -> None:
+    def _finish_scheduled_block(self) -> bool:
         success, message = self.blocker.unblock_sites(force=True)
         if not success:
-            logger.warning("Scheduled block cleanup will retry: %s", message)
-            return
+            logger.warning("Scheduled block cleanup failed: %s", message)
+            return False
 
+        self._active_schedule_end = None
+        self._approved_schedule_end = None
         self._stop_browser_monitor()
         self._update_tray_icon(blocking=False)
         self.timer_tab._update_timer_display()
         if self.tray_icon:
             self.tray_icon.showMessage(
-                "Scheduled Block Ended",
-                "The scheduled focus period is over.",
-                QtWidgets.QSystemTrayIcon.Information,
-                5000
+                "Scheduled Block Ended", "The scheduled focus period is over.",
+                QtWidgets.QSystemTrayIcon.Information, 5000
             )
+        return True
 
     def _check_daily_gear_reward(self) -> None:
         """Check if user should receive a daily gear reward.
@@ -38028,24 +38102,36 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
             h = remaining // 3600
             m = (remaining % 3600) // 60
             s = remaining % 60
-            self.tray_status_action.setText(f"🔒 Blocking - {h:02d}:{m:02d}:{s:02d}")
-            self.tray_icon.setToolTip(f"Personal Liberty - Blocking ({h:02d}:{m:02d}:{s:02d})")
+            if self.timer_tab.pomodoro_is_break:
+                status = "Pomodoro break"
+            elif self.blocker.active_enforcement_mode == EnforcementMode.LIGHT:
+                status = "Monitoring"
+            else:
+                status = "Blocking"
+            self.tray_status_action.setText(f"{status} - {h:02d}:{m:02d}:{s:02d}")
+            self.tray_icon.setToolTip(f"Personal Liberty - {status} ({h:02d}:{m:02d}:{s:02d})")
             
             # Update icon with remaining minutes (total minutes, not just the m component)
             total_minutes = (remaining + 59) // 60  # Round up to nearest minute
             self._update_tray_icon_with_time(total_minutes)
             self._update_taskbar_icon_with_time(total_minutes)
         else:
-            self.tray_status_action.setText("Ready")
-            self.tray_icon.setToolTip("Personal Liberty - Ready")
+            scheduled = self.blocker.is_blocking and self.blocker.mode == BlockMode.SCHEDULED
+            if scheduled:
+                status = "Scheduled monitoring" if self.blocker.active_enforcement_mode == EnforcementMode.LIGHT else "Scheduled blocking"
+            else:
+                status = "Ready"
+            self.tray_status_action.setText(status)
+            self.tray_icon.setToolTip(f"Personal Liberty - {status}")
             
             # Reset to normal icon when not blocking
             if self._last_tray_minutes is not None:
                 self._last_tray_minutes = None
-                self._update_tray_icon(blocking=False)
+                self._update_tray_icon(blocking=scheduled)
             
             # Restore taskbar icon
-            self._restore_taskbar_icon()
+            if self._last_taskbar_minutes is not None:
+                self._restore_taskbar_icon()
 
     def _on_tray_activated(self, reason: QtWidgets.QSystemTrayIcon.ActivationReason) -> None:
         """Handle tray icon activation (double-click to restore)."""
@@ -38290,8 +38376,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
                 return True, 0
             # WM_QUERYENDSESSION (0x0011) - Windows is shutting down or user is logging off
             if msg.message == 0x0011:
-                self._on_system_shutdown()
-                return True, 1  # Return True to allow shutdown to proceed
+                return True, 1  # Another application can still cancel the shutdown.
             # WM_ENDSESSION (0x0016) - Session is definitely ending
             if msg.message == 0x0016 and msg.wParam:
                 self._on_system_shutdown()
@@ -38299,14 +38384,27 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         return super().nativeEvent(eventType, message)
 
     def _on_system_shutdown(self) -> None:
-        """Handle system shutdown/logoff - save shutdown time."""
-        if hasattr(self, '_shutdown_recorded') and self._shutdown_recorded:
-            return  # Already recorded
+        """Release this process's session on confirmed logoff, without opening dialogs."""
+        if self._shutdown_recorded:
+            return
         self._shutdown_recorded = True
+        self._schedule_timer.stop()
+        timer = self.timer_tab
+        timer.qt_timer.stop()
         try:
+            if self.blocker.is_blocking:
+                success, message = self.blocker.unblock_sites(force=True)
+                if not success:
+                    logger.warning("Shutdown cleanup will need recovery: %s", message)
+            self._stop_browser_monitor()
+            if timer.timer_running and not timer.pomodoro_is_break:
+                elapsed = timer._elapsed_phase_seconds()
+                if elapsed > 60:
+                    timer._record_phase_stats(elapsed, completed=False)
+            timer.timer_running = False
             self.blocker.record_shutdown_time("shutdown")
         except Exception:
-            pass  # Don't block shutdown on error
+            logger.exception("Could not finish session cleanup during shutdown")
 
     def _set_app_icon(self) -> None:
         """Set the application window icon from the icons folder."""
@@ -38435,57 +38533,35 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         dialog.exec()
 
     def _emergency_cleanup(self) -> None:
-        """Emergency cleanup with enhanced confirmation dialog."""
-        # Extra warning for strict/hardcore modes
-        mode = getattr(self.blocker, 'mode', None)
-        if mode in (BlockMode.STRICT, BlockMode.HARDCORE) and self.blocker.is_blocking:
-            reply = show_question(
-                self, "⚠️ Active Session Detected",
-                f"You have an active {mode.upper()} session!\n\n"
-                "Emergency cleanup will bypass the protection you set.\n"
-                "This defeats the purpose of using a strict mode.\n\n"
-                "Are you SURE you want to proceed?",
-                QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
-                QtWidgets.QMessageBox.No
-            )
-            if reply != QtWidgets.QMessageBox.Yes:
-                return
-        
-        # Gather impact data
-        impact_data = {
-            "items_count": 0,
-            "power_lost": 0,
-            "progress_percent": 0,
-            "coins_refund": 0,
-            "items_affected": []
-        }
-        
-        # Calculate impact from inventory
-        if GAMIFICATION_AVAILABLE:
-            inventory = self.blocker.adhd_buster.get("inventory", [])
-            impact_data["items_count"] = len(inventory)
-            impact_data["power_lost"] = self.blocker.adhd_buster.get("total_power", 0)
-            impact_data["items_affected"] = inventory[:20]  # Show first 20
-            
-            # Calculate progress percentage
-            total_xp = self.blocker.adhd_buster.get("total_xp", 0)
-            if total_xp > 0:
-                impact_data["progress_percent"] = min(100, int((total_xp / 10000) * 100))
-        
-        # Show enhanced confirmation dialog
-        confirmed = show_emergency_cleanup_dialog("emergency_cleanup", impact_data, self)
-        
-        if confirmed:
-            success, message = self.blocker.emergency_cleanup()
-            if success:
-                self._after_emergency_cleanup()
-                show_info(self, "Cleanup Complete", message)
-            else:
-                show_error(self, "Cleanup Failed", message)
+        blocker = self.blocker
+        timer = self.timer_tab
+        if timer._settling_session:
+            return
+        session_id, phase_start = blocker.session_id, timer.session_start
+        details = "End the current blocking period and remove Personal Liberty entries from the Windows hosts file?"
+        if blocker.is_blocking and blocker.mode in (BlockMode.STRICT, BlockMode.HARDCORE):
+            details += f"\n\nThis ends your active {blocker.mode} session early using emergency recovery."
+        if show_question(self, "Emergency Cleanup", details, QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
+                         QtWidgets.QMessageBox.No) != QtWidgets.QMessageBox.Yes:
+            return
+        if (blocker is not self.blocker or blocker.session_id != session_id
+                or timer.session_start != phase_start or timer._settling_session):
+            return
+        success, message = blocker.emergency_cleanup()
+        if success:
+            self._skip_current_schedule()
+            self._after_emergency_cleanup()
+            show_info(self, "Cleanup Complete", message)
+        else:
+            show_error(self, "Cleanup Failed", message)
 
     def _after_emergency_cleanup(self) -> None:
         if self.timer_tab.timer_running:
-            self.timer_tab._finish_interrupted_session()
+            self.timer_tab._settling_session = True
+            try:
+                self.timer_tab._finish_interrupted_session()
+            finally:
+                self.timer_tab._settling_session = False
         self._stop_browser_monitor()
         self._update_tray_icon(blocking=False)
         self.timer_tab._update_timer_display()
@@ -38560,6 +38636,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
             except Exception:
                 pass  # Don't block close on error
 
+        self._schedule_timer.stop()
         self._unregister_hotkey()
         self._stop_browser_monitor()
 
@@ -38660,8 +38737,6 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         self._set_tabs_enabled(False)
         if GAMIFICATION_AVAILABLE and hasattr(self, 'adhd_tab'):
             self.adhd_tab.set_session_active(True)
-        
-        self._start_browser_monitor()
 
     def _award_city_resources_for_session(self, elapsed_seconds: int) -> None:
         """
@@ -38809,26 +38884,23 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
                 or self.blocker.active_enforcement_mode != EnforcementMode.LIGHT):
             return
 
-        try:
-            from browser_monitor import create_browser_monitor
-            
-            blocked_sites = self.blocker.get_effective_blacklist()
-            distractions = threading.Event()
+        from browser_monitor import create_browser_monitor
 
-            def record_violation(domain: str) -> None:
-                distractions.set()
-                self.browser_violation_detected.emit(session_id, domain)
+        blocked_sites = self.blocker.get_effective_blacklist()
+        distractions = threading.Event()
 
-            monitor = create_browser_monitor(
-                blocked_sites, record_violation, allowed_sites=self.blocker.whitelist
-            )
-            monitor.start()
-            self.browser_monitor = monitor
-            if hasattr(self, 'timer_tab'):
-                self.timer_tab._light_distractions = distractions
-        except Exception as e:
-            logger.warning(f"Warning: Could not start browser monitor: {e}")
-    
+        def record_violation(domain: str) -> None:
+            distractions.set()
+            self.browser_violation_detected.emit(session_id, domain)
+
+        monitor = create_browser_monitor(
+            blocked_sites, record_violation, allowed_sites=self.blocker.whitelist
+        )
+        monitor.start()
+        self.browser_monitor = monitor
+        if hasattr(self, 'timer_tab'):
+            self.timer_tab._light_distractions = distractions
+
     def _stop_browser_monitor(self) -> None:
         """Stop the browser monitor."""
         if self.browser_monitor:
@@ -38844,14 +38916,12 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         if (self.blocker.session_id != session_id
                 or self.blocker.active_enforcement_mode != EnforcementMode.LIGHT):
             return
+        message = f"You're visiting {domain} during a focus session."
         if self.tray_icon:
-            self.tray_icon.showMessage(
-                "🔔 Focus Reminder",
-                f"You're visiting {domain} during a focus session.\nStay focused! 💪",
-                QtWidgets.QSystemTrayIcon.Information,
-                5000  # 5 seconds
-            )
-    
+            self.tray_icon.showMessage("🔔 Focus Reminder", message, QtWidgets.QSystemTrayIcon.Information, 5000)
+        else:
+            self.statusBar().showMessage(message, 5000)
+
     def _set_tabs_enabled(self, enabled: bool) -> None:
         """Enable or disable non-essential tabs during focus sessions.
         

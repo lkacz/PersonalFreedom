@@ -81,7 +81,6 @@ def test_decision_paths():
     ]
     
     decision_chapters = [2, 4, 6]
-    decision_ids = ["warrior_mirror", "warrior_fortress", "warrior_war"]
     
     for path in paths_to_test:
         adhd = {}
@@ -196,48 +195,19 @@ def test_chapter_content_generation():
         print()
 
 
-def test_cliffhangers():
-    """Check that cliffhangers are present in chapters."""
-    print("=== CLIFFHANGER CHECK ===")
-    
-    for i, ch in enumerate(WARRIOR_CHAPTERS):
-        num = i + 1
-        content = ch.get("content", "")
-        
-        # Check for cliffhanger markers
-        has_next_time = "NEXT TIME:" in content
-        has_finale = "FINALE AWAITS" in content
-        has_dice = "🎲" in content
-        
-        if num < 7:  # Not the final chapter
-            if has_next_time or has_dice:
-                print(f"Chapter {num}: ✓ Has cliffhanger")
-            else:
-                print(f"Chapter {num}: ✗ Missing cliffhanger in main content")
-        
-        # Check content_after_decision
-        if "content_after_decision" in ch:
-            for choice, after_content in ch["content_after_decision"].items():
-                has_hook = "NEXT TIME:" in after_content or "FINALE AWAITS" in after_content or "🎲" in after_content
-                if has_hook:
-                    print(f"Chapter {num} (after {choice}): ✓ Has cliffhanger")
-                else:
-                    print(f"Chapter {num} (after {choice}): ✗ Missing cliffhanger")
-        
-        # Check content_variations
-        if "content_variations" in ch:
-            for var_key, var_content in ch["content_variations"].items():
-                has_hook = "NEXT TIME:" in var_content or "🎲" in var_content
-                if has_hook:
-                    print(f"Chapter {num} ({var_key}): ✓ Has cliffhanger")
-                else:
-                    print(f"Chapter {num} ({var_key}): ✗ Missing cliffhanger")
-    
-    print()
+def test_decision_aftermath():
+    """Each choice reveals a different scene from the chapter where it was made."""
+    for number, decision in WARRIOR_DECISIONS.items():
+        chapter = WARRIOR_CHAPTERS[number - 1]
+        aftermath = chapter["content_after_decision"]
+        assert aftermath["A"] != aftermath["B"]
+        for key in ("A", "B"):
+            assert aftermath[key].strip()
+            assert aftermath[key] != decision["choices"][key]["description"]
 
 
 if __name__ == "__main__":
     test_story_structure()
-    test_cliffhangers()
+    test_decision_aftermath()
     test_chapter_content_generation()
     test_decision_paths()

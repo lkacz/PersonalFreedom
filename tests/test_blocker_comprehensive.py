@@ -7,11 +7,179 @@ import unittest
 import tempfile
 import shutil
 import json
+import uuid
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 from pathlib import Path
 from datetime import datetime, timedelta
 from unittest.mock import patch, MagicMock
 import core_logic
+import pytest
 from core_logic import BlockerCore, BlockMode, SITE_CATEGORIES
+
+
+@pytest.fixture
+def isolated_hosts(tmp_path, monkeypatch):
+    hosts = tmp_path / "hosts"
+    hosts.write_bytes(b"127.0.0.1 localhost\r\n")
+    monkeypatch.setattr(core_logic, "HOSTS_PATH", str(hosts))
+    monkeypatch.setattr(core_logic, "HOSTS_MUTEX_NAME", "Local\\PersonalLibertyTest_" + uuid.uuid4().hex)
+    monkeypatch.setattr(core_logic, "APP_DIR", tmp_path)
+    monkeypatch.setattr(core_logic, "SESSION_STATE_PATH", tmp_path / ".session_state.json")
+    monkeypatch.setattr(BlockerCore, "is_admin", lambda self: True)
+    monkeypatch.setattr(BlockerCore, "_flush_dns", lambda self: None)
+
+    def profile(name):
+        core = BlockerCore(name)
+        core.bypass_logger = MagicMock()
+        return core
+
+    return hosts, profile
+
+
+@pytest.mark.parametrize("original", [
+    b"127.0.0.1 localhost", b"", b"\xef\xbb\xbf", b"\xef\xbb\xbf# original",
+    b"\xef\xbb\xbf# first\r\n# \x81 legacy\n127.0.0.1 local.test",
+])
+def test_hosts_round_trip_preserves_every_original_byte(isolated_hosts, original):
+    hosts, profile = isolated_hosts
+    core = profile("Test")
+    hosts.write_bytes(original)
+    assert core.block_sites()[0]
+    assert core._has_active_blocks() is True
+    assert core.unblock_sites(force=True)[0]
+    assert hosts.read_bytes() == original
+
+
+@pytest.mark.parametrize("encoding", ["utf-16-le", "utf-16-be"])
+def test_cleanup_handles_existing_unicode_sections_without_losing_comments(isolated_hosts, encoding):
+    hosts, profile = isolated_hosts
+    core = profile("Test")
+    header = "\ufeff# żółw\r\n"
+    entries = f"{core_logic.MARKER_START}\n127.0.0.1 site.test\n{core_logic.MARKER_END}\n"
+    hosts.write_bytes((header + entries).encode(encoding))
+    assert core._has_active_blocks() is True
+    assert core.emergency_cleanup()[0]
+    assert hosts.read_bytes() == header.encode(encoding)
+    assert not core.block_sites()[0]
+    assert not core.session_state_path.exists()
+
+
+def test_only_one_profile_can_install_a_hosts_block_at_a_time(isolated_hosts):
+    hosts, profile = isolated_hosts
+    original = hosts.read_bytes()
+    first, second = profile("First"), profile("Second")
+    barrier = Barrier(2)
+
+    def start(core):
+        barrier.wait(timeout=5)
+        return core.block_sites()[0]
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(start, (first, second)))
+    assert sorted(results) == [False, True]
+    winner, other = (first, second) if first.is_blocking else (second, first)
+    assert winner.session_state_path.exists()
+    assert not other.session_state_path.exists()
+    installed = hosts.read_bytes()
+    assert not other.recover_from_crash()[0]
+    assert hosts.read_bytes() == installed
+    with patch.object(other.user_manager, "users_dir", other.config_path.parent):
+        assert not other.emergency_cleanup()[0]
+        assert other.check_orphaned_session() is None
+    assert winner.unblock_sites(force=True)[0]
+    assert hosts.read_bytes() == original
+
+
+def test_finishing_a_replaced_session_leaves_new_hosts_and_journal(isolated_hosts):
+    hosts, profile = isolated_hosts
+    original = hosts.read_bytes()
+    old = profile("Shared")
+    replacement = profile("Shared")
+    assert old.block_sites()[0]
+    hosts.write_bytes(original)  # Simulate the administrator restoring the hosts externally.
+    assert replacement.block_sites()[0]
+    active_hosts = hosts.read_bytes()
+    active_journal = replacement.session_state_path.read_bytes()
+    assert old.unblock_sites(force=True)[0]
+    assert hosts.read_bytes() == active_hosts
+    assert replacement.session_state_path.read_bytes() == active_journal
+
+
+def test_rules_normalize_before_exceptions_and_count_only_usable_domains(isolated_hosts):
+    hosts, profile = isolated_hosts
+    core = profile("Test")
+    core.categories_enabled = {}
+    core.blacklist = ["EXAMPLE.TEST.", "bad host", "127.0.0.1", "żaba.test", "WwW.Work.Test"]
+    core.whitelist = ["example.test", "https://www.work.test/"]
+    expected = "żaba.test".encode("idna").decode("ascii")
+    assert core.get_effective_blacklist() == [expected]
+    assert core.block_sites()[0]
+    assert expected.encode("ascii") in hosts.read_bytes()
+    assert f"127.0.0.1 {expected}".encode() in hosts.read_bytes()
+    assert f"::1 {expected}".encode() in hosts.read_bytes()
+    core.bypass_logger.start_server.assert_called_once_with(blocked_sites=[expected])
+    assert core.unblock_sites(force=True)[0]
+    core.whitelist.append(expected)
+    assert not core.block_sites()[0]
+    assert not core.session_state_path.exists()
+
+
+def test_nonlocal_alias_conflict_leaves_existing_hosts_intact(isolated_hosts):
+    hosts, profile = isolated_hosts
+    core = profile("Test")
+    core.categories_enabled = {}
+    core.blacklist = ["sample.test", "custom.test"]
+    original = b"# Example\r\n192.0.2.42 internal.test SAMPLE.TEST. # custom.test\r\n::1 custom.test\r\n"
+    hosts.write_bytes(original)
+    ok, reason = core.block_sites()
+    assert not ok
+    assert "sample.test" in reason and "custom.test" not in reason
+    assert not core.session_state_path.exists()
+    assert hosts.read_bytes() == original
+    core.blacklist = ["custom.test"]
+    assert core.block_sites()[0]
+    assert core.unblock_sites(force=True)[0]
+    assert hosts.read_bytes() == original
+
+
+@pytest.mark.parametrize("whitelist", [False, True])
+def test_multi_site_edit_is_saved_once_and_rolled_back_on_error(isolated_hosts, whitelist):
+    _, profile = isolated_hosts
+    core = profile("Sites")
+    add = core.add_to_whitelist if whitelist else core.add_site
+    entries = core.whitelist if whitelist else core.blacklist
+    assert add("first.test")
+    assert add("second.test")
+    original = entries[:]
+    with patch.object(core, "save_config", return_value=False) as save:
+        assert not core.remove_sites(["first.test", "second.test"], whitelist=whitelist)
+        save.assert_called_once()
+        assert not add("third.test")
+    assert entries == original
+    with patch.object(core, "save_config", wraps=core.save_config) as save:
+        assert core.remove_sites(["first.test", "second.test"], whitelist=whitelist)
+        save.assert_called_once()
+    assert entries == ["www.first.test", "www.second.test"]
+
+
+def test_strict_mode_requires_a_verifiable_password(isolated_hosts, monkeypatch):
+    hosts, profile = isolated_hosts
+    core = profile("Test")
+    before = hosts.read_bytes()
+    assert not core.block_sites(mode=BlockMode.STRICT)[0]
+    assert core.set_password("secret")
+    previous = core.password_hash
+    assert not core.set_password("ż" * 37)
+    assert core.password_hash == previous
+    monkeypatch.setattr(core_logic, "bcrypt", None)
+    assert not core.verify_password("secret")
+    assert not core.block_sites(mode=BlockMode.STRICT)[0]
+    assert not core.set_password("replacement")
+    monkeypatch.setattr(core, "save_config", lambda: False)
+    assert not core.set_password(None)
+    assert core.password_hash == previous
+    assert hosts.read_bytes() == before
 
 
 class TestBlockerCoreInit(unittest.TestCase):

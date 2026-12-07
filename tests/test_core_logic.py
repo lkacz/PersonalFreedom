@@ -122,6 +122,26 @@ class TestBlockUnblockRoundTrip(unittest.TestCase):
         self.assertFalse(self.core.session_state_path.exists())
         self.core.bypass_logger.stop_server.assert_called_once()
 
+    def test_concurrent_external_hosts_edit_is_preserved_and_start_can_be_retried(self):
+        edited = self.hosts_file.read_bytes() + b"# added by another application\n"
+        real_save = self.core.save_session_state
+
+        def edit_after_state_save(duration, *, mode=None):
+            real_save(duration, mode=mode)
+            self.hosts_file.write_bytes(edited)
+
+        with patch.object(self.core, 'save_session_state', side_effect=edit_after_state_save):
+            success, message = self.core.block_sites()
+
+        self.assertFalse(success)
+        self.assertIn("changed during this update", message)
+        self.assertFalse(self.core.is_blocking)
+        self.assertFalse(self.core.session_state_path.exists())
+        self.assertEqual(self.hosts_file.read_bytes(), edited)
+        self.assertTrue(self.core.block_sites()[0])
+        self.assertTrue(self.core.unblock_sites(force=True)[0])
+        self.assertEqual(self.hosts_file.read_bytes(), edited)
+
     def test_strict_mode_unblock_requires_then_accepts_password(self):
         self.core.set_password("secret123")
         self.core.mode = BlockMode.STRICT
@@ -193,9 +213,9 @@ class TestBlockUnblockRoundTrip(unittest.TestCase):
         real_write = self.core._write_hosts_file
         real_save = self.core.save_session_state
 
-        def tracked_write(content):
+        def tracked_write(content, *, expected):
             calls.append("write_hosts")
-            return real_write(content)
+            return real_write(content, expected=expected)
 
         def tracked_save(duration, *, mode=None):
             calls.append("save_state")
@@ -228,13 +248,13 @@ class TestBlockUnblockRoundTrip(unittest.TestCase):
         self.assertTrue(self.core.block_sites()[0])
         recovered = BlockerCore()
         recovered.bypass_logger = MagicMock()
-        with patch.object(recovered, '_write_hosts_file', side_effect=PermissionError("denied")):
-            success, message = recovered.recover_from_crash()
-
-        self.assertFalse(success)
-        self.assertIn("hosts file", message)
-        self.assertTrue(recovered.session_state_path.exists())
-        self.assertTrue(recovered.recover_from_crash()[0])
+        with patch.object(recovered, '_is_process_running', return_value=False):
+            with patch.object(recovered, '_write_hosts_file', side_effect=PermissionError("denied")):
+                success, message = recovered.recover_from_crash()
+            self.assertFalse(success)
+            self.assertIn("hosts file", message)
+            self.assertTrue(recovered.session_state_path.exists())
+            self.assertTrue(recovered.recover_from_crash()[0])
         self.assertFalse(recovered.session_state_path.exists())
         self.assertEqual(self.hosts_file.read_text(encoding="utf-8"), self.BASE_HOSTS)
 
@@ -290,6 +310,9 @@ class TestBlockUnblockRoundTrip(unittest.TestCase):
 
             state["start_time"] = "unknown"
             journal.write_text(json.dumps(state), encoding="utf-8")
+            # A legacy, journal-only owner has no machine-wide timestamp.
+            lines = self.hosts_file.read_bytes().splitlines(keepends=True)
+            self.hosts_file.write_bytes(b"".join(line for line in lines if not line.startswith(core_logic.OWNER_MARKER.encode())))
             creation_time.reset_mock()
             self.assertIsNone(recovered.check_orphaned_session())
             creation_time.assert_not_called()

@@ -75,7 +75,7 @@ for story, (ch_name, dec_name) in STORIES.items():
         if thr != g.STORY_THRESHOLDS[i]:
             prob(story, f"ch{num} threshold {thr} != STORY_THRESHOLDS[{i}]={g.STORY_THRESHOLDS[i]}")
         title = ch.get("title", "")
-        if not title.startswith(f"Chapter {num}"):
+        if not title.startswith(f"Rozdział {num}. "):
             prob(story, f"ch{num} title doesn't match number: {title!r}")
 
         # --- structure by chapter role ---
@@ -105,18 +105,8 @@ for story, (ch_name, dec_name) in STORIES.items():
             for c, txt in cad.items():
                 if len(txt.strip()) < 100:
                     prob(story, f"ch{num} after[{c}] suspiciously short ({len(txt.strip())} chars)")
-                if "[YOUR CHOICE" not in txt:
-                    warn(story, f"ch{num} after[{c}] missing [YOUR CHOICE:] marker")
-                else:
-                    # label consistency: words of the decision label should appear in the marker
-                    marker = txt.split("]")[0].upper()
-                    label = decisions.get(num, {}).get("choices", {}).get(c, {}).get("label", "")
-                    label_words = [w for w in re.findall(r"[A-Za-z']+", label.upper()) if len(w) > 2]
-                    missing = [w for w in label_words if w not in marker]
-                    if len(missing) > max(1, len(label_words) // 2):
-                        warn(story, f"ch{num} after[{c}] marker may not match label {label!r} (missing {missing})")
-            if "CHOICE AWAITS" not in ch.get("content", ""):
-                warn(story, f"ch{num} main content missing 'A CHOICE AWAITS' cue")
+                if txt == decisions[num]["choices"][c]["description"]:
+                    prob(story, f"ch{num} choice {c} repeats its description instead of showing the outcome")
             if ch.get("content_variations"):
                 prob(story, f"ch{num} unexpectedly has content_variations")
         elif num == 3:
@@ -138,10 +128,8 @@ for story, (ch_name, dec_name) in STORIES.items():
                     prob(story, f"ending[{k}] missing title")
                 if len(e.get("content", "").strip()) < 120:
                     prob(story, f"ending[{k}] suspiciously short")
-                if "Lesson" not in e.get("content", ""):
-                    warn(story, f"ending[{k}] has no Lesson line")
-            if not ch.get("content", "").strip():
-                warn(story, "ch7 has no framing content before endings")
+            if len({ending["title"] for ending in ends.values()}) != len(ends):
+                prob(story, "duplicate ending titles")
         elif num == 1:
             if ch.get("has_decision"):
                 prob(story, "ch1 should not have a decision")
@@ -163,19 +151,6 @@ for story, (ch_name, dec_name) in STORIES.items():
             canaries = ("\ufffd", "\u0111\u017a", "\u00e2\u20ac", "\u010f\u00b8")
             if any(c in txt for c in canaries):
                 prob(story, f"ch{num} {label}: mojibake characters present")
-
-        # --- hook coverage (style-aware: report only) ---
-        if num < 7:
-            hookable = []
-            if num in (1,):
-                hookable = [("content", ch.get("content", ""))]
-            elif num in (3, 5):
-                hookable = list(ch.get("content_variations", {}).items())
-            else:
-                hookable = list(ch.get("content_after_decision", {}).items())
-            for label, txt in hookable:
-                if not any(m in txt for m in ("NEXT TIME", "FINALE AWAIT")):
-                    warn(story, f"ch{num} {label}: no cliffhanger hook")
 
     # --- decisions dict sanity ---
     extra = set(decisions.keys()) - {2, 4, 6}

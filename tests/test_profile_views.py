@@ -1,6 +1,7 @@
 """Profile switching and statistics across the Qt views that persist them."""
 
 import json
+from datetime import datetime
 from types import SimpleNamespace
 
 from PySide6 import QtCore, QtWidgets
@@ -110,7 +111,10 @@ def test_focus_and_achievements_use_the_active_profiles_stats(qtbot, tmp_path, m
     monkeypatch.setattr(ui, "GamificationEngine", GamificationEngine)
     monkeypatch.setattr(ui, "ProductivityAnalyzer", ProductivityAnalyzer)
     blocker = core_logic.BlockerCore("Focus")
-    blocker.update_stats(25 * 60, completed=True)
+    # Keep the entire fixture session on the calendar day shown by the widget,
+    # including when the suite runs in the first 25 minutes after midnight.
+    finished = datetime.now().replace(hour=12, minute=0, second=0, microsecond=0)
+    blocker.update_stats(25 * 60, completed=True, ended_at=finished.timestamp())
 
     summary = SimpleNamespace(
         blocker=blocker, today_focus_lbl=QtWidgets.QLabel(),

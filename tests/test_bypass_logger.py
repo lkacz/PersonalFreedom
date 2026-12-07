@@ -213,6 +213,46 @@ class TestBypassLogger:
         mock_server.server_close.assert_called_once()
         assert logger.server is None
 
+    def test_busy_http_port_leaves_monitoring_unavailable(self, logger, monkeypatch):
+        factory = MagicMock(side_effect=OSError("port in use"))
+        monkeypatch.setattr("bypass_logger.ReminderHTTPServer", factory)
+        assert not logger.start_server(blocked_sites=["example.test"])
+        assert factory.call_count == 1
+        assert factory.call_args.args[0] == ("127.0.0.1", 80)
+        assert logger.session_was_clean is None
+
+    def test_only_current_sessions_http_hosts_count(self, logger, monkeypatch):
+        from bypass_logger import BypassAttemptHandler
+
+        servers = [MagicMock(), MagicMock()]
+        factory = MagicMock(side_effect=servers)
+        monkeypatch.setattr("bypass_logger.ReminderHTTPServer", factory)
+        monkeypatch.setattr("bypass_logger.threading.Thread", MagicMock())
+        assert logger.start_server(blocked_sites=["example.test"])
+        handler = MagicMock(spec=factory.call_args.args[1])
+        handler.blocked_hosts = factory.call_args.args[1].blocked_hosts
+        handler.bypass_logger = logger
+        handler.server = servers[0]
+        handler.path = "/"
+        handler.command = "HEAD"
+        handler.wfile = MagicMock()
+        handler._generate_reminder_page.return_value = "<html></html>"
+        handler.headers = {"Host": "localhost:80"}
+        BypassAttemptHandler._handle_request(handler)
+        handler.send_error.assert_called_once_with(404)
+        assert logger.session_was_clean is True
+        handler.headers = {"Host": "EXAMPLE.TEST.:80"}
+        BypassAttemptHandler._handle_request(handler)
+        handler.send_response.assert_called_once_with(200)
+        handler.wfile.write.assert_not_called()
+        assert logger.session_was_clean is False
+        logger.stop_server()
+        assert logger.start_server(blocked_sites=["example.test"])
+        BypassAttemptHandler._handle_request(handler)
+        assert logger.session_was_clean is True
+        assert logger.get_statistics()["total_attempts"] == 1
+        logger.stop_server()
+
     def test_server_can_restart_after_stop(self, logger):
         """A stopped logger must be able to start a fresh server (real socket)."""
         import socket
@@ -230,6 +270,29 @@ class TestBypassLogger:
 
         assert logger.start_server(port=18476)
         logger.stop_server()
+
+    def test_reminder_over_loopback_uses_the_active_hosts(self, logger):
+        from http.client import HTTPConnection
+
+        assert logger.start_server(port=0, blocked_sites=["blocked.example"])
+        connection = HTTPConnection("127.0.0.1", logger.server.server_port, timeout=3)
+        try:
+            connection.request("GET", "/", headers={"Host": "localhost"})
+            other = connection.getresponse()
+            assert other.status == 404
+            other.read()
+            assert logger.session_was_clean
+
+            connection.request("HEAD", "/", headers={"Host": "blocked.example"})
+            head = connection.getresponse()
+            assert head.status == 200 and head.read() == b""
+            connection.request("GET", "/", headers={"Host": "blocked.example"})
+            page = connection.getresponse()
+            assert page.status == 200 and b"blocked.example" in page.read()
+            assert logger.get_statistics()["total_attempts"] == 2
+        finally:
+            connection.close()
+            logger.stop_server()
 
 
 class TestBypassAttemptHandler:

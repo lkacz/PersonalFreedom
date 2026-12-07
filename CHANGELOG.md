@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.0.44] - 2026-12-08
+
+### Changed
+
+- Rewrote all nine interactive stories in Polish with new choices and endings, and refreshed their SVG artwork.
+
+### Fixed
+
+- Made blocking schedules start automatically and handle overlapping and overnight periods correctly.
+- Hardened IPv4 and IPv6 blocking and recovery so an active session keeps ownership of its Windows hosts entries.
+- Fixed session and browser monitor lifecycle issues in Light Mode, Strict Mode, and Pomodoro.
+
 ## [6.0.43] - 2026-05-17
 
 ### Fixed

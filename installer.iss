@@ -2,7 +2,7 @@
 ; Requires Inno Setup 6.0 or later: https://jrsoftware.org/isinfo.php
 
 #define MyAppName "Personal Liberty"
-#define MyAppVersion "6.0.43"
+#define MyAppVersion "6.0.44"
 #define MyAppPublisher "Personal Liberty"
 #define MyAppURL "https://github.com/lkacz/PersonalLiberty"
 #define MyAppExeName "PersonalLiberty.exe"
@@ -163,7 +163,7 @@ begin
   FullModeDesc.Height := 60;
   FullModeDesc.WordWrap := True;
   FullModeDesc.Caption := 
-    '* Blocks sites at the system level - impossible to bypass' + #13#10 +
+    '* Blocks listed hostnames through the Windows hosts file' + #13#10 +
     '* Requires running the app as Administrator' + #13#10 +
     '* Best for serious focus sessions and building discipline' + #13#10 +
     '* Modifies the Windows hosts file (cleaned up on uninstall)';

@@ -2,10 +2,12 @@
 
 import codecs
 import os
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import re
 import shutil
 import subprocess
+from uuid import uuid4
 
 import pytest
 
@@ -115,6 +117,46 @@ def test_cleanup_preserves_unmanaged_bytes_and_rejects_bad_markers(tmp_path, ori
         assert [path.read_bytes() for path in backups] == [original]
     else:
         assert not backups
+
+
+@pytest.mark.skipif(not POWERSHELL, reason="requires Windows PowerShell")
+@pytest.mark.parametrize("live", [True, False], ids=["live-owner", "reused-pid"])
+def test_cleanup_respects_owner_across_profiles(tmp_path, live):
+    hosts = tmp_path / "hosts"
+    # Use this test process as the owner. A 1970 timestamp simulates a reused PID.
+    started = datetime.now(timezone.utc) + timedelta(seconds=1) if live else datetime(1970, 1, 1, tzinfo=timezone.utc)
+    owner = f"# Personal Liberty owner: {os.getpid()} {started.isoformat()}".encode("ascii")
+    original = b"# keep\r\n" + START + b"\r\n" + owner + b"\r\n" + END + b"\r\n"
+    hosts.write_bytes(original)
+    run = subprocess.run(
+        [POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command",
+         ". $env:PL_TEST_SCRIPT; if (Remove-PersonalLibertyBlocks $env:PL_TEST_HOSTS) { exit 0 }; exit 1"],
+        env={**os.environ, "PL_TEST_SCRIPT": str(ROOT / "cleanup_hosts.ps1"), "PL_TEST_HOSTS": str(hosts)},
+        capture_output=True, timeout=30,
+    )
+    assert run.returncode == (1 if live else 0), run.stdout + run.stderr
+    assert hosts.read_bytes() == (original if live else b"# keep\r\n")
+
+
+@pytest.mark.skipif(not POWERSHELL, reason="requires Windows PowerShell")
+def test_python_and_powershell_serialize_hosts_edits(tmp_path, monkeypatch):
+    import core_logic
+
+    mutex = rf"Local\PL-test-{uuid4().hex}"
+    monkeypatch.setattr(core_logic, "HOSTS_MUTEX_NAME", mutex)
+    hosts = tmp_path / "hosts"
+    hosts.write_bytes(BLOCK)
+    env = {**os.environ, "PL_TEST_SCRIPT": str(ROOT / "cleanup_hosts.ps1"), "PL_TEST_HOSTS": str(hosts),
+           "PL_TEST_MUTEX": mutex}
+    command = [POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command",
+               ". $env:PL_TEST_SCRIPT; $hostsMutexName = $env:PL_TEST_MUTEX; "
+               "if (Remove-PersonalLibertyBlocks $env:PL_TEST_HOSTS) { exit 0 }; exit 1"]
+    with core_logic._hosts_transaction():
+        busy = subprocess.run(command, env=env, capture_output=True, timeout=15)
+        assert busy.returncode == 1, busy.stdout + busy.stderr
+        assert hosts.read_bytes() == BLOCK
+    subprocess.run(command, env=env, check=True, capture_output=True, timeout=15)
+    assert hosts.read_bytes() == b""
 
 
 @pytest.mark.skipif(not POWERSHELL, reason="requires Windows PowerShell")

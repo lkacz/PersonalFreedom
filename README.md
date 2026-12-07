@@ -13,7 +13,7 @@ A powerful Windows application that blocks distracting websites during focus ses
 
 ### Core Blocking
 - ⏱️ **Timer-based blocking** - Set focus sessions from 25 minutes to several hours
-- 🔒 **Hosts file blocking** - Reliable system-level blocking that works across all browsers
+- 🔒 **Hosts file blocking** - Full Mode redirects listed hostnames through the Windows hosts file
 - 📁 **Category management** - Enable/disable entire categories (Social Media, Streaming, Gaming, etc.)
 - 🌐 **Custom blacklist** - Add your own distracting sites
 - ✅ **Whitelist** - Mark important sites that should never be blocked
@@ -123,8 +123,10 @@ Add important sites to the whitelist so they're accessible even during focus ses
 
 ### 🔐 Strict Mode
 - **Requires password** to stop early
-- Perfect for serious focus time
 - Set password in **⚙ Settings** tab first
+
+### Hardcore Mode
+- Solve the math challenge to stop a focus session early.
 
 ### 🍅 Pomodoro Mode
 - Work/break cycles (default: 25 min / 5 min)
@@ -132,8 +134,9 @@ Add important sites to the whitelist so they're accessible even during focus ses
 - Customize timings in **⚙ Settings**
 
 ### 📅 Scheduled Mode
-- Auto-blocks during specific times
+- Starts automatically during configured periods while the app is running. Full Mode may ask for permission to modify the hosts file.
 - Example: Weekdays 9 AM - 5 PM
+- Blocking ends at the specified time. Overnight periods start on the selected weekday, and adjoining or overlapping periods run continuously.
 - Configure in **📅 Schedule** tab
 
 ## Statistics & Tracking
@@ -195,27 +198,15 @@ Track your productivity patterns:
 ## Troubleshooting
 
 ### Sites not being blocked?
-1. ✅ Make sure you're running as Administrator (check status in app header)
-2. 🧹 Clear browser cache and restart browser
-3. 💻 Run `ipconfig /flushdns` in admin command prompt
-4. 🔍 Check if site is in blacklist or whitelist
+1. Select **Full Mode** for blocking and run the app as Administrator. Light Mode shows reminders.
+2. Check the hostname in the address bar against your active rules. Add any additional subdomains you want to block and check the whitelist.
+3. If you changed the rules during a session, start a new session to apply them. Reopen the browser to test a fresh connection.
 
 ### Can't unblock sites after crash?
-1. Open Notepad as Administrator
-2. Open `C:\Windows\System32\drivers\etc\hosts`
-3. Delete everything between:
-   ```
-   # === Personal Liberty BLOCK START ===
-   ...
-   # === Personal Liberty BLOCK END ===
-   ```
-4. Save the file
-5. Run `ipconfig /flushdns`
+Restart Personal Liberty and use its recovery prompt. For Full Mode, run recovery as Administrator. If the app cannot start, close it and run the included `cleanup_hosts.ps1` from an elevated PowerShell. The script removes complete Personal Liberty sections and keeps a backup of the original file when it makes a change.
 
 ### Strict mode won't let me stop?
-- This is by design! Enter your password to stop
-- Forgot password? Edit `config.json` and remove the `password_hash` field
-- Or manually edit the hosts file (see above)
+Enter the session password to stop early, or let the timer finish. If you need to release the block with a forgotten password, use **Emergency Cleanup** in Settings and confirm that the session should end.
 
 ### Statistics not showing?
 - Stats are saved in `stats.json`
@@ -274,7 +265,7 @@ Edit `config.json` to:
 ## Tips for Maximum Productivity
 
 1. 🎯 **Start with Pomodoro Mode** - Great for building the focus habit
-2. 🔐 **Use Strict Mode for important work** - No escape route keeps you accountable
+2. 🔐 **Use Strict Mode for important work** - Set a password for early stops
 3. 📅 **Set up schedules** - Automatic blocking during work hours
 4. 🔥 **Build streaks** - Aim for daily focus sessions to maintain motivation
 5. ✅ **Use whitelist wisely** - Only add truly essential sites
@@ -321,8 +312,8 @@ build.bat
 
 ## Important Notes
 
-⚠️ **Administrator Privileges Required**
-The app needs admin rights to modify the Windows hosts file. Always run using the provided `.bat` files.
+**Full Mode and Light Mode**
+Full Mode needs administrator rights to modify the Windows hosts file. Light Mode runs without elevation and shows reminders for supported active browser windows.
 
 ⚠️ **Backup Your Work**
 Don't close the app during a session without stopping it first, or sites will remain blocked.

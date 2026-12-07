@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 from datetime import datetime, timedelta
+from storybook import STORY_EDITION
 from productivity_ai import ProductivityAnalyzer, GamificationEngine, FocusGoals
 
 
@@ -1104,7 +1105,7 @@ class TestStorySystem(unittest.TestCase):
         self.assertTrue(chapter["unlocked"])
         self.assertIn("title", chapter)
         self.assertIn("content", chapter)
-        self.assertIn("The Echoing Room", chapter["title"])
+        self.assertIn("Honorowa straż przy krowie", chapter["title"])
     
     def test_get_chapter_content_locked(self) -> None:
         """Test getting content for a locked chapter."""
@@ -1185,7 +1186,7 @@ class TestStoryDecisions(unittest.TestCase):
         adhd_buster = {}  # Uses default warrior story
         decision = get_decision_for_chapter(2, adhd_buster)
         self.assertIsNotNone(decision)
-        self.assertEqual(decision["id"], "warrior_mirror")
+        self.assertEqual(decision["id"], "warrior_pl_2")
         
         # Chapter without decision
         decision = get_decision_for_chapter(1, adhd_buster)
@@ -1200,7 +1201,7 @@ class TestStoryDecisions(unittest.TestCase):
         self.assertFalse(has_made_decision(adhd_buster, 2))
         
         # Decision made (warrior story IDs)
-        adhd_buster = {"story_decisions": {"warrior_mirror": "A"}}
+        adhd_buster = {"story_edition": STORY_EDITION, "story_decisions": {"warrior_pl_2": "A"}}
         self.assertTrue(has_made_decision(adhd_buster, 2))
         
         # Chapter without decision returns True (no decision needed)
@@ -1215,7 +1216,7 @@ class TestStoryDecisions(unittest.TestCase):
         # Make decision for chapter 2
         result = make_story_decision(adhd_buster, 2, "A")
         self.assertTrue(result)
-        self.assertEqual(adhd_buster["story_decisions"]["warrior_mirror"], "A")
+        self.assertEqual(adhd_buster["story_decisions"]["warrior_pl_2"], "A")
         
         # Invalid choice - returns dict with success=False
         result = make_story_decision(adhd_buster, 2, "C")
@@ -1234,18 +1235,18 @@ class TestStoryDecisions(unittest.TestCase):
         self.assertEqual(get_decision_path(adhd_buster), "")
         
         # One decision (warrior story IDs)
-        adhd_buster = {"story_decisions": {"warrior_mirror": "A"}}
+        adhd_buster = {"story_edition": STORY_EDITION, "story_decisions": {"warrior_pl_2": "A"}}
         self.assertEqual(get_decision_path(adhd_buster), "A")
         
         # Two decisions
-        adhd_buster = {"story_decisions": {"warrior_mirror": "B", "warrior_fortress": "A"}}
+        adhd_buster = {"story_edition": STORY_EDITION, "story_decisions": {"warrior_pl_2": "B", "warrior_pl_4": "A"}}
         self.assertEqual(get_decision_path(adhd_buster), "BA")
         
         # All three decisions
-        adhd_buster = {"story_decisions": {
-            "warrior_mirror": "A",
-            "warrior_fortress": "B",
-            "warrior_war": "A"
+        adhd_buster = {"story_edition": STORY_EDITION, "story_decisions": {
+            "warrior_pl_2": "A",
+            "warrior_pl_4": "B",
+            "warrior_pl_6": "A"
         }}
         self.assertEqual(get_decision_path(adhd_buster), "ABA")
     
@@ -1264,14 +1265,15 @@ class TestStoryDecisions(unittest.TestCase):
                 "Boots": {"power": 200},
             },
             "inventory": [],
-            "story_decisions": {"warrior_mirror": "A"}  # Only 1 decision
+            "story_edition": STORY_EDITION,
+            "story_decisions": {"warrior_pl_2": "A"}  # Only 1 decision
         }
         
         chapter = get_chapter_content(7, adhd_buster)
         
         self.assertIsNotNone(chapter)
         self.assertTrue(chapter["unlocked"])
-        self.assertIn("not yet complete", chapter["content"])
+        self.assertIn("Wróć do wcześniejszych rozdziałów", chapter["content"])
         self.assertIn("1/3", chapter["content"])
     
     def test_chapter_7_endings_by_path(self) -> None:
@@ -1288,31 +1290,33 @@ class TestStoryDecisions(unittest.TestCase):
             "Boots": {"power": 200},
         }
         
-        # Path AAA - "The Destroyer" (warrior story)
+        from gamification import WARRIOR_CHAPTERS
+        endings = WARRIOR_CHAPTERS[-1]["endings"]
         adhd_buster_aaa = {
             "equipped": base_equipped,
             "inventory": [],
+            "story_edition": STORY_EDITION,
             "story_decisions": {
-                "warrior_mirror": "A",
-                "warrior_fortress": "A",
-                "warrior_war": "A"
+                "warrior_pl_2": "A",
+                "warrior_pl_4": "A",
+                "warrior_pl_6": "A"
             }
         }
         chapter_aaa = get_chapter_content(7, adhd_buster_aaa)
-        self.assertIn("DESTROYER", chapter_aaa["content"])
+        self.assertIn(endings["AAA"]["content"], chapter_aaa["content"])
         
-        # Path BBB - "The Transcendent"
         adhd_buster_bbb = {
             "equipped": base_equipped,
             "inventory": [],
+            "story_edition": STORY_EDITION,
             "story_decisions": {
-                "warrior_mirror": "B",
-                "warrior_fortress": "B",
-                "warrior_war": "B"
+                "warrior_pl_2": "B",
+                "warrior_pl_4": "B",
+                "warrior_pl_6": "B"
             }
         }
         chapter_bbb = get_chapter_content(7, adhd_buster_bbb)
-        self.assertIn("TRANSCENDENT", chapter_bbb["content"].upper())
+        self.assertIn(endings["BBB"]["content"], chapter_bbb["content"])
         
         # Different paths should have different content
         self.assertNotEqual(chapter_aaa["content"], chapter_bbb["content"])
@@ -1324,7 +1328,8 @@ class TestStoryDecisions(unittest.TestCase):
         adhd_buster = {
             "equipped": {"Weapon": {"power": 100}},
             "inventory": [],
-            "story_decisions": {"warrior_mirror": "A"}
+            "story_edition": STORY_EDITION,
+            "story_decisions": {"warrior_pl_2": "A"}
         }
         
         progress = get_story_progress(adhd_buster)
@@ -1394,7 +1399,8 @@ class TestMultiStorySystem(unittest.TestCase):
         from gamification import select_story
         adhd_buster = {
             "selected_story": "warrior",
-            "story_decisions": {"warrior_mirror": "A", "warrior_fortress": "B"}
+            "story_edition": STORY_EDITION,
+            "story_decisions": {"warrior_pl_2": "A", "warrior_pl_4": "B"}
         }
         
         # Switch to scholar
@@ -1413,56 +1419,19 @@ class TestMultiStorySystem(unittest.TestCase):
             # Each story should have 3 decisions
             self.assertEqual(len(STORY_DATA[story_id]["decisions"]), 3)
     
-    def test_scholar_story_content(self) -> None:
-        """Test that scholar story has unique content."""
-        from gamification import get_chapter_content, select_story
-        adhd_buster = {"equipped": {}, "inventory": []}
-        select_story(adhd_buster, "scholar")
-        
-        chapter = get_chapter_content(1, adhd_buster)
-        self.assertIsNotNone(chapter)
-        self.assertIn("Shelves in Waiting", chapter["title"])
-    
-    def test_wanderer_story_content(self) -> None:
-        """Test that wanderer story has unique content."""
-        from gamification import get_chapter_content, select_story
-        adhd_buster = {"equipped": {}, "inventory": []}
-        select_story(adhd_buster, "wanderer")
-        
-        chapter = get_chapter_content(1, adhd_buster)
-        self.assertIsNotNone(chapter)
-        self.assertIn("Clocks in the Fog", chapter["title"])
-    
-    def test_underdog_story_content(self) -> None:
-        """Test that underdog story has unique content."""
-        from gamification import get_chapter_content, select_story
-        adhd_buster = {"equipped": {}, "inventory": []}
-        select_story(adhd_buster, "underdog")
-        
-        chapter = get_chapter_content(1, adhd_buster)
-        self.assertIsNotNone(chapter)
-        self.assertIn("Commuter Static", chapter["title"])
-    
-    def test_robot_story_content(self) -> None:
-        """Test that robot story has unique content."""
-        from gamification import get_chapter_content, select_story
-        adhd_buster = {"equipped": {}, "inventory": []}
-        select_story(adhd_buster, "robot")
-        
-        chapter = get_chapter_content(1, adhd_buster)
-        self.assertIsNotNone(chapter)
-        self.assertIn("Unit R-0", chapter["title"])
+    def test_selected_story_has_its_own_opening(self) -> None:
+        from gamification import AVAILABLE_STORIES, get_chapter_content, select_story
 
-    def test_zoo_worker_story_content(self) -> None:
-        """Test that zoo worker story has unique content."""
-        from gamification import get_chapter_content, select_story
-        adhd_buster = {"equipped": {}, "inventory": []}
-        select_story(adhd_buster, "zoo_worker")
+        state = {}
+        openings = set()
+        for story_id in AVAILABLE_STORIES:
+            select_story(state, story_id)
+            chapter = get_chapter_content(1, state)
+            self.assertTrue(chapter["title"].startswith("Rozdział 1. "))
+            self.assertGreater(len(chapter["content"]), 200)
+            openings.add(chapter["content"])
+        self.assertEqual(len(openings), len(AVAILABLE_STORIES))
 
-        chapter = get_chapter_content(1, adhd_buster)
-        self.assertIsNotNone(chapter)
-        self.assertIn("Morning Rounds", chapter["title"])
-    
     def test_story_progress_includes_story_info(self) -> None:
         """Test that story progress includes selected story info."""
         from gamification import get_story_progress
@@ -1512,7 +1481,8 @@ class TestHeroManagement(unittest.TestCase):
         hero = adhd_buster["story_heroes"]["scholar"]
         self.assertEqual(len(hero["inventory"]), 1)
         self.assertEqual(hero["equipped"]["weapon"]["name"], "Old Sword")
-        self.assertEqual(hero["story_decisions"]["decision_1"], "A")
+        self.assertEqual(hero["story_decisions"], {})
+        self.assertEqual(adhd_buster["previous_story_progress"]["story_decisions"]["decision_1"], "A")
         self.assertEqual(hero["luck_bonus"], 5)
     
     def test_switch_story_saves_and_loads_hero(self) -> None:
@@ -1729,9 +1699,9 @@ class TestHeroManagement(unittest.TestCase):
         adhd_buster = {}
         ensure_hero_structure(adhd_buster)
         
-        # Make decision in warrior story (chapter 2 has ID "warrior_mirror")
+        # Make decision in warrior story (chapter 2 has ID "warrior_pl_2")
         make_story_decision(adhd_buster, 2, "A")
-        self.assertEqual(adhd_buster["story_decisions"]["warrior_mirror"], "A")
+        self.assertEqual(adhd_buster["story_decisions"]["warrior_pl_2"], "A")
         
         # Switch to scholar
         switch_story(adhd_buster, "scholar")
@@ -1739,15 +1709,15 @@ class TestHeroManagement(unittest.TestCase):
         # Scholar should have no decisions
         self.assertEqual(len(adhd_buster["story_decisions"]), 0)
         
-        # Make decision in scholar (chapter 4 has ID "scholar_echo")
+        # Make decision in scholar (chapter 4 has ID "scholar_pl_4")
         make_story_decision(adhd_buster, 4, "B")
         
         # Switch back to warrior
         switch_story(adhd_buster, "warrior")
         
         # Warrior's decision should still be there
-        self.assertEqual(adhd_buster["story_decisions"]["warrior_mirror"], "A")
-        self.assertNotIn("scholar_echo", adhd_buster["story_decisions"])
+        self.assertEqual(adhd_buster["story_decisions"]["warrior_pl_2"], "A")
+        self.assertNotIn("scholar_pl_4", adhd_buster["story_decisions"])
 
 
 if __name__ == '__main__':

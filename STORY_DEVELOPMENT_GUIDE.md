@@ -101,31 +101,7 @@ Display in Hero Tab (story-specific view)
 
 ### Step 1: Define Story Metadata
 
-**File:** `gamification.py`  
-**Location:** `AVAILABLE_STORIES` dict (search for `AVAILABLE_STORIES = {`)
-
-```python
-AVAILABLE_STORIES = {
-    "warrior": {...},
-    "scholar": {...},
-    "wanderer": {...},
-    "underdog": {...},
-    
-    # ADD NEW STORY HERE
-    "explorer": {
-        "id": "explorer",
-        "title": "🗺️ The Lost Expedition",
-        "description": "Lead an expedition to uncover forgotten ruins and the discipline to survive them.",
-        "theme": "adventure",
-    },
-}
-```
-
-**Required Fields:**
-- `id` - Must match the dict key (e.g., key `"explorer"` => `"id": "explorer"`)
-- `title` - Display name (emoji is typically embedded directly here)
-- `description` - One-sentence pitch
-- `theme` - Free-form tag (flavor/organization)
+Give the story a Polish title and a one-sentence pitch in `storybook/<story_id>.py`. Register its `STORY` object, icon and theme tag in `storybook/__init__.py`. The catalog supplies the story picker and keeps the hero ID stable across saves.
 
 ### Step 2: Create Gear Theme
 
@@ -191,53 +167,16 @@ STORY_GEAR_THEMES = {
 
 ### Step 3: Write Narrative Chapters
 
-**File:** `gamification.py`  
-**Location:** Per-story chapter lists (e.g., `WARRIOR_CHAPTERS`) + `STORY_DATA`
+Use an existing module such as `storybook/warrior.py` as a working example. Each `Story` supplies seven Polish chapter titles and the following scenes.
 
-```python
-# 1) Define decisions (currently 3 decisions total, at chapters 2/4/6).
-EXPLORER_DECISIONS = {
-    2: {
-        "id": "explorer_map",
-        "prompt": "The jungle splits into three routes, but you can only commit to one approach.",
-        "choices": {
-            "A": {"label": "🧭 Take the Safe Route", "short": "steady", "description": "Slower progress, fewer risks."},
-            "B": {"label": "⛏️ Cut Through the Unknown", "short": "bold", "description": "Faster progress, higher stakes."},
-        },
-    },
-    4: {"id": "explorer_relic", "prompt": "...", "choices": {"A": {"label": "...", "short": "...", "description": "..."}, "B": {"label": "...", "short": "...", "description": "..."}}},
-    6: {"id": "explorer_return", "prompt": "...", "choices": {"A": {"label": "...", "short": "...", "description": "..."}, "B": {"label": "...", "short": "...", "description": "..."}}},
-}
+- Chapter 1 introduces the situation in `opening`.
+- Chapters 2, 4 and 6 use `Choice`. Write the scene, a question and two options. Each option has a button label, a short description of the stakes and the immediate consequence revealed after the click.
+- Chapter 3 reads `first` using the first choice. Chapter 5 reads `second` using both previous choices.
+- Chapter 7 reads `endings` using all three choices. Each path has its own title and final scene.
 
-# 2) Define chapters as a 7-entry list (unlock by POWER thresholds, not XP level).
-EXPLORER_CHAPTERS = [
-    {"title": "Chapter 1: The Edge of the Map", "threshold": 0, "has_decision": False, "content": "..."},
-    {"title": "Chapter 2: First Markings", "threshold": 50, "has_decision": True, "decision_id": "explorer_map", "content": "...", "content_after_decision": {"A": "...", "B": "..."}},
-    # Chapters 3-6...
-    {"title": "Chapter 7: What the Ruins Reveal", "threshold": 1500, "has_decision": False, "content": "...", "endings": {"AAA": {"content": "..."}, "AAB": {"content": "..."}, "ABA": {"content": "..."}, "ABB": {"content": "..."}, "BAA": {"content": "..."}, "BAB": {"content": "..."}, "BBA": {"content": "..."}, "BBB": {"content": "..."}}},
-]
+The reader can insert equipped gear using `{helmet}`, `{weapon}`, `{chestplate}`, `{shield}`, `{gauntlets}`, `{boots}`, `{cloak}` and `{amulet}`. Use a grammatical context that also works with a custom item name. The reader also supports `{current_power}`.
 
-# 3) Register the story so the engine can find its chapters/decisions.
-STORY_DATA["explorer"] = {"decisions": EXPLORER_DECISIONS, "chapters": EXPLORER_CHAPTERS}
-```
-
-**Chapter Writing Guidelines:**
-- **Current engine structure:** 7 chapters (1–7)
-- **Unlocking is based on power thresholds** (from equipped gear), not XP level
-- **Connect to gameplay** - Reference focus sessions, persistence, concentration
-- **Escalating stakes** - Each chapter should feel more significant
-- **Narrative payoff** - Build towards a satisfying conclusion
-- **Markdown formatting** - Use **bold** and *italics* for emphasis
-- **Paragraph breaks** - Keep it readable (2-3 paragraphs per chapter)
-
-**Personalization placeholders (as implemented in `get_chapter_content()`):**
-- `{helmet}`, `{weapon}`, `{chestplate}`, `{shield}`, `{gauntlets}`, `{boots}`, `{cloak}`, `{amulet}`, `{current_power}`
-
-**Branching (as implemented):**
-- **Decisions:** Chapters 2, 4, and 6 present a decision with two choices: `A` or `B`.
-- **After-decision text:** Use `content_after_decision["A"|"B"]` to append consequences when re-reading.
-- **Variations:** Non-decision chapters may include `content_variations` keyed by decision-path prefixes (e.g., `"A"`, `"AB"`).
-- **Endings:** Chapter 7 may define `endings` for each full 3-choice path (`AAA`…`BBB`) = 8 endings.
+Run `python tools/audit_story_structure.py` to check the catalog and `python -m pytest tests/test_story_paths.py` to play through every ending.
 
 ### Step 4: Implement Character Rendering
 

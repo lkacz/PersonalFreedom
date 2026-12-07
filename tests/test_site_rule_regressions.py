@@ -1,4 +1,5 @@
 import json
+import threading
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -119,6 +120,62 @@ def test_explicit_allow_is_respected_when_brand_cannot_identify_a_subdomain(monk
     monkeypatch.setattr(monitor, "get_browser_url_from_address_bar", lambda *_: None)
     watcher._check_active_window()
     assert not alerts
+
+
+def test_monitor_matches_international_hosts_in_address_and_title(monkeypatch):
+    domain = "żaba.test"
+    rule = domain.encode("idna").decode("ascii")
+    assert monitor.extract_domain_from_title(domain + " - Firefox") == rule
+    alerts = []
+    watcher = monitor.BrowserMonitor([rule], alerts.append)
+    monkeypatch.setattr(monitor, "get_active_window_info", lambda: (1, ""))
+    monkeypatch.setattr(monitor, "get_window_browser", lambda _: "firefox")
+    monkeypatch.setattr(monitor, "get_browser_url_from_address_bar", lambda *_: "https://" + domain)
+    watcher._check_active_window()
+    assert alerts == [rule]
+
+
+def test_delayed_address_read_is_discarded_after_restart(monkeypatch):
+    first_read = threading.Event()
+    release = threading.Event()
+    second_alert = threading.Event()
+    alerts = []
+
+    def read_address(*args):
+        if not first_read.is_set():
+            first_read.set()
+            release.wait(5)
+        return "example.test"
+
+    def receive(site):
+        alerts.append(site)
+        second_alert.set()
+
+    monkeypatch.setattr(monitor, "WINDOWS_API_AVAILABLE", True)
+    monkeypatch.setattr(monitor, "_automation_backends", lambda: (None, None))
+    monkeypatch.setattr(monitor, "get_active_window_info", lambda: (1, "Browser"))
+    monkeypatch.setattr(monitor, "get_window_browser", lambda _: "chrome")
+    monkeypatch.setattr(monitor, "get_browser_url_from_address_bar", read_address)
+    watcher = monitor.BrowserMonitor(["example.test"], receive, check_interval=60, cooldown_seconds=0)
+    watcher.start()
+    original = watcher._thread
+    try:
+        assert first_read.wait(2)
+        watcher.stop()
+        watcher.start()
+        assert second_alert.wait(2)
+    finally:
+        release.set()
+        original.join(2)
+        watcher.stop()
+    assert not original.is_alive()
+    assert alerts == ["example.test"]
+
+
+def test_unavailable_platform_cannot_claim_light_monitoring(monkeypatch):
+    monkeypatch.setattr(monitor, "WINDOWS_API_AVAILABLE", False)
+    with pytest.raises(RuntimeError, match="Windows"):
+        monitor.BrowserMonitor(["example.test"], Mock()).start()
 
 
 def test_session_owns_its_light_monitor_distraction_flag(monkeypatch):

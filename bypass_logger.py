@@ -2,8 +2,8 @@
 Bypass Attempt Logger for Personal Liberty
 Runs a local HTTP server to log attempts to access blocked sites.
 
-When sites are blocked via hosts file (redirected to 127.0.0.1),
-any browser request to those sites will hit this server instead.
+When the hosts file redirects a site to 127.0.0.1, ordinary HTTP on port 80
+can reach this listener. HTTPS traffic does not produce an HTTP request here.
 We log these attempts to help users understand their distraction patterns.
 """
 
@@ -16,7 +16,7 @@ import os
 import sys
 from datetime import datetime
 from pathlib import Path
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 import socket
 import html
 
@@ -31,11 +31,24 @@ else:
 BYPASS_LOG_PATH = APP_DIR / "bypass_attempts.json"
 
 
+class ReminderHTTPServer(ThreadingHTTPServer):
+    """Keep the request loop responsive while browsers hold idle connections."""
+
+    allow_reuse_address = sys.platform != "win32"
+
+    def server_bind(self):
+        if sys.platform == "win32":
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 class BypassAttemptHandler(BaseHTTPRequestHandler):
     """HTTP handler that logs bypass attempts and shows a focus reminder."""
     
     # Class variable to store the logger instance
     bypass_logger: BypassLogger | None = None
+    blocked_hosts: frozenset[str] | None = None
+    timeout = 5
     
     def log_message(self, format, *args):
         """Suppress default HTTP logging."""
@@ -57,22 +70,26 @@ class BypassAttemptHandler(BaseHTTPRequestHandler):
         """Log the bypass attempt and return a focus reminder page."""
         try:
             # Extract the host from the request
-            host = self.headers.get('Host', 'unknown')
+            host = self.headers.get('Host', '').partition(':')[0].lower().rstrip('.')
+            if self.blocked_hosts is not None and host not in self.blocked_hosts:
+                self.send_error(404)
+                return
             
             # Log the attempt
-            if self.bypass_logger:
-                self.bypass_logger.log_attempt(host, self.path)
+            if self.bypass_logger and not self.bypass_logger.log_attempt(host, self.path, source=self.server):
+                self.send_error(404)
+                return
             
             # Send focus reminder page
             self.send_response(200)
+            page = self._generate_reminder_page(html.escape(host)).encode('utf-8')
             self.send_header('Content-type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(page)))
             self._send_no_cache_headers()
             self.end_headers()
             
-            # Escape host to prevent XSS
-            safe_host = html.escape(host)
-            page_html = self._generate_reminder_page(safe_host)
-            self.wfile.write(page_html.encode('utf-8'))
+            if self.command != 'HEAD':
+                self.wfile.write(page)
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             pass  # Client disconnected, ignore
         except Exception:
@@ -91,6 +108,7 @@ class BypassAttemptHandler(BaseHTTPRequestHandler):
 <head>
     <title>🔒 Stay Focused!</title>
     <meta charset="UTF-8">
+    <link rel="icon" href="data:,">
     <style>
         * {{ margin: 0; padding: 0; box-sizing: border-box; }}
         body {{
@@ -175,9 +193,10 @@ class BypassLogger:
                       For per-user isolation, pass user_dir / 'bypass_attempts.json'.
         """
         self._lock = threading.Lock()  # Thread safety for shared state
+        self._server_lock = threading.Lock()  # Serialize start/stop across complete lifetimes.
         self._log_path = log_path if log_path else BYPASS_LOG_PATH
         self.attempts = self._load_attempts()
-        self.server: HTTPServer | None = None
+        self.server: ReminderHTTPServer | None = None
         self.server_thread: threading.Thread | None = None
         self.current_session_attempts: list[dict[str, str]] = []
         # Retain the completed session's result after stop_server clears its working list.
@@ -198,7 +217,7 @@ class BypassLogger:
             try:
                 with open(self._log_path, 'r', encoding='utf-8') as f:
                     loaded = json.load(f)
-            except (json.JSONDecodeError, IOError):
+            except (ValueError, OSError):
                 loaded = {}
         if not isinstance(loaded, dict):
             loaded = {}
@@ -222,30 +241,22 @@ class BypassLogger:
     
     def _save_attempts(self):
         """Save bypass attempts to file atomically."""
-        try:
-            import copy
-            with self._lock:
-                # Deep copy required to prevent race condition with nested dicts
-                data_to_save = copy.deepcopy(self.attempts)
-            
-            # Write to temp file first, then atomically rename
-            temp_path = self._log_path.with_suffix('.tmp')
-            with open(temp_path, 'w', encoding='utf-8') as f:
-                json.dump(data_to_save, f, indent=2)
-            
-            # Atomic rename (os.replace is atomic on same filesystem)
-            os.replace(temp_path, self._log_path)
-        except (IOError, OSError) as e:
-            logger.warning(f"Could not save bypass attempts: {e}")
-            # Clean up temp file if it exists
+        temp_path = self._log_path.with_suffix('.tmp')
+        # Serialize snapshots and replacement as one operation so simultaneous
+        # HTTP requests cannot overwrite a newer count with an older one.
+        with self._lock:
             try:
-                temp_path = self._log_path.with_suffix('.tmp')
-                if temp_path.exists():
-                    temp_path.unlink()
-            except (IOError, OSError):
-                pass
-    
-    def log_attempt(self, site: str, path: str = "/"):
+                with temp_path.open('w', encoding='utf-8') as output:
+                    json.dump(self.attempts, output, indent=2)
+                os.replace(temp_path, self._log_path)
+            except OSError as exc:
+                logger.warning("Could not save bypass attempts: %s", exc)
+                try:
+                    temp_path.unlink(missing_ok=True)
+                except OSError:
+                    pass
+
+    def log_attempt(self, site: str, path: str = "/", *, source=None) -> bool:
         """Log a single bypass attempt."""
         now = datetime.now()
         today = now.strftime("%Y-%m-%d")
@@ -263,8 +274,10 @@ class BypassLogger:
         with self._lock:
             # Skip logging if server was started (server_thread exists) but is now stopping
             # This prevents race condition during shutdown
+            if source is not None and (source is not self.server or not self._running):
+                return False
             if self.server_thread is not None and not self._running:
-                return
+                return False
             
             # Update statistics
             self.attempts["total_attempts"] += 1
@@ -291,113 +304,103 @@ class BypassLogger:
         if should_save:
             self._save_attempts()
         
-        logger.info(f"Bypass attempt logged: {site}{path}")
+        logger.info("HTTP attempt logged for %s", site)
+        return True
     
-    def start_server(self, port: int = 80) -> bool:
-        """Start the HTTP server to catch bypass attempts."""
-        with self._lock:
+    def start_server(self, port: int = 80, *, blocked_sites=None) -> bool:
+        """Listen for requests to the exact hostnames redirected by this session."""
+        with self._server_lock:
             if self._running:
                 return True
+            if self.server is not None:
+                self._stop_server()
             self.session_was_clean = None
-        
-        # A second profile's bind attempt must not redirect this server's requests.
-        class ProfileAttemptHandler(BypassAttemptHandler):
-            bypass_logger = self
-        
-        try:
-            # Try to bind to port 80 first
-            self.server = HTTPServer(('127.0.0.1', port), ProfileAttemptHandler)
+
+            class ProfileAttemptHandler(BypassAttemptHandler):
+                bypass_logger = self
+                blocked_hosts = frozenset(blocked_sites) if blocked_sites is not None else None
+
+            try:
+                server = ReminderHTTPServer(('127.0.0.1', port), ProfileAttemptHandler)
+            except OSError as exc:
+                # The hosts file changes addresses, not ports. A listener on a
+                # different port would incorrectly report a clean session.
+                logger.warning("HTTP attempt monitoring unavailable on port %d: %s", port, exc)
+                return False
+
             with self._lock:
+                self.server = server
                 self.session_was_clean = True
                 self._running = True
-            
-            self.server_thread = threading.Thread(target=self._run_server, daemon=True)
             try:
+                self.server_thread = threading.Thread(target=self._run_server, args=(server,), daemon=True)
                 self.server_thread.start()
-            except RuntimeError as e:
+            except RuntimeError as exc:
                 with self._lock:
                     self._running = False
                     self.session_was_clean = None
-                self.server.server_close()
+                server.server_close()
                 self.server = None
                 self.server_thread = None
-                logger.error("Could not start bypass logger thread: %s", e)
+                logger.warning("Could not start bypass logger thread: %s", exc)
                 return False
-            
-            logger.info(f"Bypass logger server started on port {port}")
             return True
-            
-        except socket.error as e:
-            if port == 80:
-                # Try alternative port
-                logger.warning(f"Port 80 unavailable ({e}), trying port 8080")
-                return self.start_server(port=8080)
-            else:
-                logger.error(f"Could not start bypass logger server: {e}")
-                return False
-    
-    def _run_server(self):
-        """Run the HTTP server."""
+
+    def _run_server(self, server: ReminderHTTPServer):
         try:
-            self.server.serve_forever()
-        except Exception as e:
-            logger.error(f"Bypass logger server error: {e}")
+            server.serve_forever(poll_interval=0.1)
+        except Exception as exc:
+            logger.error("Bypass logger server error: %s", exc)
         finally:
             with self._lock:
                 if self._running and self.session_was_clean is True:
-                    # Monitoring ended before the session did.
                     self.session_was_clean = None
                 self._running = False
-    
+
     def stop_server(self):
-        """Stop the HTTP server."""
-        if self.server:
-            # Set running flag BEFORE shutdown to prevent race condition
-            # where HTTP handler tries to log after server starts shutting down
-            with self._lock:
-                self._running = False
-            self.server.shutdown()
+        with self._server_lock:
+            if self.server is not None:
+                self._stop_server()
 
-            # Wait for server thread to finish (prevent data loss during shutdown)
-            if self.server_thread and self.server_thread.is_alive():
-                self.server_thread.join(timeout=5.0)
+    def _stop_server(self):
+        server = self.server
+        with self._lock:
+            self._running = False
+        if self.server_thread is None or self.server_thread.is_alive():
+            server.shutdown()
+        if self.server_thread:
+            self.server_thread.join(timeout=1.0)
+        server.server_close()
+        self.server = None
+        self.server_thread = None
 
-            # shutdown() only stops the serve_forever loop; the listening
-            # socket must be closed explicitly or the port stays bound until
-            # the process exits (interfering with other local servers).
-            try:
-                self.server.server_close()
-            except OSError as e:
-                logger.debug(f"Error closing bypass server socket: {e}")
-            self.server = None
+        with self._lock:
+            # Save session summary
+            if self.current_session_attempts:
+                session_summary = {
+                    "date": datetime.now().isoformat(),
+                    "attempt_count": len(self.current_session_attempts),
+                    "sites": list(set(a["site"] for a in self.current_session_attempts))
+                }
+                self.attempts["session_history"].append(session_summary)
 
-            with self._lock:
-                # Save session summary
-                if self.current_session_attempts:
-                    session_summary = {
-                        "date": datetime.now().isoformat(),
-                        "attempt_count": len(self.current_session_attempts),
-                        "sites": list(set(a["site"] for a in self.current_session_attempts))
-                    }
-                    self.attempts["session_history"].append(session_summary)
-                    
-                    # Keep only last 100 sessions
-                    if len(self.attempts["session_history"]) > 100:
-                        self.attempts["session_history"] = self.attempts["session_history"][-100:]
-                
-                # Prune daily_attempts to prevent unbounded growth (keep last 90 days)
-                if len(self.attempts["daily_attempts"]) > 90:
-                    sorted_days = sorted(self.attempts["daily_attempts"].keys())
-                    days_to_remove = sorted_days[:-90]
-                    for day in days_to_remove:
-                        del self.attempts["daily_attempts"][day]
-                
-                self.current_session_attempts = []
-            
-            self._save_attempts()
-            
-            logger.info("Bypass logger server stopped")
-    
+                # Keep only last 100 sessions
+                if len(self.attempts["session_history"]) > 100:
+                    self.attempts["session_history"] = self.attempts["session_history"][-100:]
+
+            # Prune daily_attempts to prevent unbounded growth (keep last 90 days)
+            if len(self.attempts["daily_attempts"]) > 90:
+                sorted_days = sorted(self.attempts["daily_attempts"].keys())
+                days_to_remove = sorted_days[:-90]
+                for day in days_to_remove:
+                    del self.attempts["daily_attempts"][day]
+
+            self.current_session_attempts = []
+
+        self._save_attempts()
+
+        logger.info("Bypass logger server stopped")
+
     def get_statistics(self) -> dict:
         """Get bypass attempt statistics for display."""
         with self._lock:

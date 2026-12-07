@@ -24,7 +24,7 @@
 
 ## Power Features
 
-### Strict Mode (Can't Stop Early)
+### Strict Mode (Password to Stop Early)
 1. **⚙ Settings** → Set Password
 2. **⏱ Timer** → Select "Strict 🔐"
 3. Now you can't stop without password!
@@ -34,7 +34,7 @@
 2. Select days (Mon-Fri)
 3. Set time (9:00 AM - 5:00 PM)
 4. Click **+ Add Schedule**
-5. App will auto-block during these times
+5. Keep the app running during these times. Full Mode may ask for permission to update the hosts file.
 
 ### Pomodoro (25 min work / 5 min break)
 1. **⏱ Timer** → Select "Pomodoro 🍅"
@@ -77,7 +77,8 @@
 |------|-----------|----------|
 | 🟢 Normal | Anytime | Flexible work |
 | 🔐 Strict | Need password | Serious focus |
-| 🍅 Pomodoro | At breaks | Building habit |
+| Hardcore | After a math challenge | Avoiding impulsive stops |
+| 🍅 Pomodoro | Anytime | Building habit |
 | 📅 Scheduled | Manually | Auto work hours |
 
 ## Pro Tips
@@ -94,12 +95,11 @@
 - **Sites still accessible?** Clear browser cache, restart browser
 - **Edge breaks after a block?** Close Edge, then run `cleanup_hosts.ps1 -ClearEdgeNetworkState`
 - **Forgot password?** Edit `config.json`, remove `password_hash`
-- **App crashed?** Manually edit hosts file (see README)
+- **App crashed?** Restart the app and use its recovery prompt. The README also describes the included hosts cleanup script.
 
 ## Running Without Admin?
 
-⚠️ **Won't work!** The app needs admin rights to edit the hosts file.
-Always use `run_as_admin.bat`
+Choose Light Mode for browser reminders without elevation. For system-wide blocking through the Windows hosts file, choose Full Mode and use `run_as_admin.bat`.
 
 ---
 

@@ -21,9 +21,9 @@ This is intentionally abstract and implementation-oriented. It defines required 
 
 Runtime source-of-truth registries:
 
-- `AVAILABLE_STORIES` in `gamification.py`
+- `AVAILABLE_STORIES` in `storybook/__init__.py`, also exported by `gamification.py`
 - `STORY_GEAR_THEMES` in `gamification.py`
-- `STORY_DATA` in `gamification.py`
+- `STORY_DATA` in `storybook/__init__.py`, also exported by `gamification.py`
 - `ENTITY_POOLS` in `entitidex/entity_pools.py`
 - `ENTITY_PERKS` in `entitidex/entity_perks.py`
 
@@ -43,9 +43,9 @@ Secondary maps (UI labels, tab metadata, debug lists, previews) must be derived 
 
 | Area | Required Changes | Primary Files |
 |---|---|---|
-| Story registry | Add metadata entry and make story selectable | `gamification.py` (`AVAILABLE_STORIES`) |
+| Story registry | Add metadata entry and make story selectable | `storybook/__init__.py` |
 | Gear generation | Add full gear theme dictionary and slot naming | `gamification.py` (`STORY_GEAR_THEMES`) |
-| Narrative core | Add decisions, chapters, and story mapping | `gamification.py` (`<STORY>_DECISIONS`, `<STORY>_CHAPTERS`, `STORY_DATA`) |
+| Narrative core | Add decisions, chapters, and story mapping | `storybook/<story_id>.py`, `storybook/format.py` |
 | Diary narrative | Add diary theme data and sentence-style routing | `gamification.py` (`STORY_DIARY_THEMES`, diary sentence builder) |
 | Hero visuals | Register character label and render path (SVG-first + procedural fallback safe) | `focus_blocker_qt.py` (`CharacterCanvas`, `STORY_MAIN_CHARACTER_NAMES`) |
 | Hero SVG pack | Provide base hero SVG, gear slot SVGs, rarity-aware designs, and optional manifest | `icons/heroes/<story_id>/`, `hero_svg_system.py` |
@@ -116,12 +116,13 @@ Chapter entry requires:
 - `title`
 - `threshold`
 - `has_decision`
-- `content`
 
 Conditional chapter fields:
 
-- `decision_id` when `has_decision = True`
-- `content_variations` for branch-dependent narrative
+- `content` for the opening and decision chapters
+- `decision_id` and `content_after_decision` for a decision chapter
+- `content_variations` for chapters 3 and 5
+- `endings` with eight titled conclusions for chapter 7
 
 ### 5.4 `ENTITY_POOLS[story_id]`
 
@@ -284,7 +285,7 @@ Must not be hardcoded:
 Run at minimum:
 
 ```powershell
-pytest tests/test_gamification.py tests/test_entitidex.py tests/test_hero_management.py test_story_system.py test_story_logic.py
+pytest tests/test_story_paths.py tests/test_gamification.py tests/test_entitidex.py tests/test_hero_management.py test_story_system.py test_story_logic.py
 ```
 
 Required test assertions:

@@ -16,7 +16,7 @@ import re
 import threading
 import time
 from typing import Optional, Callable, List, Set, Tuple
-from datetime import datetime, timedelta
+from functools import lru_cache
 from urllib.parse import urlsplit
 
 
@@ -199,6 +199,20 @@ def get_window_browser(hwnd: int) -> Optional[str]:
         kernel32.CloseHandle(process)
 
 
+@lru_cache(maxsize=1)
+def _automation_backends():
+    """Resolve the optional address-bar readers once per process."""
+    try:
+        import uiautomation
+    except Exception:  # An optional provider can be installed but fail to initialize.
+        uiautomation = None
+    try:
+        import comtypes.client
+    except Exception:
+        comtypes = None
+    return uiautomation, comtypes
+
+
 def get_browser_url_from_address_bar(hwnd: int, browser_name: str) -> Optional[str]:
     """
     Try to get the URL from browser address bar using UI Automation.
@@ -217,50 +231,30 @@ def get_browser_url_from_address_bar(hwnd: int, browser_name: str) -> Optional[s
         return None
     
     # Method 1: Try uiautomation package (most reliable, lightweight)
-    try:
-        import uiautomation as auto
-        
-        # Get control from hwnd
-        control = auto.ControlFromHandle(hwnd)
-        if not control:
+    auto, comtypes = _automation_backends()
+    if auto is not None:
+        try:
+            control = auto.ControlFromHandle(hwnd)
+            if browser_name == 'firefox':
+                edit = control.EditControl(searchDepth=10, AutomationId='urlbar-input')
+            else:
+                edit = control.EditControl(searchDepth=10, AutomationId='addressEditBox')
+                if not edit.Exists(0, 0):
+                    edit = control.EditControl(searchDepth=10, Name='Address and search bar')
+            if edit.Exists(0, 0):
+                return edit.GetValuePattern().Value or None
             return None
-        
-        # For Chrome/Edge, the address bar is an Edit control with name containing "Address"
-        # or with AutomationId like "addressEditBox"
-        if browser_name in ('chrome', 'edge', 'chromium', 'brave', 'opera', 'vivaldi'):
-            # Try to find the address bar edit control
-            edit = control.EditControl(searchDepth=10, AutomationId='addressEditBox')
-            if not edit.Exists(0, 0):
-                # Try by name
-                edit = control.EditControl(searchDepth=10, Name='Address and search bar')
-            if edit.Exists(0, 0):
-                value = edit.GetValuePattern().Value
-                if value and ('.' in value or '://' in value):
-                    return value
-        
-        elif browser_name == 'firefox':
-            # Firefox uses a different structure
-            edit = control.EditControl(searchDepth=10, AutomationId='urlbar-input')
-            if edit.Exists(0, 0):
-                value = edit.GetValuePattern().Value
-                if value and ('.' in value or '://' in value):
-                    return value
-        
-        return None
-        
-    except ImportError:
-        pass
-    except Exception:
-        pass
+        except Exception:
+            pass
     
     # Method 2: Try comtypes (heavier dependency)
+    if comtypes is None:
+        return None
     try:
-        import comtypes.client
-        
-        # Initialize UI Automation
+        interfaces = comtypes.client.GetModule('UIAutomationCore.dll')
         uia = comtypes.client.CreateObject(
             "{ff48dba4-60ef-4201-aa87-54103eef594e}",  # CUIAutomation CLSID
-            interface=comtypes.gen.UIAutomationClient.IUIAutomation
+            interface=interfaces.IUIAutomation
         )
         
         # Get the element from window handle
@@ -268,24 +262,18 @@ def get_browser_url_from_address_bar(hwnd: int, browser_name: str) -> Optional[s
         if not element:
             return None
         
-        # Create condition to find edit controls (address bar)
+        # Ask the provider for the address field, avoiding enumeration of every edit.
         edit_condition = uia.CreatePropertyCondition(30003, 50004)  # UIA_ControlTypePropertyId
-        edit_elements = element.FindAll(4, edit_condition)  # TreeScope_Descendants
-        
-        if edit_elements:
-            for i in range(edit_elements.Length):
-                edit = edit_elements.GetElement(i)
-                try:
-                    if (edit.CurrentAutomationId not in ('addressEditBox', 'urlbar-input')
-                            and edit.CurrentName != 'Address and search bar'):
-                        continue
-                    value_pattern = edit.GetCurrentPattern(10002)  # UIA_ValuePatternId
-                    if value_pattern:
-                        value = value_pattern.CurrentValue
-                        if value and ('://' in value or '.' in value):
-                            return value
-                except Exception:
-                    continue
+        selectors = ((30011, 'urlbar-input'),) if browser_name == 'firefox' else (
+            (30011, 'addressEditBox'), (30005, 'Address and search bar')
+        )
+        for property_id, value in selectors:
+            condition = uia.CreateAndCondition(edit_condition, uia.CreatePropertyCondition(property_id, value))
+            edit = element.FindFirst(4, condition)  # TreeScope_Descendants
+            if edit:
+                pattern = edit.GetCurrentPattern(10002)  # UIA_ValuePatternId
+                if pattern:
+                    return pattern.QueryInterface(interfaces.IUIAutomationValuePattern).CurrentValue or None
         
         return None
         
@@ -315,9 +303,8 @@ def extract_domain_from_title(title: str) -> Optional[str]:
     label = _title_site_label(title)
     if any(char.isspace() for char in label):
         return None
-    host = _clean_domain(label)
-    if host and (label.startswith(('http://', 'https://')) or label.rstrip('.') == host):
-        return host
+    if label.startswith(('http://', 'https://')) or not any(c in label for c in '/?#@:'):
+        return _clean_domain(label) or None
     return None
 
 
@@ -336,10 +323,15 @@ def _clean_domain(address: str) -> str:
             return ''
         if parts.port is None and parts.netloc.endswith(':'):
             return ''
-        host = (parts.hostname or '').lower().rstrip('.')
+        host = (parts.hostname or '').lower().removesuffix('.')
+        if not host.isascii():
+            ascii_host = host.encode('idna').decode('ascii')
+            if ascii_host.encode('ascii').decode('idna') != host:
+                return ''
+            host = ascii_host
     except ValueError:
         return ''
-    if '.' not in host or len(host) > 253:
+    if '.' not in host or len(host) > 253 or host.rsplit('.', 1)[-1].isdigit():
         return ''
     if not all(re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', label)
                for label in host.split('.')):
@@ -378,7 +370,7 @@ class BrowserMonitor:
             allowed_sites: Explicit allow rules that take precedence at the same hostname
         """
         self._lock = threading.Lock()  # Must be first - used by update_blocked_sites
-        self._running = False
+        self._stop_event: Optional[threading.Event] = None
         self._thread: Optional[threading.Thread] = None
         self._last_notifications: dict = {}  # domain -> last notification time
         
@@ -397,32 +389,52 @@ class BrowserMonitor:
     
     def start(self) -> None:
         """Start monitoring browser windows."""
-        if self._running:
-            return
-        
-        self._running = True
-        self._thread = threading.Thread(target=self._monitor_loop, daemon=True)
-        self._thread.start()
+        if not WINDOWS_API_AVAILABLE:
+            raise RuntimeError("Browser monitoring requires Windows foreground-window APIs.")
+        with self._lock:
+            if self._thread is not None:
+                return
+            stop_event = threading.Event()
+            thread = threading.Thread(target=self._monitor_loop, args=(stop_event,), daemon=True)
+            thread.start()
+            self._stop_event = stop_event
+            self._thread = thread
     
     def stop(self) -> None:
         """Stop monitoring."""
-        self._running = False
-        if self._thread:
-            self._thread.join(timeout=5.0)
+        with self._lock:
+            if self._stop_event is not None:
+                self._stop_event.set()
+            thread = self._thread
             self._thread = None
-        self._last_notifications.clear()
+            self._stop_event = None
+            self._last_notifications.clear()
+        if thread and thread is not threading.current_thread():
+            # A slow accessibility provider may still be returning from a native call.
+            thread.join(timeout=0.1)
     
-    def _monitor_loop(self) -> None:
+    def _monitor_loop(self, stop_event: threading.Event) -> None:
         """Main monitoring loop."""
-        while self._running:
-            try:
-                self._check_active_window()
-            except Exception:
-                pass  # Silently ignore errors to keep monitoring
-            
-            time.sleep(self.check_interval)
+        _, comtypes = _automation_backends()
+        initialized = False
+        try:
+            if comtypes is not None:
+                try:
+                    comtypes.CoInitializeEx()
+                    initialized = True
+                except OSError:
+                    pass  # Title-based monitoring remains available.
+            while not stop_event.is_set():
+                try:
+                    self._check_active_window(stop_event)
+                except Exception:
+                    pass  # A browser can disappear during a window query.
+                stop_event.wait(self.check_interval)
+        finally:
+            if initialized:
+                comtypes.CoUninitialize()
     
-    def _check_active_window(self) -> None:
+    def _check_active_window(self, stop_event: Optional[threading.Event] = None) -> None:
         """
         Check if the active window is visiting a blocked site.
         
@@ -432,7 +444,7 @@ class BrowserMonitor:
         3. Domain extraction from window title (fallback)
         """
         hwnd, title = get_active_window_info()
-        if not title:
+        if not hwnd:
             return
         
         browser_name = get_window_browser(hwnd)
@@ -462,13 +474,14 @@ class BrowserMonitor:
             return
         
         # Check cooldown
-        now = datetime.now()
-        last_notify = self._last_notifications.get(matched_site)
-        if last_notify and (now - last_notify) < timedelta(seconds=self.cooldown_seconds):
-            return
-        
-        # Trigger notification
-        self._last_notifications[matched_site] = now
+        with self._lock:
+            if stop_event is not None and stop_event.is_set():
+                return
+            now = time.monotonic()
+            last_notify = self._last_notifications.get(matched_site)
+            if last_notify is not None and now - last_notify < self.cooldown_seconds:
+                return
+            self._last_notifications[matched_site] = now
         if self.on_violation:
             try:
                 self.on_violation(matched_site)
