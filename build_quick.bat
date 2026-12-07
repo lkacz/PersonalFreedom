@@ -1,10 +1,9 @@
 @echo off
-:: Quick build script - builds lightweight executables without bundled AI
-:: AI features will work if user has packages installed separately
+:: Build the standard executable using the existing PyInstaller cache.
 
 echo.
 echo =============================================
-echo   Building Personal Liberty (Lightweight)
+echo   Building Personal Liberty (Quick Build)
 echo =============================================
 echo.
 
@@ -19,14 +18,7 @@ if %errorlevel% neq 0 (
 
 echo.
 echo Building Main GUI (PySide6/Qt)...
-pyinstaller --noconfirm --onefile --windowed --uac-admin ^
-    --name "PersonalLiberty" ^
-    --version-file="version_info.txt" ^
-    --add-data "productivity_ai.py;." ^
-    --add-data "gamification.py;." ^
-    --hidden-import=productivity_ai ^
-    --hidden-import=PySide6 ^
-    focus_blocker_qt.py
+pyinstaller --noconfirm PersonalLiberty.spec
 
 if %errorlevel% neq 0 (
     echo [ERROR] Failed to build main app!

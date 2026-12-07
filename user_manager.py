@@ -103,34 +103,59 @@ class UserManager:
             return False
 
     def migrate_if_needed(self):
-        """Migrate root files to 'Default' user if users directory implies first run with new system."""
+        """Move legacy data into one profile and resume interrupted file moves."""
         self.ensure_directories()
-
         users = self.get_users()
-        if users:
-            # Users already exist, assume migration happened or new system is in use
-            return
+        marker_name = ".migrating-legacy-profile"
+        target = next((self.users_dir / name for name in users
+                       if (self.users_dir / name / marker_name).is_file()), None)
+        if target is None:
+            if not any((self.base_dir / name).is_file() for name in self.user_files):
+                return
+            target = self.users_dir / "Default"
+            if users and not target.is_dir():
+                return
+            if target.is_dir():
+                entries = {entry.name for entry in target.iterdir()}
+                if entries and not (entries == {"config.json"} and self._is_installer_seed(target / "config.json")):
+                    # The Default profile already has its own progress. Keep both histories.
+                    name = "Recovered Legacy Profile"
+                    target = self.users_dir / name
+                    suffix = 2
+                    while target.exists():
+                        target = self.users_dir / f"{name} {suffix}"
+                        suffix += 1
+        expected = self.users_dir.resolve() / target.name
+        if target.resolve() != expected:
+            raise OSError(f"Cannot migrate legacy data to a redirected profile: {target}")
+        target.mkdir(exist_ok=True)
+        marker = target / marker_name
+        marker.touch(exist_ok=True)
+        _logger.info("Migrating legacy data to profile %s", target.name)
+        for filename in [*self.user_files, "bypass_attempts.json", "backups"]:
+            src = self.base_dir / filename
+            dst = target / filename
+            if src.exists():
+                if dst.exists() and not (filename == "config.json" and self._is_installer_seed(dst)):
+                    raise FileExistsError(f"Cannot migrate {src}: {dst} already contains profile data.")
+                src.replace(dst)
+        marker.unlink()
 
-        # Check if we have root files to migrate
-        files_found = any((self.base_dir / f).exists() for f in self.user_files)
-        if files_found:
-            # Migration needed
-            _logger.info("Migrating single user data to 'Default' user profile...")  # Industry standard: Log important state changes
-            default_user_path = self.users_dir / "Default"
-            default_user_path.mkdir(parents=True, exist_ok=True)
-            
-            for filename in self.user_files:
-                src = self.base_dir / filename
-                dst = default_user_path / filename
-                if src.exists():
-                    try:
-                        shutil.move(str(src), str(dst))
-                    except Exception as e:
-                        _logger.error(f"Error moving {filename}: {e}")  # Industry standard: Log errors properly
-        else:
-            # New install? Create Default user anyway so people can start
-            # self.create_user("Default")
-            pass
+    @staticmethod
+    def _is_installer_seed(path: Path) -> bool:
+        """Recognize the unused Default config created by older Windows installers."""
+        try:
+            config = json.loads(path.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            return False
+        if not isinstance(config, dict) or config.get("enforcement_mode_set_by_installer") is not True:
+            return False
+        if config.get("enforcement_mode") not in ("full", "light"):
+            return False
+        seed_defaults = {"enforcement_mode": config["enforcement_mode"], "enforcement_mode_set_by_installer": True,
+                         "blacklist": [], "whitelist": [], "categories_enabled": {},
+                         "minimize_to_tray": True, "startup_sound_enabled": True}
+        return all(key in seed_defaults and value == seed_defaults[key] for key, value in config.items())
 
     def _sanitize_username(self, username: str) -> str:
         """Sanitize username to be safe for filesystem."""

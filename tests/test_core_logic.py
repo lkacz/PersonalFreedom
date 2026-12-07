@@ -1,7 +1,9 @@
+import json
 import unittest
 import tempfile
 import shutil
 import os
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch, MagicMock
 import core_logic
@@ -78,6 +80,7 @@ class TestBlockUnblockRoundTrip(unittest.TestCase):
         self.hosts_file.write_text(self.BASE_HOSTS, encoding="utf-8")
 
         self.patchers = [
+            patch('core_logic.APP_DIR', Path(self.test_dir)),
             patch('core_logic.HOSTS_PATH', str(self.hosts_file)),
             patch('core_logic.CONFIG_PATH', Path(self.test_dir) / "config.json"),
             patch('core_logic.STATS_PATH', Path(self.test_dir) / "stats.json"),
@@ -194,9 +197,9 @@ class TestBlockUnblockRoundTrip(unittest.TestCase):
             calls.append("write_hosts")
             return real_write(content)
 
-        def tracked_save(duration):
+        def tracked_save(duration, *, mode=None):
             calls.append("save_state")
-            return real_save(duration)
+            return real_save(duration, mode=mode)
 
         with patch.object(self.core, '_write_hosts_file', side_effect=tracked_write), \
              patch.object(self.core, 'save_session_state', side_effect=tracked_save):
@@ -208,6 +211,88 @@ class TestBlockUnblockRoundTrip(unittest.TestCase):
         # After a successful block, both blocks and the recovery file exist
         self.assertIn(core_logic.MARKER_START, self.hosts_file.read_text(encoding="utf-8"))
         self.assertTrue(self.core.session_state_path.exists())
+
+    def test_full_start_requires_persisted_recovery_record(self):
+        with patch.object(self.core, 'save_session_state', side_effect=OSError("save failed")), \
+             patch.object(self.core, '_write_hosts_file') as write_hosts:
+            success, message = self.core.block_sites(mode=BlockMode.SCHEDULED)
+
+        self.assertFalse(success)
+        self.assertIn("recovery record", message)
+        write_hosts.assert_not_called()
+        self.assertFalse(self.core.is_blocking)
+        self.assertIsNone(self.core.session_id)
+        self.assertEqual(self.core.mode, BlockMode.NORMAL)
+
+    def test_recovery_retains_record_until_hosts_cleanup_succeeds(self):
+        self.assertTrue(self.core.block_sites()[0])
+        recovered = BlockerCore()
+        recovered.bypass_logger = MagicMock()
+        with patch.object(recovered, '_write_hosts_file', side_effect=PermissionError("denied")):
+            success, message = recovered.recover_from_crash()
+
+        self.assertFalse(success)
+        self.assertIn("hosts file", message)
+        self.assertTrue(recovered.session_state_path.exists())
+        self.assertTrue(recovered.recover_from_crash()[0])
+        self.assertFalse(recovered.session_state_path.exists())
+        self.assertEqual(self.hosts_file.read_text(encoding="utf-8"), self.BASE_HOSTS)
+
+    def test_scheduled_session_keeps_mode_and_enforcement_until_cleanup(self):
+        self.assertTrue(self.core.block_sites(mode=BlockMode.SCHEDULED)[0])
+        self.assertFalse(self.core.block_sites(mode=BlockMode.NORMAL)[0])
+        self.assertEqual(self.core.mode, BlockMode.SCHEDULED)
+        self.core.enforcement_mode = core_logic.EnforcementMode.LIGHT
+        self.assertTrue(self.core.unblock_sites(force=True)[0])
+        self.assertEqual(self.hosts_file.read_text(encoding="utf-8"), self.BASE_HOSTS)
+
+        self.assertTrue(self.core.block_sites(mode=BlockMode.SCHEDULED)[0])
+        self.assertFalse(self.core.session_state_path.exists())
+        self.core.enforcement_mode = core_logic.EnforcementMode.FULL
+        with patch.object(self.core, '_remove_hosts_blocks') as remove_blocks:
+            self.assertTrue(self.core.unblock_sites(force=True)[0])
+        remove_blocks.assert_not_called()
+
+    def test_recovery_checks_all_profile_records_and_handles_legacy_hosts_entries(self):
+        owner = BlockerCore(username="Owner")
+        owner.bypass_logger = MagicMock()
+        self.assertTrue(owner.block_sites(mode=BlockMode.SCHEDULED)[0])
+        other = BlockerCore(username="Other")
+        other.bypass_logger = MagicMock()
+
+        with patch.object(other, '_is_process_running', return_value=True):
+            self.assertIsNone(other.check_orphaned_session())
+        with patch.object(other, '_is_process_running', return_value=False):
+            orphan = other.check_orphaned_session()
+            self.assertEqual(orphan["mode"], BlockMode.SCHEDULED)
+            owner.clear_session_state()
+            self.assertTrue(other.check_orphaned_session()["unknown"])
+            self.assertTrue(other.recover_from_crash()[0])
+        self.assertEqual(self.hosts_file.read_text(encoding="utf-8"), self.BASE_HOSTS)
+
+    def test_recovery_distinguishes_a_live_owner_from_a_reused_pid(self):
+        self.assertTrue(self.core.block_sites(mode=BlockMode.SCHEDULED)[0])
+        journal = self.core.session_state_path
+        state = json.loads(journal.read_text(encoding="utf-8"))
+        start_time = datetime.fromisoformat(state["start_time"]).timestamp()
+        recovered = BlockerCore()
+
+        with patch.object(recovered, '_is_process_running', return_value=True), \
+             patch.object(recovered, '_get_process_creation_timestamp') as creation_time:
+            creation_time.return_value = start_time - 60
+            self.assertIsNone(recovered.check_orphaned_session())
+
+            creation_time.return_value = start_time + 60
+            self.assertEqual(recovered.check_orphaned_session(), state)
+
+            creation_time.return_value = None
+            self.assertIsNone(recovered.check_orphaned_session())
+
+            state["start_time"] = "unknown"
+            journal.write_text(json.dumps(state), encoding="utf-8")
+            creation_time.reset_mock()
+            self.assertIsNone(recovered.check_orphaned_session())
+            creation_time.assert_not_called()
 
     def test_failed_hosts_write_leaves_no_phantom_session(self):
         """If the hosts write fails, block_sites must roll back the recovery

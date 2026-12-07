@@ -6,8 +6,11 @@ Provides the specific perk definitions and calculation logic.
 """
 
 from dataclasses import dataclass
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, TYPE_CHECKING, Union
 from enum import Enum
+
+if TYPE_CHECKING:
+    from .progress_tracker import EntitidexProgress
 
 class PerkType(Enum):
     # Hero Stats
@@ -339,7 +342,7 @@ ENTITY_PERKS: Dict[str, List[EntityPerk]] = {
 }
 
 
-def calculate_active_perks(progress_data: Optional[dict]) -> Dict[PerkType, float]:
+def calculate_active_perks(progress_data: Optional[Union[dict, "EntitidexProgress"]]) -> Dict[PerkType, float]:
     """
     Calculate total bonuses from all collected entities.
     
@@ -362,14 +365,14 @@ def calculate_active_perks(progress_data: Optional[dict]) -> Dict[PerkType, floa
         return totals
     
     # Handle different input types (dict vs object)
-    if hasattr(progress_data, 'collected_entity_ids'):
-        collected = progress_data.collected_entity_ids
-        exceptional = progress_data.exceptional_entities
-    else:
+    if isinstance(progress_data, dict):
         # Support both old "collected" and new "collected_entity_ids" keys
         collected = progress_data.get('collected_entity_ids', 
                     progress_data.get('collected', set()))
         exceptional = progress_data.get('exceptional_entities', {})
+    else:
+        collected = progress_data.collected_entity_ids
+        exceptional = progress_data.exceptional_entities
     
     # Handle None values within dict
     if collected is None:

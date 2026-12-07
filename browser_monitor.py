@@ -6,30 +6,51 @@ Shows toast notifications instead of blocking. No admin privileges required.
 
 Detection Methods:
 1. UI Automation - Reads the actual URL from browser address bar (most reliable)
-2. Title-to-domain mapping - Maps known site names to domains (e.g., "YouTube" → youtube.com)
-3. Domain extraction from title - Tries to find domains in window titles
+2. Title fallback - Reads the final site label in a verified browser window
 """
 
 import ctypes
-import ctypes.wintypes
+from ctypes import wintypes
+import ntpath
 import re
 import threading
 import time
 from typing import Optional, Callable, List, Set, Tuple
 from datetime import datetime, timedelta
+from urllib.parse import urlsplit
 
 
 # Windows API for getting active window title and process info
 try:
     user32 = ctypes.windll.user32
     kernel32 = ctypes.windll.kernel32
-    oleacc = ctypes.windll.oleacc
+    user32.GetForegroundWindow.restype = wintypes.HWND
+    user32.GetWindowTextLengthW.argtypes = [wintypes.HWND]
+    user32.GetWindowTextW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
+    user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
+    kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    kernel32.OpenProcess.restype = wintypes.HANDLE
+    kernel32.QueryFullProcessImageNameW.argtypes = [
+        wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR, ctypes.POINTER(wintypes.DWORD)
+    ]
+    kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
     WINDOWS_API_AVAILABLE = True
 except Exception:
     WINDOWS_API_AVAILABLE = False
     user32 = None
     kernel32 = None
-    oleacc = None
+
+
+BROWSER_EXECUTABLES = {
+    'chrome.exe': 'chrome', 'msedge.exe': 'edge', 'firefox.exe': 'firefox',
+    'brave.exe': 'brave', 'opera.exe': 'opera', 'vivaldi.exe': 'vivaldi',
+    'chromium.exe': 'chromium',
+}
+
+BROWSER_TITLES = {
+    'google chrome', 'chrome', 'microsoft edge', 'edge', 'mozilla firefox',
+    'firefox', 'brave', 'opera', 'opera gx', 'vivaldi', 'chromium',
+}
 
 
 # Known site name to domain mappings
@@ -158,6 +179,26 @@ def get_active_window_title() -> str:
     return title
 
 
+def get_window_browser(hwnd: int) -> Optional[str]:
+    """Identify a foreground browser by the executable that owns its window."""
+    if not WINDOWS_API_AVAILABLE or not hwnd:
+        return None
+    pid = wintypes.DWORD()
+    if not user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid)):
+        return None
+    process = kernel32.OpenProcess(0x1000, False, pid.value)  # PROCESS_QUERY_LIMITED_INFORMATION
+    if not process:
+        return None
+    try:
+        size = wintypes.DWORD(32768)
+        path = ctypes.create_unicode_buffer(size.value)
+        if kernel32.QueryFullProcessImageNameW(process, 0, path, ctypes.byref(size)):
+            return BROWSER_EXECUTABLES.get(ntpath.basename(path.value).lower())
+        return None
+    finally:
+        kernel32.CloseHandle(process)
+
+
 def get_browser_url_from_address_bar(hwnd: int, browser_name: str) -> Optional[str]:
     """
     Try to get the URL from browser address bar using UI Automation.
@@ -186,7 +227,7 @@ def get_browser_url_from_address_bar(hwnd: int, browser_name: str) -> Optional[s
         
         # For Chrome/Edge, the address bar is an Edit control with name containing "Address"
         # or with AutomationId like "addressEditBox"
-        if browser_name in ('chrome', 'edge', 'chromium', 'brave'):
+        if browser_name in ('chrome', 'edge', 'chromium', 'brave', 'opera', 'vivaldi'):
             # Try to find the address bar edit control
             edit = control.EditControl(searchDepth=10, AutomationId='addressEditBox')
             if not edit.Exists(0, 0):
@@ -235,6 +276,9 @@ def get_browser_url_from_address_bar(hwnd: int, browser_name: str) -> Optional[s
             for i in range(edit_elements.Length):
                 edit = edit_elements.GetElement(i)
                 try:
+                    if (edit.CurrentAutomationId not in ('addressEditBox', 'urlbar-input')
+                            and edit.CurrentName != 'Address and search bar'):
+                        continue
                     value_pattern = edit.GetCurrentPattern(10002)  # UIA_ValuePatternId
                     if value_pattern:
                         value = value_pattern.CurrentValue
@@ -253,124 +297,54 @@ def get_browser_url_from_address_bar(hwnd: int, browser_name: str) -> Optional[s
     return None
 
 
+def _title_site_label(title: str) -> str:
+    """Get the final site label, after removing a browser name at the end."""
+    parts = re.split(r'\s+[-|–—]\s+', title.strip().lower())
+    if parts[-1] in BROWSER_TITLES:
+        parts.pop()
+    return parts[-1].strip() if parts else ''
+
+
 def match_title_to_known_site(title: str) -> Optional[str]:
-    """
-    Check if the window title matches any known site names.
-    
-    Many sites use their name in the title, like "YouTube", "Reddit - ...", etc.
-    
-    Args:
-        title: Browser window title
-        
-    Returns:
-        Domain if matched, None otherwise
-    """
-    if not title:
-        return None
-    
-    title_lower = title.lower()
-    
-    # Check each known site mapping
-    for site_name, domain in KNOWN_SITE_MAPPINGS.items():
-        # Check if site name appears in title
-        # Use word boundary-like matching to avoid false positives
-        if site_name in title_lower:
-            # Verify it's likely a match (not part of another word)
-            # For short names, be more strict
-            if len(site_name) <= 4:
-                # For short names like "x.com", need exact word match
-                pattern = r'\b' + re.escape(site_name) + r'\b'
-                if re.search(pattern, title_lower):
-                    return domain
-            else:
-                # Longer names are less likely to be false positives
-                return domain
-    
-    return None
+    """Recognize a complete site label, such as 'Video title - YouTube'."""
+    return KNOWN_SITE_MAPPINGS.get(_title_site_label(title))
 
 
 def extract_domain_from_title(title: str) -> Optional[str]:
-    """
-    Extract domain from browser window title.
-    
-    Browsers typically show: "Page Title - Site Name - Browser Name"
-    or have the URL visible in various formats.
-    """
-    if not title:
+    """Recognize a complete hostname or URL in the final title segment."""
+    label = _title_site_label(title)
+    if any(char.isspace() for char in label):
         return None
-    
-    title_lower = title.lower()
-    
-    # Common browser suffixes to strip
-    browser_suffixes = [
-        ' - google chrome',
-        ' - chrome',
-        ' - mozilla firefox',
-        ' - firefox',
-        ' - microsoft edge',
-        ' - edge',
-        ' - opera',
-        ' - brave',
-        ' - vivaldi',
-        ' — mozilla firefox',
-        ' — google chrome',
-    ]
-    
-    clean_title = title_lower
-    for suffix in browser_suffixes:
-        if clean_title.endswith(suffix):
-            clean_title = clean_title[:-len(suffix)]
-            break
-    
-    # Try to find domain patterns in the title
-    # Pattern 1: "Something - domain.com" or "Something | domain.com"
-    parts = re.split(r'\s[-|–—]\s', clean_title)
-    
-    for part in reversed(parts):  # Check from right to left
-        part = part.strip()
-        # Check if this looks like a domain
-        if _looks_like_domain(part):
-            return _clean_domain(part)
-    
-    # Pattern 2: Direct URL in title (some browsers show this)
-    url_match = re.search(r'https?://([a-z0-9.-]+)', title_lower)
-    if url_match:
-        return _clean_domain(url_match.group(1))
-    
-    # Pattern 3: Check if any part of the title contains a known domain pattern
-    domain_match = re.search(r'([a-z0-9-]+\.[a-z]{2,})', clean_title)
-    if domain_match:
-        return _clean_domain(domain_match.group(1))
-    
+    host = _clean_domain(label)
+    if host and (label.startswith(('http://', 'https://')) or label.rstrip('.') == host):
+        return host
     return None
 
 
-def _looks_like_domain(text: str) -> bool:
-    """Check if text looks like a domain name."""
-    # Must have at least one dot
-    if '.' not in text:
-        return False
-    
-    # Basic domain pattern
-    pattern = r'^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$'
-    return bool(re.match(pattern, text.strip()))
-
-
-def _clean_domain(domain: str) -> str:
-    """Clean and normalize a domain name."""
-    domain = domain.lower().strip()
-    
-    # Remove common prefixes
-    for prefix in ['www.', 'http://', 'https://']:
-        if domain.startswith(prefix):
-            domain = domain[len(prefix):]
-    
-    # Remove path/query
-    domain = domain.split('/')[0]
-    domain = domain.split('?')[0]
-    domain = domain.split('#')[0]
-    
-    return domain
+def _clean_domain(address: str) -> str:
+    """Extract the exact HTTP(S) hostname from an address or domain rule."""
+    if not isinstance(address, str):
+        return ''
+    address = address.strip()
+    if not address:
+        return ''
+    try:
+        parts = urlsplit(address if '://' in address else '//' + address)
+        if parts.scheme and parts.scheme not in ('http', 'https'):
+            return ''
+        if not parts.scheme and '@' in parts.netloc:
+            return ''
+        if parts.port is None and parts.netloc.endswith(':'):
+            return ''
+        host = (parts.hostname or '').lower().rstrip('.')
+    except ValueError:
+        return ''
+    if '.' not in host or len(host) > 253:
+        return ''
+    if not all(re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', label)
+               for label in host.split('.')):
+        return ''
+    return host
 
 
 class BrowserMonitor:
@@ -390,6 +364,8 @@ class BrowserMonitor:
         on_violation: Callable[[str], None],
         check_interval: float = 2.0,
         cooldown_seconds: int = 30,
+        *,
+        allowed_sites: Optional[List[str]] = None,
     ):
         """
         Initialize the browser monitor.
@@ -399,6 +375,7 @@ class BrowserMonitor:
             on_violation: Callback when user visits a blocked site (receives domain)
             check_interval: How often to check (seconds)
             cooldown_seconds: Don't re-notify for same site within this period
+            allowed_sites: Explicit allow rules that take precedence at the same hostname
         """
         self._lock = threading.Lock()  # Must be first - used by update_blocked_sites
         self._running = False
@@ -406,6 +383,7 @@ class BrowserMonitor:
         self._last_notifications: dict = {}  # domain -> last notification time
         
         self.blocked_sites: Set[str] = set()
+        self.allowed_sites = {host for site in allowed_sites or [] if (host := _clean_domain(site))}
         self.update_blocked_sites(blocked_sites)
         self.on_violation = on_violation
         self.check_interval = check_interval
@@ -413,10 +391,7 @@ class BrowserMonitor:
     
     def update_blocked_sites(self, sites: List[str]) -> None:
         """Update the list of blocked sites."""
-        cleaned = set()
-        for site in sites:
-            if site:
-                cleaned.add(_clean_domain(site))
+        cleaned = {host for site in sites if site and (host := _clean_domain(site))}
         with self._lock:
             self.blocked_sites = cleaned
     
@@ -460,32 +435,27 @@ class BrowserMonitor:
         if not title:
             return
         
-        # Check if it looks like a browser window
-        browser_name = self._get_browser_name(title)
+        browser_name = get_window_browser(hwnd)
         if not browser_name:
             return
         
-        domain = None
-        
-        # Method 1: Try UI Automation to get actual URL (most reliable)
         url = get_browser_url_from_address_bar(hwnd, browser_name)
         if url:
             domain = _clean_domain(url)
-        
-        # Method 2: Try matching known site names from title
-        if not domain:
-            domain = match_title_to_known_site(title)
-        
-        # Method 3: Try extracting domain from title patterns
-        if not domain:
+        else:
             domain = extract_domain_from_title(title)
+            if not domain:
+                domain = match_title_to_known_site(title)
+                # A brand label cannot distinguish an allowed subdomain from the blocked site.
+                if domain and any(site.endswith('.' + domain) for site in self.allowed_sites):
+                    return
         
         if not domain:
             return
         
         # Check if this domain (or parent domain) is blocked
         with self._lock:
-            blocked_sites = self.blocked_sites.copy()
+            blocked_sites = self.blocked_sites
         
         matched_site = self._matches_blocked(domain, blocked_sites)
         if not matched_site:
@@ -505,45 +475,15 @@ class BrowserMonitor:
             except Exception:
                 pass
     
-    def _get_browser_name(self, title: str) -> Optional[str]:
-        """
-        Get browser name from window title if it's a browser window.
-        
-        Returns:
-            Browser name (lowercase) if detected, None otherwise
-        """
-        title_lower = title.lower()
-        
-        # Check for each browser
-        browsers = ['chrome', 'firefox', 'edge', 'opera', 'brave', 'vivaldi', 'chromium']
-        for browser in browsers:
-            if browser in title_lower:
-                return browser
-        
-        return None
-    
-    def _is_browser_window(self, title: str) -> bool:
-        """Check if window title looks like a browser."""
-        return self._get_browser_name(title) is not None
-    
     def _matches_blocked(self, domain: str, blocked_sites: Set[str]) -> Optional[str]:
-        """
-        Check if domain matches any blocked site.
-        
-        Returns the matched blocked site, or None.
-        """
-        # Direct match
-        if domain in blocked_sites:
-            return domain
-        
-        # Check if domain ends with a blocked site (subdomain)
-        for blocked in blocked_sites:
-            if domain.endswith('.' + blocked):
-                return blocked
-            # Also check reverse (in case blocked is subdomain)
-            if blocked.endswith('.' + domain):
-                return blocked
-        
+        """Resolve the closest domain rule, with an explicit allow winning ties."""
+        candidate = domain
+        while '.' in candidate:
+            if candidate in self.allowed_sites:
+                return None
+            if candidate in blocked_sites:
+                return candidate
+            candidate = candidate.partition('.')[2]
         return None
 
 
@@ -559,6 +499,8 @@ def get_browser_monitor() -> Optional[BrowserMonitor]:
 def create_browser_monitor(
     blocked_sites: List[str],
     on_violation: Callable[[str], None],
+    *,
+    allowed_sites: Optional[List[str]] = None,
 ) -> BrowserMonitor:
     """Create and register the global browser monitor."""
     global _monitor_instance
@@ -566,5 +508,5 @@ def create_browser_monitor(
     if _monitor_instance:
         _monitor_instance.stop()
     
-    _monitor_instance = BrowserMonitor(blocked_sites, on_violation)
+    _monitor_instance = BrowserMonitor(blocked_sites, on_violation, allowed_sites=allowed_sites)
     return _monitor_instance

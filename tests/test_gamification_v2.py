@@ -240,6 +240,24 @@ class TestDailyLoginRewards:
         result = claim_daily_login(adhd_buster)
         assert result["already_claimed"] is True
 
+    def test_daily_login_item_preserves_earned_inventory_capacity(self):
+        from app_utils import BASE_INVENTORY_CAPACITY
+
+        oldest = {"item_id": "original-oldest"}
+        inventory = [oldest] + [{"item_id": str(index)} for index in range(BASE_INVENTORY_CAPACITY - 1)]
+        adhd_buster = {
+            "inventory": inventory,
+            "entitidex": {"collected_entity_ids": ["wanderer_007"]},
+            "last_login_date": self._workday_offset(-1),
+            "login_streak": 1,
+        }
+
+        result = claim_daily_login(adhd_buster)
+
+        assert result["claimed"]
+        assert len(adhd_buster["inventory"]) == BASE_INVENTORY_CAPACITY + 1
+        assert adhd_buster["inventory"][0] == oldest
+
     def test_claim_daily_login_consecutive(self):
         """Consecutive logins increase streak."""
         yesterday = self._workday_offset(-1)
@@ -338,6 +356,24 @@ class TestMysteryBoxes:
         legendary = MYSTERY_BOX_TIERS["legendary"]
         
         assert bronze["xp_range"][1] < legendary["xp_range"][0]
+
+    def test_open_mystery_box_preserves_earned_inventory_capacity(self):
+        from app_utils import BASE_INVENTORY_CAPACITY
+
+        oldest = {"item_id": "original-oldest"}
+        inventory = [oldest] + [{"item_id": str(index)} for index in range(BASE_INVENTORY_CAPACITY - 1)]
+        adhd_buster = {
+            "inventory": inventory,
+            "entitidex": {
+                "collected_entity_ids": ["wanderer_007"],
+                "exceptional_entities": {"wanderer_007": {}},
+            },
+        }
+
+        result = open_mystery_box(adhd_buster, "bronze")
+
+        assert len(adhd_buster["inventory"]) == BASE_INVENTORY_CAPACITY + len(result["items"])
+        assert adhd_buster["inventory"][0] == oldest
 
     def test_open_mystery_box_rewards_summary(self):
         """Rewards summary is generated."""

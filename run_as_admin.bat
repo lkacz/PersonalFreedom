@@ -1,4 +1,5 @@
 @echo off
+setlocal
 :: Personal Liberty - Focus Blocker Launcher
 :: This script runs the application with Administrator privileges
 
@@ -9,7 +10,13 @@ echo   Block distracting websites during focus time
 echo  ===============================================
 echo.
 
-:: Check if Python is installed
+set "PERSONAL_LIBERTY_LAUNCH_DIR=%~dp0"
+if exist "%PERSONAL_LIBERTY_LAUNCH_DIR%PersonalLiberty.exe" (
+    powershell -NoProfile -Command "Start-Process -FilePath (Join-Path $env:PERSONAL_LIBERTY_LAUNCH_DIR 'PersonalLiberty.exe') -ArgumentList '--show' -Verb RunAs -ErrorAction Stop"
+    exit /b
+)
+
+:: Source checkouts launch through the local Python installation.
 python --version >nul 2>&1
 if %errorlevel% neq 0 (
     echo [ERROR] Python is not installed or not in PATH!
@@ -18,11 +25,6 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-:: Get the directory where this script is located
-set "SCRIPT_DIR=%~dp0"
-
-:: Request admin privileges and run the main script
 echo Requesting administrator privileges...
-powershell -Command "Start-Process python -ArgumentList '\"%SCRIPT_DIR%focus_blocker_qt.py\"' -Verb RunAs"
-
-exit /b 0
+powershell -NoProfile -Command "$source = Join-Path $env:PERSONAL_LIBERTY_LAUNCH_DIR 'focus_blocker_qt.py'; Start-Process -FilePath (Get-Command python -ErrorAction Stop).Source -ArgumentList (([char]34) + $source + ([char]34)), '--show' -Verb RunAs -ErrorAction Stop"
+exit /b

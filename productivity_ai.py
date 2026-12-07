@@ -8,7 +8,10 @@ import logging
 from datetime import datetime, timedelta
 from collections import defaultdict
 from pathlib import Path
-from typing import Dict, Any, Union
+from typing import TYPE_CHECKING, Any, Callable, Dict, TypedDict, Union
+
+if TYPE_CHECKING:
+    from core_logic import BlockerCore
 
 logger = logging.getLogger(__name__)
 
@@ -24,7 +27,8 @@ class ProductivityAnalyzer:
         if self.stats_path.exists():
             try:
                 with open(self.stats_path, 'r', encoding='utf-8') as f:
-                    return json.load(f)
+                    stats = json.load(f)
+                    return stats if isinstance(stats, dict) else {}
             except (json.JSONDecodeError, IOError, OSError):
                 return {}
         return {}
@@ -230,10 +234,17 @@ class ProductivityAnalyzer:
         return recommendations
 
 
+class Achievement(TypedDict):
+    icon: str
+    name: str
+    desc: str
+    requirement: Callable[[dict[str, Any]], bool]
+
+
 class GamificationEngine:
     """Gamification system with achievements and challenges"""
 
-    ACHIEVEMENTS = {
+    ACHIEVEMENTS: dict[str, Achievement] = {
         'first_session': {
             'icon': '🎬',
             'name': 'First Steps',
@@ -326,10 +337,9 @@ class GamificationEngine:
         except (IOError, OSError) as e:
             logger.warning(f"Failed to save stats: {e}")
 
-    def check_achievements(self):
+    def check_achievements(self, profile: "BlockerCore | None" = None):
         """Check which achievements are newly unlocked"""
-        # Reload stats to get latest
-        self.stats = self._load_stats()
+        self.stats = profile.stats if profile is not None else self._load_stats()
         self.unlocked = self.stats.get('achievements_unlocked', [])
         newly_unlocked = []
 
@@ -346,7 +356,10 @@ class GamificationEngine:
         # Save updated unlocked achievements
         if newly_unlocked:
             self.stats['achievements_unlocked'] = self.unlocked
-            self._save_stats()
+            if profile is not None:
+                profile.save_stats()
+            else:
+                self._save_stats()
 
         # Return progress for all achievements
         progress = {}
@@ -419,7 +432,8 @@ class GamificationEngine:
 
     def get_daily_challenge(self):
         """Generate a daily challenge"""
-        today = datetime.now().strftime('%Y-%m-%d')
+        now = datetime.now()
+        today = now.date().isoformat()
         challenges = [
             {
                 'title': '🎯 Power Hour',
@@ -448,20 +462,22 @@ class GamificationEngine:
         ]
 
         # Rotate based on day of year
-        day_of_year = datetime.now().timetuple().tm_yday
+        day_of_year = now.timetuple().tm_yday
         daily_challenge = challenges[day_of_year % len(challenges)]
 
         # Check progress
         today_stats = self.stats.get('daily_stats', {}).get(today, {})
+        target = daily_challenge['target']
         if daily_challenge['type'] == 'time':
             current = today_stats.get('focus_time', 0)
-            target = daily_challenge['target']
         elif daily_challenge['type'] == 'sessions':
-            current = today_stats.get('sessions', 0)
-            target = daily_challenge['target']
+            current = today_stats.get('completed_sessions', max(
+                0, today_stats.get('sessions', 0) - self.stats.get('sessions_cancelled', 0)
+            ))
+        elif daily_challenge['type'] == 'pomodoro':
+            current = today_stats.get('pomodoro_cycles', 0)
         else:
-            current = 0
-            target = daily_challenge['target']
+            current = today_stats.get('longest_completed_session', 0)
 
         daily_challenge['progress'] = {
             'current': current,

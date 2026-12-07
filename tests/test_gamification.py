@@ -565,7 +565,9 @@ class TestLuckyMergeSystem(unittest.TestCase):
             adhd_buster={},
             roll=42.2,
         )
-        self.assertAlmostEqual(outcome["roll"], 42.2, places=6)
+        gating = outcome["power_gating"]
+        self.assertAlmostEqual(gating["original_roll"], 42.2, places=6)
+        self.assertAlmostEqual(outcome["roll"], 0.422 * gating["roll_ceiling"], places=6)
 
         rarities = outcome["rarities"]
         weights = outcome["weights"]

@@ -76,7 +76,7 @@ CITY_BUILDINGS: Dict[str, Dict[str, Any]] = {
     "artisan_guild": {
         "id": "artisan_guild",
         "name": "🎨 Artisan Guild",
-        "description": "Master craftsmen produce higher quality items.",
+        "description": "Master craftsmen improve the rarity odds of gear earned during focus sessions.",
         "tier": 2,
         "requirements": {
             "water": 15,

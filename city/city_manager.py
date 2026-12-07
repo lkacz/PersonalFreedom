@@ -9,7 +9,7 @@ All UI code should call these functions rather than directly modifying state.
 
 import logging
 from datetime import datetime
-from typing import Dict, List, Tuple, Optional, Any
+from typing import Dict, List, Tuple, Optional, cast
 
 from .city_constants import (
     RESOURCE_TYPES,
@@ -60,10 +60,10 @@ def get_city_data(adhd_buster: dict) -> CityData:
     """
     if "city" not in adhd_buster:
         adhd_buster["city"] = create_default_city_data()
-    return adhd_buster["city"]
+    return cast(CityData, adhd_buster["city"])
 
 
-def get_placed_buildings(adhd_buster: dict) -> List[str]:
+def get_placed_buildings(adhd_buster: dict) -> List[Optional[str]]:
     """
     Get list of building IDs currently placed in the grid.
     
@@ -152,7 +152,7 @@ def get_next_slot_unlock(adhd_buster: dict) -> dict:
     }
 
 
-def get_slot_unlock_at_level(new_level: int, old_level: int = None) -> dict:
+def get_slot_unlock_at_level(new_level: int, old_level: Optional[int] = None) -> dict:
     """
     Check if a level unlocks a new building slot.
     
@@ -247,9 +247,11 @@ def get_active_construction_info(adhd_buster: dict) -> Optional[dict]:
     city = get_city_data(adhd_buster)
     grid = city.get("grid", [])
     cell = grid[row][col]
+    if cell is None:
+        return None
     
     building_id = cell.get("building_id")
-    building_def = CITY_BUILDINGS.get(building_id, {})
+    building_def = CITY_BUILDINGS.get(building_id or "", {})
     level = cell.get("level", 1)
     requirements = get_level_requirements(building_def, level)
     progress = cell.get("construction_progress", {})
@@ -352,9 +354,11 @@ def _add_effort_to_construction(
     city = get_city_data(adhd_buster)
     grid = city.get("grid", [])
     cell = grid[row][col]
+    if cell is None:
+        return 0
     
     building_id = cell.get("building_id")
-    building_def = CITY_BUILDINGS.get(building_id, {})
+    building_def = CITY_BUILDINGS.get(building_id or "", {})
     level = cell.get("level", 1)
     requirements = get_level_requirements(building_def, level)
     progress = cell.get("construction_progress", {})
@@ -401,6 +405,8 @@ def _complete_construction(
     city = get_city_data(adhd_buster)
     grid = city.get("grid", [])
     cell = grid[row][col]
+    if cell is None:
+        return
     
     cell["status"] = CellStatus.COMPLETE.value
     cell["completed_at"] = datetime.now().isoformat()
@@ -409,7 +415,7 @@ def _complete_construction(
     city["active_construction"] = None
     
     building_id = cell.get("building_id")
-    building_def = CITY_BUILDINGS.get(building_id, {})
+    building_def = CITY_BUILDINGS.get(building_id or "", {})
     
     # Award completion reward
     reward = building_def.get("completion_reward", {})
@@ -575,7 +581,7 @@ def place_and_start_building(
         if _is_valid_grid_cell(grid, active_row, active_col):
             active_cell = grid[active_row][active_col]
             if active_cell:
-                active_name = CITY_BUILDINGS.get(active_cell.get("building_id"), {}).get("name", "Unknown")
+                active_name = CITY_BUILDINGS.get(active_cell.get("building_id", ""), {}).get("name", "Unknown")
                 return {"success": False, "error": f"Already building: {active_name}. Complete it first!"}
         return {"success": False, "error": "Another building is under construction"}
     
@@ -618,7 +624,7 @@ def place_and_start_building(
     
     # Create new cell state directly in BUILDING status (skip PLACED)
     from datetime import datetime
-    cell = {
+    cell: CellState = {
         "building_id": building_id,
         "status": CellStatus.BUILDING.value,  # Start as BUILDING, not PLACED
         "level": 1,
@@ -756,7 +762,7 @@ def get_level_requirements(building_def: dict, level: int) -> Dict[str, int]:
     Level 1 = base requirements
     Level N = base * (1.2 ^ (N-1)) - each level costs 20% more
     """
-    base = building_def.get("requirements", {})
+    base: Dict[str, int] = building_def.get("requirements", {})
     if level <= 1:
         return base.copy()
     
@@ -793,7 +799,7 @@ def get_construction_progress(adhd_buster: dict, row: int, col: int) -> dict:
         return {}
     
     building_id = cell.get("building_id")
-    building_def = CITY_BUILDINGS.get(building_id, {})
+    building_def = CITY_BUILDINGS.get(building_id or "", {})
     level = cell.get("level", 1)
     requirements = get_level_requirements(building_def, level)
     progress = cell.get("construction_progress", {})
@@ -889,12 +895,13 @@ def can_initiate_construction(adhd_buster: dict, row: int, col: int) -> Tuple[bo
     if active is not None:
         active_row, active_col = active
         active_cell = grid[active_row][active_col]
-        active_name = CITY_BUILDINGS.get(active_cell.get("building_id"), {}).get("name", "Unknown")
+        active_id = active_cell.get("building_id", "") if active_cell is not None else ""
+        active_name = CITY_BUILDINGS.get(active_id, {}).get("name", "Unknown")
         return False, f"Already building: {active_name}"
     
     # Check if player has sufficient stockpile resources
     building_id = cell.get("building_id")
-    building_def = CITY_BUILDINGS.get(building_id, {})
+    building_def = CITY_BUILDINGS.get(building_id or "", {})
     level = cell.get("level", 1)
     requirements = get_level_requirements(building_def, level)
     resources = city.get("resources", {})
@@ -944,9 +951,11 @@ def initiate_construction(
     city = get_city_data(adhd_buster)
     grid = city.get("grid", [])
     cell = grid[row][col]
+    if cell is None:
+        return {"success": False, "error": "No building at this location"}
     
     building_id = cell.get("building_id")
-    building_def = CITY_BUILDINGS.get(building_id, {})
+    building_def = CITY_BUILDINGS.get(building_id or "", {})
     level = cell.get("level", 1)
     requirements = get_level_requirements(building_def, level)
     resources = city.get("resources", {})
@@ -1047,7 +1056,8 @@ def can_upgrade(adhd_buster: dict, row: int, col: int) -> Tuple[bool, str]:
     if active is not None:
         active_row, active_col = active
         active_cell = grid[active_row][active_col]
-        active_name = CITY_BUILDINGS.get(active_cell.get("building_id"), {}).get("name", "Unknown")
+        active_id = active_cell.get("building_id", "") if active_cell is not None else ""
+        active_name = CITY_BUILDINGS.get(active_id, {}).get("name", "Unknown")
         return False, f"Already building: {active_name}"
     
     return True, f"Can upgrade to L{current_level + 1}"
@@ -1072,9 +1082,11 @@ def can_initiate_upgrade(adhd_buster: dict, row: int, col: int) -> Tuple[bool, s
     city = get_city_data(adhd_buster)
     grid = city.get("grid", [])
     cell = grid[row][col]
+    if cell is None:
+        return False, "No building"
     
     building_id = cell.get("building_id")
-    building_def = CITY_BUILDINGS.get(building_id, {})
+    building_def = CITY_BUILDINGS.get(building_id or "", {})
     current_level = cell.get("level", 1)
     next_level = current_level + 1
     
@@ -1129,9 +1141,11 @@ def initiate_upgrade(
     city = get_city_data(adhd_buster)
     grid = city.get("grid", [])
     cell = grid[row][col]
+    if cell is None:
+        return {"success": False, "error": "No building"}
     
     building_id = cell.get("building_id")
-    building_def = CITY_BUILDINGS.get(building_id, {})
+    building_def = CITY_BUILDINGS.get(building_id or "", {})
     current_level = cell.get("level", 1)
     next_level = current_level + 1
     
@@ -1193,7 +1207,7 @@ def start_upgrade(adhd_buster: dict, row: int, col: int) -> bool:
     to initiate_upgrade().
     """
     result = initiate_upgrade(adhd_buster, row, col)
-    return result.get("success", False)
+    return bool(result.get("success"))
 
 
 # ============================================================================
@@ -1243,7 +1257,7 @@ def collect_city_income(adhd_buster: dict, game_state=None) -> dict:
             if cell.get("status") != CellStatus.COMPLETE.value:
                 continue
             
-            building_def = CITY_BUILDINGS.get(cell.get("building_id"), {})
+            building_def = CITY_BUILDINGS.get(cell.get("building_id", ""), {})
             effect = building_def.get("effect", {})
             
             # Calculate coins per hour for this building
@@ -1331,7 +1345,7 @@ def award_focus_session_income(
                 continue
             
             building_id = cell.get("building_id")
-            building_def = CITY_BUILDINGS.get(building_id, {})
+            building_def = CITY_BUILDINGS.get(building_id or "", {})
             effect = building_def.get("effect", {})
             level = cell.get("level", 1)
             scaling = building_def.get("level_scaling", {})
@@ -1397,7 +1411,7 @@ def award_exercise_income(
     adhd_buster: dict,
     duration_minutes: int,
     intensity_id: str,
-    effective_minutes: float = None,
+    effective_minutes: Optional[float] = None,
     game_state=None
 ) -> dict:
     """
@@ -1445,7 +1459,7 @@ def award_exercise_income(
                 continue
             
             building_id = cell.get("building_id")
-            building_def = CITY_BUILDINGS.get(building_id, {})
+            building_def = CITY_BUILDINGS.get(building_id or "", {})
             effect = building_def.get("effect", {})
             level = cell.get("level", 1)
             scaling = building_def.get("level_scaling", {})
@@ -1546,7 +1560,7 @@ def get_pending_income(adhd_buster: dict) -> dict:
             if cell.get("status") != CellStatus.COMPLETE.value:
                 continue
             
-            building_def = CITY_BUILDINGS.get(cell.get("building_id"), {})
+            building_def = CITY_BUILDINGS.get(cell.get("building_id", ""), {})
             effect = building_def.get("effect", {})
             
             coins_rate = 0
@@ -1617,7 +1631,7 @@ def get_city_bonuses(adhd_buster: dict) -> dict:
                 continue
             
             building_id = cell.get("building_id")
-            building_def = CITY_BUILDINGS.get(building_id)
+            building_def = CITY_BUILDINGS.get(building_id or "")
             if not building_def:
                 continue
             

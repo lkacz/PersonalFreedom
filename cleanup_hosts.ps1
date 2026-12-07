@@ -4,6 +4,7 @@
 
 param(
     [switch]$Silent,
+    [switch]$Uninstall,
     [switch]$ClearEdgeNetworkState,
     [switch]$ForceCloseEdge
 )
@@ -25,57 +26,85 @@ function Write-Log {
     }
 }
 
-function Remove-PersonalLibertyBlocks {
-    try {
-        # Check if hosts file exists
-        if (-not (Test-Path $hostsPath)) {
-            Write-Log "Hosts file not found at: $hostsPath"
-            return $true
+function Remove-ManagedLines([string]$Content) {
+    $result = [Text.StringBuilder]::new()
+    $inside = $false
+    foreach ($match in [regex]::Matches($Content, '([^\r\n]*)(\r\n|\r|\n|$)')) {
+        $line = $match.Groups[1].Value
+        if ([string]::Equals($line, $MARKER_START, [StringComparison]::Ordinal)) {
+            if ($inside) { throw "Nested Personal Liberty block markers." }
+            $inside = $true
+        } elseif ([string]::Equals($line, $MARKER_END, [StringComparison]::Ordinal)) {
+            if (-not $inside) { throw "Unmatched Personal Liberty end marker." }
+            $inside = $false
+        } elseif (-not $inside) {
+            $null = $result.Append($match.Value)
         }
-
-        # Read the current hosts file
-        $content = Get-Content $hostsPath -Raw -ErrorAction Stop
-
-        # Check if our markers exist
-        if ($content -notmatch [regex]::Escape($MARKER_START)) {
-            Write-Log "No Personal Liberty blocks found in hosts file."
-            return $true
-        }
-
-        Write-Log "Found Personal Liberty blocks. Removing..."
-
-        # Create backup
-        $backupPath = "$hostsPath.pf_backup_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
-        Copy-Item $hostsPath $backupPath -Force
-        Write-Log "Backup created at: $backupPath"
-
-        # Remove the block section using regex
-        # This handles the case where the markers span multiple lines
-        $pattern = [regex]::Escape($MARKER_START) + "[\s\S]*?" + [regex]::Escape($MARKER_END)
-        $newContent = $content -replace $pattern, ""
-
-        # Clean up extra blank lines (more than 2 consecutive)
-        $newContent = $newContent -replace "(\r?\n){3,}", "`r`n`r`n"
-        
-        # Trim and ensure file ends with newline
-        $newContent = $newContent.Trim() + "`r`n"
-
-        # Write the cleaned content back
-        Set-Content -Path $hostsPath -Value $newContent -Encoding UTF8 -Force
-        Write-Log "Successfully removed Personal Liberty blocks from hosts file."
-
-        return $true
     }
-    catch {
+    if ($inside) { throw "Missing Personal Liberty end marker." }
+    return $result.ToString()
+}
+
+function Remove-PersonalLibertyBlocks([string]$Path = $hostsPath) {
+    $temporary = $null
+    try {
+        try {
+            $bytes = [IO.File]::ReadAllBytes($Path)
+        } catch [IO.FileNotFoundException] {
+            return $true
+        }
+
+        # A one-to-one byte mapping preserves unusual comments and mixed line
+        # endings. The app always appends ASCII markers, even to a legacy file.
+        $encoding = [Text.Encoding]::GetEncoding(28591)
+        $raw = $encoding.GetString($bytes)
+        $bom = ''
+        if ($raw.StartsWith($encoding.GetString([byte[]](0xEF,0xBB,0xBF)), [StringComparison]::Ordinal)) {
+            $bom = $raw.Substring(0,3)
+        }
+        $clean = $bom + (Remove-ManagedLines $raw.Substring($bom.Length))
+
+        # Earlier cleanup tools and editors can transcode the whole file to
+        # UTF-16. Scan those complete marker lines in their original encoding.
+        if ($bytes.Length -ge 2 -and (
+            ($bytes[0] -eq 0xFF -and $bytes[1] -eq 0xFE) -or
+            ($bytes[0] -eq 0xFE -and $bytes[1] -eq 0xFF))) {
+            $unicode = [Text.UnicodeEncoding]::new(($bytes[0] -eq 0xFE), $true, $true)
+            if ($clean.Contains($encoding.GetString($unicode.GetBytes($MARKER_START))) -or
+                $clean.Contains($encoding.GetString($unicode.GetBytes($MARKER_END)))) {
+                $body = $unicode.GetString($encoding.GetBytes($clean.Substring(2)))
+                $clean = $clean.Substring(0,2) + $encoding.GetString($unicode.GetBytes((Remove-ManagedLines $body)))
+            }
+        }
+
+        if ([string]::Equals($clean, $raw, [StringComparison]::Ordinal)) {
+            return $true
+        }
+
+        $temporary = Join-Path ([IO.Path]::GetDirectoryName($Path)) ([IO.Path]::GetRandomFileName())
+        $backup = "$Path.pf_backup_$([Guid]::NewGuid().ToString('N'))"
+        [IO.File]::WriteAllBytes($temporary, $encoding.GetBytes($clean))
+        # ReplaceFile preserves the destination ACL and backs up the original
+        # as part of the same operation. Failure leaves the original in place.
+        [IO.File]::Replace($temporary, $Path, $backup)
+        $script:HostsWereChanged = $true
+        Write-Log "Personal Liberty blocks removed. Backup: $backup"
+        return $true
+    } catch {
         Write-Log "Error cleaning hosts file: $_"
         return $false
+    } finally {
+        if ($temporary -and [IO.File]::Exists($temporary)) {
+            [IO.File]::Delete($temporary)
+        }
     }
 }
 
 function Clear-DnsCache {
     try {
         Write-Log "Flushing DNS cache..."
-        $null = ipconfig /flushdns 2>&1
+        $null = & (Join-Path $env:SystemRoot "System32\ipconfig.exe") /flushdns 2>&1
+        if ($LASTEXITCODE -ne 0) { throw "ipconfig exited with code $LASTEXITCODE" }
         Write-Log "DNS cache flushed successfully."
         return $true
     }
@@ -183,38 +212,36 @@ function Remove-StartupShortcut {
     }
 }
 
-function Stop-RunningProcesses {
-    try {
-        Write-Log "Stopping any running Personal Liberty processes..."
-        Get-Process -Name "PersonalLiberty*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-        Write-Log "Processes stopped."
-        return $true
-    }
-    catch {
-        Write-Log "Warning: Could not stop processes: $_"
-        return $false
-    }
+# Allow tests to call the same cleanup routine on a temporary hosts file.
+if ($MyInvocation.InvocationName -eq '.') { return }
+
+# The app writes system-wide hosts entries and may be running in another
+# Windows session. Let it release them and save its profile before cleanup.
+if (Get-Process -Name "PersonalLiberty" -ErrorAction SilentlyContinue) {
+    Write-Log "Close Personal Liberty before cleaning up its blocks."
+    exit 1
 }
 
-# Main execution
-Write-Log "=== Personal Liberty Cleanup ==="
-Write-Log ""
+$script:HostsWereChanged = $false
+if (-not (Remove-PersonalLibertyBlocks)) { exit 1 }
 
-$processesClean = Stop-RunningProcesses
-$hostsClean = Remove-PersonalLibertyBlocks
+if ($Uninstall) {
+    # A per-user Light Mode install can be removed without elevation when
+    # there were no system-wide blocks to clean up.
+    if ($script:HostsWereChanged -and -not (Clear-DnsCache)) { exit 1 }
+    exit 0
+}
+
 $startupClean = Remove-StartupShortcut
 $dnsClean = Clear-DnsCache
 $edgeClean = Clear-EdgeNetworkState
-
-Write-Log ""
-if ($hostsClean -and $edgeClean) {
-    Write-Log "Cleanup completed successfully!"
+if ($startupClean -and $dnsClean -and $edgeClean) {
+    Write-Log "Cleanup completed successfully."
     exit 0
-} elseif ($hostsClean -and $script:EdgeCleanupBlockedByRunningEdge) {
-    Write-Log "Hosts/DNS cleanup completed. Edge network cleanup was skipped because Edge is still running."
-    Write-Log "Close Edge fully and rerun with -ClearEdgeNetworkState, or rerun with -ClearEdgeNetworkState -ForceCloseEdge."
-    exit 2
-} else {
-    Write-Log "Cleanup completed with errors. You may need to manually edit the hosts file."
-    exit 1
 }
+if ($startupClean -and $dnsClean -and $script:EdgeCleanupBlockedByRunningEdge) {
+    Write-Log "Close Edge and rerun with -ClearEdgeNetworkState."
+    exit 2
+}
+Write-Log "Cleanup failed."
+exit 1

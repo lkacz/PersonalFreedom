@@ -5,6 +5,7 @@ Professional merge UI with visual feedback, animations, and comprehensive inform
 """
 
 import random
+from uuid import uuid4
 from datetime import datetime
 from typing import Optional
 from PySide6 import QtWidgets, QtCore, QtGui
@@ -28,6 +29,7 @@ try:
         get_next_rarity,
         COIN_COSTS,
         MERGE_BOOST_BONUS,
+        MERGE_MAX_SUCCESS_RATE,
         MERGE_TIER_ORDER,
         get_slot_display_name,
         get_selected_story
@@ -37,6 +39,7 @@ except ImportError:
     GAMIFICATION_AVAILABLE = False
     COIN_COSTS = {"merge_base": 50, "merge_boost": 50, "merge_tier_upgrade": 50, "merge_retry_bump": 50, "merge_claim": 100, "merge_salvage": 50}
     MERGE_BOOST_BONUS = 0.25
+    MERGE_MAX_SUCCESS_RATE = 0.90
     RARITY_ORDER = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Celestial"]
     MERGE_TIER_ORDER = ["Common", "Uncommon", "Rare", "Epic", "Legendary"]
     MAX_OBTAINABLE_RARITY = "Legendary"
@@ -808,7 +811,7 @@ class ResultPreviewWidget(QtWidgets.QWidget):
             layout.addWidget(tier_note)
         elif getattr(self, "all_top_tier", False):
             reroll_note = QtWidgets.QLabel(
-                f"{MAX_OBTAINABLE_RARITY} reroll: result stays {MAX_OBTAINABLE_RARITY}, slot/type may change."
+                f"On success: {max_rarity} gear."
             )
             reroll_note.setAlignment(QtCore.Qt.AlignCenter)
             reroll_note.setStyleSheet("color: #888; font-size: 10px; font-style: italic;")
@@ -869,8 +872,11 @@ class LuckyMergeDialog(QtWidgets.QDialog):
     def __init__(self, items: list, luck: int, equipped: dict, 
                  parent: Optional[QtWidgets.QWidget] = None, player_coins: int = 0, 
                  coin_discount: int = 0, entity_perks: Optional[dict] = None,
-                 adhd_buster: Optional[dict] = None):
+                 adhd_buster: Optional[dict] = None, game_state=None):
         super().__init__(parent)
+        self.game_state = game_state
+        self.retry_count = 0
+        self.is_retrying = False
         self.items = items
         self.luck = luck
         self.equipped = equipped
@@ -921,6 +927,7 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         self.item_coin_discount_pct = coin_discount  # This is percentage
         
         # 🏙️ CITY BONUS: Market coin discount (percentage)
+        city_bonuses = {}
         self.city_coin_discount = 0
         try:
             city_bonuses = get_city_bonuses(self.adhd_buster)
@@ -961,12 +968,11 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         self.total_merge_luck = self.items_merge_luck + self.total_entity_merge_luck
         
         # Get city bonus for merge success (Forge building)
-        self.city_merge_bonus = 0
+        self.city_merge_bonus = city_bonuses.get("merge_success_bonus", 0)
         self.scrap_chance_bonus = 0.0  # Combined scrap chance bonus from entity perks + Forge
         try:
             from gamification import get_all_perk_bonuses
             all_bonuses = get_all_perk_bonuses(self.adhd_buster)
-            self.city_merge_bonus = all_bonuses.get("merge_success", 0)
             # scrap_chance is already in % (e.g., 5 = 5%), convert to decimal for use
             self.scrap_chance_bonus = all_bonuses.get("scrap_chance", 0) / 100.0
         except Exception:
@@ -1461,10 +1467,9 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         
         # Warning text
         if getattr(self, "all_top_tier", False):
-            warning_msg = (
-                f"<b>{MAX_OBTAINABLE_RARITY} Reroll:</b> Failure destroys all {MAX_OBTAINABLE_RARITY} items. "
-                f"Success creates a new {MAX_OBTAINABLE_RARITY} (slot/type may change)."
-            )
+            low, high = self._compute_result_rarity_window()
+            warning_msg = (f"<b>{MAX_OBTAINABLE_RARITY} merge:</b> Success awards {low} to {high} gear. "
+                           "Failure consumes the selected items.")
         else:
             warning_msg = (
                 "<b>Warning:</b> Merge failure will destroy ALL selected items permanently. "
@@ -1684,7 +1689,7 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         
         # Update success rate (cap at 90% - always some risk!)
         if checked:
-            self.success_rate = min(self.base_success_rate + 0.25, 0.90)  # Cap at 90%
+            self.success_rate = min(self.base_success_rate + self.boost_bonus, MERGE_MAX_SUCCESS_RATE)
         else:
             self.success_rate = self.base_success_rate
         
@@ -1743,6 +1748,8 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         else:
             min_rarity = self.result_rarity if self.result_rarity in RARITY_ORDER else "Common"
             max_rarity = min_rarity
+        if self.celestial_chance >= 1.0:
+            return "Celestial", "Celestial"
         if self.celestial_chance > 0.0:
             max_rarity = "Celestial"
         return min_rarity, max_rarity
@@ -1769,7 +1776,7 @@ class LuckyMergeDialog(QtWidgets.QDialog):
             return
         if getattr(self, "all_top_tier", False):
             self.result_range_note_label.setText(
-                f"{MAX_OBTAINABLE_RARITY} reroll: result stays {MAX_OBTAINABLE_RARITY}, slot/type may change."
+                f"On success: {max_rarity} gear."
             )
             self.result_range_note_label.setVisible(True)
             return
@@ -2004,6 +2011,27 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         
         return button_box
     
+    def _settle_roll(self, reward, cost, *, initial=False, scrap=0, previous=None):
+        """Store this outcome before revealing it, including any optional recovery."""
+        if not self.game_state:
+            return True
+        if reward is not None and not reward.get("item_id"):
+            reward["item_id"] = str(uuid4())
+        try:
+            if initial:
+                settled = self.game_state.perform_merge(self.items, reward, reward is not None, cost=cost, scrap=scrap)
+            else:
+                settled = self.game_state.settle_merge_followup(previous, reward, cost)
+        except (OSError, RuntimeError) as error:
+            QtWidgets.QMessageBox.warning(self, "Merge not saved", f"Could not save this roll. {error}")
+            self.reject()
+            return False
+        if not settled:
+            QtWidgets.QMessageBox.warning(self, "Merge cancelled",
+                                          "Your gear or coin balance changed. Review your selection and try again.")
+            self.reject()
+        return settled
+
     def execute_merge(self):
         """Execute the merge with dramatic two-stage roll animation."""
         if not GAMIFICATION_AVAILABLE:
@@ -2015,15 +2043,19 @@ class LuckyMergeDialog(QtWidgets.QDialog):
             msg.exec_()
             return
         
+        retry = self.is_retrying
+        if self.merge_result is not None and not retry:
+            return
+        self.is_retrying = False
         # Disable all buttons during merge
         for button in self.findChildren(QtWidgets.QPushButton):
             button.setEnabled(False)
         
         # Calculate success rate first
         story_id = self.items[0].get("story_theme", "warrior") if self.items else "warrior"
-        boost_bonus = 25 if self.boost_enabled else 0
+        boost_bonus = round(self.boost_bonus * 100) if self.boost_enabled else 0
         # Include: items merge luck + entity perk merge luck + boost bonus
-        total_items_merge_luck = self.items_merge_luck + self.total_entity_merge_luck + boost_bonus
+        total_items_merge_luck = self.items_merge_luck + self.total_entity_merge_luck + boost_bonus + 5 * self.retry_count
 
         # Determine base rarity for the lottery window display.
         base_rarity = self.result_rarity  # Calculated in __init__
@@ -2059,11 +2091,6 @@ class LuckyMergeDialog(QtWidgets.QDialog):
             celestial_chance=celestial_chance,
             legendary_count=legendary_count,
         )
-        if animation_dialog.exec_() != QtWidgets.QDialog.Accepted:
-            for button in self.findChildren(QtWidgets.QPushButton):
-                button.setEnabled(True)
-            return
-
         resolved_success_roll = max(
             0.0, min(1.0, float(getattr(animation_dialog, "success_roll", 1.0)))
         )
@@ -2103,16 +2130,29 @@ class LuckyMergeDialog(QtWidgets.QDialog):
             return
 
         # Calculate scrap earned (leftovers from merging)
-        scrap_earned, _scrap_desc = calculate_merge_scrap(
-            len(self.items), do_roll=True, scrap_chance_bonus=self.scrap_chance_bonus
-        )
+        if retry:
+            scrap_earned = self.merge_result["scrap_earned"]
+            cost = self.retry_bump_cost
+        else:
+            scrap_earned, _ = calculate_merge_scrap(len(self.items), do_roll=True,
+                                                   scrap_chance_bonus=self.scrap_chance_bonus)
+            cost = self.merge_cost
+            if self.boost_enabled:
+                cost += self.boost_cost
+            if self.tier_upgrade_enabled:
+                cost += self.tier_upgrade_cost
+        if not self._settle_roll(merge_backend.get("result_item"), cost,
+                                 initial=not retry, scrap=scrap_earned if not retry else 0):
+            animation_dialog.deleteLater()
+            return
 
         # Preserve backend outcome as source of truth; UI animation is reveal-only.
         self.merge_result = dict(merge_backend)
         self.merge_result["scrap_earned"] = scrap_earned
         self.merge_result["tier_upgraded"] = bool(self.tier_upgrade_enabled)
-
-        # Show result after animation
+        self.success_rate = success_rate
+        # Closing the reveal skips the display. The roll is already settled.
+        animation_dialog.exec_()
         self._show_result()
     
     def _show_processing(self):
@@ -2162,7 +2202,6 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         
         # If retry was requested, restart the merge sequence
         if getattr(self, "is_retrying", False):
-            self.is_retrying = False  # Reset flag
             # Small delay to let dialog close and UI refresh
             QtCore.QTimer.singleShot(100, self.execute_merge)
             return  # Do NOT close the main dialog
@@ -2214,52 +2253,14 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         # Calculate next tier and success chance
         next_rarity = get_next_rarity(rarity, max_rarity=MAX_OBTAINABLE_RARITY)
         
-        # Get current success rate and apply penalty multiplier for push your luck
-        # Base penalty is 0.80, but Tesla Coil can modify this
-        push_luck_multiplier = getattr(self, 'push_luck_multiplier', 1.0)
-        
-        # Check for Tesla Coil (scientist_007) gamble perk BEFORE calculating chance
-        # No Tesla Coil: 0.80 multiplier (penalty applied)
-        # Normal Tesla Coil: 1.00 multiplier (penalty removed)
-        # Exceptional Tesla Coil: 1.20 multiplier (bonus!)
-        gamble_multiplier = 0.80  # Default: penalty without Tesla Coil
-        tesla_coil_collected = False
-        tesla_coil_is_exceptional = False
-        
-        # Check for Blank Parchment (scholar_009) item recovery perk
-        blank_parchment_collected = False
-        blank_parchment_is_exceptional = False
-        blank_parchment_chance = 0
-        
-        try:
-            entitidex_data = self.adhd_buster.get("entitidex", {})
-            collected_ids = entitidex_data.get("collected_entity_ids", 
-                            entitidex_data.get("collected", []))
-            exceptional_entities = entitidex_data.get("exceptional_entities", {})
-            
-            # Tesla Coil check
-            if "scientist_007" in collected_ids:
-                tesla_coil_collected = True
-                tesla_coil_is_exceptional = "scientist_007" in exceptional_entities
-                
-                if tesla_coil_is_exceptional:
-                    gamble_multiplier = 1.20  # +20% chance (bonus!)
-                else:
-                    gamble_multiplier = 1.00  # No penalty (protection)
-            
-            # Blank Parchment check
-            if "scholar_009" in collected_ids:
-                blank_parchment_collected = True
-                blank_parchment_is_exceptional = "scholar_009" in exceptional_entities
-                blank_parchment_chance = 20 if blank_parchment_is_exceptional else 10
-        except Exception as e:
-            print(f"[Gamble Perk] Error checking perks: {e}")
-        
-        # Apply the gamble multiplier (which may be modified by Tesla Coil)
-        new_multiplier = push_luck_multiplier * gamble_multiplier
-        reroll_chance = self.success_rate * new_multiplier
-        reroll_chance = max(0.01, min(0.99, reroll_chance))  # Clamp between 1% and 99%
-        
+        gamble_multiplier, blank_parchment_chance = self._gamble_perks()
+        tesla_coil_collected = gamble_multiplier >= 1.0
+        tesla_coil_is_exceptional = gamble_multiplier > 1.0
+        blank_parchment_collected = blank_parchment_chance > 0
+        blank_parchment_is_exceptional = blank_parchment_chance == 20
+        new_multiplier = getattr(self, "push_luck_multiplier", 1.0) * gamble_multiplier
+        reroll_chance = max(0.01, min(0.99, self.success_rate * new_multiplier))
+
         rarity_color = ITEM_RARITIES.get(rarity, {}).get("color", "#9e9e9e")
         next_color = ITEM_RARITIES.get(next_rarity, {}).get("color", "#fff")
         
@@ -2637,109 +2638,59 @@ class LuckyMergeDialog(QtWidgets.QDialog):
             print(f"[Blank Parchment Card] Error creating perk card: {e}")
             return None
     
+    def _gamble_perks(self) -> tuple[float, int]:
+        progress = self.adhd_buster.get("entitidex", {})
+        normal = progress.get("collected_entity_ids", progress.get("collected", []))
+        exceptional = progress.get("exceptional_entities", {})
+        multiplier = 0.80
+        if "scientist_007" in exceptional:
+            multiplier = 1.20
+        elif "scientist_007" in normal:
+            multiplier = 1.00
+        recovery = 0
+        if "scholar_009" in exceptional:
+            recovery = 20
+        elif "scholar_009" in normal:
+            recovery = 10
+        return multiplier, recovery
+
     def _execute_push_your_luck(self):
-        """Execute the push-your-luck re-roll with animation."""
-        # Track cumulative multiplier for multiple re-rolls
-        if not hasattr(self, 'push_luck_multiplier'):
-            self.push_luck_multiplier = 1.0
-        
-        # Apply Tesla Coil gamble perk (modifies the base 0.80 penalty)
-        # No Tesla Coil: 0.80 multiplier (penalty applied)
-        # Normal Tesla Coil: 1.00 multiplier (penalty removed)
-        # Exceptional Tesla Coil: 1.20 multiplier (bonus!)
-        gamble_multiplier = 0.80  # Default: penalty without Tesla Coil
-        gamble_safety_chance = 0
-        blank_parchment_is_exceptional = False
-        
-        try:
-            entitidex_data = self.adhd_buster.get("entitidex", {})
-            collected = entitidex_data.get("collected_entity_ids", [])
-            exceptional_entities = entitidex_data.get("exceptional_entities", {})
-            
-            # Tesla Coil check
-            if "scientist_007" in collected:
-                if "scientist_007" in exceptional_entities:
-                    gamble_multiplier = 1.20  # +20% chance (bonus!)
-                else:
-                    gamble_multiplier = 1.00  # No penalty (protection)
-            
-            # Blank Parchment check for item recovery
-            if "scholar_009" in collected:
-                blank_parchment_is_exceptional = "scholar_009" in exceptional_entities
-                gamble_safety_chance = 20 if blank_parchment_is_exceptional else 10
-        except Exception:
-            pass
-        
-        # Apply the gamble multiplier to cumulative tracker
-        self.push_luck_multiplier *= gamble_multiplier
-        
-        adjusted_rate = self.success_rate * self.push_luck_multiplier
-        adjusted_rate = max(0.01, min(0.99, adjusted_rate))  # Clamp between 1% and 99%
-        
-        push_outcome = roll_push_your_luck_outcome(
-            success_threshold=adjusted_rate,
-            item_save_threshold=(gamble_safety_chance / 100.0),
-        )
-        roll = push_outcome.get("success_roll", 1.0)
-        
-        # Show dramatic roll animation
-        animation_dialog = MergeRollAnimationDialog(
-            roll,
-            push_outcome.get("success_threshold", adjusted_rate),
-            title="🎲 Push Your Luck!",
-            success_text="✨ LUCK HOLDS! ✨",
-            failure_text="💔 LUCK RAN OUT 💔",
-            parent=self
-        )
-        animation_dialog.exec_()
-        
-        current_item = self.merge_result.get("result_item", {})
-        rarity = _canonical_rarity_name(current_item.get("rarity", "Common"))
-        next_rarity = get_next_rarity(rarity, max_rarity=MAX_OBTAINABLE_RARITY)
-        
-        if push_outcome.get("success", False):
-            # SUCCESS! Upgrade to next tier
-            from gamification import generate_item
-            story_id = current_item.get("story_theme", "warrior")
-            new_item = generate_item(rarity=next_rarity, story_id=story_id)
-            
-            # Preserve some attributes from original
+        """Settle a gamble on the current prize, then reveal it."""
+        from gamification import generate_item
+        multiplier, recovery = self._gamble_perks()
+        self.push_luck_multiplier = getattr(self, "push_luck_multiplier", 1.0) * multiplier
+        adjusted_rate = max(0.01, min(0.99, self.success_rate * self.push_luck_multiplier))
+        outcome = roll_push_your_luck_outcome(success_threshold=adjusted_rate, item_save_threshold=recovery / 100)
+        current_item = self.merge_result["result_item"]
+        if outcome["success"]:
+            next_rarity = get_next_rarity(current_item["rarity"], max_rarity=MAX_OBTAINABLE_RARITY)
+            reward = generate_item(rarity=next_rarity, story_id=current_item.get("story_theme", "warrior"))
             if current_item.get("lucky_options"):
-                new_item["lucky_options"] = current_item["lucky_options"].copy()
-            
-            # Update merge result
-            self.merge_result["result_item"] = new_item
-            self.merge_result["success"] = True
-            
-            # Show success and offer another re-roll if not at top obtainable tier
-            self._show_success_dialog()
+                reward["lucky_options"] = current_item["lucky_options"].copy()
         else:
-            # FAILURE! But check for Blank Parchment item recovery
-            item_saved = push_outcome.get("item_saved", False)
-            if item_saved:
-                save_roll = push_outcome.get("item_save_roll")
-                if save_roll is None:
-                    save_roll = 1.0
-                self._show_item_saved_dialog(
-                    current_item,
-                    gamble_safety_chance,
-                    blank_parchment_is_exceptional,
-                    save_roll,
-                )
-            
-            if not item_saved:
-                # Lose everything
-                self.merge_result["success"] = False
-                self.merge_result["push_luck_failed"] = True
-                self.merge_result["roll"] = roll
-                self.merge_result["needed"] = push_outcome.get("success_threshold", adjusted_rate)
-                self.merge_result["item_save_roll"] = push_outcome.get("item_save_roll")
-                self.merge_result["item_save_needed"] = push_outcome.get("item_save_threshold")
-                
-                # Show failure message
-                self._show_push_luck_failure_dialog()
-                self.accept()  # Close main dialog
-    
+            reward = current_item if outcome["item_saved"] else None
+        if reward is not current_item and not self._settle_roll(reward, 0, previous=current_item):
+            return
+
+        self.merge_result["success"] = reward is not None
+        self.merge_result["result_item"] = reward
+        self.merge_result["final_rarity"] = reward["rarity"] if reward else None
+        animation = MergeRollAnimationDialog(
+            outcome["success_roll"], outcome["success_threshold"], title="🎲 Push Your Luck!",
+            success_text="✨ LUCK HOLDS! ✨", failure_text="💔 LUCK RAN OUT 💔", parent=self
+        )
+        animation.exec_()
+
+        if outcome["success"]:
+            self._show_success_dialog()
+        elif outcome["item_saved"]:
+            self._show_item_saved_dialog(current_item, recovery, recovery == 20, outcome["item_save_roll"])
+        else:
+            self.merge_result.update(push_luck_failed=True, roll=outcome["success_roll"], needed=adjusted_rate,
+                                     item_save_roll=outcome["item_save_roll"], item_save_needed=outcome["item_save_threshold"])
+            self._show_push_luck_failure_dialog()
+            self.accept()
+
     def _show_item_saved_dialog(self, saved_item: dict, save_chance: float, is_exceptional: bool, save_roll: float):
         """Show dialog when Blank Parchment saves the item from gamble failure."""
         from PySide6.QtWidgets import QDialog, QVBoxLayout, QLabel, QPushButton, QHBoxLayout
@@ -2937,7 +2888,7 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         # Add accumulated retry costs
         total_merge_cost += self.retry_cost_accumulated
             
-        remaining_coins = self.player_coins - total_merge_cost
+        remaining_coins = self.game_state.coins if self.game_state else self.player_coins - total_merge_cost
         
         can_afford_retry = remaining_coins >= self.retry_bump_cost
         can_afford_claim = remaining_coins >= self.claim_cost
@@ -3034,7 +2985,7 @@ class LuckyMergeDialog(QtWidgets.QDialog):
             btn_layout.setSpacing(12)
             
             # Retry button (50 coins to re-roll) - show new success threshold
-            new_threshold = max(0, needed_raw - 0.05)  # -5% means easier (lower threshold)
+            new_threshold = min(MERGE_MAX_SUCCESS_RATE, needed_raw + 0.05)
             retry_text = f"🎲 Retry\n{self.retry_bump_cost} 🪙\n→ {new_threshold*100:.0f}%"
             if self.coin_discount > 0:
                 original_retry = COIN_COSTS.get("merge_retry_bump", 50)
@@ -3054,7 +3005,8 @@ class LuckyMergeDialog(QtWidgets.QDialog):
                     }
                     QPushButton:hover { background-color: #ffa726; }
                 """)
-                retry_btn.setToolTip(f"Re-roll with easier threshold: need < {new_threshold*100:.1f}%\n(was {needed_raw*100:.1f}%, now -5% easier)\nTotal spent after: {total_merge_cost + self.retry_bump_cost} 🪙")
+                retry_btn.setToolTip(f"Next roll succeeds below {new_threshold:.0%} (previously {needed_raw:.0%}).\n"
+                                     f"Total cost after retry: {total_merge_cost + self.retry_bump_cost} 🪙")
             else:
                 retry_btn.setEnabled(False)
                 retry_btn.setStyleSheet("""
@@ -3118,7 +3070,7 @@ class LuckyMergeDialog(QtWidgets.QDialog):
             # Info text with clear explanation
             info_text = QtWidgets.QLabel(
                 f"<p style='color: #888; font-size: 10px;'>"
-                f"<b>Retry:</b> Re-roll with +5% easier threshold | "
+                f"<b>Retry:</b> Add 5 percentage points, up to {MERGE_MAX_SUCCESS_RATE:.0%} | "
                 f"<b>Claim:</b> Get {claim_rarity} item guaranteed</p>"
             )
             info_text.setAlignment(QtCore.Qt.AlignCenter)
@@ -3133,6 +3085,7 @@ class LuckyMergeDialog(QtWidgets.QDialog):
             
             def on_retry():
                 self.retry_cost_accumulated += self.retry_bump_cost
+                self.retry_count += 1
                 self.is_retrying = True
                 msg.reject()
             
@@ -3229,10 +3182,11 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         # Handle salvage action first (if requested)
         if self.salvage_requested and can_afford_salvage and len(self.items) > 0:
             # Deduct coins
-            self.player_coins -= salvage_cost
             # Pick a random item to save
             import random
             saved_item = random.choice(self.items)
+            if not self._settle_roll(saved_item, salvage_cost):
+                return
             # Mark in merge_result that we salvaged one item
             self.merge_result["salvaged_item"] = saved_item
             self.merge_result["salvage_cost"] = salvage_cost
@@ -3342,7 +3296,6 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         # Handle claim action
         if self.near_miss_claimed and can_afford_claim:
             # Deduct coins and generate the item
-            self.player_coins -= self.claim_cost
             # Generate at final claim rarity directly so name/rarity/power stay coherent.
             claim_rarity = _canonical_rarity_name(self.result_rarity)
             if self.tier_upgrade_enabled:
@@ -3358,6 +3311,8 @@ class LuckyMergeDialog(QtWidgets.QDialog):
                 rarity=claim_rarity,
                 story_id=self.items[0].get("story_theme") if self.items else None
             )
+            if not self._settle_roll(claimed_item, self.claim_cost):
+                return
             
             # Update merge_result to show success
             self.merge_result["success"] = True

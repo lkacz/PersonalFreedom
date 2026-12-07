@@ -5,23 +5,15 @@ Defines celebration data and rewards for completing all entities
 in a theme (both normal and exceptional variants).
 """
 
-import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Optional
 
-
-def _get_app_dir() -> Path:
-    """Get the application directory for bundled resources."""
-    if getattr(sys, 'frozen', False):
-        return Path(sys._MEIPASS)
-    else:
-        return Path(__file__).parent.parent
-
+from app_utils import get_resource_path
 
 # Path to celebration assets (use helper for PyInstaller compatibility)
-CELEBRATIONS_PATH = _get_app_dir() / "icons" / "celebrations"
-SOUNDS_PATH = _get_app_dir() / "icons" / "sounds"
+CELEBRATIONS_PATH = get_resource_path("icons", "celebrations")
+SOUNDS_PATH = get_resource_path("icons", "sounds")
 
 
 @dataclass

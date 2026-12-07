@@ -227,7 +227,7 @@ def _calculate_entity_weight(
     entity: Entity,
     hero_power: int,
     failed_attempts: int = 0,
-) -> int:
+) -> float:
     """
     Calculate selection weight for an entity based on power proximity.
     

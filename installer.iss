@@ -30,8 +30,9 @@ WizardStyle=modern
 PrivilegesRequired=admin
 PrivilegesRequiredOverridesAllowed=dialog
 UninstallDisplayIcon={app}\app.ico
-; Automatically close running instances during install/upgrade
-CloseApplications=force
+; Let the running app finish its session and save before replacing files.
+AppMutex=PersonalLiberty_SingleInstance_Mutex
+CloseApplications=yes
 CloseApplicationsFilter=PersonalLiberty.exe
 RestartApplications=no
 ; Suppress warning about admin install using per-user areas (expected: we create per-user desktop shortcuts)
@@ -43,7 +44,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 Name: "quicklaunchicon"; Description: "{cm:CreateQuickLaunchIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-; Autostart task - only shown when Full Mode is selected (controlled by code)
+; Autostart applies when Full Mode is selected
 Name: "autostart"; Description: "Start with Windows as Administrator (recommended for Full Mode)"; GroupDescription: "Startup Options:"; Flags: unchecked
 
 [Files]
@@ -66,39 +67,27 @@ Source: "setup_no_uac.bat"; DestDir: "{app}"; Flags: ignoreversion
 Source: "cleanup_hosts.ps1"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-; Start menu and desktop shortcuts - these are updated in code to use scheduled task for admin mode
-Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\app.ico"; WorkingDir: "{app}"; Comment: "AI-Powered Focus & Productivity Tool"
+; Start with working shortcuts even if optional scheduled task registration fails.
+Name: "{group}\{#MyAppName}"; Filename: "{code:GetLaunchTarget}"; Parameters: "{code:GetLaunchParameters}"; IconFilename: "{app}\app.ico"; WorkingDir: "{app}"; Comment: "Focus & Productivity Tool"
 Name: "{group}\Quick Start Guide"; Filename: "{app}\QUICK_START.md"
 Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
-Name: "{userappdata}\Microsoft\Internet Explorer\Quick Launch\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: quicklaunchicon
+Name: "{autodesktop}\{#MyAppName}"; Filename: "{code:GetLaunchTarget}"; Parameters: "{code:GetLaunchParameters}"; IconFilename: "{app}\app.ico"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{userappdata}\Microsoft\Internet Explorer\Quick Launch\{#MyAppName}"; Filename: "{code:GetLaunchTarget}"; Parameters: "{code:GetLaunchParameters}"; IconFilename: "{app}\app.ico"; WorkingDir: "{app}"; Tasks: quicklaunchicon
 
 [Run]
-; Create a "Launcher" scheduled task that can be triggered on-demand to run as admin
-; This is separate from the autostart task and is used by shortcuts
-Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -Command ""$action = New-ScheduledTaskAction -Execute '\""""{app}\{#MyAppExeName}\""""'; $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -RunLevel Highest; $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 0); Register-ScheduledTask -TaskName 'PersonalLibertyLauncher' -Action $action -Principal $principal -Settings $settings -Force"""; Tasks: autostart; Flags: runhidden
-; Run as admin is required for hosts file modification in Full Mode
-; For Light Mode, we don't need admin elevation
-Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent runascurrentuser shellexec
-; Create scheduled task with admin privileges for autostart (Full Mode only)
-; Use PowerShell to properly handle paths with spaces
-; Added: MultipleInstancesPolicy to prevent duplicate starts
-Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -Command ""$action = New-ScheduledTaskAction -Execute '\""""{app}\{#MyAppExeName}\""""' -Argument '--minimized'; $trigger = New-ScheduledTaskTrigger -AtLogon; $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -RunLevel Highest; $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -MultipleInstances IgnoreNew; Register-ScheduledTask -TaskName 'PersonalLibertyAutostart' -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Force"""; Tasks: autostart; Flags: runhidden
+Filename: "{code:GetLaunchTarget}"; Parameters: "{code:GetLaunchParameters}"; WorkingDir: "{app}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent runasoriginaluser shellexec
 
 [Registry]
 ; Note: We use Task Scheduler instead of registry for admin autostart
 ; Registry entry removed - it doesn't support admin elevation
 
 [UninstallRun]
-; Kill running processes first
-Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM PersonalLiberty.exe"; Flags: runhidden; RunOnceId: "KillMain"
-; Remove scheduled task if exists
+; Older releases appended these RunOnceIds to the uninstall log. Retire the
+; old taskkill and cleanup commands on in-place upgrades; cleanup is checked in [Code].
+Filename: "{cmd}"; Parameters: "/D /C exit 0"; Flags: runhidden; RunOnceId: "KillMain"
+Filename: "{cmd}"; Parameters: "/D /C exit 0"; Flags: runhidden; RunOnceId: "CleanupHosts"
 Filename: "{sys}\schtasks.exe"; Parameters: "/delete /tn PersonalLibertyAutostart /f"; Flags: runhidden; RunOnceId: "RemoveTask"
 Filename: "{sys}\schtasks.exe"; Parameters: "/delete /tn PersonalLibertyLauncher /f"; Flags: runhidden; RunOnceId: "RemoveNoUACTask"
-; Run cleanup script before uninstall (primary method)
-Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\cleanup_hosts.ps1"" -Silent"; Flags: runhidden waituntilterminated; RunOnceId: "CleanupHosts"
-; Flush DNS cache
-Filename: "{sys}\ipconfig.exe"; Parameters: "/flushdns"; Flags: runhidden waituntilterminated; RunOnceId: "FlushDNS"
 
 [UninstallDelete]
 ; Remove startup shortcut if created manually via setup_autostart.bat
@@ -110,8 +99,7 @@ Type: files; Name: "{userdesktop}\Personal Liberty (No UAC).lnk"
 ; Remove log and temporary files (always cleaned - not user data)
 Type: files; Name: "{app}\app.log"
 Type: files; Name: "{app}\.session_state.json"
-; Note: config.json, stats.json, goals.json, bypass_attempts.json are handled
-; conditionally in InitializeUninstall() based on user's choice to keep settings
+Type: files; Name: "{app}\installer_defaults.json"
 
 [Code]
 // ============================================================================
@@ -125,6 +113,7 @@ var
   LightModeDesc: TNewStaticText;
   ModeInfoLabel: TNewStaticText;
   SelectedEnforcementMode: String;
+  RemoveProfileData: Boolean;
 
 // ============================================================================
 // Create the Enforcement Mode Selection Page
@@ -222,142 +211,13 @@ begin
   end;
 end;
 
-// ============================================================================
-// Create initial config file with selected enforcement mode
-// ============================================================================
-procedure CreateInitialConfig();
-var
-  ConfigPath: String;
-  ConfigContent: String;
+// New profiles read this choice alongside the executable. Existing profiles and
+// legacy data waiting for migration are owned by the application.
+procedure SaveInstallerDefaults();
 begin
-  ConfigPath := ExpandConstant('{userappdata}\PersonalLiberty\users\Default\config.json');
-  
-  // Create directory structure
-  ForceDirectories(ExtractFilePath(ConfigPath));
-  
-  // Only create config if it doesn't exist (preserve user settings on upgrade)
-  if not FileExists(ConfigPath) then
-  begin
-    ConfigContent := '{' + #13#10 +
-      '  "enforcement_mode": "' + SelectedEnforcementMode + '",' + #13#10 +
-      '  "enforcement_mode_set_by_installer": true,' + #13#10 +
-      '  "blacklist": [],' + #13#10 +
-      '  "whitelist": [],' + #13#10 +
-      '  "categories_enabled": {},' + #13#10 +
-      '  "minimize_to_tray": true,' + #13#10 +
-      '  "startup_sound_enabled": true' + #13#10 +
-      '}';
-    SaveStringToFile(ConfigPath, ConfigContent, False);
-  end;
-end;
-
-// Helper function to run PowerShell cleanup script
-function RunCleanupScript(AppPath: String): Boolean;
-var
-  ResultCode: Integer;
-  PSPath: String;
-  ScriptPath: String;
-  Params: String;
-begin
-  Result := True;
-  
-  // Get PowerShell path
-  PSPath := ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe');
-  ScriptPath := AppPath + '\cleanup_hosts.ps1';
-  
-  // Check if cleanup script exists
-  if FileExists(ScriptPath) then
-  begin
-    // Run PowerShell with execution policy bypass and silent mode
-    Params := '-NoProfile -ExecutionPolicy Bypass -File "' + ScriptPath + '" -Silent';
-    
-    // Execute and wait for completion
-    if not Exec(PSPath, Params, '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
-    begin
-      // PowerShell execution failed, try alternative method
-      Result := False;
-    end;
-  end;
-end;
-
-// Alternative cleanup using direct file manipulation (backup method)
-procedure DirectHostsCleanup();
-var
-  HostsPath: String;
-  HostsContent: AnsiString;
-  StartPos, EndPos: Integer;
-  MarkerStart, MarkerEnd: String;
-  NewContent: String;
-begin
-  MarkerStart := '# === Personal Liberty BLOCK START ===';
-  MarkerEnd := '# === Personal Liberty BLOCK END ===';
-  HostsPath := ExpandConstant('{sys}\drivers\etc\hosts');
-  
-  if FileExists(HostsPath) then
-  begin
-    if LoadStringFromFile(HostsPath, HostsContent) then
-    begin
-      StartPos := Pos(MarkerStart, HostsContent);
-      if StartPos > 0 then
-      begin
-        EndPos := Pos(MarkerEnd, HostsContent);
-        if EndPos > StartPos then
-        begin
-          // Calculate the end position including the marker
-          EndPos := EndPos + Length(MarkerEnd);
-          
-          // Build new content without the block
-          NewContent := Copy(HostsContent, 1, StartPos - 1) + Copy(HostsContent, EndPos + 1, Length(HostsContent));
-          
-          // Write back
-          SaveStringToFile(HostsPath, NewContent, False);
-        end;
-      end;
-    end;
-  end;
-end;
-
-// Flush DNS cache
-procedure FlushDNSCache();
-var
-  ResultCode: Integer;
-begin
-  Exec(ExpandConstant('{sys}\ipconfig.exe'), '/flushdns', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-end;
-
-function InitializeSetup(): Boolean;
-var
-  ResultCode: Integer;
-  UninstallString: String;
-begin
-  Result := True;
-  
-  // Kill any running instances before installation
-  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM PersonalLiberty.exe', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-  
-  // Remove scheduled task that might be holding the file
-  Exec(ExpandConstant('{sys}\schtasks.exe'), '/delete /tn PersonalLibertyAutostart /f', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-  
-  // Small delay to ensure file handles are released
-  Sleep(500);
-  
-  // Check if already installed
-  if RegKeyExists(HKEY_LOCAL_MACHINE, 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{#SetupSetting("AppId")}_is1') or
-     RegKeyExists(HKEY_CURRENT_USER, 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{#SetupSetting("AppId")}_is1') then
-  begin
-    if MsgBox('Personal Liberty is already installed. Do you want to uninstall it first?', mbConfirmation, MB_YESNO) = IDYES then
-    begin
-      // Attempt uninstall
-      if RegQueryStringValue(HKEY_LOCAL_MACHINE, 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{#SetupSetting("AppId")}_is1', 'UninstallString', UninstallString) then
-      begin
-        Exec(RemoveQuotes(UninstallString), '/SILENT', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-      end;
-    end
-    else
-    begin
-      Result := False;
-    end;
-  end;
+  if not SaveStringToFile(ExpandConstant('{app}\installer_defaults.json'),
+    '{"enforcement_mode":"' + SelectedEnforcementMode + '"}' + #13#10, False) then
+    RaiseException('Could not save the selected blocking mode.');
 end;
 
 procedure InitializeWizard();
@@ -366,105 +226,145 @@ begin
   CreateEnforcementModePage();
 end;
 
-procedure CurStepChanged(CurStep: TSetupStep);
+function GetLaunchTarget(Param: String): String;
+begin
+  if SelectedEnforcementMode = 'full' then
+    Result := ExpandConstant('{app}\run_as_admin.bat')
+  else
+    Result := ExpandConstant('{app}\{#MyAppExeName}');
+end;
+
+function GetLaunchParameters(Param: String): String;
+begin
+  if SelectedEnforcementMode = 'full' then
+    Result := ''
+  else
+    Result := '--show';
+end;
+
+function QuotePowerShellString(Value: String): String;
+begin
+  StringChangeEx(Value, '''', '''''', True);
+  Result := '''' + Value + '''';
+end;
+
+function RegisterAppTask(TaskName, Arguments: String; AtLogon: Boolean): Boolean;
 var
-  ShortcutPath: String;
   PSCommand: String;
   ResultCode: Integer;
 begin
-  if CurStep = ssPostInstall then
-  begin
-    // Create initial config with selected enforcement mode
-    CreateInitialConfig();
-    
-    // If Full Mode (autostart task) is selected, update shortcuts to use scheduled task launcher
-    // This ensures the app always runs as admin when launched from Start menu or desktop
-    if SelectedEnforcementMode = 'full' then
-    begin
-      // Update Start Menu shortcut to use schtasks to run the launcher task
-      ShortcutPath := ExpandConstant('{group}\{#MyAppName}.lnk');
-      PSCommand := '-NoProfile -ExecutionPolicy Bypass -Command "' +
-        '$shell = New-Object -ComObject WScript.Shell; ' +
-        '$shortcut = $shell.CreateShortcut(''' + ShortcutPath + '''); ' +
-        '$shortcut.TargetPath = ''schtasks.exe''; ' +
-        '$shortcut.Arguments = ''/run /tn PersonalLibertyLauncher''; ' +
-        '$shortcut.IconLocation = ''' + ExpandConstant('{app}\app.ico') + ',0''; ' +
-        '$shortcut.WorkingDirectory = ''' + ExpandConstant('{app}') + '''; ' +
-        '$shortcut.WindowStyle = 7; ' +
-        '$shortcut.Description = ''AI-Powered Focus & Productivity Tool (Admin Mode)''; ' +
-        '$shortcut.Save()"';
-      Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'), PSCommand, '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-      
-      // Update Desktop shortcut if it exists
-      ShortcutPath := ExpandConstant('{autodesktop}\{#MyAppName}.lnk');
-      if FileExists(ShortcutPath) then
-      begin
-        PSCommand := '-NoProfile -ExecutionPolicy Bypass -Command "' +
-          '$shell = New-Object -ComObject WScript.Shell; ' +
-          '$shortcut = $shell.CreateShortcut(''' + ShortcutPath + '''); ' +
-          '$shortcut.TargetPath = ''schtasks.exe''; ' +
-          '$shortcut.Arguments = ''/run /tn PersonalLibertyLauncher''; ' +
-          '$shortcut.IconLocation = ''' + ExpandConstant('{app}\app.ico') + ',0''; ' +
-          '$shortcut.WorkingDirectory = ''' + ExpandConstant('{app}') + '''; ' +
-          '$shortcut.WindowStyle = 7; ' +
-          '$shortcut.Description = ''AI-Powered Focus & Productivity Tool (Admin Mode)''; ' +
-          '$shortcut.Save()"';
-        Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'), PSCommand, '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-      end;
-    end;
+  PSCommand := '-NoProfile -NonInteractive -Command "' +
+    '$ErrorActionPreference = ''Stop''; ' +
+    '$user = [Security.Principal.WindowsIdentity]::GetCurrent().Name; ' +
+    '$action = New-ScheduledTaskAction -Execute ' + QuotePowerShellString(ExpandConstant('{app}\{#MyAppExeName}')) +
+    ' -Argument ' + QuotePowerShellString(Arguments) + '; ' +
+    '$principal = New-ScheduledTaskPrincipal -UserId $user -RunLevel Highest -LogonType Interactive; ' +
+    '$settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries ' +
+    '-StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit ([TimeSpan]::Zero); ';
+  if AtLogon then
+    PSCommand := PSCommand + '$trigger = New-ScheduledTaskTrigger -AtLogon -User $user; ';
+  PSCommand := PSCommand + 'Register-ScheduledTask -TaskName ' + QuotePowerShellString(TaskName) +
+    ' -Description ''Personal Liberty installer'' -Action $action -Principal $principal -Settings $settings';
+  if AtLogon then
+    PSCommand := PSCommand + ' -Trigger $trigger';
+  PSCommand := PSCommand + ' -Force | Out-Null"';
+
+  Result := Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+    PSCommand, '', SW_HIDE, ewWaitUntilTerminated, ResultCode) and (ResultCode = 0);
+  if not Result then
+    Log(Format('Could not register %s (result %d).', [TaskName, ResultCode]));
+end;
+
+procedure RemoveInstallerAutostart();
+var
+  PSCommand: String;
+  ResultCode: Integer;
+begin
+  // The optional batch helper also uses this task name. Older installers
+  // left the description and working directory empty and set StartWhenAvailable.
+  PSCommand := '-NoProfile -NonInteractive -Command "' +
+    '$ErrorActionPreference = ''Stop''; ' +
+    '$exe = ' + QuotePowerShellString(ExpandConstant('{app}\{#MyAppExeName}')) + '; ' +
+    '$task = Get-ScheduledTask -TaskPath ''\'' | Where-Object TaskName -eq PersonalLibertyAutostart; ' +
+    'if (-not $task -or $task.Actions.Count -ne 1 -or $task.Triggers.Count -ne 1) { exit 0 }; ' +
+    '$action = $task.Actions[0]; ' +
+    'if ($task.Triggers[0].CimClass.CimClassName -ne ''MSFT_TaskLogonTrigger'' -or ' +
+    '([string]$action.Execute).Trim([char]34) -ine $exe -or $action.Arguments -ne ''--minimized'') { exit 0 }; ' +
+    '$legacy = -not $task.Description -and -not $action.WorkingDirectory -and $task.Settings.StartWhenAvailable; ' +
+    'if ($task.Description -eq ''Personal Liberty installer'' -or $legacy) { ' +
+    'Unregister-ScheduledTask -InputObject $task -Confirm:$false }"';
+  if not (Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+    PSCommand, '', SW_HIDE, ewWaitUntilTerminated, ResultCode) and (ResultCode = 0)) then
+    SuppressibleMsgBox('Could not verify or remove the previous Windows autostart task. ' +
+      'Check PersonalLibertyAutostart in Task Scheduler.', mbError, MB_OK, IDOK);
+end;
+
+procedure UseRegisteredLauncher(ShortcutPath: String);
+begin
+  if not FileExists(ShortcutPath) then
+    Exit;
+  try
+    CreateShellLink(ShortcutPath, 'Open Personal Liberty', ExpandConstant('{sys}\schtasks.exe'),
+      '/run /tn PersonalLibertyLauncher', ExpandConstant('{app}'), ExpandConstant('{app}\app.ico'), 0, SW_SHOWMINNOACTIVE);
+  except
+    Log('Could not update shortcut: ' + GetExceptionMessage());
   end;
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep <> ssPostInstall then
+    Exit;
+  SaveInstallerDefaults();
+
+  if (SelectedEnforcementMode = 'full') and WizardIsTaskSelected('autostart') then
+  begin
+    RegisterAppTask('PersonalLibertyAutostart', '--minimized', True);
+    if RegisterAppTask('PersonalLibertyLauncher', '--show', False) then
+    begin
+      UseRegisteredLauncher(ExpandConstant('{group}\{#MyAppName}.lnk'));
+      UseRegisteredLauncher(ExpandConstant('{autodesktop}\{#MyAppName}.lnk'));
+      UseRegisteredLauncher(ExpandConstant('{userappdata}\Microsoft\Internet Explorer\Quick Launch\{#MyAppName}.lnk'));
+    end;
+  end
+  else
+    RemoveInstallerAutostart();
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
-  AppPath: String;
+  CleanupScript, Params, DataDir: String;
+  ResultCode: Integer;
 begin
-  // Run cleanup at the start of uninstall process (before files are deleted)
+  DataDir := ExpandConstant('{userappdata}\PersonalLiberty');
   if CurUninstallStep = usUninstall then
   begin
-    AppPath := ExpandConstant('{app}');
-    
-    // Try PowerShell script first
-    if not RunCleanupScript(AppPath) then
-    begin
-      // Fall back to direct cleanup
-      DirectHostsCleanup();
-    end;
-    
-    // Always flush DNS
-    FlushDNSCache();
-  end;
-end;
+    // Inno has confirmed uninstall and checked AppMutex. Abort before files
+    // are removed if cleanup cannot verify that the managed blocks are gone.
+    CleanupScript := ExpandConstant('{app}\cleanup_hosts.ps1');
+    Params := '-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' +
+      CleanupScript + '" -Silent -Uninstall';
+    if not FileExists(CleanupScript) then
+      RaiseException('Uninstall stopped because the Personal Liberty cleanup script is missing. Repair the installation and retry.');
+    if not Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+      Params, '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+      RaiseException(SysErrorMessage(ResultCode));
+    if ResultCode <> 0 then
+      RaiseException('Uninstall stopped. Close Personal Liberty and resolve the hosts cleanup error before retrying.');
 
-function InitializeUninstall(): Boolean;
-var
-  AppPath: String;
-begin
-  Result := True;
-  AppPath := ExpandConstant('{app}');
-  
-  // First, clean up the hosts file BEFORE asking about user data
-  // This ensures blocked sites are always unblocked on uninstall
-  
-  // Try PowerShell script first (more reliable)
-  if not RunCleanupScript(AppPath) then
+    if not UninstallSilent then
+      RemoveProfileData := MsgBox('Keep your Personal Liberty settings, statistics and goals?' +
+        #13#10#13#10 + 'Choosing No deletes all profiles in ' + DataDir +
+        ' and legacy profile files in ' + ExpandConstant('{app}') + '.',
+        mbConfirmation, MB_YESNO or MB_DEFBUTTON1) = IDNO;
+  end
+  else if (CurUninstallStep = usPostUninstall) and RemoveProfileData then
   begin
-    // Fall back to direct cleanup
-    DirectHostsCleanup();
-  end;
-  
-  // Always flush DNS
-  FlushDNSCache();
-  
-  // Now ask about keeping user data
-  if MsgBox('Do you want to keep your settings, statistics, and goals?', mbConfirmation, MB_YESNO or MB_DEFBUTTON1) = IDNO then
-  begin
-    // Delete user data from install directory
-    DeleteFile(AppPath + '\config.json');
-    DeleteFile(AppPath + '\stats.json');
-    DeleteFile(AppPath + '\goals.json');
-    DeleteFile(AppPath + '\bypass_attempts.json');
-    // Also try AppData location (in case future versions use it)
-    DelTree(ExpandConstant('{userappdata}\PersonalLiberty'), True, True, True);
+    DeleteFile(ExpandConstant('{app}\config.json'));
+    DeleteFile(ExpandConstant('{app}\stats.json'));
+    DeleteFile(ExpandConstant('{app}\goals.json'));
+    DeleteFile(ExpandConstant('{app}\bypass_attempts.json'));
+    if DirExists(DataDir) and not DelTree(DataDir, True, True, True) then
+      RaiseException('Could not remove all profile files in ' + DataDir);
   end;
 end;

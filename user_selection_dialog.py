@@ -17,8 +17,9 @@ _logger = logging.getLogger(__name__)
 class UserSelectionDialog(StyledDialog):
     """Styled dialog for selecting or creating user profiles."""
     
-    def __init__(self, user_manager: UserManager, parent=None):
+    def __init__(self, user_manager: UserManager, parent=None, *, active_user: Optional[str] = None):
         self.user_manager = user_manager
+        self.active_user = user_manager.sanitize_username(active_user) if active_user else None
         self.selected_user: Optional[str] = None
         
         super().__init__(
@@ -50,10 +51,12 @@ class UserSelectionDialog(StyledDialog):
         new_btn.clicked.connect(self.create_new_user)
         mgmt_layout.addWidget(new_btn)
         
-        del_btn = QtWidgets.QPushButton("🗑️ Delete")
-        del_btn.setObjectName("dangerButton")
-        del_btn.clicked.connect(self.delete_user)
-        mgmt_layout.addWidget(del_btn)
+        self.delete_btn = QtWidgets.QPushButton("🗑️ Delete")
+        self.delete_btn.setObjectName("dangerButton")
+        self.delete_btn.clicked.connect(self.delete_user)
+        mgmt_layout.addWidget(self.delete_btn)
+        self.user_list.currentItemChanged.connect(self._update_delete_button)
+        self._update_delete_button()
         
         layout.addLayout(mgmt_layout)
         
@@ -112,12 +115,24 @@ class UserSelectionDialog(StyledDialog):
                     "Name might be invalid or already taken."
                 )
 
-    def delete_user(self):
+    def _can_delete_selection(self):
         current_item = self.user_list.currentItem()
-        if not current_item:
+        return current_item is not None and (
+            self.active_user is None
+            or self.user_manager.sanitize_username(current_item.text()).casefold() != self.active_user.casefold()
+        )
+
+    def _update_delete_button(self):
+        can_delete = self._can_delete_selection()
+        self.delete_btn.setEnabled(can_delete)
+        is_active = self.user_list.currentItem() is not None and not can_delete
+        self.delete_btn.setToolTip("Switch profiles before deleting the active profile." if is_active else "")
+
+    def delete_user(self):
+        if not self._can_delete_selection():
             return
             
-        username = current_item.text()
+        username = self.user_list.currentItem().text()
         
         result = StyledMessageBox.question(
             self, 

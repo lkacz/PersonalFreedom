@@ -46,7 +46,7 @@ class CellState(TypedDict, total=False):
     building_id: str                    # Which building ("goldmine", "forge", etc.)
     status: str                         # CellStatus value
     level: int                          # Current level (1-max_level)
-    construction_progress: ConstructionProgress
+    construction_progress: dict[str, int]
     placed_at: Optional[str]            # ISO timestamp when placed
     completed_at: Optional[str]         # ISO timestamp when level completed
 
@@ -67,14 +67,16 @@ class CityData(TypedDict, total=False):
     Stored in adhd_buster["city"].
     """
     grid: List[List[Optional[CellState]]]  # 1×10 horizontal grid, None for empty/locked cells
-    resources: ResourceAmounts              # Current resource amounts (water+materials+scrap accumulate)
-    active_construction: Optional[tuple]    # (row, col) of building currently under construction, or None
+    resources: dict[str, int]               # Current resource amounts (water+materials+scrap accumulate)
+    active_construction: Optional[list[int] | tuple[int, int]]  # Current construction (row, col)
     total_coins_generated: int              # Lifetime coins from city
     total_xp_generated: int                 # Lifetime XP from city
     last_collection_time: str               # ISO timestamp of last income collection
+    focus_sessions_rewarded: int
+    exercises_rewarded: int
 
 
-def create_empty_grid() -> List[List[None]]:
+def create_empty_grid() -> List[List[Optional[CellState]]]:
     """
     Create an empty 1×10 horizontal grid.
     

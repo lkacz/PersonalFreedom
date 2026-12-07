@@ -60,8 +60,26 @@ Issues = "https://github.com/lkacz/PersonalLiberty/issues"
 [project.scripts]
 personal-freedom = "focus_blocker_qt:main"
 
-[tool.setuptools.packages.find]
-where = ["."]
+[tool.setuptools]
+packages = ["city", "entitidex", "personal_liberty_assets.icons", "personal_liberty_assets.voices"]
+py-modules = [
+    "__version__", "app_utils", "browser_monitor", "bypass_logger", "city_sounds", "city_tab",
+    "core_logic", "emergency_cleanup_dialog", "emoji_tokens", "entitidex_tab", "entity_drop_dialog",
+    "entity_encounter_dialog", "eye_protection_tab", "eye_protection_tips", "focus_blocker",
+    "focus_blocker_qt", "game_state", "gamification", "hero_performance_telemetry", "hero_svg_system",
+    "item_drop_dialog", "launcher", "level_up_dialog", "lottery_animation", "lottery_sounds",
+    "merge_dialog", "productivity_ai", "productivity_tips", "session_complete_dialog",
+    "startup_sounds", "styled_dialog", "user_manager", "user_selection_dialog", "weight_control_tips",
+]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+"personal_liberty_assets.icons" = "icons"
+"personal_liberty_assets.voices" = "voices"
+
+[tool.setuptools.package-data]
+"personal_liberty_assets.icons" = ["**/*.ico", "**/*.png", "**/*.svg", "**/*.json", "**/*.md"]
+"personal_liberty_assets.voices" = ["*.onnx", "*.onnx.json", "*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -83,7 +101,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
-ignore = ["E501", "W503", "E128", "E402"]
+ignore = ["E501", "E402"]
 
 [tool.flake8]
 max-line-length = 120

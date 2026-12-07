@@ -1,5 +1,16 @@
 # -*- mode: python ; coding: utf-8 -*-
+from pathlib import Path
+from runpy import run_path
+
 from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs
+
+source_dir = Path(SPECPATH)
+voice_setup = run_path(str(source_dir / 'tools' / 'prepare_voice_models.py'))
+voice_setup['prepare_voice_models'](source_dir / 'voices')
+voice_models = [
+    (str(source_dir / 'voices' / Path(model_path).name), 'voices')
+    for model_path, _ in voice_setup['VOICE_MODELS']
+]
 
 # Collect Piper TTS data (espeak-ng-data is critical for phonemization)
 piper_datas = collect_data_files('piper')
@@ -9,7 +20,7 @@ a = Analysis(
     ['focus_blocker_qt.py'],
     pathex=[],
     binaries=piper_binaries,
-    datas=piper_datas + [
+    datas=piper_datas + voice_models + [
         # Core Python modules
         ('productivity_ai.py', '.'),
         ('gamification.py', '.'),
@@ -40,8 +51,9 @@ a = Analysis(
         ('entitidex', 'entitidex'),
         # Icons and assets
         ('icons', 'icons'),
-        # Voice models for Piper TTS (optional, offline speech synthesis)
-        ('voices', 'voices'),
+        # Piper model configuration and attribution
+        ('voices/*.onnx.json', 'voices'),
+        ('voices/README.md', 'voices'),
     ],
     hiddenimports=[
         'productivity_ai', 

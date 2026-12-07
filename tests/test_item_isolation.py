@@ -134,6 +134,18 @@ def test_award_items_batch_no_duplication(game_state):
     assert len(result["items"]) == 3, "Should report 3 items added to inventory"
 
 
+def test_award_items_batch_preserves_earned_inventory_slots(game_state):
+    profile = game_state.adhd_buster
+    profile["entitidex"] = {"collected_entity_ids": ["wanderer_007"]}
+    original_ids = [str(index) for index in range(game_state.MAX_INVENTORY_SIZE)]
+    profile["inventory"] = [{"item_id": item_id} for item_id in original_ids]
+
+    game_state.award_items_batch([{"item_id": "new-gear"}], auto_equip=False)
+
+    assert game_state.get_max_inventory_size() == len(original_ids) + 1
+    assert [item["item_id"] for item in profile["inventory"]] == original_ids + ["new-gear"]
+
+
 def test_award_items_batch_deep_copy_isolation(game_state):
     """Test that award_items_batch deep copies all items."""
     # Create items with nested structures

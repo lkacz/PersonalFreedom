@@ -45,6 +45,14 @@ def _get_item_rarity_index(rarity: str, order: Optional[List[str]] = None) -> in
                 return idx
     return 0
 
+
+def _reward_odds_rows(rows) -> str:
+    html = []
+    for label, weights in rows:
+        cells = "".join(f"<td>{value:g}%</td>" if value else "<td>–</td>" for value in weights)
+        html.append(f"<tr><td>{label}</td>{cells}</tr>")
+    return "".join(html)
+
 try:
     from __version__ import __version__ as APP_VERSION
 except ImportError:
@@ -73,6 +81,7 @@ if platform.system() == "Windows":
         pass
 
 from PySide6 import QtCore, QtGui, QtWidgets
+from app_utils import get_app_dir
 from hero_svg_system import (
     evict_inactive_hero_svg_renderers,
     get_hero_svg_layer_renderers,
@@ -607,6 +616,7 @@ check_activity_streak = None
 SLEEP_CHRONOTYPES = []
 SLEEP_QUALITY_FACTORS = []
 SLEEP_DISRUPTION_TAGS = []
+calculate_sleep_score = None
 check_all_sleep_rewards = None
 get_sleep_stats = None
 format_sleep_duration = None
@@ -657,7 +667,7 @@ def load_heavy_modules():
     global check_all_activity_rewards, get_activity_stats, format_activity_duration, check_activity_streak
     # Sleep tracking
     global SLEEP_CHRONOTYPES, SLEEP_QUALITY_FACTORS, SLEEP_DISRUPTION_TAGS
-    global check_all_sleep_rewards, get_sleep_stats, format_sleep_duration
+    global calculate_sleep_score, check_all_sleep_rewards, get_sleep_stats, format_sleep_duration
     global check_sleep_streak, get_sleep_recommendation, get_screen_off_bonus_rarity
     # Hydration tracking
     global get_water_reward_rarity, can_log_water
@@ -891,6 +901,7 @@ def load_heavy_modules():
             SLEEP_CHRONOTYPES as _SLEEP_CHRONOTYPES,
             SLEEP_QUALITY_FACTORS as _SLEEP_QUALITY_FACTORS,
             SLEEP_DISRUPTION_TAGS as _SLEEP_DISRUPTION_TAGS,
+            calculate_sleep_score as _calculate_sleep_score,
             check_all_sleep_rewards as _check_all_sleep_rewards,
             get_sleep_stats as _get_sleep_stats,
             format_sleep_duration as _format_sleep_duration,
@@ -902,6 +913,7 @@ def load_heavy_modules():
         SLEEP_CHRONOTYPES = _SLEEP_CHRONOTYPES
         SLEEP_QUALITY_FACTORS = _SLEEP_QUALITY_FACTORS
         SLEEP_DISRUPTION_TAGS = _SLEEP_DISRUPTION_TAGS
+        calculate_sleep_score = _calculate_sleep_score
         check_all_sleep_rewards = _check_all_sleep_rewards
         get_sleep_stats = _get_sleep_stats
         format_sleep_duration = _format_sleep_duration
@@ -1591,8 +1603,7 @@ class LogPastSessionDialog(StyledDialog):
         # Info label
         info_label = QtWidgets.QLabel(
             "🕐 <b>Forgot to start the timer?</b><br><br>"
-            "Log your focus session here to record your productivity "
-            "and earn rewards retroactively."
+            "Enter the time you spent focusing to add it to your session history."
         )
         info_label.setTextFormat(QtCore.Qt.RichText)
         info_label.setWordWrap(True)
@@ -1691,14 +1702,14 @@ class LogPastSessionDialog(StyledDialog):
         
         self.log_btn.setEnabled(True)
         
-        # Calculate approximate rewards
-        streak = self.blocker.stats.get("streak_days", 0)
-        
-        # XP calculation (simplified)
-        base_xp = 25
-        time_xp = total_minutes * 2
-        streak_xp = streak * 5
-        total_xp = base_xp + time_xp + streak_xp
+        profile = self.blocker.adhd_buster
+        if not GAMIFICATION_AVAILABLE or not is_gamification_enabled(profile):
+            self.preview_label.setText(f"{total_minutes} minutes will be added to your focus history.")
+            return
+        from gamification import roll_focus_reward_outcome
+        streak, save_chance = self.blocker.session_streak_options(datetime.now().date().isoformat())
+        gear_xp = calculate_total_lucky_bonuses(profile.get("equipped", {})).get("xp_bonus", 0)
+        total_xp = calculate_session_xp(total_minutes, streak, lucky_xp_bonus=gear_xp, adhd_buster=profile)["total_xp"]
         
         # Coins calculation (simplified)
         session_hours = total_minutes / 60.0
@@ -1712,22 +1723,18 @@ class LogPastSessionDialog(StyledDialog):
         elif streak >= 3:
             coins += 10
         
-        # Rarity tier based on duration
-        if total_minutes >= 240:
-            rarity = "Legendary"
-            rarity_color = "#ff9800"
-        elif total_minutes >= 180:
-            rarity = "Epic"
-            rarity_color = "#9c27b0"
-        elif total_minutes >= 120:
-            rarity = "Rare"
-            rarity_color = "#2196f3"
-        elif total_minutes >= 60:
-            rarity = "Uncommon"
-            rarity_color = "#4caf50"
-        else:
-            rarity = "Common"
-            rarity_color = "#78909c"
+        def gear_odds(days):
+            outcome = roll_focus_reward_outcome(total_minutes, days, profile, roll=0)
+            return dict(zip(outcome["rarities"], outcome["power_gating"]["probabilities"]))
+
+        odds = gear_odds(streak)
+        if save_chance:
+            saved_odds = gear_odds(self.blocker.stats.get("streak_days", 0) + 1)
+            for tier in odds:
+                odds[tier] += (saved_odds[tier] - odds[tier]) * save_chance / 100
+        gear_line = ", ".join(f"{tier} {chance:.3g}%" for tier, chance in odds.items() if chance > 0)
+        bonus_chance = calculate_rarity_bonuses(total_minutes, streak)["bonus_item_chance"]
+        bonus_line = f"<br>• Bonus gear chance: {bonus_chance}%" if bonus_chance else ""
         
         # Check for city building contribution
         city_line = ""
@@ -1754,7 +1761,7 @@ class LogPastSessionDialog(StyledDialog):
             f"<b style='color:#00b894;'>📊 Rewards Preview:</b><br>"
             f"• <b style='color:#ffd700;'>XP:</b> ~{total_xp}<br>"
             f"• <b style='color:#f1c40f;'>Coins:</b> ~{coins}<br>"
-            f"• <b style='color:{rarity_color};'>Item:</b> 1x {rarity} gear (guaranteed)"
+            f"• <b>Gear odds:</b> {gear_line}{bonus_line}"
             f"{city_line}"
         )
     
@@ -2831,6 +2838,13 @@ class FocusChartWidget(QtWidgets.QWidget):
         super().mouseDoubleClickEvent(event)
 
 
+def _session_clock() -> float:
+    """Measure elapsed time across Windows sleep and delayed UI events."""
+    if hasattr(time, "CLOCK_BOOTTIME"):
+        return time.clock_gettime(time.CLOCK_BOOTTIME)
+    return time.monotonic()
+
+
 class TimerTab(QtWidgets.QWidget):
     """Qt implementation of the timer tab (start/stop, modes, presets, countdown)."""
 
@@ -2844,7 +2858,7 @@ class TimerTab(QtWidgets.QWidget):
         self.timer_running = False
         self.remaining_seconds = 0
         self.session_start: Optional[float] = None
-        self._giving_rewards = False  # Re-entrancy guard for deferred rewards
+        self._settling_session = False
         
         # Pomodoro state
         self.pomodoro_is_break = False
@@ -2857,7 +2871,10 @@ class TimerTab(QtWidgets.QWidget):
         # Track if session is on a strategic priority for 2.5x coin multiplier
         self.session_is_strategic: bool = False
         self.session_priority_title: Optional[str] = None
-        self._is_starting_with_priority: bool = False  # Flag to skip priority dialog when already set
+        self.pending_priority: Optional[tuple[str, bool]] = None
+        self._phase_started_at: Optional[float] = None
+        self._phase_enforcement: Optional[str] = None
+        self._light_distractions: Optional[threading.Event] = None
         self.session_total_seconds: int = 0  # Total session duration for progress calculation
         self.preset_buttons: List[QtWidgets.QPushButton] = []  # Store preset buttons for disabling
 
@@ -2867,7 +2884,7 @@ class TimerTab(QtWidgets.QWidget):
 
         # QTimer for ticking each second
         self.qt_timer = QtCore.QTimer(self)
-        self.qt_timer.setInterval(1000)
+        self.qt_timer.setTimerType(QtCore.Qt.TimerType.PreciseTimer)
         self.qt_timer.timeout.connect(self._on_tick)
 
     def _build_ui(self) -> None:
@@ -3455,7 +3472,7 @@ class TimerTab(QtWidgets.QWidget):
             
         duration = self.duration_slider.value()
         hour = datetime.now().hour
-        streak = self.blocker.stats.get("current_streak", 0)
+        streak = self.blocker.stats.get("streak_days", 0)
         
         # Context-aware messages
         if self.timer_running:
@@ -3504,19 +3521,12 @@ class TimerTab(QtWidgets.QWidget):
     def _refresh_quick_stats(self) -> None:
         """Refresh the quick stats display."""
         try:
-            from app_utils import get_activity_date
-            from datetime import datetime
-            
-            today = get_activity_date(datetime.now())
-            
-            # Today's focus time
-            today_minutes = 0
-            sessions_today = 0
-            for session in self.blocker.stats.get("sessions", []):
-                if session.get("date") == today:
-                    today_minutes += session.get("minutes", 0)
-                    sessions_today += 1
-            
+            # BlockerCore.update_stats records focus under the local calendar date.
+            today = datetime.now().strftime("%Y-%m-%d")
+            day_stats = self.blocker.stats.get("daily_stats", {}).get(today, {})
+            today_minutes = int(day_stats.get("focus_time", 0)) // 60
+            sessions_today = day_stats.get("sessions", 0)
+
             hours = today_minutes // 60
             mins = today_minutes % 60
             if hours > 0:
@@ -3527,7 +3537,7 @@ class TimerTab(QtWidgets.QWidget):
             self.sessions_today_lbl.setText(str(sessions_today))
             
             # Current streak
-            streak = self.blocker.stats.get("current_streak", 0)
+            streak = self.blocker.stats.get("streak_days", 0)
             self.streak_display_lbl.setText(f"{streak} day{'s' if streak != 1 else ''}")
             
         except Exception:
@@ -3554,19 +3564,13 @@ class TimerTab(QtWidgets.QWidget):
 
     def _load_last_session_settings(self) -> None:
         """Load the last session settings from config."""
-        # Load mode
-        saved_mode = getattr(self.blocker, 'last_session_mode', BlockMode.NORMAL)
-        if saved_mode in self._mode_values:
-            self.mode_combo.setCurrentIndex(self._mode_values.index(saved_mode))
-        
-        # Load duration (default 25 minutes)
-        saved_duration = getattr(self.blocker, 'last_session_duration', 25)
-        self.duration_slider.setValue(saved_duration)
-        
-        # Load notify mode (default "both")
-        saved_notify = getattr(self.blocker, 'last_notify_mode', 'both')
-        if saved_notify in self._notify_values:
-            self.notify_combo.setCurrentIndex(self._notify_values.index(saved_notify))
+        with (QtCore.QSignalBlocker(self.mode_combo), QtCore.QSignalBlocker(self.duration_slider),
+              QtCore.QSignalBlocker(self.notify_combo)):
+            self.mode_combo.setCurrentIndex(self._mode_values.index(self.blocker.last_session_mode))
+            self.duration_slider.setValue(self.blocker.last_session_duration)
+            self.notify_combo.setCurrentIndex(self._notify_values.index(self.blocker.last_notify_mode))
+        self._on_duration_changed(self.duration_slider.value())
+        self._update_motivation_message()
 
     def _save_timer_settings(self) -> None:
         """Save current timer settings to config."""
@@ -3684,16 +3688,6 @@ class TimerTab(QtWidgets.QWidget):
     def _toggle_session(self) -> None:
         """Toggle between starting and stopping a session."""
         if self.timer_running:
-            reply = show_question(
-                self,
-                "Stop Session?",
-                "Are you sure you want to stop the current focus session?\n\n"
-                "This ends blocking immediately and marks the session as incomplete.",
-                QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
-                QtWidgets.QMessageBox.No,
-            )
-            if reply != QtWidgets.QMessageBox.Yes:
-                return
             self._stop_session()
         else:
             self._start_session()
@@ -3743,43 +3737,39 @@ class TimerTab(QtWidgets.QWidget):
             self.status_label.setText("🔒 BLOCKING")
         else:
             self._set_action_btn_start_style()
-            self.status_label.setText("Ready to focus")
+            if self.blocker.is_blocking and self.blocker.mode == BlockMode.SCHEDULED:
+                status = (
+                    "🔔 Scheduled monitoring"
+                    if self.blocker.active_enforcement_mode == EnforcementMode.LIGHT
+                    else "🔒 Scheduled blocking"
+                )
+                self.status_label.setText(status)
+            else:
+                self.status_label.setText("Ready to focus")
 
     # === Timer control ===
     def _start_session(self) -> None:
         # Guard against starting while already running
-        if self.timer_running:
+        if self.timer_running or self._settling_session:
+            return
+        if self.blocker.is_blocking:
+            show_warning(self, "Session Active", "Another blocking session is already active.")
             return
         
-        # Check if we should ask about priorities first (only if not already set by priority dialog)
-        if not hasattr(self, '_preserve_strategic_flag'):
-            # Check if user wants to be asked about priorities
-            if (self.blocker.ask_priority_on_session_start and 
-                self.blocker.priorities and
-                not self._is_starting_with_priority):
-                # Check if there are priorities for today
-                today = datetime.now().strftime("%A")
-                has_today_priorities = any(
-                    p.get("title", "").strip() and (not p.get("days") or today in p.get("days", []))
-                    for p in self.blocker.priorities
-                )
-                if has_today_priorities:
-                    dialog = PrioritySessionStartDialog(self.blocker, self)
-                    result = dialog.exec()
-                    if result != QtWidgets.QDialog.Accepted:
-                        return  # User cancelled
-                    
-                    # If user selected a priority, set it up
-                    if dialog.selected_priority:
-                        self.session_priority_title = dialog.selected_priority
-                        self.session_is_strategic = dialog.is_strategic
-                        self._preserve_strategic_flag = True
-        
-        # Reset the flag for next time
-        self._is_starting_with_priority = False
+        priority = self.pending_priority
+        if priority is None and self.blocker.ask_priority_on_session_start:
+            today = datetime.now().strftime("%A")
+            if any(p.get("title", "").strip() and (not p.get("days") or today in p["days"])
+                   for p in self.blocker.priorities):
+                dialog = PrioritySessionStartDialog(self.blocker, self)
+                if dialog.exec() != QtWidgets.QDialog.Accepted:
+                    return
+                if dialog.selected_priority:
+                    priority = (dialog.selected_priority, dialog.is_strategic)
         
         # Set immediately to prevent race condition from double-clicks
         self.timer_running = True
+        self.session_start = None
         
         total_minutes = self.duration_slider.value()
         if total_minutes <= 0:
@@ -3788,26 +3778,15 @@ class TimerTab(QtWidgets.QWidget):
             return
 
         mode = self._current_mode()
-        self.blocker.mode = mode
 
         # Reset Pomodoro state
         self.pomodoro_is_break = False
         self.pomodoro_session_count = 0
         self.pomodoro_total_work_time = 0
-        self.last_checkin_time = None
-        self._checkin_count = 0  # Reset priority check-in counter
         
-        # Reset strategic priority tracking (will be set by priority dialog if applicable)
-        # Only reset if not already set by _start_priority_session
-        if not hasattr(self, '_preserve_strategic_flag'):
-            self.session_is_strategic = False
-            self.session_priority_title = None
-        else:
-            delattr(self, '_preserve_strategic_flag')
-
         # Pomodoro uses its own durations
         if mode == BlockMode.POMODORO:
-            total_seconds = self.blocker.pomodoro_work * 60
+            total_seconds = max(1, round(self.blocker.pomodoro_work * 60))
             self.status_label.setText(f"🍅 WORK #{self.pomodoro_session_count + 1}")
         else:
             total_seconds = total_minutes * 60
@@ -3849,25 +3828,22 @@ class TimerTab(QtWidgets.QWidget):
                 self.timer_running = False  # Reset if permission denied
                 return
 
-        success, message = self.blocker.block_sites(duration_seconds=total_seconds)
+        success, message = self.blocker.block_sites(duration_seconds=total_seconds, mode=mode)
         if not success:
             self.timer_running = False  # Reset on blocking failure
             show_error(self, "Cannot Start Session", message)
             return
 
-        self.remaining_seconds = total_seconds
-        self.session_total_seconds = total_seconds  # Store for accurate progress calculation
-        self.session_start = QtCore.QDateTime.currentDateTime().toSecsSinceEpoch()
-        self.timer_label.setText(self._format_time(self.remaining_seconds))
+        self.session_priority_title, self.session_is_strategic = priority or (None, False)
+        self.pending_priority = None
+        self._start_phase_timer(total_seconds)
         self._set_action_btn_stop_style()
         if mode != BlockMode.POMODORO:
             # Different status for Full vs Light mode
-            if self.blocker.enforcement_mode == EnforcementMode.LIGHT:
+            if self.blocker.active_enforcement_mode == EnforcementMode.LIGHT:
                 self.status_label.setText("🔔 MONITORING")
             else:
                 self.status_label.setText("🔒 BLOCKING")
-        self.qt_timer.start()
-
         # Emit session started signal
         self.session_started.emit()
 
@@ -3876,30 +3852,80 @@ class TimerTab(QtWidgets.QWidget):
         if hasattr(main_window, '_update_tray_icon'):
             main_window._update_tray_icon(blocking=True)
 
-    def _stop_session(self) -> None:
-        # Check password for Strict Mode
+    def _start_phase_timer(self, seconds: int) -> None:
+        self._phase_started_at = time.time()
+        self._phase_enforcement = self.blocker.active_enforcement_mode
+        self._light_distractions = None
+        self.session_total_seconds = seconds
+        self.remaining_seconds = seconds
+        self.session_start = _session_clock()
+        self.last_checkin_time = None
+        self._checkin_count = 0
+        self.timer_running = True
+        self.timer_label.setText(self._format_time(seconds))
+        self.qt_timer.start(1000)
+
+    def _elapsed_phase_seconds(self) -> int:
+        if self.session_start is None:
+            return 0
+        return min(self.session_total_seconds, max(0, int(_session_clock() - self.session_start)))
+
+    def _record_phase_stats(self, elapsed: int, *, completed: bool) -> None:
+        ended_at = self._phase_started_at + elapsed if self._phase_started_at is not None else None
+        self.blocker.update_stats(elapsed, completed=completed, ended_at=ended_at)
+
+    def _stop_session(self, *, exiting: bool = False, confirm: bool = True) -> bool:
+        """Stop the same timer the user confirmed, after checking its protections."""
+        if not self.timer_running or self._settling_session or self.session_start is None:
+            return False
+        phase_start = self.session_start
+        session_id = self.blocker.session_id
+        if confirm and show_question(
+            self, "Confirm Exit" if exiting else "Stop Session?",
+            "Stop the current focus session and exit?" if exiting else
+            "Stop the current focus session? This ends blocking and marks the session as incomplete.",
+            QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No, QtWidgets.QMessageBox.No,
+        ) != QtWidgets.QMessageBox.Yes:
+            return False
+
         pwd = None
         if self.blocker.mode == BlockMode.STRICT and self.blocker.password_hash:
             pwd, ok = QtWidgets.QInputDialog.getText(
                 self, "Password Required", "Enter password to stop Strict Mode:",
                 QtWidgets.QLineEdit.Password
             )
-            if not ok or not self.blocker.verify_password(pwd or ""):
-                show_warning(self, "Incorrect Password", "The password you entered is incorrect.\nSession continues.")
-                return
+            if not ok:
+                return False
         
         # Check for Hardcore Mode - must solve math challenges
         if self.blocker.mode == BlockMode.HARDCORE:
             dialog = HardcoreChallengeDialog(self)
             if dialog.exec() != QtWidgets.QDialog.Accepted:
-                # User cancelled or failed - session continues
-                return
+                return False
 
-        elapsed = 0
-        if self.session_start:
-            elapsed = int(QtCore.QDateTime.currentDateTime().toSecsSinceEpoch() - self.session_start)
+        if (not self.timer_running or self._settling_session or self.blocker.session_id != session_id
+                or self.session_start != phase_start):
+            return False
+
+        success, message = self.blocker.unblock_sites(password=pwd)
+        if not success:
+            show_warning(self, "Unblock Failed", message)
+            return False
+
+        self._settling_session = True
+        try:
+            self._finish_interrupted_session(show_encounter=not exiting)
+        finally:
+            self._settling_session = False
+        return True
+
+    def _finish_interrupted_session(self, *, show_encounter: bool = False) -> None:
+        """Settle a timer after its block has been removed."""
+        elapsed = 0 if self.pomodoro_is_break else self._elapsed_phase_seconds()
+        total_work = self.pomodoro_total_work_time + elapsed
 
         self.timer_running = False
+        self.session_start = None
         self.qt_timer.stop()
         self.remaining_seconds = 0
         self.timer_label.setText("00:00:00")
@@ -3914,31 +3940,20 @@ class TimerTab(QtWidgets.QWidget):
         if hasattr(main_window, '_update_tray_icon'):
             main_window._update_tray_icon(blocking=False)
 
-        # Unblock sites - pass the already-verified password through so the
-        # core-level strict-mode check succeeds (no password = silent failure
-        # that leaves hosts entries behind while the UI shows "Ready to focus")
-        success, message = self.blocker.unblock_sites(password=pwd)
-        if not success:
-            show_warning(
-                self, "Unblock Failed",
-                f"Sites could not be unblocked: {message}\n\n"
-                "Use Settings → Emergency Cleanup to remove remaining blocks."
-            )
-
         # Only record stats if ran > 60s
         if elapsed > 60:
-            self.blocker.update_stats(elapsed, completed=False)
+            self._record_phase_stats(elapsed, completed=False)
 
             # Check for entity encounter with reduced chance (bypass penalty)
             # Users who need to stop early (fatigue, emergencies) still have
             # a small chance at encounters to avoid feeling punished
             session_minutes = elapsed // 60
-            if session_minutes >= 10:  # Minimum 10 minutes for bypass encounter
+            if show_encounter and session_minutes >= 10:
                 self._check_entitidex_encounter_bypass(session_minutes)
 
         # Always emit completion so main-window cleanup runs
         # (tab re-enable, monitor stop, UI refresh) even for short sessions.
-        self.session_complete.emit(max(0, elapsed))
+        self.session_complete.emit(total_work)
         
         # Refresh quick stats
         self._refresh_quick_stats()
@@ -3948,24 +3963,23 @@ class TimerTab(QtWidgets.QWidget):
             self._refresh_focus_chart()
 
     def _on_tick(self) -> None:
-        if not self.timer_running:
+        if not self.timer_running or self._settling_session:
             return
-        self.remaining_seconds -= 1
-        self.timer_label.setText(self._format_time(max(self.remaining_seconds, 0)))
-        self.timer_tick.emit(max(self.remaining_seconds, 0))
+        self.remaining_seconds = self.session_total_seconds - self._elapsed_phase_seconds()
+        self.timer_label.setText(self._format_time(self.remaining_seconds))
+        self.timer_tick.emit(self.remaining_seconds)
         
         # Update session progress bar and status
         self._update_session_progress()
 
-        # Priority check-in during sessions
-        self._check_priority_checkin()
-
-        if self.remaining_seconds <= 0:
+        if self.remaining_seconds == 0:
             self._handle_session_complete()
+        else:
+            self._check_priority_checkin()
     
     def _update_session_progress(self) -> None:
         """Update the session progress bar and status text."""
-        if not self.session_start or not hasattr(self, 'session_progress'):
+        if self.session_start is None or not hasattr(self, 'session_progress'):
             return
         
         try:
@@ -4004,10 +4018,10 @@ class TimerTab(QtWidgets.QWidget):
             return
         if self.blocker.mode == BlockMode.POMODORO and self.pomodoro_is_break:
             return  # Don't check-in during breaks
-        if not self.session_start:
+        if self.session_start is None:
             return
 
-        elapsed = int(QtCore.QDateTime.currentDateTime().toSecsSinceEpoch() - self.session_start)
+        elapsed = self._elapsed_phase_seconds()
         interval_seconds = self.blocker.priority_checkin_interval * 60
         
         if interval_seconds <= 0:
@@ -4036,38 +4050,23 @@ class TimerTab(QtWidgets.QWidget):
         if not today_priorities:
             return
 
-        elapsed = int(QtCore.QDateTime.currentDateTime().toSecsSinceEpoch() - self.session_start) if self.session_start else 0
+        elapsed = self._elapsed_phase_seconds()
         session_minutes = elapsed // 60
 
         dialog = PriorityCheckinDialog(self.blocker, today_priorities, session_minutes, self.window())
         dialog.exec()
-        dialog_result = dialog.result  # Capture result before cleanup
         dialog.hide()  # Explicitly hide before deletion
         dialog.deleteLater()  # Ensure dialog is cleaned up
 
-        # Handle on-task confirmation with rewards
-        if dialog_result and GAMIFICATION_AVAILABLE:
-            self._give_session_rewards(session_minutes)
-
     def _is_perfect_session(self) -> bool:
-        """
-        Check if the current session was perfect (no distraction attempts).
-        
-        A perfect session means the user didn't try to access any blocked sites.
-        Returns True if bypass logger shows 0 attempts, or if bypass logger is unavailable.
-        """
-        if not BYPASS_LOGGER_AVAILABLE:
-            return False  # Conservative: if we can't track, assume not perfect
-        
-        try:
-            from bypass_logger import get_bypass_logger
-            bypass_logger = get_bypass_logger()
-            stats = bypass_logger.get_statistics()
-            return stats.get("current_session", 0) == 0
-        except Exception:
-            return False  # Error getting stats, assume not perfect
+        """Use the monitor that tracked this profile and work phase."""
+        if self._phase_enforcement == EnforcementMode.LIGHT:
+            return self._light_distractions is not None and not self._light_distractions.is_set()
+        logger = self.blocker.bypass_logger
+        return self._phase_enforcement == EnforcementMode.FULL and logger is not None and logger.session_was_clean is True
 
-    def _give_session_rewards(self, session_minutes: int) -> None:
+    def _give_session_rewards(self, session_minutes: int, *, is_strategic: Optional[bool] = None,
+                              is_perfect: Optional[bool] = None) -> None:
         """Give item drop, XP, and diary entry rewards with lottery animation."""
         if not GAMIFICATION_AVAILABLE:
             return
@@ -4086,7 +4085,9 @@ class TimerTab(QtWidgets.QWidget):
         coins_earned = int(session_hours * base_coins_per_hour)
         
         # Apply strategic priority bonus (+150% = 2.5x multiplier)
-        if self.session_is_strategic:
+        if is_strategic is None:
+            is_strategic = self.session_is_strategic
+        if is_strategic:
             coins_earned = int(coins_earned * 2.5)
         
         # Apply lucky options coin bonus from equipped gear - REMOVED (now used for merge discount)
@@ -4131,7 +4132,8 @@ class TimerTab(QtWidgets.QWidget):
             logger.warning(f"[Entity Perks] Error applying coin perks: {e}")
         
         # ✨ PERFECT SESSION BONUS: Apply bonus if no distraction attempts
-        is_perfect = self._is_perfect_session()
+        if is_perfect is None:
+            is_perfect = self._is_perfect_session()
         perfect_session_bonus_pct = 0
         if is_perfect:
             try:
@@ -4180,14 +4182,12 @@ class TimerTab(QtWidgets.QWidget):
                 adhd_buster=self.blocker.adhd_buster,
             )
 
-        # Get currently equipped item BEFORE awarding the new one (for comparison dialog)
-        equipped_item_before = None
-        if GAMIFICATION_AVAILABLE:
-            try:
-                from gamification import get_equipped_item
-                equipped_item_before = get_equipped_item(self.blocker.adhd_buster, item.get("slot", "Unknown"))
-            except ImportError:
-                pass
+        from gamification import roll_focus_bonus_item
+        items_earned = [item]
+        bonus = roll_focus_bonus_item(session_minutes, streak, active_story, self.blocker.adhd_buster)
+        if bonus:
+            items_earned.append(bonus)
+        equipped_before = dict(self.blocker.adhd_buster.get("equipped", {}))
 
         # Ensure item has all required fields
         if "obtained_at" not in item:
@@ -4216,7 +4216,7 @@ class TimerTab(QtWidgets.QWidget):
         game_state.begin_batch()
         try:
             # Award item with auto-equip to empty slots
-            game_state.award_items_batch([item], coins=coins_earned, auto_equip=True, source="session_completion")
+            game_state.award_items_batch(items_earned, coins=coins_earned, auto_equip=True, source="session_completion")
             
             # Award XP via state manager
             xp_result_tuple = game_state.add_xp(xp_info["total_xp"])
@@ -4301,13 +4301,7 @@ class TimerTab(QtWidgets.QWidget):
             levelup_dialog.deleteLater()  # Ensure dialog is cleaned up
 
         # Show unified item reward dialog with comparison
-        # Use equipped_item_before which was captured before the item was auto-equipped
         from styled_dialog import ItemRewardDialog
-        
-        # Build equipped dict for comparison
-        equipped_before = {}
-        if equipped_item_before:
-            equipped_before[item.get("slot", "Unknown")] = equipped_item_before
         
         # Get entity perk contributors for luck/rarity bonuses
         entity_perk_contributors = []
@@ -4376,10 +4370,10 @@ class TimerTab(QtWidgets.QWidget):
         reward_dialog = ItemRewardDialog(
             parent=self.window(),
             source_label=f"Focus Session: {session_minutes} min" + (f" • {streak} day streak 🔥" if streak > 0 else ""),
-            items_earned=[item],
+            items_earned=items_earned,
             equipped=equipped_before,
             coins_earned=coins_earned,
-            game_state=get_game_state(),
+            game_state=game_state,
             session_minutes=session_minutes,
             streak_days=streak,
             entity_perk_contributors=entity_perk_contributors,
@@ -4426,7 +4420,7 @@ class TimerTab(QtWidgets.QWidget):
 
         # === Entitidex Encounter Check ===
         # After item rewards, check for entity encounter based on session
-        self._check_entitidex_encounter(session_minutes)
+        self._check_entitidex_encounter(session_minutes, is_perfect=is_perfect)
 
         # Show diary entry reveal
         if diary_entry:
@@ -4518,7 +4512,7 @@ class TimerTab(QtWidgets.QWidget):
                 f"Could not equip item: {str(e)}"
             )
 
-    def _check_entitidex_encounter(self, session_minutes: int) -> None:
+    def _check_entitidex_encounter(self, session_minutes: int, *, is_perfect: bool) -> None:
         """
         Check for and handle entitidex entity encounter after session completion.
         
@@ -4535,9 +4529,6 @@ class TimerTab(QtWidgets.QWidget):
         try:
             from gamification import check_entitidex_encounter, attempt_entitidex_bond
             # from entity_encounter_dialog import EntityEncounterDialog, BondResultDialog (DEPRECATED)
-            
-            # Check if this was a perfect session (no distraction attempts)
-            is_perfect = self._is_perfect_session()
             
             # Get streak for encounter bonus (+2% per consecutive day)
             streak_days = self.blocker.stats.get("streak_days", 0)
@@ -5011,20 +5002,44 @@ class TimerTab(QtWidgets.QWidget):
 
     def _handle_session_complete(self) -> None:
         """Handle session completion."""
-        self.timer_running = False
-        self.qt_timer.stop()
-
-        elapsed = 0
-        if self.session_start:
-            elapsed = int(QtCore.QDateTime.currentDateTime().toSecsSinceEpoch() - self.session_start)
-
-        # Handle Pomodoro mode specially
-        if self.blocker.mode == BlockMode.POMODORO:
-            self._handle_pomodoro_complete(elapsed)
+        if not self.timer_running or self._settling_session:
             return
 
-        self.blocker.update_stats(elapsed, completed=True)
-        self.blocker.unblock_sites(force=True)
+        elapsed = self._elapsed_phase_seconds()
+
+        mode = self.blocker.mode
+        self._settling_session = True
+        try:
+            if self.blocker.is_blocking:
+                success, message = self.blocker.unblock_sites(force=True)
+                if not success:
+                    logger.warning("Could not end focus session: %s", message)
+                    self.qt_timer.start(5000)
+                    self.status_label.setText("Could not remove blocks. Retrying…")
+                    return
+
+            self.timer_running = False
+            self.qt_timer.stop()
+            self.session_start = None
+
+            if mode == BlockMode.POMODORO:
+                main_window = self.window()
+                if hasattr(main_window, "_stop_browser_monitor"):
+                    main_window._stop_browser_monitor()
+                self._handle_pomodoro_complete(elapsed)
+                return
+
+            start_another = self._complete_focus_session(elapsed)
+        finally:
+            self._settling_session = False
+
+        if start_another:
+            self._start_session()
+
+    def _complete_focus_session(self, elapsed: int) -> bool:
+        """Record one session and return whether the user requested another."""
+        is_strategic = self.session_is_strategic
+        self._record_phase_stats(elapsed, completed=True)
 
         # Get notification mode
         notify_mode = self._get_notify_mode()
@@ -5049,27 +5064,25 @@ class TimerTab(QtWidgets.QWidget):
         if hasattr(main_window, '_update_tray_icon'):
             main_window._update_tray_icon(blocking=False)
 
-        # Process events to update UI immediately before showing dialogs
-        QtWidgets.QApplication.processEvents()
-
-        session_minutes = elapsed // 60
-
         # Collect rewards first (needed for dialog display)
         rewards_info = {}
         if session_minutes > 0:
             rewards_info = self._collect_session_rewards(session_minutes)
         
-        # Emit session_complete EARLY so stats refresh immediately
-        # (will emit again after rewards to capture XP/item changes)
+        # Settle city rewards and end the session before opening another one.
         self.session_complete.emit(elapsed)
         
+        start_another = False
         # Show session complete dialog if enabled
         if notify_mode in ("dialog", "both"):
             from session_complete_dialog import SessionCompleteDialog
             dialog = SessionCompleteDialog(elapsed, rewards_info, parent=self)
             
-            # Connect quick action signals
-            dialog.start_another_session.connect(self._start_session)
+            def _request_another_session() -> None:
+                nonlocal start_another
+                start_another = True
+
+            dialog.start_another_session.connect(_request_another_session)
             def _open_stats_tab() -> None:
                 win = self.window()
                 if not win:
@@ -5090,6 +5103,11 @@ class TimerTab(QtWidgets.QWidget):
                 dialog.view_priorities.connect(main_window.show_priorities_dialog)
             
             dialog.exec()
+
+        if session_minutes > 0:
+            # GameState signals refresh the reward UI as the awards are applied.
+            self._give_session_rewards(session_minutes, is_strategic=is_strategic)
+            self._show_priority_time_log(session_minutes)
         
         # Refresh quick stats
         self._refresh_quick_stats()
@@ -5098,28 +5116,7 @@ class TimerTab(QtWidgets.QWidget):
         if hasattr(self, 'focus_chart_container') and self.focus_chart_container.isVisible():
             self._refresh_focus_chart()
         
-        # Process rewards after dialog shown
-        if session_minutes > 0:
-            QtCore.QTimer.singleShot(50, lambda: self._give_session_rewards_deferred(session_minutes))
-
-    def _give_session_rewards_deferred(self, session_minutes: int) -> None:
-        """Deferred session rewards to keep UI responsive.
-        
-        Uses a re-entrancy guard to prevent multiple reward grants
-        if processEvents() triggers additional callbacks.
-        """
-        if self._giving_rewards:
-            return  # Prevent re-entrancy from processEvents
-        self._giving_rewards = True
-        try:
-            QtWidgets.QApplication.processEvents()
-            self._give_session_rewards(session_minutes)
-            QtWidgets.QApplication.processEvents()
-            self._show_priority_time_log(session_minutes)
-            # Calculate elapsed for signal - approximate from session_minutes
-            self.session_complete.emit(session_minutes * 60)
-        finally:
-            self._giving_rewards = False
+        return start_another
     
     def _collect_session_rewards(self, session_minutes: int) -> dict:
         """Collect reward information without actually awarding them yet.
@@ -5332,7 +5329,7 @@ class TimerTab(QtWidgets.QWidget):
         
         if result == QtWidgets.QDialog.Accepted and session_minutes > 0:
             # Update stats for the past session
-            self.blocker.update_stats(session_minutes * 60, completed=True)
+            self.blocker.update_stats(session_minutes * 60, completed=True, mode=BlockMode.NORMAL)
             self.blocker.save_stats()
             
             # Notify GameState of focus time change
@@ -5351,7 +5348,7 @@ class TimerTab(QtWidgets.QWidget):
             
             # Give rewards (same as a normal session)
             # Note: _give_session_rewards already includes entitidex encounter check
-            self._give_session_rewards(session_minutes)
+            self._give_session_rewards(session_minutes, is_strategic=False, is_perfect=False)
             
             # Show priority time log dialog
             self._show_priority_time_log(session_minutes)
@@ -5382,8 +5379,6 @@ class TimerTab(QtWidgets.QWidget):
                 "⏰ Break Over!",
                 f"Break time is over!\nReady for another focus session?"
             )
-            self.blocker.unblock_sites(force=True)
-
             if show_question(
                 self, "Break Over! 🍅",
                 f"Break time is over!\n\n"
@@ -5398,7 +5393,7 @@ class TimerTab(QtWidgets.QWidget):
             # Work session completed
             self.pomodoro_session_count += 1
             self.pomodoro_total_work_time += elapsed
-            self.blocker.update_stats(elapsed, completed=True)
+            self._record_phase_stats(elapsed, completed=True)
             if notify_mode in ("sound", "both"):
                 self._play_notification_sound()
             
@@ -5408,8 +5403,6 @@ class TimerTab(QtWidgets.QWidget):
                 f"🍅 Pomodoro #{self.pomodoro_session_count} Complete!",
                 f"Great work! You focused for {session_minutes} minutes.\nTime for a break!"
             )
-            self.blocker.unblock_sites(force=True)
-
             # Give rewards for completing work session
             # Note: _give_session_rewards already includes entitidex encounter check
             if session_minutes > 0:
@@ -5436,43 +5429,27 @@ class TimerTab(QtWidgets.QWidget):
 
     def _start_pomodoro_work(self) -> None:
         """Start a Pomodoro work session."""
-        work_minutes = self.blocker.pomodoro_work
-        total_seconds = work_minutes * 60
+        total_seconds = max(1, round(self.blocker.pomodoro_work * 60))
 
-        success, message = self.blocker.block_sites(duration_seconds=total_seconds)
+        success, message = self.blocker.block_sites(duration_seconds=total_seconds, mode=BlockMode.POMODORO)
         if not success:
             show_error(self, "Blocking Failed", message)
             self._end_pomodoro_session()
             return
 
-        self.remaining_seconds = total_seconds
-        self.session_total_seconds = total_seconds  # Store for progress calculation
-        self.timer_running = True
-        self.session_start = QtCore.QDateTime.currentDateTime().toSecsSinceEpoch()
         self.pomodoro_is_break = False
-        self.last_checkin_time = None
-
-        self.timer_label.setText(self._format_time(self.remaining_seconds))
+        self._start_phase_timer(total_seconds)
         self._set_action_btn_stop_style()
         self.status_label.setText(f"🍅 WORK #{self.pomodoro_session_count + 1}")
-        self.qt_timer.start()
         
         # Emit session started signal
         self.session_started.emit()
 
-    def _start_pomodoro_break(self, break_minutes: int) -> None:
+    def _start_pomodoro_break(self, break_minutes: int | float) -> None:
         """Start a Pomodoro break period."""
-        total_seconds = break_minutes * 60
-
-        self.remaining_seconds = total_seconds
-        self.session_total_seconds = total_seconds  # Store for progress calculation
-        self.timer_running = True
-        self.session_start = QtCore.QDateTime.currentDateTime().toSecsSinceEpoch()
         self.pomodoro_is_break = True
-
-        self.timer_label.setText(self._format_time(self.remaining_seconds))
+        self._start_phase_timer(max(1, round(break_minutes * 60)))
         self.status_label.setText(f"{SYMBOL_EMOJI['coffee']} BREAK")
-        self.qt_timer.start()
         
         # Emit session started signal (breaks also lock controls)
         self.session_started.emit()
@@ -5503,43 +5480,10 @@ class TimerTab(QtWidgets.QWidget):
         else:
             self.status_label.setText("Ready to focus")
 
-        # Emit session complete signal to refresh stats
-        if session_minutes > 0:
-            self.session_complete.emit(session_minutes * 60)
+        self.session_complete.emit(self.pomodoro_total_work_time)
 
         self.pomodoro_session_count = 0
         self.pomodoro_total_work_time = 0
-
-    def _force_stop_session(self) -> None:
-        """Force stop the session without password check (for app exit)."""
-        elapsed = 0
-        if self.session_start:
-            elapsed = int(QtCore.QDateTime.currentDateTime().toSecsSinceEpoch() - self.session_start)
-
-        self.timer_running = False
-        self.qt_timer.stop()
-        self.remaining_seconds = 0
-        self.timer_label.setText("00:00:00")
-        self._set_action_btn_start_style()
-        self.status_label.setText("Ready to focus")
-        self.pomodoro_is_break = False
-        self.pomodoro_session_count = 0
-        self.pomodoro_total_work_time = 0
-
-        # Update tray icon to ready state
-        main_window = self.window()
-        if hasattr(main_window, '_update_tray_icon'):
-            main_window._update_tray_icon(blocking=False)
-
-        # Unblock sites - force=True matches this method's contract ("without
-        # password check"); otherwise strict-mode sessions leave hosts blocks
-        # behind on app exit until next-startup crash recovery
-        self.blocker.unblock_sites(force=True)
-
-        # Record stats if ran > 60s
-        if elapsed > 60:
-            self.blocker.update_stats(elapsed, completed=False)
-            self.session_complete.emit(elapsed)
 
 
 class SitesTab(QtWidgets.QWidget):
@@ -5605,14 +5549,14 @@ class SitesTab(QtWidgets.QWidget):
         io_layout = QtWidgets.QHBoxLayout()
         import_btn = QtWidgets.QPushButton("Import Sites")
         import_btn.setToolTip(
-            "Import blacklist/whitelist sites only. "
+            "Merge blocked and allowed sites and apply the exported category settings. "
             "Use Backup & Restore for full profile data."
         )
         import_btn.clicked.connect(self._import_sites)
         io_layout.addWidget(import_btn)
         export_btn = QtWidgets.QPushButton("Export Sites")
         export_btn.setToolTip(
-            "Export blacklist/whitelist sites only. "
+            "Export blocked and allowed sites and their category settings. "
             "Use Backup & Restore for full profile data."
         )
         export_btn.clicked.connect(self._export_sites)
@@ -5621,8 +5565,8 @@ class SitesTab(QtWidgets.QWidget):
         layout.addLayout(io_layout)
 
         io_note = QtWidgets.QLabel(
-            "These buttons handle only blacklist/whitelist site lists, "
-            "not full app settings or progress."
+            "Import merges site lists and applies the categories in the file. "
+            "Use Backup & Restore to transfer an entire profile."
         )
         io_note.setStyleSheet("color: #9aa0a6; font-size: 11px;")
         io_note.setWordWrap(True)
@@ -5667,9 +5611,13 @@ class SitesTab(QtWidgets.QWidget):
         )
         if path and self.blocker.import_config(path):
             self._refresh_lists()
-            show_info(self, "Sites Imported", "Sites list imported successfully!")
+            categories_tab = getattr(self.window(), "categories_tab", None)
+            if categories_tab is not None:
+                categories_tab.refresh()
+            show_info(self, "Sites Imported", "Site rules imported successfully.")
         elif path:
-            show_warning(self, "Import Failed", "Could not import the sites list file.")
+            show_warning(self, "Import Failed", "Choose a site-list JSON file with valid hostnames or category "
+                         "settings. To import a full profile, use Settings → Backup & Restore.")
 
     def _export_sites(self) -> None:
         path, _ = QtWidgets.QFileDialog.getSaveFileName(
@@ -5708,7 +5656,7 @@ class CategoriesTab(QtWidgets.QWidget):
             row = QtWidgets.QHBoxLayout()
             cb = QtWidgets.QCheckBox(f"{category} ({len(sites)} sites)")
             cb.setChecked(self.blocker.categories_enabled.get(category, True))
-            cb.stateChanged.connect(lambda state, c=category: self._toggle(c, state))
+            cb.toggled.connect(lambda checked, c=category: self._toggle(c, checked))
             self.category_checks[category] = cb
             row.addWidget(cb)
             view_btn = QtWidgets.QPushButton("View")
@@ -5726,8 +5674,8 @@ class CategoriesTab(QtWidgets.QWidget):
         layout.addWidget(self.total_label)
         self._update_total()
 
-    def _toggle(self, category: str, state: int) -> None:
-        self.blocker.categories_enabled[category] = (state == QtCore.Qt.Checked)
+    def _toggle(self, category: str, checked: bool) -> None:
+        self.blocker.categories_enabled[category] = checked
         self.blocker.save_config()
         self._update_total()
 
@@ -5739,7 +5687,8 @@ class CategoriesTab(QtWidgets.QWidget):
     def refresh(self) -> None:
         """Refresh checkboxes from blocker config."""
         for category, cb in self.category_checks.items():
-            cb.setChecked(self.blocker.categories_enabled.get(category, True))
+            with QtCore.QSignalBlocker(cb):
+                cb.setChecked(self.blocker.categories_enabled.get(category, True))
         self._update_total()
 
     def _update_total(self) -> None:
@@ -8859,9 +8808,8 @@ class SettingsTab(QtWidgets.QWidget):
         # User Profile Settings
         user_group = QtWidgets.QGroupBox("👤 User Profile")
         user_layout = QtWidgets.QHBoxLayout(user_group)
-        current_user = self.window().blocker.user_dir.name if hasattr(self.window().blocker, 'user_dir') else "Default"
-        user_label = QtWidgets.QLabel(f"Current Profile: <b>{current_user}</b>")
-        user_layout.addWidget(user_label)
+        self.user_label = QtWidgets.QLabel(f"Current Profile: <b>{self.blocker.username or 'Default'}</b>")
+        user_layout.addWidget(self.user_label)
         user_layout.addStretch()
         
         switch_user_btn = QtWidgets.QPushButton("Switch User")
@@ -9180,7 +9128,7 @@ class SettingsTab(QtWidgets.QWidget):
         """)
         reset_layout = QtWidgets.QVBoxLayout(reset_group)
         reset_warning = QtWidgets.QLabel(
-            "⚠️ <b>Factory Reset</b> will permanently delete ALL your data including:\n"
+            "⚠️ <b>Factory Reset</b> permanently deletes this profile's data.\n"
             "• All statistics and history\n"
             "• Weight, sleep, activity, and water tracking data\n"
             "• Hero progress, XP, gear, and story decisions\n"
@@ -9190,7 +9138,7 @@ class SettingsTab(QtWidgets.QWidget):
         reset_warning.setWordWrap(True)
         reset_warning.setStyleSheet("color: #ff8a80; padding: 10px; background-color: #2a1a1a; border-radius: 5px;")
         reset_layout.addWidget(reset_warning)
-        reset_btn = QtWidgets.QPushButton("🗑️ Factory Reset - Delete All Data")
+        reset_btn = QtWidgets.QPushButton("🗑️ Factory Reset")
         reset_btn.setStyleSheet("""
             QPushButton {
                 background-color: #c62828;
@@ -9230,61 +9178,9 @@ class SettingsTab(QtWidgets.QWidget):
 
     def _switch_user(self) -> None:
         """Switch to a different user profile without restarting the app."""
-        # Check if a session is running - require stop first
         main_window = self.window()
-        if hasattr(main_window, 'timer_tab') and main_window.timer_tab.timer_running:
-            show_warning(
-                self, 
-                "Session Active",
-                "A focus session is currently running.\n\n"
-                "Please stop the session before switching profiles."
-            )
-            return
-        
-        # Check if GameState has pending batch operations
-        if hasattr(main_window, 'game_state') and main_window.game_state:
-            if getattr(main_window.game_state, '_batch_depth', 0) > 0:
-                show_warning(
-                    self,
-                    "Operation in Progress",
-                    "A game operation is currently in progress.\n\n"
-                    "Please wait for it to complete before switching profiles."
-                )
-                return
-        
-        if show_question(self, "Switch User", 
-                        "Are you sure you want to switch profiles?") == QtWidgets.QMessageBox.Yes:
-            try:
-                from core_logic import APP_DIR
-                from user_manager import UserManager
-                from user_selection_dialog import UserSelectionDialog
-                
-                # Flush all pending state before switching profiles.
-                if hasattr(main_window, "_flush_persistent_state"):
-                    main_window._flush_persistent_state()
-                else:
-                    self.blocker.save_config()
-                    self.blocker.save_stats()
-                
-                # Show user selection dialog
-                um = UserManager(APP_DIR)
-                selection_dialog = UserSelectionDialog(um, parent=main_window)
-                
-                if selection_dialog.exec() == QtWidgets.QDialog.Accepted:
-                    new_user = selection_dialog.selected_user
-                    if new_user and new_user != main_window.username:
-                        # Save new user as last user
-                        um.save_last_user(new_user)
-                        
-                        # Reload the main window with new user
-                        main_window._reload_user(new_user)
-                        
-                        show_info(self, "Profile Switched", f"Switched to profile: {new_user}")
-                    elif new_user == main_window.username:
-                        show_info(self, "Same Profile", "You selected the same profile.")
-                        
-            except Exception as e:
-                show_error(self, "Error", f"Could not switch user: {e}")
+        if isinstance(main_window, FocusBlockerWindow):
+            main_window._switch_user()
 
     def _set_password(self) -> None:
         pwd, ok = QtWidgets.QInputDialog.getText(self, "Set Password", "Enter new password:", QtWidgets.QLineEdit.Password)
@@ -9317,106 +9213,97 @@ class SettingsTab(QtWidgets.QWidget):
         show_info(self, "Saved", "Pomodoro settings saved!")
 
     def _create_backup(self) -> None:
-        import json
-        from datetime import datetime
         path, _ = QtWidgets.QFileDialog.getSaveFileName(self, "Save Backup", "", "JSON Files (*.json)")
         if not path:
             return
         try:
-            backup_data = {
-                "backup_version": APP_VERSION,
-                "backup_date": datetime.now().isoformat(),
-                "config": {
-                    "blacklist": self.blocker.blacklist,
-                    "whitelist": self.blocker.whitelist,
-                    "categories_enabled": self.blocker.categories_enabled,
-                    "pomodoro_work": self.blocker.pomodoro_work,
-                    "pomodoro_break": self.blocker.pomodoro_break,
-                    "pomodoro_long_break": self.blocker.pomodoro_long_break,
-                    "schedules": self.blocker.schedules,
-                    "priorities": self.blocker.priorities,
-                    "show_priorities_on_startup": self.blocker.show_priorities_on_startup,
-                    "ask_priority_on_session_start": self.blocker.ask_priority_on_session_start,
-                    "priority_checkin_enabled": self.blocker.priority_checkin_enabled,
-                    "priority_checkin_interval": self.blocker.priority_checkin_interval,
-                    "adhd_buster": self.blocker.adhd_buster,
-                },
-                "stats": self.blocker.stats,
-            }
-            # Include goals if available
-            if FocusGoals and self.blocker.goals_path.exists():
-                try:
-                    with open(self.blocker.goals_path, "r", encoding="utf-8") as gf:
-                        backup_data["goals"] = json.load(gf)
-                except Exception:
-                    pass
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump(backup_data, f, indent=2)
+            self.blocker.create_profile_backup(Path(path), APP_VERSION)
             show_info(self, "Backup Complete", "Backup saved successfully!")
         except Exception as e:
             show_error(self, "Backup Failed", str(e))
 
+    def _profile_data_change_allowed(self) -> bool:
+        timer = getattr(self.window(), "timer_tab", None)
+        if self.blocker.is_blocking or getattr(timer, "timer_running", False) or getattr(timer, "_settling_session", False):
+            show_warning(self, "Session Active", "Wait for the current focus session to end before changing profile data.")
+            return False
+        return True
+
     def _restore_backup(self) -> None:
-        import json
+        if not self._profile_data_change_allowed():
+            return
         path, _ = QtWidgets.QFileDialog.getOpenFileName(self, "Select Backup", "", "JSON Files (*.json)")
         if not path:
             return
         try:
-            with open(path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            if "backup_version" not in data:
+            data = json.loads(Path(path).read_text(encoding="utf-8"))
+            if not isinstance(data, dict) or "backup_version" not in data:
                 show_warning(self, "Invalid", "Not a valid backup file.")
                 return
-            if show_question(self, "Confirm", "Restore backup? This will replace all current data.") != QtWidgets.QMessageBox.Yes:
+            if show_question(self, "Confirm", "Replace this profile's data with the selected backup?") != QtWidgets.QMessageBox.Yes:
                 return
-            config = data.get("config", {})
-            self.blocker.blacklist = config.get("blacklist", self.blocker.blacklist)
-            self.blocker.whitelist = config.get("whitelist", self.blocker.whitelist)
-            self.blocker.categories_enabled = config.get("categories_enabled", self.blocker.categories_enabled)
-            self.blocker.pomodoro_work = config.get("pomodoro_work", self.blocker.pomodoro_work)
-            self.blocker.pomodoro_break = config.get("pomodoro_break", self.blocker.pomodoro_break)
-            self.blocker.pomodoro_long_break = config.get("pomodoro_long_break", self.blocker.pomodoro_long_break)
-            self.blocker.schedules = config.get("schedules", self.blocker.schedules)
-            self.blocker.priorities = config.get("priorities", self.blocker.priorities)
-            self.blocker.show_priorities_on_startup = config.get("show_priorities_on_startup", self.blocker.show_priorities_on_startup)
-            self.blocker.ask_priority_on_session_start = config.get("ask_priority_on_session_start", self.blocker.ask_priority_on_session_start)
-            self.blocker.priority_checkin_enabled = config.get("priority_checkin_enabled", self.blocker.priority_checkin_enabled)
-            self.blocker.priority_checkin_interval = config.get("priority_checkin_interval", self.blocker.priority_checkin_interval)
-            self.blocker.adhd_buster = config.get("adhd_buster", self.blocker.adhd_buster)
-            self.blocker.save_config()
-            stats = data.get("stats", {})
-            self.blocker.stats = {**self.blocker._default_stats(), **stats}
-            self.blocker.save_stats()
-
-            # Restore goals if present
-            if FocusGoals and "goals" in data:
-                try:
-                    with open(self.blocker.goals_path, "w", encoding="utf-8") as gf:
-                        json.dump(data["goals"], gf, indent=2)
-                except Exception:
-                    pass
-
-            # Refresh UI
-            self.pomo_work_spin.setValue(self.blocker.pomodoro_work)
-            self.pomo_break_spin.setValue(self.blocker.pomodoro_break)
-            self.pomo_long_spin.setValue(self.blocker.pomodoro_long_break)
-            self._update_pwd_status()
-
-            main_win = self.window()
-            if hasattr(main_win, "sites_tab"):
-                main_win.sites_tab._refresh_lists()
-            if hasattr(main_win, "categories_tab"):
-                main_win.categories_tab.refresh()
-            if hasattr(main_win, "schedule_tab"):
-                main_win.schedule_tab._refresh_table()
-            if hasattr(main_win, "stats_tab"):
-                main_win.stats_tab.refresh()
-            if hasattr(main_win, "ai_tab") and AI_AVAILABLE:
-                main_win.ai_tab._refresh_data()
-
-            show_info(self, "Restored", "Backup restored successfully!")
+            if not self._profile_data_change_allowed():
+                return
+            self.blocker.restore_profile_backup(data)
         except Exception as e:
             show_error(self, "Restore Failed", str(e))
+            return
+
+        try:
+            self._refresh_restored_profile()
+        except Exception:
+            logger.exception("Could not refresh the window after restoring the profile")
+            show_warning(self, "Backup Restored", "The backup was restored. Restart the app to refresh the display.")
+            return
+        show_info(self, "Restored", "Backup restored successfully!")
+
+    def _refresh_profile_controls(self) -> None:
+        """Display the active profile's settings without writing them back."""
+        blocker = self.blocker
+        self.user_label.setText(f"Current Profile: <b>{blocker.username or 'Default'}</b>")
+        self.pomo_work_spin.setValue(int(blocker.pomodoro_work))
+        self.pomo_break_spin.setValue(int(blocker.pomodoro_break))
+        self.pomo_long_spin.setValue(int(blocker.pomodoro_long_break))
+        self._update_pwd_status()
+        self.hotkey_edit.setKeySequence(QtGui.QKeySequence(blocker.toggle_hotkey))
+        with QtCore.QSignalBlocker(self.enforce_full_radio):
+            if blocker.enforcement_mode == EnforcementMode.LIGHT:
+                self.enforce_light_radio.setChecked(True)
+            else:
+                self.enforce_full_radio.setChecked(True)
+        self._update_enforcement_status()
+        if hasattr(self, "tray_check"):
+            with QtCore.QSignalBlocker(self.tray_check), QtCore.QSignalBlocker(self.startup_sound_check):
+                self.tray_check.setChecked(blocker.minimize_to_tray)
+                self.startup_sound_check.setChecked(blocker.startup_sound_enabled)
+
+    def _refresh_restored_profile(self) -> None:
+        self._refresh_profile_controls()
+        blocker = self.blocker
+        main_win = self.window()
+        # Replace the goal manager before any tab refresh can save its cached goals.
+        ai_tab = getattr(main_win, "ai_tab", None)
+        if ai_tab is not None and AI_AVAILABLE:
+            ai_tab.reload_components(blocker)
+            ai_tab._refresh_data()
+        for tab_name, refresh in (
+            ("sites_tab", "_refresh_lists"), ("categories_tab", "refresh"),
+            ("schedule_tab", "_refresh_table"), ("stats_tab", "refresh"),
+            ("weight_tab", "_refresh_display"), ("sleep_tab", "_refresh_display"),
+            ("activity_tab", "_refresh_display"), ("hydration_tab", "_refresh_display"),
+            ("city_tab", "_refresh_city"), ("entitidex_tab", "reload_data"),
+            ("story_tab", "_refresh_all"), ("timer_tab", "_load_last_session_settings"),
+            ("timer_tab", "_refresh_quick_stats"),
+            ("timeline_widget", "update_data"),
+        ):
+            tab = getattr(main_win, tab_name, None)
+            if tab is not None:
+                getattr(tab, refresh)()
+        if isinstance(main_win, FocusBlockerWindow):
+            main_win.minimize_to_tray = blocker.minimize_to_tray
+            main_win._update_hotkey_registration()
+            main_win._update_admin_label()
+            main_win._on_full_refresh_required()
 
     def _export_all_data(self) -> None:
         """Export all user data to a ZIP file."""
@@ -9504,20 +9391,21 @@ class SettingsTab(QtWidgets.QWidget):
         
         success, message = self.blocker.emergency_cleanup()
         if success:
-            show_info(self, "Cleanup Complete", message)
-            # Reset Timer UI
             main_win = self.window()
-            if hasattr(main_win, "timer_tab"):
-                main_win.timer_tab._force_stop_session()
+            if isinstance(main_win, FocusBlockerWindow):
+                main_win._after_emergency_cleanup()
+            show_info(self, "Cleanup Complete", message)
         else:
             show_error(self, "Cleanup Failed", message)
 
     def _factory_reset(self) -> None:
-        """Factory reset - delete all user data after multiple confirmations."""
+        """Delete the current profile's data after multiple confirmations."""
+        if not self._profile_data_change_allowed():
+            return
         # First confirmation
         reply1 = show_question(
             self, "⚠️ Factory Reset Warning",
-            "You are about to DELETE ALL YOUR DATA!\n\n"
+            "You are about to DELETE ALL DATA FOR THIS PROFILE!\n\n"
             "This includes:\n"
             "• All statistics and session history\n"
             "• Weight, sleep, activity, and water tracking\n"
@@ -9546,8 +9434,8 @@ class SettingsTab(QtWidgets.QWidget):
         reply3 = show_question(
             self, "🚨 FINAL WARNING",
             "THIS IS YOUR LAST CHANCE!\n\n"
-            "All your progress will be permanently deleted.\n"
-            "There is NO way to recover this data.\n\n"
+            "All data for this profile will be permanently deleted.\n\n"
+            "Personal Liberty will close. Open it again to start fresh.\n\n"
             "Proceed with factory reset?",
             QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
             QtWidgets.QMessageBox.No
@@ -9556,84 +9444,16 @@ class SettingsTab(QtWidgets.QWidget):
             show_info(self, "Cancelled", "Factory reset was cancelled. Your data is safe.")
             return
         
-        # Perform the reset
+        if not self._profile_data_change_allowed():
+            return
         try:
-            # Get data directory
-            data_dir = APP_DIR
-            
-            # Files to delete
-            files_to_delete = [
-                "config.json",
-                "stats.json",
-                "goals.json",
-            ]
-            
-            deleted_count = 0
-            for filename in files_to_delete:
-                filepath = data_dir / filename
-                if filepath.exists():
-                    try:
-                        filepath.unlink()
-                        deleted_count += 1
-                    except Exception as e:
-                        logger.warning(f"Failed to delete {filename}: {e}")
-            
-            # Reset in-memory state
-            self.blocker.blocked_sites = []
-            self.blocker.blocked_categories = []
-            self.blocker.schedules = []
-            self.blocker.password_hash = None
-            self.blocker.is_blocking = False
-            self.blocker.mode = BlockMode.NORMAL
-            self.blocker.stats = {
-                "total_sessions": 0,
-                "total_focus_time": 0,
-                "longest_session": 0,
-                "daily_stats": {},
-            }
-            
-            # Reset tracking data
-            self.blocker.weight_entries = []
-            self.blocker.sleep_entries = []
-            self.blocker.activity_entries = []
-            self.blocker.water_entries = []
-            
-            # Reset gamification data
-            if GAMIFICATION_AVAILABLE:
-                self.blocker.adhd_buster = {
-                    "inventory": [],
-                    "equipped": {},
-                    "total_xp": 0,
-                    "coins": 0,
-                    "total_power": 0,
-                    "current_chapter": 0,
-                    "story_decisions": {},
-                }
-            
-            # Reset goals
-            self.blocker.goals = {
-                "daily_focus_minutes": 120,
-                "daily_sessions": 4,
-            }
-            
-            # Save clean state
-            self.blocker.save_config()
-            self.blocker.save_stats()
-            
-            show_info(
-                self, "Factory Reset Complete",
-                f"All data has been deleted ({deleted_count} files removed).\n\n"
-                "The application will now restart with a fresh state.\n"
-                "Please restart the application."
-            )
-            
-            # Close the application
-            main_window = self.window()
-            if main_window:
-                main_window.close()
-                
-        except Exception as e:
-            show_error(self, "Reset Failed", f"An error occurred during reset:\n{str(e)}")
+            self.blocker.reset_profile_data()
+        except (OSError, RuntimeError) as e:
+            show_error(self, "Reset Failed", str(e))
+            return
+
+        # Exit directly: the normal window close saves in-memory profile data.
+        QtWidgets.QApplication.exit(0)
 
     def _toggle_tray(self, checked: bool) -> None:
         """Toggle minimize to tray setting and save to config."""
@@ -11681,73 +11501,23 @@ class WeightTab(QtWidgets.QWidget):
                 entity_bonus = rewards.get("entity_bonus", 0)
                 if entity_bonus:
                     tooltip_lines.append(f"Rodent bonus: +{entity_bonus}% Legendary")
-            weights_line = _format_weights_line(primary_weights)
+            weights_line = _format_weights_line((primary_power_gating or {}).get("probabilities") or primary_weights)
             if weights_line:
                 tooltip_lines.append(weights_line)
             primary_tooltip = "\n".join(tooltip_lines) if tooltip_lines else None
 
-            # Canonical daily-progress path: only for loss/gain modes when
-            # progress is positive in the target direction.
-            daily_progress_grams = None
-            if primary_is_daily:
-                raw_change = rewards.get("daily_loss_grams")
-                mode = str(rewards.get("weight_mode", "")).strip().lower()
-                if isinstance(raw_change, (int, float)):
-                    if mode == "loss" and raw_change > 0:
-                        daily_progress_grams = float(raw_change)
-                    elif mode == "gain" and raw_change < 0:
-                        daily_progress_grams = float(abs(raw_change))
-            
-            # Show lottery animation
             from lottery_animation import WeightLotteryDialog
-            active_story = self.blocker.adhd_buster.get("active_story", "warrior")
-            if daily_progress_grams is not None:
-                lottery_dialog = WeightLotteryDialog(
-                    item=None,
-                    reward_source=primary_source or "Weight Tracking",
-                    extra_items=extra_items,
-                    tier_weights=primary_weights,
-                    power_gating=primary_power_gating,
-                    odds_tooltip=primary_tooltip,
-                    story_id=active_story,
-                    adhd_buster=self.blocker.adhd_buster,
-                    daily_progress_grams=daily_progress_grams,
-                    daily_legendary_bonus=int(rewards.get("entity_bonus", 0) or 0),
-                    parent=self.window()
-                )
-            else:
-                lottery_dialog = WeightLotteryDialog(
-                    item=primary_item,
-                    reward_source=primary_source or "Weight Tracking",
-                    extra_items=extra_items,
-                    tier_weights=primary_weights,
-                    power_gating=primary_power_gating,
-                    odds_tooltip=primary_tooltip,
-                    parent=self.window()
-                )
+            lottery_dialog = WeightLotteryDialog(
+                item=primary_item,
+                reward_source=primary_source or "Weight Tracking",
+                extra_items=extra_items,
+                tier_weights=primary_weights,
+                power_gating=primary_power_gating,
+                odds_tooltip=primary_tooltip,
+                parent=self.window(),
+            )
             lottery_dialog.exec()
-            rolled_tier, rolled_item = lottery_dialog.get_results()
-            lottery_dialog.hide()  # Explicitly hide before deletion
             lottery_dialog.deleteLater()
-
-            if daily_progress_grams is not None and isinstance(rolled_item, dict):
-                previous_primary = primary_item
-                primary_item = rolled_item
-                rewards["daily_reward"] = rolled_item
-                rewards["daily_power_gating"] = getattr(lottery_dialog, "power_gating", primary_power_gating)
-                rolled_weights = getattr(lottery_dialog, "tier_weights", None)
-                if isinstance(rolled_weights, list) and len(rolled_weights) == len(rarity_order):
-                    rewards["daily_reward_weights"] = list(rolled_weights)
-                # Keep rarity metadata aligned with the actual awarded daily item.
-                rewards["daily_rarity"] = rolled_tier
-                items_earned = [
-                    (source, rolled_item if item is previous_primary else item)
-                    for source, item in items_earned
-                ]
-                primary_weights = rewards.get("daily_reward_weights") or primary_weights
-                primary_power_gating = rewards.get("daily_power_gating") or primary_power_gating
-                extra_items = [item for source, item in items_earned if item is not primary_item]
-            
             # Extract just the items for the batch award after any canonical replacement.
             just_items = [item for _, item in items_earned]
 
@@ -11842,19 +11612,21 @@ class WeightTab(QtWidgets.QWidget):
                 "\n".join(rewards["messages"])
             )
     
-    def _delete_entry(self, date_str: str) -> None:
+    def _delete_entry(self, entry: dict) -> None:
         """Delete a weight entry."""
         reply = show_question(
             self, "Delete Entry",
-            f"Delete the entry for {date_str}?",
+            f"Delete this weigh-in for {entry.get('date', '')}?",
             QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No
         )
-        if reply == QtWidgets.QMessageBox.Yes:
-            self.blocker.weight_entries = [
-                e for e in self.blocker.weight_entries if e.get("date") != date_str
-            ]
-            self.blocker.save_config()
-            self._refresh_display()
+        if reply != QtWidgets.QMessageBox.Yes:
+            return
+        for index, current in enumerate(self.blocker.weight_entries):
+            if current is entry:
+                self.blocker.weight_entries.pop(index)
+                self.blocker.save_config()
+                self._refresh_display()
+                break
     
     def _refresh_display(self) -> None:
         """Refresh all display elements (called when switching users)."""
@@ -11953,8 +11725,7 @@ class WeightTab(QtWidgets.QWidget):
             # Delete button
             delete_btn = QtWidgets.QPushButton("🗑")
             delete_btn.setFixedWidth(30)
-            date_str = entry.get("date", "")
-            delete_btn.clicked.connect(lambda checked, d=date_str: self._delete_entry(d))
+            delete_btn.clicked.connect(lambda checked, item=entry: self._delete_entry(item))
             self.entries_table.setCellWidget(i, 4, delete_btn)
         
         self.entries_table.resizeColumnsToContents()
@@ -12300,7 +12071,7 @@ class WeightTab(QtWidgets.QWidget):
         if not self.blocker.weight_reminder_enabled:
             return
         
-        today = datetime.date.today().isoformat()
+        today = datetime.now().date().isoformat()
         
         # Skip if already reminded today
         if self.blocker.weight_last_reminder_date == today:
@@ -14078,6 +13849,7 @@ class ActivityTab(QtWidgets.QWidget):
         # Rewards info section
         rewards_group = QtWidgets.QGroupBox("🎁 Rewards Info")
         rewards_layout = QtWidgets.QVBoxLayout(rewards_group)
+        from gamification import get_activity_reward_weights
         rewards_info = QtWidgets.QLabel(
             "<b>How it works:</b> Log activity (10+ min) to earn 1 item. Rarity based on effective minutes.<br>"
             "<i>Effective min = duration × activity multiplier × intensity multiplier</i><br>"
@@ -14085,12 +13857,8 @@ class ActivityTab(QtWidgets.QWidget):
             "<table style='font-size:10px; color:#888888; margin-top:5px;'>"
             "<tr><th>Eff. Min</th><th>Common</th><th>Uncommon</th><th>Rare</th><th>Epic</th><th>Legendary</th></tr>"
             "<tr><td>&lt;8</td><td colspan='5' style='text-align:center;'>No reward</td></tr>"
-            "<tr><td>8+</td><td>75%</td><td>20%</td><td>5%</td><td>-</td><td>-</td></tr>"
-            "<tr><td>20+</td><td>25%</td><td>50%</td><td>20%</td><td>5%</td><td>-</td></tr>"
-            "<tr><td>40+</td><td>5%</td><td>20%</td><td>50%</td><td>20%</td><td>5%</td></tr>"
-            "<tr><td>70+</td><td>-</td><td>5%</td><td>20%</td><td>50%</td><td>25%</td></tr>"
-            "<tr><td>100+</td><td>-</td><td>-</td><td>5%</td><td>20%</td><td>75%</td></tr>"
-            "<tr><td>120+</td><td>-</td><td>-</td><td>-</td><td>-</td><td>100%</td></tr>"
+            + _reward_odds_rows((f"{minute}+", get_activity_reward_weights(minute)) for minute in (8, 20, 40, 70, 100, 120))
+            + "<tr><td colspan='6'>Base odds before hero power limits.</td></tr>"
             "</table>"
             "<br><b>Streaks:</b> 3d=Uncommon, 7d=Rare, 14d=Epic, 30d=Legendary"
         )
@@ -14134,9 +13902,6 @@ class ActivityTab(QtWidgets.QWidget):
             if reply != QtWidgets.QMessageBox.Yes:
                 return
         
-        # Get entries WITHOUT current date for reward calculation
-        entries_for_reward = [e for e in self.blocker.activity_entries if e.get("date") != date_str]
-        
         # Check for rewards
         rewards = None
         effective_mins = 0
@@ -14144,7 +13909,7 @@ class ActivityTab(QtWidgets.QWidget):
         if GAMIFICATION_AVAILABLE and check_all_activity_rewards and is_gamification_enabled(self.blocker.adhd_buster):
             story_id = self.blocker.adhd_buster.get("active_story", "warrior")
             rewards = check_all_activity_rewards(
-                entries_for_reward,
+                self.blocker.activity_entries,
                 duration,
                 activity_id,
                 intensity_id,
@@ -14164,29 +13929,12 @@ class ActivityTab(QtWidgets.QWidget):
             from lottery_animation import ActivityLotteryDialog
 
             lottery = ActivityLotteryDialog(
-                effective_minutes=effective_mins,
-                pre_rolled_rarity=rarity,
-                story_id=self.blocker.adhd_buster.get("active_story", "warrior"),
+                effective_minutes=effective_mins, item=rewards["reward"], tier_roll=rewards.get("rarity_roll"),
+                tier_weights=rewards.get("rarity_weights"), power_gating=rewards.get("power_gating"),
                 parent=self,
-                adhd_buster=self.blocker.adhd_buster,
             )
             lottery.exec()
-            rolled_rarity, rolled_item = lottery.get_results()
-            rolled_roll = getattr(lottery, "tier_roll", None)
-            rolled_weights = getattr(lottery, "tier_weights", None)
-            rolled_power_gating = getattr(lottery, "power_gating", None)
-            lottery.hide()  # Explicitly hide before deletion
-            lottery.deleteLater()  # Ensure dialog is cleaned up
-
-            # Use the canonical dialog result as the actual awarded base reward.
-            if isinstance(rewards, dict) and isinstance(rolled_item, dict):
-                rewards["reward"] = rolled_item
-                rewards["rarity"] = rolled_rarity
-                rewards["rarity_roll"] = rolled_roll
-                if isinstance(rolled_weights, list) and len(rolled_weights) == 5:
-                    rewards["rarity_weights"] = list(rolled_weights)
-                rewards["power_gating"] = rolled_power_gating
-        
+            lottery.deleteLater()
         # Create entry
         new_entry = {
             "date": date_str,
@@ -17221,6 +16969,7 @@ class SleepTab(QtWidgets.QWidget):
         # Rewards info section
         rewards_group = QtWidgets.QGroupBox("🎁 Rewards Info")
         rewards_layout = QtWidgets.QVBoxLayout(rewards_group)
+        from gamification import get_screen_off_bonus_weights
         rewards_info = QtWidgets.QLabel(
             "<b>How it works:</b> Log sleep to earn 1 item. Rarity based on your sleep score (0-100).<br>"
             "<i>Score = duration (40%) + bedtime alignment (25%) + quality (25%) + consistency (10%)</i><br>"
@@ -17237,11 +16986,12 @@ class SleepTab(QtWidgets.QWidget):
             "<b>🌙 Nighty-Night Bonus:</b> Extra item when logging past sleep with screen-off time.<br>"
             "<table style='font-size:10px; color:#888888; margin-top:3px;'>"
             "<tr><th>Time</th><th>Common</th><th>Uncommon</th><th>Rare</th><th>Epic</th><th>Legendary</th></tr>"
-            "<tr><td>21:00-21:30</td><td>-</td><td>-</td><td>-</td><td>-</td><td>100%</td></tr>"
-            "<tr><td>21:30-22:30</td><td>-</td><td>-</td><td>5%</td><td>20%</td><td>75%</td></tr>"
-            "<tr><td>22:30-23:30</td><td>-</td><td>-</td><td>5%</td><td>50%</td><td>45%</td></tr>"
-            "<tr><td>23:30-00:30</td><td>-</td><td>5%</td><td>50%</td><td>25%</td><td>20%</td></tr>"
-            "<tr><td>00:30-01:00</td><td>5%</td><td>50%</td><td>25%</td><td>15%</td><td>5%</td></tr>"
+            + _reward_odds_rows(
+                (label, get_screen_off_bonus_weights(sample)) for label, sample in
+                (("21:00–21:30", "21:00"), ("21:31–22:30", "21:31"), ("22:31–23:30", "22:31"),
+                 ("23:31–00:30", "23:31"), ("00:31–00:59", "00:31"))
+            )
+            + "<tr><td colspan='6'>Base odds before hero power limits and perks.</td></tr>"
             "<tr><td>01:00+</td><td colspan='5' style='text-align:center'>No bonus</td></tr>"
             "</table>"
             "<br><b>Streaks:</b> 3n=Uncommon, 7n=Rare, 14n=Epic, 30n=Legendary (consecutive nights with 7+ hrs)"
@@ -17391,51 +17141,32 @@ class SleepTab(QtWidgets.QWidget):
         )
     
     def _update_sleep_now_preview(self) -> None:
-        """Update the 'Go to Sleep NOW' preview showing expected reward tier."""
-        now = QtCore.QTime.currentTime()
-        current_time = now.toString("HH:mm")
+        """Show bedtime claim availability and odds without drawing the item."""
+        now = datetime.now()
+        current_time = now.strftime("%H:%M")
         
-        if not get_screen_off_bonus_rarity:
-            self.sleep_now_info.setText(f"Now: {current_time}")
-            return
-        
-        base_rarity = get_screen_off_bonus_rarity(
-            current_time,
-            adhd_buster=self.blocker.adhd_buster,
-        )
-        if base_rarity:
-            # Apply entity perk tier bonus for preview
-            from gamification import get_entity_sleep_perks, get_boosted_rarity
-            sleep_perks = get_entity_sleep_perks(self.blocker.adhd_buster)
-            tier_bonus = sleep_perks.get("sleep_tier_bonus", 0)
-            
-            rarity = base_rarity
-            for _ in range(tier_bonus):
-                rarity = get_boosted_rarity(rarity)
-            
-            rarity_colors = {
-                "Legendary": "#ffd700",
-                "Epic": "#a335ee",
-                "Rare": "#0070dd",
-                "Uncommon": "#1eff00",
-                "Common": "#ffffff",
-                "Celestial": "#00e5ff",
-            }
-            color = rarity_colors.get(rarity, "#888")
-            
-            # Show bonus indicator if tier is boosted
-            bonus_text = f" (+{tier_bonus}🦉)" if tier_bonus > 0 else ""
-            self.sleep_now_info.setText(f"Now: {current_time} → <b style='color:{color}'>{rarity}</b>{bonus_text} item!")
-            self.sleep_now_btn.setEnabled(True)
-        else:
-            # Check if it is too early (between 06:00 and 21:00)
-            if QtCore.QTime(6, 0) <= now < QtCore.QTime(21, 0):
-                msg = "(starts at 21:00)"
-            else:
-                msg = "(too late for bonus)"
-            self.sleep_now_info.setText(f"Now: {current_time} {msg}")
+        if self._sleep_now_claimed(now):
+            self.sleep_now_info.setText("Nighty-Night bonus claimed for this night.")
             self.sleep_now_btn.setEnabled(False)
-    
+            return
+        from gamification import get_sleep_now_weights, get_standard_reward_rarity_order
+        weights = get_sleep_now_weights(current_time, self.blocker.adhd_buster)
+        self.sleep_now_btn.setEnabled(bool(weights))
+        if weights:
+            odds = ", ".join(f"{tier} {pct:.1f}%" for tier, pct in zip(get_standard_reward_rarity_order(), weights) if pct)
+            self.sleep_now_info.setText(f"Now: {current_time} — {odds}")
+        else:
+            self.sleep_now_info.setText("Bedtime rewards are available 21:00–00:59.")
+
+    def _sleep_now_claimed(self, now: datetime) -> bool:
+        from app_utils import get_activity_date
+
+        hero = self.blocker.adhd_buster
+        window = get_activity_date(now)
+        if "last_sleep_now_window" in hero:
+            return hero["last_sleep_now_window"] == window
+        # Older profiles recorded the calendar date, including claims after midnight.
+        return hero.get("last_sleep_now_date") in (window, now.date().isoformat())
     def _update_sleep_entity_perk_display(self) -> None:
         """Update the entity perk display card if Study Owl Athena is collected."""
         try:
@@ -17528,83 +17259,24 @@ class SleepTab(QtWidgets.QWidget):
             )
             return
         
-        if not get_screen_off_bonus_rarity:
-            show_warning(
-                self, "Feature Unavailable",
-                "Sleep tracking module not fully loaded."
-            )
+        from app_utils import get_activity_date
+        now = datetime.now()
+        current_time = now.strftime("%H:%M")
+        from gamification import get_sleep_now_weights, get_standard_reward_rarity_order
+        weights = get_sleep_now_weights(current_time, self.blocker.adhd_buster)
+        if not weights:
+            show_info(self, "Bedtime Reward", "Nighty-Night rewards are available from 21:00 to 00:59.")
             return
-        
-        # Get current time and calculate reward
-        now = QtCore.QTime.currentTime()
-        current_time = now.toString("HH:mm")
-        base_rarity = get_screen_off_bonus_rarity(
-            current_time,
-            adhd_buster=self.blocker.adhd_buster,
-        )
-        
-        if not base_rarity:
-            show_info(
-                self, "Bonus Window Missed",
-                "It's outside the Nighty-Night bonus window.\n"
-                "Sleep between 21:00 and 01:00 to earn rewards!\n\n"
-                "Rewards:\n"
-                "• 21:00 - 21:30: Legendary (Best!)\n"
-                "• 21:30 - 22:30: Legendary/Epic\n"
-                "• 22:30 - 23:30: Epic/Rare\n"
-                "• 23:30 - 00:30: Rare/Uncommon\n"
-                "• 00:30 - 01:00: Uncommon"
-            )
+        if self._sleep_now_claimed(now):
+            show_info(self, "Already Claimed", "You already claimed this night's bedtime reward.")
             return
-        
-        # Apply entity perk tier bonus (Study Owl Athena)
-        from gamification import get_entity_sleep_perks, get_boosted_rarity
-        sleep_perks = get_entity_sleep_perks(self.blocker.adhd_buster)
-        tier_bonus = sleep_perks.get("sleep_tier_bonus", 0)
-        
-        # Boost rarity by tier_bonus levels (capped at Legendary)
-        rarity = base_rarity
-        for _ in range(tier_bonus):
-            rarity = get_boosted_rarity(rarity)
-        
-        # Check if already used today (based on sleep-now timestamp)
-        today = datetime.now().strftime("%Y-%m-%d")
-        last_sleep_now = self.blocker.adhd_buster.get("last_sleep_now_date", "")
-        if last_sleep_now == today:
-            show_info(
-                self, "Already Used",
-                "You already claimed your Nighty-Night bonus today!\n"
-                "Come back tomorrow for another reward."
-            )
-            return
-        
-        # Confirmation dialog before claiming bonus
-        rarity_emojis = {
-            "Legendary": "🌟✨",
-            "Epic": "💎",
-            "Rare": "💙",
-            "Uncommon": "💚",
-            "Common": "⚪",
-        }
-        emoji = rarity_emojis.get(rarity, "🎁")
-        
-        # Build bonus info for confirmation
-        bonus_info = ""
-        if tier_bonus > 0:
-            bonus_info = f"\n\n🦉 <i>{sleep_perks.get('entity_name', 'Owl')} boosts your reward by +{tier_bonus} tier!</i>"
-        
         reply = show_question(
-            self, "🌙 Claim Nighty-Night Bonus?",
-            f"{emoji} <b>Ready for bed?</b>\n\n"
-            f"Claiming your Nighty-Night bonus at {current_time}\n"
-            f"will earn you a <b>{rarity}</b> reward!{bonus_info}\n\n"
-            f"Are you ready to turn off the screen and sleep?",
-            QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No
+            self, "Claim Nighty-Night Bonus?",
+            f"Claim your bedtime reward for {current_time} and turn off the screen?",
+            QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
         )
-        
-        if reply != QtWidgets.QMessageBox.Yes:
+        if reply != QtWidgets.QMessageBox.Yes or self._sleep_now_claimed(now):
             return
-
         # Use GameState manager for reactive updates if available
         main_window = self.window()
         game_state = getattr(main_window, 'game_state', None)
@@ -17614,21 +17286,25 @@ class SleepTab(QtWidgets.QWidget):
         
         # Generate reward
         active_story = self.blocker.adhd_buster.get("active_story", "warrior")
-        item = generate_item(rarity=rarity, story_id=active_story)
+        import random
+        rarity = random.choices(get_standard_reward_rarity_order(), weights=weights, k=1)[0]
+        item = generate_item(rarity=rarity, story_id=active_story, adhd_buster=self.blocker.adhd_buster)
         
         # Add source and validate item has all required fields
         item["source"] = "sleep_now_bonus"
         if "obtained_at" not in item:
             item["obtained_at"] = datetime.now().isoformat()
         
-        # Update last claim date
-        self.blocker.adhd_buster["last_sleep_now_date"] = today
-        
         # Capture equipped state before award
         equipped_before = dict(self.blocker.adhd_buster.get("equipped", {}))
-        
-        # Use batch award - handles inventory, auto-equip, save, and signals
-        award_result = game_state.award_items_batch([item], coins=0, auto_equip=True, source="sleep_now_bonus")
+        try:
+            with game_state.reward_transaction():
+                self.blocker.adhd_buster["last_sleep_now_window"] = get_activity_date(now)
+                self.blocker.adhd_buster["last_sleep_now_date"] = now.date().isoformat()
+                award_result = game_state.award_items_batch([item], coins=0, auto_equip=True, source="sleep_now_bonus")
+        except OSError as exc:
+            show_warning(self, "Bedtime Reward", f"Could not save your bedtime reward. Please try again.\n{exc}")
+            return
         
         # Get the slots that were actually auto-equipped
         equipped_after = game_state.adhd_buster.get("equipped", {})
@@ -17690,9 +17366,12 @@ class SleepTab(QtWidgets.QWidget):
         # Get rewards (skip if gamification mode is disabled)
         entries_for_reward = [e for e in self.blocker.sleep_entries if e.get("date") != date_str]
         reward_info = None
-        if check_all_sleep_rewards and GAMIFICATION_AVAILABLE and is_gamification_enabled(self.blocker.adhd_buster):
+        score = 0
+        user_age = self._get_user_age()
+        rewarded_dates = self.blocker.adhd_buster.get("sleep_reward_dates", [])
+        if (existing_idx < 0 and date_str not in rewarded_dates and check_all_sleep_rewards
+                and GAMIFICATION_AVAILABLE and is_gamification_enabled(self.blocker.adhd_buster)):
             active_story = self.blocker.adhd_buster.get("active_story", "warrior")
-            user_age = self._get_user_age()  # Get age for age-specific scoring
             reward_info = check_all_sleep_rewards(
                 entries_for_reward,
                 sleep_hours,
@@ -17707,6 +17386,11 @@ class SleepTab(QtWidgets.QWidget):
                 age=user_age,
                 adhd_buster=self.blocker.adhd_buster,
             )
+            score = reward_info["score"]
+        elif calculate_sleep_score and sleep_hours >= 3:
+            score = calculate_sleep_score(
+                sleep_hours, bedtime, quality_id, disruptions, self.blocker.sleep_chronotype, user_age
+            )["total_score"]
         
         # Create new entry
         new_entry = {
@@ -17716,7 +17400,7 @@ class SleepTab(QtWidgets.QWidget):
             "wake_time": wake_time,
             "quality": quality_id,
             "disruptions": disruptions,
-            "score": reward_info.get("score", 0) if reward_info else 0,
+            "score": score,
             "note": note,
         }
         
@@ -17862,85 +17546,27 @@ class SleepTab(QtWidgets.QWidget):
                     tooltip_lines.append(primary_source)
                 if primary_context:
                     tooltip_lines.append(primary_context)
-                weights_line = _format_weights_line(primary_weights)
+                weights_line = _format_weights_line((primary_power_gating or {}).get("probabilities") or primary_weights)
                 if weights_line:
                     tooltip_lines.append(weights_line)
                 primary_tooltip = "\n".join(tooltip_lines) if tooltip_lines else None
 
                 extra_items = [i for i in items_earned if i is not primary_item]
-                active_story = self.blocker.adhd_buster.get("active_story", "warrior")
-                sleep_score = reward_info.get("score")
-                canonical_base_sleep = primary_source == "Sleep Logged!" and isinstance(sleep_score, (int, float))
-
                 from lottery_animation import SleepLotteryDialog
-                if canonical_base_sleep:
-                    lottery_dialog = SleepLotteryDialog(
-                        item=None,
-                        reward_source=primary_source,
-                        extra_items=extra_items,
-                        tier_weights=primary_weights,
-                        power_gating=primary_power_gating,
-                        odds_tooltip=primary_tooltip,
-                        story_id=active_story,
-                        adhd_buster=self.blocker.adhd_buster,
-                        sleep_score=int(sleep_score),
-                        parent=self.window()
-                    )
-                else:
-                    lottery_dialog = SleepLotteryDialog(
-                        item=primary_item,
-                        reward_source=primary_source,
-                        extra_items=extra_items,
-                        tier_weights=primary_weights,
-                        power_gating=primary_power_gating,
-                        odds_tooltip=primary_tooltip,
-                        parent=self.window()
-                    )
+                lottery_dialog = SleepLotteryDialog(
+                    item=primary_item, reward_source=primary_source, extra_items=extra_items,
+                    tier_weights=primary_weights, power_gating=primary_power_gating,
+                    odds_tooltip=primary_tooltip, parent=self.window(),
+                )
                 lottery_dialog.exec()
-                rolled_tier, rolled_item = lottery_dialog.get_results()
-                lottery_dialog.hide()  # Explicitly hide before deletion
                 lottery_dialog.deleteLater()
-
-                if canonical_base_sleep and isinstance(rolled_item, dict):
-                    previous_primary = primary_item
-                    primary_item = rolled_item
-                    reward_info["reward"] = rolled_item
-                    reward_info["rarity"] = rolled_tier
-                    reward_info["reward_roll"] = getattr(lottery_dialog, "tier_roll", reward_info.get("reward_roll"))
-                    reward_info["reward_weights"] = getattr(lottery_dialog, "tier_weights", reward_info.get("reward_weights"))
-                    reward_info["power_gating"] = getattr(lottery_dialog, "power_gating", reward_info.get("power_gating"))
-
-                    # Keep human-readable reward text aligned with the canonical roll.
-                    messages = reward_info.get("messages")
-                    if isinstance(messages, list):
-                        canonical_message = (
-                            f"Sleep logged ({sleep_hours:.1f}h, score {int(sleep_score)}/100). "
-                            f"Earned a {rolled_tier} item!"
-                        )
-                        replaced = False
-                        for idx, message in enumerate(messages):
-                            if isinstance(message, str) and "Earned a " in message and " item" in message:
-                                messages[idx] = canonical_message
-                                replaced = True
-                                break
-                        if not replaced:
-                            messages.insert(0, canonical_message)
-
-                    items_earned = [rolled_item if item is previous_primary else item for item in items_earned]
-                    for meta in items_meta:
-                        if meta.get("item") is previous_primary:
-                            meta["item"] = rolled_item
-                            meta["weights"] = reward_info.get("reward_weights")
-                            meta["power_gating"] = reward_info.get("power_gating")
-                            meta["context"] = f"Score: {int(sleep_score)}/100"
-                            break
-
             # Award all items via GameState (after lottery resolves)
             auto_equipped_slots = []
             equipped_after = {}
             if items_earned:
                 main_window = self.window()
                 game_state = getattr(main_window, 'game_state', None)
+                self.blocker.adhd_buster.setdefault("sleep_reward_dates", []).append(date_str)
                 if not game_state:
                     logger.error("GameStateManager not available - cannot award sleep rewards")
                     # Fallback: award directly so milestones/reward state are not persisted without items.
@@ -18195,6 +17821,11 @@ class SleepTab(QtWidgets.QWidget):
         )
         
         if reply == QtWidgets.QMessageBox.Yes:
+            # Older versions recorded the night without a separate reward receipt.
+            date_str = entry.get("date")
+            claimed = self.blocker.adhd_buster.setdefault("sleep_reward_dates", [])
+            if date_str and date_str not in claimed:
+                claimed.append(date_str)
             del self.blocker.sleep_entries[entry_index]
             self.blocker.save_config()
             self._refresh_display()
@@ -18527,7 +18158,7 @@ class AITab(QtWidgets.QWidget):
         self.unlocked_achievements_list.clear()
         
         if self.gamification:
-            progress = self.gamification.check_achievements()
+            progress = self.gamification.check_achievements(self.blocker)
             achievements_def = self.gamification.get_achievements()
             
             unlocked_count = 0
@@ -18624,6 +18255,7 @@ class AITab(QtWidgets.QWidget):
         stats_lines: List[str] = []
         if self.analyzer:
             try:
+                self.analyzer.stats = self.blocker.stats
                 optimal = self.analyzer.predict_optimal_session_length()
                 patterns = self.analyzer.get_distraction_patterns()
                 stats_lines.append(f"Optimal session length: {optimal} min")
@@ -18643,6 +18275,7 @@ class AITab(QtWidgets.QWidget):
         # Prefer local analyzer if available
         if self.analyzer:
             try:
+                self.analyzer.stats = self.blocker.stats
                 insights = self.analyzer.generate_insights()
                 recs = self.analyzer.get_recommendations()
                 lines = []
@@ -19096,7 +18729,7 @@ class CharacterCanvas(QtWidgets.QWidget):
             self._last_loaded_html = raw_html
 
             # We need a base URL for local file access
-            base_url = QtCore.QUrl.fromLocalFile(str(APP_DIR) + '/')
+            base_url = QtCore.QUrl.fromLocalFile(str(get_app_dir()) + '/')
             self._web_content_loaded = False
             self._web_content_dirty = False
             self._web_page_active_state = None
@@ -25620,9 +25253,8 @@ class HydrationTab(QtWidgets.QWidget):
         rewards_layout = QtWidgets.QVBoxLayout(rewards_group)
         rewards_info = QtWidgets.QLabel(
             "<b>How it works:</b><br>"
-            "• Max 5 glasses/day (safe hydration)<br>"
-            "• Wait 2 hours between glasses<br>"
-            "• Each glass increases reward tier!<br><br>"
+            "• The daily goal is 5 glasses. Entity perks can increase your logging limit or shorten the cooldown.<br>"
+            "• The default cooldown is 2 hours between glasses.<br><br>"
             "<b>💧 Per-Glass Reward:</b><br>"
             "<table style='font-size:10px; color:#888888;'>"
             "<tr><th>Glass</th><th>Center Tier</th></tr>"
@@ -25630,7 +25262,7 @@ class HydrationTab(QtWidgets.QWidget):
             "<tr><td>2nd</td><td>Uncommon-centered</td></tr>"
             "<tr><td>3rd</td><td>Rare-centered</td></tr>"
             "<tr><td>4th</td><td>Epic-centered</td></tr>"
-            "<tr><td>5th</td><td>100% Legendary!</td></tr>"
+            "<tr><td>5th and extra</td><td>Legendary-centered, 20% chance to win</td></tr>"
             "</table>"
             "<br><b>🔥 Streaks (5 glasses/day):</b><br>"
             "3d=Uncommon, 7d=Rare, 14d=Epic, 30d=Legendary"
@@ -25774,7 +25406,7 @@ class HydrationTab(QtWidgets.QWidget):
         glass_number = glasses_today + 1  # This glass
         
         # Show animated lottery dialog
-        if GAMIFICATION_AVAILABLE:
+        if GAMIFICATION_AVAILABLE and is_gamification_enabled(self.blocker.adhd_buster):
             from lottery_animation import WaterLotteryDialog
             
             active_story = self.blocker.adhd_buster.get("active_story", "warrior")
@@ -25845,13 +25477,15 @@ class HydrationTab(QtWidgets.QWidget):
                     dialog.exec()
             
             # Check streak bonus (when completing 5 glasses)
-            if glass_number >= 5:
-                streak_days = self._calculate_streak()
+            if glass_number == HYDRATION_MAX_DAILY_GLASSES:
+                from gamification import get_hydration_stats
+                streak_days = get_hydration_stats(self.blocker.water_entries)["current_streak"]
                 if streak_days > 0 and get_hydration_streak_bonus_rarity:
-                    streak_rarity = get_hydration_streak_bonus_rarity(streak_days + 1)
+                    streak_rarity = get_hydration_streak_bonus_rarity(streak_days)
                     if streak_rarity:
-                        from gamification import generate_item
-                        streak_item = generate_item(rarity=streak_rarity, story_id=active_story)
+                        from gamification import generate_item, resolve_power_gated_reward_rarity
+                        streak_rarity = resolve_power_gated_reward_rarity(streak_rarity, adhd_buster=self.blocker.adhd_buster)["rarity"]
+                        streak_item = generate_item(rarity=streak_rarity, story_id=active_story, adhd_buster=self.blocker.adhd_buster)
                         streak_item["source"] = "hydration_streak"
                         
                         main_window = self.window()
@@ -25872,7 +25506,7 @@ class HydrationTab(QtWidgets.QWidget):
                                 parent=self,
                                 title="💧 Hydration Streak Bonus!",
                                 header_emoji="💧",
-                                source_label=f"🔥 {streak_days + 1}-day Hydration Streak!",
+                                source_label=f"🔥 {streak_days}-day Hydration Streak!",
                                 items_earned=[streak_item],
                                 equipped=equipped_before,
                                 equipped_after=equipped_after,
@@ -25885,7 +25519,7 @@ class HydrationTab(QtWidgets.QWidget):
             
             # Show perk toast if entity perks helped with hydration
             if hydration_perks_active:
-                from gamification import get_hydration_cooldown_minutes, get_hydration_daily_cap, HYDRATION_MIN_INTERVAL_HOURS, HYDRATION_MAX_DAILY_GLASSES
+                from gamification import get_hydration_cooldown_minutes, get_hydration_daily_cap
                 cooldown = get_hydration_cooldown_minutes(self.blocker.adhd_buster)
                 cap = get_hydration_daily_cap(self.blocker.adhd_buster)
                 perk_parts = []
@@ -25945,35 +25579,6 @@ class HydrationTab(QtWidgets.QWidget):
         
         self._refresh_display()
 
-    def _calculate_streak(self) -> int:
-        """Calculate current hydration streak (5 glasses/day)."""
-        from datetime import datetime, timedelta
-        
-        if not hasattr(self.blocker, 'water_entries') or not self.blocker.water_entries:
-            return 0
-        
-        # Group by date
-        daily_totals = {}
-        for entry in self.blocker.water_entries:
-            date = entry.get("date", "")
-            if date:
-                daily_totals[date] = daily_totals.get(date, 0) + entry.get("glasses", 1)
-        
-        # Count consecutive days with 5 glasses
-        streak = 0
-        check_date = datetime.now().date() - timedelta(days=1)  # Start from yesterday
-        max_streak_check = 365  # Max 1 year (realistic maximum streak to display)
-        
-        while streak < max_streak_check:
-            date_str = check_date.strftime("%Y-%m-%d")
-            if daily_totals.get(date_str, 0) >= HYDRATION_MAX_DAILY_GLASSES:
-                streak += 1
-                check_date -= timedelta(days=1)
-            else:
-                break
-        
-        return streak
-    
     def _refresh_display(self) -> None:
         """Refresh stats and history display."""
         from datetime import datetime
@@ -26042,7 +25647,7 @@ class HydrationTab(QtWidgets.QWidget):
         
         # Update stats
         if get_hydration_stats:
-            stats = get_hydration_stats(self.blocker.water_entries, daily_goal=daily_cap)
+            stats = get_hydration_stats(self.blocker.water_entries)
             streak = stats.get("current_streak", 0)
             streak_emoji = "🔥" if streak >= 3 else "📊"
             
@@ -26051,7 +25656,7 @@ class HydrationTab(QtWidgets.QWidget):
                 f"💧 Total glasses: {stats.get('total_glasses', 0)}<br>"
                 f"📅 Days tracked: {stats.get('total_days', 0)}<br>"
                 f"⏰ Average daily: {stats.get('avg_daily', 0):.1f} glasses<br>"
-                f"🎯 Days on target ({daily_cap}+): {stats.get('days_on_target', 0)} "
+                f"🎯 Days on target ({HYDRATION_MAX_DAILY_GLASSES}+): {stats.get('days_on_target', 0)} "
                 f"({stats.get('target_rate', 0):.0f}%)<br>"
                 f"{streak_emoji} Current streak: {streak} days"
             )
@@ -27120,7 +26725,7 @@ class InventoryTableModel(QtCore.QAbstractTableModel):
                 self._row_template_cache[template_key] = template
 
             row = dict(template)
-            row.update({"orig_idx": int(orig_idx), "checked": False})
+            row.update({"orig_idx": int(orig_idx), "item": item, "checked": False})
             rows.append(row)
 
         # Keep cache bounded to avoid unbounded growth across many inventory churns.
@@ -27166,6 +26771,9 @@ class InventoryTableModel(QtCore.QAbstractTableModel):
 
     def selected_original_indices(self) -> list[int]:
         return [row["orig_idx"] for row in self._rows if row["checked"] and not row["is_equipped"]]
+
+    def selected_items(self) -> list[dict]:
+        return [row["item"] for row in self._rows if row["checked"] and not row["is_equipped"]]
 
 
 class ADHDBusterTab(QtWidgets.QWidget):
@@ -28754,9 +28362,10 @@ class ADHDBusterTab(QtWidgets.QWidget):
         return False
 
     def _refresh_inventory(self) -> None:
+        from app_utils import identify_inventory
         start_s = time.perf_counter()
         self.merge_selected = []
-        inventory = self.blocker.adhd_buster.get("inventory", [])
+        inventory = identify_inventory(self.blocker.adhd_buster)
         equipped = self.blocker.adhd_buster.get("equipped", {})
         active_story = self.blocker.adhd_buster.get("active_story", "warrior")
 
@@ -28938,18 +28547,16 @@ class ADHDBusterTab(QtWidgets.QWidget):
 
     def _update_merge_selection(self) -> None:
         if hasattr(self, "_inv_model") and self._inv_model:
-            self.merge_selected = self._inv_model.selected_original_indices()
+            self.merge_selected = self._inv_model.selected_items()
         else:
             self.merge_selected = []
         
-        inventory = self.blocker.adhd_buster.get("inventory", [])
         equipped = self.blocker.adhd_buster.get("equipped", {})
-        
-        # Filter to only valid indices within inventory bounds
-        valid_indices = [idx for idx in self.merge_selected if 0 <= idx < len(inventory)]
-        count = len(valid_indices)
+        items = self.merge_selected
+        count = len(items)
         
         self.merge_btn.setText(f"🎲 Merge Selected ({count})")
+        self.merge_rate_lbl.setToolTip("")
         
         # Never enable merge during active session
         if self._session_active:
@@ -28958,8 +28565,6 @@ class ADHDBusterTab(QtWidgets.QWidget):
             return
         
         if count >= 2 and GAMIFICATION_AVAILABLE:
-            items = [inventory[idx] for idx in valid_indices]
-            
             # Check if any selected items are equipped (using robust check)
             equipped_selected = [i for i in items if self._is_item_equipped(i, equipped)]
             if equipped_selected:
@@ -28980,6 +28585,7 @@ class ADHDBusterTab(QtWidgets.QWidget):
                 
                 # Get city coin discount (Market building)
                 city_coin_discount = 0
+                city_bonuses = {}
                 try:
                     city_bonuses = get_city_bonuses(self.blocker.adhd_buster)
                     city_coin_discount = city_bonuses.get("coin_discount", 0)
@@ -29026,46 +28632,27 @@ class ADHDBusterTab(QtWidgets.QWidget):
                         if isinstance(lucky_opts, dict):
                             items_merge_luck += lucky_opts.get("merge_luck", 0)
                 
-                # Get city bonus for merge success (Forge building)
-                city_merge_bonus = 0
-                try:
-                    from gamification import get_all_perk_bonuses
-                    all_bonuses = get_all_perk_bonuses(self.blocker.adhd_buster)
-                    city_merge_bonus = all_bonuses.get("merge_success", 0)
-                except Exception:
-                    pass
-                
-                rate = calculate_merge_success_rate(items, items_merge_luck=items_merge_luck, city_bonus=city_merge_bonus)
-                result_rarity = get_merge_result_rarity(items)
-                max_obtainable_rarity = "Legendary"
-                try:
-                    from gamification import get_obtainable_rarity_order
-                    max_obtainable_rarity = get_obtainable_rarity_order()[-1]
-                except Exception:
-                    pass
-                all_top_tier = all(
-                    str(i.get("rarity", "")).strip().lower() == str(max_obtainable_rarity).lower()
-                    for i in items
+                from gamification import MERGE_TIER_ORDER, calculate_merge_celestial_chance, calculate_merge_tier_weights
+                rate = calculate_merge_success_rate(
+                    items, items_merge_luck=items_merge_luck + entity_perks.get("total_merge_luck", 0),
+                    city_bonus=city_bonuses.get("merge_success_bonus", 0)
                 )
-                if all_top_tier:
-                    # Top-tier-only merges act as a reroll to a new top-tier item/slot.
-                    if items_merge_luck > 0:
-                        self.merge_rate_lbl.setText(
-                            f"{max_obtainable_rarity} reroll: {rate*100:.0f}% (+{items_merge_luck}% from items) → {max_obtainable_rarity} item"
-                        )
-                    else:
-                        self.merge_rate_lbl.setText(
-                            f"{max_obtainable_rarity} reroll: {rate*100:.0f}% → {max_obtainable_rarity} item"
-                        )
-                else:
-                    if items_merge_luck > 0:
-                        self.merge_rate_lbl.setText(f"Success rate: {rate*100:.0f}% (+{items_merge_luck}% from items) → {result_rarity} item")
-                    else:
-                        self.merge_rate_lbl.setText(f"Success rate: {rate*100:.0f}% → {result_rarity} item")
+                center = get_merge_result_rarity(items)
+                weights = calculate_merge_tier_weights(center)
+                celestial = calculate_merge_celestial_chance(items)
+                tiers = [(tier, weight * (1 - celestial)) for tier, weight in zip(MERGE_TIER_ORDER, weights)
+                         if weight and celestial < 1]
+                if celestial:
+                    tiers.append(("Celestial", 100 * celestial))
+                tier_range = tiers[0][0] if len(tiers) == 1 else f"{tiers[0][0]} to {tiers[-1][0]}"
+                self.merge_rate_lbl.setText(f"{rate:.0%} merge success · {tier_range}")
+                self.merge_rate_lbl.setToolTip("On success: " + ", ".join(
+                    f"{tier} {weight:g}%" for tier, weight in tiers
+                ))
         else:
             self.merge_btn.setEnabled(False)
-            self.merge_rate_lbl.setText("Select 2+ items to merge")
-            # Reset cost label to base cost when no items selected
+            self.merge_rate_lbl.setText("Select at least 2 items to merge")
+            self.merge_rate_lbl.setToolTip("")
             self.merge_warn_lbl.setText("⚠️ 25% base success (items lost on fail!) • Cost: 50🪙")
             self.merge_warn_lbl.setStyleSheet("color: #d32f2f; font-size: 10px;")
 
@@ -29081,12 +28668,9 @@ class ADHDBusterTab(QtWidgets.QWidget):
             show_warning(self, "Error", "Game State Manager not initialized. Cannot merge.")
             return
         
-        # Re-fetch inventory fresh to avoid stale indices
-        inventory = self.blocker.adhd_buster.get("inventory", [])
-        
-        # Validate indices are integers and within bounds
-        valid_indices = [idx for idx in self.merge_selected if isinstance(idx, int) and 0 <= idx < len(inventory)]
-        if len(valid_indices) < 2:
+        items = list(self.merge_selected)
+        sellable_ids = {item["item_id"] for item in self._game_state.sellable_inventory()}
+        if any(item.get("item_id") not in sellable_ids for item in items):
             show_warning(self, "Invalid Selection", 
                 "Selected items are no longer valid. Please refresh and try again.")
             self._refresh_inventory()
@@ -29096,7 +28680,7 @@ class ADHDBusterTab(QtWidgets.QWidget):
         from gamification import COIN_COSTS, calculate_merge_discount, apply_coin_discount, apply_coin_flat_reduction, get_entity_merge_perk_contributors
         from city import get_city_bonuses
         current_coins = self.blocker.adhd_buster.get("coins", 0)
-        temp_discount = calculate_merge_discount([inventory[idx] for idx in valid_indices])
+        temp_discount = calculate_merge_discount(items)
         
         # Get city coin discount (Market building)
         city_coin_discount = 0
@@ -29125,18 +28709,8 @@ class ADHDBusterTab(QtWidgets.QWidget):
                 f"Complete focus sessions to earn more coins!")
             return
         
-        items = [inventory[idx] for idx in valid_indices]
-        
-        # Check for items without timestamps (data integrity issue)
-        items_without_ts = [i for i in items if not i.get("obtained_at")]
-        if items_without_ts:
-            # Add timestamps to fix data integrity
-            for item in items_without_ts:
-                item["obtained_at"] = datetime.now().isoformat()
-            self.blocker.save_config()
-        
         equipped = self.blocker.adhd_buster.get("equipped", {})
-        
+
         # Calculate coin discount from items being merged (not equipped)
         from gamification import calculate_merge_discount
         coin_discount = calculate_merge_discount(items)
@@ -29145,129 +28719,14 @@ class ADHDBusterTab(QtWidgets.QWidget):
         from merge_dialog import LuckyMergeDialog
         dialog = LuckyMergeDialog(items, 0, equipped, parent=self, player_coins=current_coins, 
                                   coin_discount=coin_discount, entity_perks=entity_perks,
-                                  adhd_buster=self.blocker.adhd_buster)
+                                  adhd_buster=self.blocker.adhd_buster, game_state=self._game_state)
         if dialog.exec() != QtWidgets.QDialog.Accepted:
             return
         
-        # Get result from dialog
-        result = dialog.merge_result
-        if not result:
-            return
-        
-        # Calculate total cost (base + optional boost + tier upgrade) using centralized costs
-        from gamification import COIN_COSTS, apply_coin_discount, apply_coin_flat_reduction
-        from city import get_city_bonuses
-        boost_enabled = getattr(dialog, 'boost_enabled', False)
-        tier_upgrade_enabled = getattr(dialog, 'tier_upgrade_enabled', False)
-        
-        # Calculate discount from ITEMS BEING MERGED (not equipped)
-        discount_pct = calculate_merge_discount(items)
-        
-        # Get city coin discount (Market building)
-        city_coin_discount = 0
-        try:
-            city_bonuses = get_city_bonuses(self.blocker.adhd_buster)
-            city_coin_discount = city_bonuses.get("coin_discount", 0)
-        except Exception:
-            pass
-        
-        # Combine item + city discounts (cap at 90%)
-        total_discount_pct = min(discount_pct + city_coin_discount, 90)
-        
-        # Get entity flat coin reduction from dialog
-        entity_coin_flat = getattr(dialog, 'entity_coin_flat', 0)
-        
-        # Calculate costs: percentage discount first, then flat reduction
-        base_cost = apply_coin_flat_reduction(apply_coin_discount(COIN_COSTS.get("merge_base", 50), total_discount_pct), entity_coin_flat)
-        boost_cost = apply_coin_flat_reduction(apply_coin_discount(COIN_COSTS.get("merge_boost", 50), total_discount_pct), entity_coin_flat) if boost_enabled else 0
-        tier_upgrade_cost = apply_coin_flat_reduction(apply_coin_discount(COIN_COSTS.get("merge_tier_upgrade", 50), total_discount_pct), entity_coin_flat) if tier_upgrade_enabled else 0
-        # Add retry costs if any
-        retry_cost = getattr(dialog, 'retry_cost_accumulated', 0)
-        
-        # Add claim cost if item was claimed via near-miss recovery (discounted)
-        claim_cost = 0
-        if result.get("claimed_with_coins"):
-            claim_cost = apply_coin_flat_reduction(apply_coin_discount(COIN_COSTS.get("merge_claim", 100), total_discount_pct), entity_coin_flat)
-            
-        total_cost = base_cost + boost_cost + tier_upgrade_cost + retry_cost + claim_cost
-        
-        # Re-validate inventory state BEFORE spending coins
-        inventory = self.blocker.adhd_buster.get("inventory", [])
-        if not all(0 <= idx < len(inventory) for idx in valid_indices):
-            show_warning(self, "Inventory Changed", 
-                "Inventory changed during merge. Please try again.")
+        if not dialog.merge_result:
             self._refresh_inventory()
             return
-        
-        # Re-fetch items with fresh inventory
-        items = [inventory[idx] for idx in valid_indices]
-        
-        # Final safety check: ensure no equipped items are being merged (using robust check)
-        equipped = self.blocker.adhd_buster.get("equipped", {})
-        equipped_in_merge = [i for i in items if self._is_item_equipped(i, equipped)]
-        if equipped_in_merge:
-            show_warning(
-                self, "Cannot Merge",
-                f"Cannot merge equipped items! Unequip them first.\n\n"
-                f"Equipped items selected: {len(equipped_in_merge)}"
-            )
-            return
-        
-        # Spend coins for the merge attempt (AFTER all validation passes)
-        # total_cost includes base cost + optional boost
-        if self._game_state:
-            if not self._game_state.spend_coins(total_cost):
-                show_warning(self, "Error", f"Failed to spend {total_cost} coins for merge.")
-                return
-        else:
-            # Fallback: directly deduct coins if no game state manager
-            current_coins = self.blocker.adhd_buster.get("coins", 0)
-            if current_coins < total_cost:
-                show_warning(self, "Error", f"Not enough coins for merge (need {total_cost}).")
-                return
-            self.blocker.adhd_buster["coins"] = current_coins - total_cost
-            self.blocker.save_config()
-        
-        # Check for salvage (player paid to save one random item)
-        salvaged_item = result.get("salvaged_item")
-        salvage_cost = result.get("salvage_cost", 0)
-        if salvaged_item and salvage_cost > 0:
-            # Deduct salvage cost
-            if self._game_state:
-                self._game_state.spend_coins(salvage_cost)
-            else:
-                current_coins = self.blocker.adhd_buster.get("coins", 0)
-                self.blocker.adhd_buster["coins"] = max(0, current_coins - salvage_cost)
-                self.blocker.save_config()
-            
-            # Remove the salvaged item from the items to be deleted
-            # Use item_id for matching, fallback to timestamp+slot
-            salvage_id = salvaged_item.get("item_id")
-            salvage_ts = salvaged_item.get("obtained_at")
-            salvage_slot = salvaged_item.get("slot")
-            items = [
-                i for i in items 
-                if not (
-                    (salvage_id and i.get("item_id") == salvage_id) or
-                    (not salvage_id and i.get("obtained_at") == salvage_ts and i.get("slot") == salvage_slot)
-                )
-            ]
-        
-        # Use GameState manager to perform the merge atomically
-        if self._game_state:
-            self._game_state.perform_merge(items, result.get("result_item"), result["success"])
-            # Sync changes to active hero
-            if GAMIFICATION_AVAILABLE:
-                sync_hero_data(self.blocker.adhd_buster)
-            
-            # Award scrap (leftovers from merging)
-            scrap_earned = result.get("scrap_earned", 0)
-            if scrap_earned > 0:
-                self._game_state.add_scrap(scrap_earned)
-        else:
-            show_warning(self, "Error", "Game State Manager not initialized. Cannot merge.")
-            return
-        
+
         # Result feedback already shown by dialog
         # Clear merge selection
         self.merge_selected = []
@@ -29282,10 +28741,6 @@ class ADHDBusterTab(QtWidgets.QWidget):
             if perk_parts:
                 show_perk_toast(f"Entity Perks: {', '.join(perk_parts)}", "✨", self)
         
-        # Only do manual refresh if GameState not available
-        if not self._game_state:
-            self.refresh_all()
-
     def _save_inventory_state(self) -> None:
         """Save inventory table column configuration."""
         try:
@@ -29825,33 +29280,9 @@ class SellItemsDialog(StyledDialog):
         return coins
 
     def _sell_by_tier(self, rarity: str) -> None:
-        """Sell all items of a specific rarity."""
-        inventory = self.blocker.adhd_buster.get("inventory", [])
-        equipped = self.blocker.adhd_buster.get("equipped", {})
-        
-        if not inventory:
-            show_info(self, "Sell Items", "No items to sell!")
-            return
-
-        # Get equipped item identifiers (item_id preferred, fallback to timestamp+slot tuple)
-        equipped_ids = set()
-        for eq in equipped.values():
-            if eq:
-                if eq.get("item_id"):
-                    equipped_ids.add(("id", eq.get("item_id")))
-                else:
-                    equipped_ids.add(("ts_slot", eq.get("obtained_at"), eq.get("slot")))
-
-        # Find items of this rarity that are not equipped
-        def is_equipped(item):
-            if item.get("item_id"):
-                return ("id", item.get("item_id")) in equipped_ids
-            return ("ts_slot", item.get("obtained_at"), item.get("slot")) in equipped_ids
-        
-        to_sell = [
-            item for item in inventory
-            if str(item.get("rarity", "")).strip().lower() == str(rarity).strip().lower() and not is_equipped(item)
-        ]
+        """Sell all unequipped items of a specific rarity."""
+        to_sell = [item for item in self.game_state.sellable_inventory()
+                   if str(item.get("rarity", "")).strip().lower() == rarity.strip().lower()]
 
         if not to_sell:
             show_info(self, "Sell Items", f"No {rarity} items to sell!")
@@ -29876,8 +29307,10 @@ class SellItemsDialog(StyledDialog):
             return
 
         # Sell items
-        self.game_state.bulk_remove_items(to_sell)
-        new_coins = self.game_state.add_coins(total_coins)
+        if not self.game_state.sell_inventory_items(to_sell, total_coins):
+            show_warning(self, "Sale Cancelled", "Your gear changed. Review the items and try again.")
+            return
+        new_coins = self.game_state.coins
         
         # Sync to hero data
         if GAMIFICATION_AVAILABLE:
@@ -29891,29 +29324,7 @@ class SellItemsDialog(StyledDialog):
 
     def _sell_by_selection(self) -> None:
         """Open a selection dialog to choose specific items to sell."""
-        inventory = self.blocker.adhd_buster.get("inventory", [])
-        equipped = self.blocker.adhd_buster.get("equipped", {})
-        
-        if not inventory:
-            show_info(self, "Sell Items", "No items to sell!")
-            return
-
-        # Get equipped item identifiers (item_id preferred, fallback to timestamp+slot tuple)
-        equipped_ids = set()
-        for eq in equipped.values():
-            if eq:
-                if eq.get("item_id"):
-                    equipped_ids.add(("id", eq.get("item_id")))
-                else:
-                    equipped_ids.add(("ts_slot", eq.get("obtained_at"), eq.get("slot")))
-
-        # Filter out equipped items
-        def is_equipped(item):
-            if item.get("item_id"):
-                return ("id", item.get("item_id")) in equipped_ids
-            return ("ts_slot", item.get("obtained_at"), item.get("slot")) in equipped_ids
-        
-        sellable_items = [item for item in inventory if not is_equipped(item)]
+        sellable_items = self.game_state.sellable_inventory()
 
         if not sellable_items:
             show_info(self, "Sell Items", "No sellable items (all are equipped)!")
@@ -30052,8 +29463,11 @@ class SellItemsDialog(StyledDialog):
             return
 
         # Sell items
-        self.game_state.bulk_remove_items(items)
-        new_coins = self.game_state.add_coins(total_coins)
+        if not self.game_state.sell_inventory_items(items, total_coins):
+            show_warning(self, "Sale Cancelled", "Your gear changed. Review the items and try again.")
+            dialog.reject()
+            return
+        new_coins = self.game_state.coins
         
         # Sync to hero data
         if GAMIFICATION_AVAILABLE:
@@ -30748,6 +30162,7 @@ class PrioritiesDialog(StyledDialog):
         self.blocker = blocker
         self.on_start_callback = on_start_callback
         self.priorities = copy.deepcopy(self.blocker.priorities) if self.blocker.priorities else []
+        self._saved_priorities = self._normalize_priority_list(self.priorities)
         # Mark loaded priorities as existing (locked strategic status)
         for p in self.priorities:
             p["_existing"] = True
@@ -30899,7 +30314,7 @@ class PrioritiesDialog(StyledDialog):
         self.strategic_checks.append(strategic_chk)
 
         complete_btn = QtWidgets.QPushButton("Complete")
-        complete_btn.setToolTip("Mark this priority as complete and roll for a Lucky Gift!")
+        complete_btn.setToolTip("Mark this priority as complete")
         complete_btn.setStyleSheet("background-color: #4CAF50; color: white; font-weight: bold;")
         complete_btn.clicked.connect(lambda checked=False, idx=index: self._complete_priority(idx))
         title_row.addWidget(complete_btn)
@@ -31126,8 +30541,8 @@ class PrioritiesDialog(StyledDialog):
 
         clicked = msg.clickedButton()
         if clicked == save_btn:
-            self._save_priorities(show_feedback=False)
-            self.accept()
+            if self._save_priorities(show_feedback=False):
+                self.accept()
         elif clicked == discard_btn:
             self.accept()
         elif clicked == cancel_btn:
@@ -31136,28 +30551,43 @@ class PrioritiesDialog(StyledDialog):
     def reject(self) -> None:
         self._close_dialog()
 
-    def _save_priorities(self, show_feedback: bool = True) -> None:
+    def _priorities_are_current(self) -> bool:
+        if self._normalize_priority_list(self.blocker.priorities) == self._saved_priorities:
+            return True
+        show_warning(self, "Priorities Changed", "Reopen Priorities to see the latest entries before saving or completing a task.")
+        return False
+
+    def _save_priorities(self, show_feedback: bool = True) -> bool:
         self._sync_ui_into_priorities()
+        if not self._priorities_are_current():
+            return False
         blank_entries = sum(1 for p in self.priorities if not str(p.get("title", "")).strip())
         cleaned = self._normalized_priorities_for_save()
 
         # Persist only meaningful priorities; blank placeholders stay UI-only.
+        previous = self.blocker.priorities
         self.blocker.priorities = copy.deepcopy(cleaned)
+        if self.blocker.save_config() is False:
+            self.blocker.priorities = previous
+            show_warning(self, "Save Priorities", "Could not save your edits. Please try again.")
+            return False
+        self._saved_priorities = cleaned
         self.priorities = copy.deepcopy(cleaned) if cleaned else [self._empty_priority()]
-        self.blocker.save_config()
         self._rebuild_priority_rows()
         self._refresh_today_focus()
         if not show_feedback:
-            return
+            return True
         if blank_entries > 0 and cleaned:
             show_info(self, "Saved", f"Priorities saved! Ignored {blank_entries} empty entr{'y' if blank_entries == 1 else 'ies'}.")
         elif blank_entries > 0 and not cleaned:
             show_info(self, "Saved", "No titled priorities were saved. Empty entries were ignored.")
         else:
             show_info(self, "Saved", "Priorities saved!")
+        return True
 
     def _start_session(self) -> None:
-        self._save_priorities(show_feedback=False)
+        if not self._save_priorities(show_feedback=False):
+            return
         
         # Find the first priority for today
         today = datetime.now().strftime("%A")
@@ -31216,74 +30646,67 @@ class PrioritiesDialog(StyledDialog):
                 "This priority slot is empty. Enter a title first!")
             return
         
-        # Get logged hours for this priority
-        logged_hours = self.priorities[index].get("logged_hours", 0)
-        
-        # Calculate chance for display
-        if logged_hours >= 20:
-            chance = 99
-        elif logged_hours > 0:
-            chance = min(99, int(15 + (logged_hours / 20) * 84))
-        else:
-            chance = 15
-        
-        # Confirm completion
+        logged_hours = self._normalize_priority_list([self.priorities[index]])[0]["logged_hours"]
+        rewards_enabled = GAMIFICATION_AVAILABLE and is_gamification_enabled(self.blocker.adhd_buster)
+        game_state = None
+        prompt = f"Mark '{title}' as complete?"
+        if rewards_enabled:
+            from gamification import priority_completion_chance, roll_priority_completion_reward
+            owner = self.parentWidget()
+            while owner is not None:
+                candidate = getattr(owner, "game_state", None)
+                if candidate is not None and candidate.adhd_buster is self.blocker.adhd_buster:
+                    game_state = candidate
+                    break
+                owner = owner.parentWidget()
+            if game_state is None:
+                show_warning(self, "Priority Rewards", "Reopen Priorities from the main window to collect this reward.")
+                return
+            chance = priority_completion_chance(logged_hours)
+            prompt += f"\n\nEarn 100 coins and a {chance}% chance of a Lucky Gift ({logged_hours:.1f}h logged)."
         reply = show_question(
-            self, "Complete Priority?",
-            f"Mark '{title}' as COMPLETE?\n\n"
-            f"You'll get a chance to win a Lucky Gift!\n"
-            f"({chance}% chance based on {logged_hours:.1f}h logged)",
+            self, "Complete Priority?", prompt,
             QtWidgets.QMessageBox.StandardButton.Yes | QtWidgets.QMessageBox.StandardButton.No
         )
-        
         if reply != QtWidgets.QMessageBox.StandardButton.Yes:
             return
-        
-        # Show animated lottery dialog for priority completion
+
+        if not self._priorities_are_current():
+            return
+        remaining = self._normalize_priority_list(self.priorities[:index] + self.priorities[index + 1:])
+        previous = self.blocker.priorities
+        outcome = None
         active_story = self.blocker.adhd_buster.get("active_story", "warrior")
+        equipped = dict(self.blocker.adhd_buster.get("equipped", {}))
+        try:
+            self.blocker.priorities = remaining
+            if game_state is None:
+                if self.blocker.save_config() is False:
+                    raise OSError("Could not save this priority")
+            else:
+                with game_state.reward_transaction():
+                    outcome = roll_priority_completion_reward(active_story, logged_hours, self.blocker.adhd_buster)
+                    items_earned = [outcome["item"]] if outcome["won"] else []
+                    game_state.award_items_batch(items_earned, coins=100, auto_equip=True, source="priority_completion")
+        except Exception:
+            self.blocker.priorities = previous
+            logger.exception("Could not complete priority")
+            show_warning(self, "Priority Completion", "Your priority is still open. Please try again.")
+            return
+
+        self._saved_priorities = copy.deepcopy(remaining)
+        self.priorities = copy.deepcopy(remaining) or [self._empty_priority()]
+        self._rebuild_priority_rows()
+        self._refresh_today_focus()
+        if outcome is None:
+            return
         from lottery_animation import PriorityLotteryDialog
         lottery = PriorityLotteryDialog(
-            win_chance=chance / 100.0,
-            priority_title=title,
-            logged_hours=logged_hours,
-            story_id=active_story,
-            adhd_buster=self.blocker.adhd_buster,
-            parent=self
+            win_chance=outcome["chance"] / 100, priority_title=title, logged_hours=logged_hours,
+            story_id=active_story, adhd_buster=self.blocker.adhd_buster, pre_rolled_result=outcome, parent=self,
         )
         lottery.exec()
-        
-        # Get results from lottery
-        won, rarity, item = lottery.get_results()
-        
-        # Prepare items and coins for batch award
-        items_earned = []
-        coins_earned = 100  # Base coins for completing a priority
-        
-        if won and item:
-            # Ensure item has all required fields
-            if "obtained_at" not in item:
-                item["obtained_at"] = datetime.now().isoformat()
-            items_earned.append(item)
-        
-        # Use GameState manager for reactive updates
-        main_window = self.window()
-        game_state = getattr(main_window, 'game_state', None)
-        if not game_state:
-            logger.error("GameStateManager not available - cannot award priority completion rewards")
-            return
-        
-        # Get equipped before awarding for comparison
-        equipped = self.blocker.adhd_buster.get("equipped", {})
-        
-        # Use batch award - handles inventory, auto-equip, coins, save, and signals
-        game_state.award_items_batch(items_earned, coins=coins_earned, auto_equip=True, source="priority_completion")
-        
-        # Sync changes to active hero
-        if GAMIFICATION_AVAILABLE:
-            sync_hero_data(self.blocker.adhd_buster)
-            self.blocker.save_config()
-        
-        # Show ItemRewardDialog with comparison if items were earned
+        lottery.deleteLater()
         if items_earned:
             from styled_dialog import ItemRewardDialog
             dialog = ItemRewardDialog(
@@ -31293,32 +30716,11 @@ class PrioritiesDialog(StyledDialog):
                 source_label="Priority Completion Reward",
                 items_earned=items_earned,
                 equipped=equipped,
-                coins_earned=coins_earned,
+                coins_earned=100,
                 game_state=game_state  # For themed slot names
             )
             dialog.exec()
-        
-        # Remove the completed priority from the list
-        if len(self.priorities) <= 1:
-            # Keep at least one slot, just clear it
-            self.priorities[0] = self._empty_priority()
-        else:
-            self.priorities.pop(index)
-        
-        # Save and refresh
-        cleaned = self._normalize_priority_list(self.priorities)
-        self.blocker.priorities = copy.deepcopy(cleaned)
-        self.priorities = copy.deepcopy(cleaned) if cleaned else [self._empty_priority()]
-        self.blocker.save_config()
-        self._rebuild_priority_rows()
-        self._refresh_today_focus()
-        
-        # Update coin display in main window
-        main_window = self.parent()
-        while main_window and not isinstance(main_window, QtWidgets.QMainWindow):
-            main_window = main_window.parent()
-        if main_window and hasattr(main_window, '_update_coin_display'):
-            main_window._update_coin_display()
+            dialog.deleteLater()
 
 class AISessionCompleteDialog(StyledDialog):
     """AI-powered session completion dialog with ratings, notes, and break suggestions."""
@@ -36803,6 +36205,7 @@ class HotkeyListener:
 class FocusBlockerWindow(QtWidgets.QMainWindow):
     # Signal for cross-thread hotkey toggle (like MouseBrain)
     toggle_requested = QtCore.Signal()
+    browser_violation_detected = QtCore.Signal(str, str)
     
     def __init__(self, username: Optional[str] = None, defer_tabs: bool = False) -> None:
         super().__init__()
@@ -36814,6 +36217,9 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         
         # Connect toggle signal to handler (for cross-thread communication from pynput)
         self.toggle_requested.connect(self._toggle_window_visibility)
+        self.browser_violation_detected.connect(
+            self._on_browser_violation, QtCore.Qt.ConnectionType.QueuedConnection
+        )
         
         # Set application icon
         self._set_app_icon()
@@ -37009,7 +36415,9 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         self._health_reminder_timer.timeout.connect(self._check_health_reminders)
         self._health_reminder_timer.start(60000)  # Check every 60 seconds
 
-        # Startup checks can be deferred when launching hidden to tray.
+        QtCore.QTimer.singleShot(500, self._start_background_checks)
+
+        # Defer onboarding prompts when launching hidden to the tray.
         self._startup_checks_scheduled = False
         self._startup_checks_pending_until_visible = bool(
             self._defer_tabs_until_visible and not self.isVisible()
@@ -37021,22 +36429,20 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         else:
             self._schedule_startup_checks()
 
+    def _start_background_checks(self) -> None:
+        self._check_crash_recovery()
+        self._check_scheduled_blocking()
+
     def _schedule_startup_checks(self) -> None:
-        """Schedule one-time startup checks/prompts."""
+        """Schedule one-time prompts for the visible window."""
         if self._startup_checks_scheduled:
             return
 
         self._startup_checks_scheduled = True
         self._startup_checks_pending_until_visible = False
 
-        # Check for crash recovery on startup
-        QtCore.QTimer.singleShot(500, self._check_crash_recovery)
-
         # Check for first-run enforcement mode selection (before other prompts)
         QtCore.QTimer.singleShot(550, self._check_enforcement_mode_first_run)
-
-        # Check for scheduled blocking
-        QtCore.QTimer.singleShot(700, self._check_scheduled_blocking)
 
         # Show priorities on startup if enabled
         if self.blocker.show_priorities_on_startup:
@@ -37186,7 +36592,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         elif tab_attr == "city_tab":
             if CITY_AVAILABLE:
                 tab = CityTab(self.blocker.adhd_buster, self)
-                tab.request_save.connect(self.blocker.save_config)
+                tab.request_save.connect(self._save_city_progress)
         elif tab_attr == "stats_tab":
             tab = StatsTab(self.blocker, self)
         elif tab_attr == "schedule_tab":
@@ -37224,6 +36630,10 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
 
         logger.debug(f"Loaded deferred tab '{tab_attr}' via {source}")
         return tab
+
+    @QtCore.Slot()
+    def _save_city_progress(self) -> None:
+        self.blocker.save_config()
 
     def _ensure_deferred_tab_loaded(self, tab_attr: str) -> bool:
         """Ensure a deferred tab exists, materializing it immediately if needed."""
@@ -37279,29 +36689,10 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         If the user hasn't made a choice yet (neither installer nor previous run),
         show the EnforcementModeDialog to let them choose.
         """
-        # Check if enforcement mode was already set (by installer or previous run)
-        # The installer sets 'enforcement_mode_set_by_installer' flag
-        # After user manually changes mode, we set 'enforcement_mode_user_selected'
         adhd_buster = self.blocker.adhd_buster
-        
-        # Skip if already configured
+
         if adhd_buster.get("enforcement_mode_configured", False):
             return
-        
-        # Check if installer set the mode (flag in config)
-        # This is read from the config file that installer creates
-        try:
-            import json
-            if self.blocker.config_path.exists():
-                with open(self.blocker.config_path, 'r', encoding='utf-8') as f:
-                    config_data = json.load(f)
-                    if config_data.get("enforcement_mode_set_by_installer", False):
-                        # Installer already set the mode - mark as configured
-                        adhd_buster["enforcement_mode_configured"] = True
-                        self.blocker.save_config()
-                        return
-        except Exception:
-            pass  # Config read failed, continue to show dialog
         
         # First run without installer setting - show mode selection dialog
         dialog = EnforcementModeDialog(self.blocker, self, is_first_run=True)
@@ -37401,7 +36792,8 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
 
     def _check_crash_recovery(self) -> None:
         """Check for orphaned sessions from a previous crash and offer recovery."""
-        orphaned = self.blocker.check_orphaned_session()
+        blocker = self.blocker
+        orphaned = blocker.check_orphaned_session()
 
         if orphaned is None:
             return
@@ -37429,38 +36821,38 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
             ["Remove Blocks", "Keep Blocks", "Decide Later"]
         )
 
+        if self.blocker is not blocker or self._is_session_busy():
+            return
+
         if result == "Remove Blocks":
-            success, message = self.blocker.recover_from_crash()
+            success, message = blocker.recover_from_crash()
             if success:
-                show_info(self, "Recovery Complete", "✅ All blocks have been removed.\n\nYour browser should now be able to access all websites.")
+                show_info(self, "Recovery Complete", message)
             else:
                 show_error(self, "Recovery Failed", f"Could not clean up: {message}\n\nTry using 'Emergency Cleanup' in Settings tab.")
         elif result == "Keep Blocks":
-            self.blocker.clear_session_state()
             show_info(self, "Blocks Retained", "The blocks have been kept.\n\nUse 'Emergency Cleanup' in Settings tab when you want to remove them.")
+
+    def _is_session_busy(self) -> bool:
+        return (
+            self.blocker.is_blocking
+            or self.timer_tab.timer_running
+            or self.timer_tab._settling_session
+        )
+
+    def _can_switch_profile(self) -> bool:
+        if self._is_session_busy():
+            show_warning(self, "Session Active", "Wait for the current focus session to end before switching profiles.")
+            return False
+        if getattr(self.game_state, '_batch_depth', 0) > 0:
+            show_warning(self, "Operation in Progress", "Wait for the current game operation before switching profiles.")
+            return False
+        return True
 
     def _switch_user(self) -> None:
         """Open user selection dialog to switch profiles without restarting."""
-        # Check if a session is running - require stop first
-        if hasattr(self, 'timer_tab') and self.timer_tab.timer_running:
-            show_warning(
-                self, 
-                "Session Active",
-                "A focus session is currently running.\n\n"
-                "Please stop the session before switching profiles."
-            )
+        if not self._can_switch_profile():
             return
-        
-        # Check if GameState has pending batch operations
-        if hasattr(self, 'game_state') and self.game_state:
-            if getattr(self.game_state, '_batch_depth', 0) > 0:
-                show_warning(
-                    self,
-                    "Operation in Progress",
-                    "A game operation is currently in progress.\n\n"
-                    "Please wait for it to complete before switching profiles."
-                )
-                return
         
         if show_question(self, "Switch User", 
                         "Are you sure you want to switch profiles?") == QtWidgets.QMessageBox.Yes:
@@ -37474,19 +36866,20 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
                 
                 # Show user selection dialog
                 um = UserManager(APP_DIR)
-                selection_dialog = UserSelectionDialog(um, parent=self)
+                selection_dialog = UserSelectionDialog(um, parent=self, active_user=self.username)
                 
                 if selection_dialog.exec() == QtWidgets.QDialog.Accepted:
                     new_user = selection_dialog.selected_user
                     if new_user and new_user != self.username:
+                        previous_user = self.username
+                        if not self._reload_user(new_user):
+                            return
+
                         # Save current user as previous user (for quick switch back)
-                        um.save_previous_user(self.username)
+                        um.save_previous_user(previous_user)
                         
                         # Save new user as last user
                         um.save_last_user(new_user)
-                        
-                        # Reload the main window with new user
-                        self._reload_user(new_user)
                         
                         # Update the previous user button
                         self._update_previous_user_btn()
@@ -37519,26 +36912,8 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
     
     def _quick_switch_to_previous(self) -> None:
         """Quickly switch to the previous user without confirmation dialog."""
-        # Check if a session is running - require stop first
-        if hasattr(self, 'timer_tab') and self.timer_tab.timer_running:
-            show_warning(
-                self, 
-                "Session Active",
-                "A focus session is currently running.\n\n"
-                "Please stop the session before switching profiles."
-            )
+        if not self._can_switch_profile():
             return
-        
-        # Check if GameState has pending batch operations
-        if hasattr(self, 'game_state') and self.game_state:
-            if getattr(self.game_state, '_batch_depth', 0) > 0:
-                show_warning(
-                    self,
-                    "Operation in Progress",
-                    "A game operation is currently in progress.\n\n"
-                    "Please wait for it to complete before switching profiles."
-                )
-                return
         
         try:
             from core_logic import APP_DIR
@@ -37553,13 +36928,12 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
                 
                 # Save current user as previous (swap)
                 current = self.username
+                if not self._reload_user(prev_user):
+                    return
                 um.save_previous_user(current)
                 
                 # Save new user as last user
                 um.save_last_user(prev_user)
-                
-                # Reload the main window with previous user
-                self._reload_user(prev_user)
                 
                 # Update the previous user button (now shows the user we just came from)
                 self._update_previous_user_btn()
@@ -37567,7 +36941,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         except Exception as e:
             show_error(self, "Error", f"Could not switch user: {e}")
 
-    def _reload_user(self, new_username: str) -> None:
+    def _reload_user(self, new_username: str) -> bool:
         """Reload the application state with a new user profile without restarting.
         
         DEVELOPER NOTE:
@@ -37575,7 +36949,13 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         to ensure the new component receives the new 'blocker' and 'game_state'
         instances. Otherwise, it will continue using the old user's data!
         """
+        if not self._can_switch_profile():
+            return False
+
         try:
+            new_blocker = BlockerCore(username=new_username)
+            self._stop_browser_monitor()
+
             # Update username
             self.username = new_username
             
@@ -37589,9 +36969,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
             if hasattr(self, 'user_btn'):
                 self.user_btn.setText(f"👤 {new_username}")
             
-            # Create new blocker with new user's data
-            old_blocker = self.blocker
-            self.blocker = BlockerCore(username=new_username)
+            self.blocker = new_blocker
             
             # Reset session-specific flags for new user
             self._shutdown_recorded = False
@@ -37630,6 +37008,12 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
             # Update all tabs with new blocker reference
             if hasattr(self, 'timer_tab'):
                 self.timer_tab.blocker = self.blocker
+                self.timer_tab.pending_priority = None
+                self.timer_tab.session_priority_title = None
+                self.timer_tab.session_is_strategic = False
+                self.timer_tab._phase_enforcement = None
+                self.timer_tab._light_distractions = None
+                self.timer_tab._load_last_session_settings()
                 self.timer_tab._refresh_quick_stats()
             
             if hasattr(self, 'stats_tab'):
@@ -37642,11 +37026,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
             
             if hasattr(self, 'settings_tab'):
                 self.settings_tab.blocker = self.blocker
-                # SettingsTab doesn't have a load method, update relevant UI
-                if hasattr(self.settings_tab, '_update_pwd_status'):
-                    self.settings_tab._update_pwd_status()
-                if hasattr(self.settings_tab, '_update_enforcement_status'):
-                    self.settings_tab._update_enforcement_status()
+                self.settings_tab._refresh_profile_controls()
             
             if hasattr(self, 'categories_tab'):
                 self.categories_tab.blocker = self.blocker
@@ -37775,24 +37155,21 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
                     self.coin_label.setText(f"💰 {coins:,} Coins")
                     self.coin_label.setVisible(is_gamification_enabled(self.blocker.adhd_buster))
             
-            # Update admin label
+            self.minimize_to_tray = self.blocker.minimize_to_tray
+            self._update_hotkey_registration()
             self._update_admin_label()
             
             # Update tray icon tooltip
-            if hasattr(self, 'tray_icon'):
+            if self.tray_icon is not None:
                 self.tray_icon.setToolTip(f"Personal Liberty - {new_username}")
             
-            # Restart browser monitor with new user's blacklist
-            # BrowserMonitor holds a list of blocked sites passed at creation.
-            # We must restart it to pick up the new user's settings.
-            self._stop_browser_monitor()
-            self._start_browser_monitor()
-            
             logger.info(f"Successfully switched to user profile: {new_username}")
+            return True
             
         except Exception as e:
             logger.exception(f"Error reloading user: {e}")
             show_error(self, "Error", f"Failed to reload user profile: {e}\n\nPlease restart the application.")
+            return False
 
     def _update_admin_label(self) -> None:
         if hasattr(self, "admin_label"):
@@ -38171,38 +37548,51 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         show_info(self, "💰 Coin Economy", message)
 
     def _check_scheduled_blocking(self) -> None:
-        """Check if we should be blocking based on schedule."""
-        if self.blocker.is_scheduled_block_time() and not self.blocker.is_blocking:
+        """Start or stop scheduled enforcement independently of the countdown."""
+        blocker = self.blocker
+        try:
+            if not blocker.is_scheduled_block_time():
+                if blocker.is_blocking and blocker.mode == BlockMode.SCHEDULED:
+                    self._finish_scheduled_block()
+                return
+
+            if self._is_session_busy():
+                return
+
             result = show_question(
                 self, "Scheduled Block",
                 "You have a blocking schedule active now.\nStart blocking?"
             )
-            if result == QtWidgets.QMessageBox.Yes:
-                self.blocker.mode = BlockMode.SCHEDULED
-                success, _ = self.blocker.block_sites(duration_seconds=8 * 60 * 60)
-                if success:
-                    self._update_tray_icon(blocking=True)
-                self.timer_tab._update_timer_display()
-        elif (self.blocker.is_blocking
-              and self.blocker.mode == BlockMode.SCHEDULED
-              and not self.timer_tab.timer_running
-              and not self.blocker.is_scheduled_block_time()):
-            # Schedule window ended - revert the block so hosts entries don't
-            # outlive the schedule (no countdown timer runs for scheduled mode)
-            success, _ = self.blocker.unblock_sites(force=True)
-            if success:
-                self._update_tray_icon(blocking=False)
-                self.timer_tab._update_timer_display()
-                if self.tray_icon:
-                    self.tray_icon.showMessage(
-                        "Scheduled Block Ended",
-                        "The scheduled blocking period is over. Sites are unblocked.",
-                        QtWidgets.QSystemTrayIcon.Information,
-                        5000
-                    )
+            if (result != QtWidgets.QMessageBox.Yes or self.blocker is not blocker
+                    or self._is_session_busy() or not blocker.is_scheduled_block_time()):
+                return
 
-        # Check again in 60 seconds
-        QtCore.QTimer.singleShot(60000, self._check_scheduled_blocking)
+            success, message = blocker.block_sites(mode=BlockMode.SCHEDULED)
+            if not success:
+                show_warning(self, "Scheduled Block Could Not Start", message)
+                return
+            self._start_browser_monitor()
+            self._update_tray_icon(blocking=True)
+            self.timer_tab._update_timer_display()
+        finally:
+            QtCore.QTimer.singleShot(60000, self._check_scheduled_blocking)
+
+    def _finish_scheduled_block(self) -> None:
+        success, message = self.blocker.unblock_sites(force=True)
+        if not success:
+            logger.warning("Scheduled block cleanup will retry: %s", message)
+            return
+
+        self._stop_browser_monitor()
+        self._update_tray_icon(blocking=False)
+        self.timer_tab._update_timer_display()
+        if self.tray_icon:
+            self.tray_icon.showMessage(
+                "Scheduled Block Ended",
+                "The scheduled focus period is over.",
+                QtWidgets.QSystemTrayIcon.Information,
+                5000
+            )
 
     def _check_daily_gear_reward(self) -> None:
         """Check if user should receive a daily gear reward.
@@ -38226,7 +37616,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         first_launch = self.blocker.adhd_buster.get("first_launch_complete", False)
         
         # Already received reward today (using work day)
-        if last_reward_date == today:
+        if last_reward_date == today or self.blocker.adhd_buster.get("last_daily_gear_roll") == today:
             return
         
         # Determine if we should give reward
@@ -38246,20 +37636,13 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
                 reward_reason = "🎲 Lucky Daily Drop!"
         
         if should_reward:
-            # Set reward date FIRST to prevent race conditions (rapid open/close)
-            self.blocker.adhd_buster["last_daily_reward_date"] = today
-            
-            # CRITICAL: Save immediately to prevent duplicate rewards on crash/restart
-            # This must happen BEFORE any dialog is shown or item is generated
-            if GAMIFICATION_AVAILABLE:
-                sync_hero_data(self.blocker.adhd_buster)
-            self.blocker.save_config()
-            
             # Get active story for themed item generation
             active_story = self.blocker.adhd_buster.get("active_story", "warrior")
             
             # Generate boosted item with correct story theme
             item = generate_daily_reward_item(self.blocker.adhd_buster, story_id=active_story)
+            self.blocker.adhd_buster["last_daily_reward_date"] = today
+            self.blocker.adhd_buster["last_daily_gear_roll"] = today
             
             # Ensure item has all required fields
             if "obtained_at" not in item:
@@ -38275,6 +37658,9 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
                 if not item_copy.get("item_id"):
                     item_copy["item_id"] = str(uuid.uuid4())
                 self.blocker.adhd_buster.setdefault("inventory", []).append(item_copy)
+                from app_utils import trim_inventory
+                from gamification import calculate_inventory_capacity
+                trim_inventory(self.blocker.adhd_buster, calculate_inventory_capacity(self.blocker.adhd_buster))
                 self.blocker.adhd_buster["total_collected"] = self.blocker.adhd_buster.get("total_collected", 0) + 1
                 if GAMIFICATION_AVAILABLE:
                     sync_hero_data(self.blocker.adhd_buster)
@@ -38290,7 +37676,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
             
             # Show reward dialog with ItemRewardDialog for comparison
             current_tier = get_current_tier(self.blocker.adhd_buster)
-            boosted_tier = get_boosted_rarity(current_tier)
+            awarded_tier = item["rarity"]
             equipped = self.blocker.adhd_buster.get("equipped", {})
             
             from styled_dialog import ItemRewardDialog
@@ -38301,10 +37687,14 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
                 source_label="Daily Login Reward",
                 items_earned=[item],
                 equipped=equipped,
-                extra_messages=[f"Tier boost: {current_tier} → {boosted_tier}"],
+                extra_messages=[f"Daily gear tier: {current_tier} → {awarded_tier}"],
                 game_state=getattr(self, 'game_state', None)  # For themed slot names
             )
             dialog.exec()
+
+        else:
+            self.blocker.adhd_buster["last_daily_gear_roll"] = today
+            self.blocker.save_config()
 
     def _setup_system_tray(self) -> None:
         """Setup system tray icon if available."""
@@ -38702,15 +38092,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
     def _quit_application(self) -> None:
         """Force quit the application (bypasses minimize to tray)."""
         self._force_quit = True
-        self._unregister_hotkey()
-        # Stop tray icon and update timer
-        if self.tray_icon:
-            self.tray_icon.hide()
-        if hasattr(self, 'tray_update_timer') and self.tray_update_timer:
-            self.tray_update_timer.stop()
-        # Force close the window and quit the app
         self.close()
-        QtWidgets.QApplication.instance().quit()
 
     def changeEvent(self, event: QtCore.QEvent) -> None:
         """Handle window state changes - notify tabs about minimize/restore."""
@@ -38994,6 +38376,9 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         dialog.exec()
 
     def _start_priority_session(self, priority_title: str) -> None:
+        if self.timer_tab.timer_running or self.timer_tab._settling_session or self.blocker.is_blocking:
+            show_info(self, "Session Active", "Finish the current session before starting a priority session.")
+            return
         # Find if this priority is strategic
         is_strategic = False
         for priority in self.blocker.priorities:
@@ -39002,10 +38387,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
                 break
         
         # Store priority context in timer tab
-        self.timer_tab.session_priority_title = priority_title
-        self.timer_tab.session_is_strategic = is_strategic
-        self.timer_tab._preserve_strategic_flag = True  # Prevent reset in _start_session
-        self.timer_tab._is_starting_with_priority = True  # Skip priority selection dialog
+        self.timer_tab.pending_priority = (priority_title, is_strategic)
         
         strategic_msg = "\n\n💰 This is a STRATEGIC priority!\nYou'll earn 2.5x Coins (25/hour instead of 10/hour)" if is_strategic else ""
         
@@ -39096,9 +38478,17 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         if confirmed:
             success, message = self.blocker.emergency_cleanup()
             if success:
+                self._after_emergency_cleanup()
                 show_info(self, "Cleanup Complete", message)
             else:
                 show_error(self, "Cleanup Failed", message)
+
+    def _after_emergency_cleanup(self) -> None:
+        if self.timer_tab.timer_running:
+            self.timer_tab._finish_interrupted_session()
+        self._stop_browser_monitor()
+        self._update_tray_icon(blocking=False)
+        self.timer_tab._update_timer_display()
 
     def _show_about(self) -> None:
         QtWidgets.QMessageBox.about(self, "About Personal Liberty",
@@ -39139,12 +38529,28 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
     def closeEvent(self, event: QtGui.QCloseEvent) -> None:
         """Handle window close - minimize to tray if enabled, else prompt/close."""
         force_quit = getattr(self, '_force_quit', False)
+        self._force_quit = False
         
         # If minimize_to_tray is enabled and tray is available, hide to tray instead of closing
         if self.minimize_to_tray and self.tray_icon and not force_quit:
             event.ignore()
             self._hide_to_tray()
             return
+
+        if self.timer_tab._settling_session:
+            event.ignore()
+            return
+
+        if self.timer_tab.timer_running:
+            if not self.timer_tab._stop_session(exiting=True, confirm=not force_quit):
+                event.ignore()
+                return
+        elif self.blocker.is_blocking:
+            success, message = self.blocker.unblock_sites(force=True)
+            if not success:
+                show_warning(self, "Unblock Failed", message)
+                event.ignore()
+                return
 
         # Record app close time (if not already recorded by system shutdown)
         if not getattr(self, '_shutdown_recorded', False):
@@ -39155,6 +38561,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
                 pass  # Don't block close on error
 
         self._unregister_hotkey()
+        self._stop_browser_monitor()
 
         # Stop tray icon and update timer
         if self.tray_icon:
@@ -39164,64 +38571,9 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         if hasattr(self, '_health_reminder_timer') and self._health_reminder_timer:
             self._health_reminder_timer.stop()
 
-        # Skip session checks if force_quit is set (e.g., user switch already confirmed)
-        if force_quit:
-            # Force stop any running session without prompts
-            if self.timer_tab.timer_running:
-                self.timer_tab._force_stop_session()
-            elif self.blocker.is_blocking:
-                # Blocking without a countdown (scheduled mode) - revert on exit
-                self.blocker.unblock_sites(force=True)
-            self._flush_persistent_state_on_exit()
-            event.accept()
-            QtWidgets.QApplication.instance().quit()
-            return
-
-        if self.timer_tab.timer_running:
-            # For Hardcore mode, require solving the challenge to exit
-            if self.timer_tab.blocker.mode == BlockMode.HARDCORE:
-                reply = show_question(
-                    self,
-                    "🔥 Hardcore Mode Active",
-                    "A Hardcore session is running!\n\n"
-                    "You must solve the math challenge to exit.\n\nContinue?",
-                    QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
-                    QtWidgets.QMessageBox.No
-                )
-                if reply == QtWidgets.QMessageBox.Yes:
-                    dialog = HardcoreChallengeDialog(self)
-                    if dialog.exec() == QtWidgets.QDialog.Accepted:
-                        self.timer_tab._force_stop_session()
-                        self._flush_persistent_state_on_exit()
-                        event.accept()
-                        QtWidgets.QApplication.instance().quit()
-                    else:
-                        event.ignore()
-                else:
-                    event.ignore()
-                return
-            
-            reply = show_question(
-                self,
-                "Confirm Exit",
-                "A focus session is still running!\n\nStop the session and exit?",
-                QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
-                QtWidgets.QMessageBox.No
-            )
-            if reply == QtWidgets.QMessageBox.Yes:
-                self.timer_tab._force_stop_session()
-                self._flush_persistent_state_on_exit()
-                event.accept()
-                QtWidgets.QApplication.instance().quit()
-            else:
-                event.ignore()
-        else:
-            if self.blocker.is_blocking:
-                # Blocking without a countdown (scheduled mode) - revert on exit
-                self.blocker.unblock_sites(force=True)
-            self._flush_persistent_state_on_exit()
-            event.accept()
-            QtWidgets.QApplication.instance().quit()
+        self._flush_persistent_state_on_exit()
+        event.accept()
+        QtWidgets.QApplication.instance().quit()
 
     def show_ai_session_complete(self, session_duration: int) -> None:
         """Show session complete dialog with break suggestions."""
@@ -39275,8 +38627,8 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         if GAMIFICATION_AVAILABLE:
             self._update_coin_display()
         
-        # Award city resources for focus session
-        if CITY_AVAILABLE and hasattr(self.blocker, 'adhd_buster'):
+        # A teardown with no recorded focus minutes does not earn city resources.
+        if CITY_AVAILABLE and elapsed_seconds >= 60 and hasattr(self.blocker, 'adhd_buster'):
             self._award_city_resources_for_session(elapsed_seconds)
         
         # Refresh the stats tab to show updated focus time
@@ -39309,9 +38661,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         if GAMIFICATION_AVAILABLE and hasattr(self, 'adhd_tab'):
             self.adhd_tab.set_session_active(True)
         
-        # Start browser monitor in Light Mode
-        if self.blocker.enforcement_mode == EnforcementMode.LIGHT:
-            self._start_browser_monitor()
+        self._start_browser_monitor()
 
     def _award_city_resources_for_session(self, elapsed_seconds: int) -> None:
         """
@@ -39454,15 +38804,28 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
     
     def _start_browser_monitor(self) -> None:
         """Start the browser monitor for Light Mode notifications."""
+        session_id = self.blocker.session_id
+        if (self.browser_monitor is not None or not session_id
+                or self.blocker.active_enforcement_mode != EnforcementMode.LIGHT):
+            return
+
         try:
             from browser_monitor import create_browser_monitor
             
             blocked_sites = self.blocker.get_effective_blacklist()
-            self.browser_monitor = create_browser_monitor(
-                blocked_sites,
-                self._on_browser_violation
+            distractions = threading.Event()
+
+            def record_violation(domain: str) -> None:
+                distractions.set()
+                self.browser_violation_detected.emit(session_id, domain)
+
+            monitor = create_browser_monitor(
+                blocked_sites, record_violation, allowed_sites=self.blocker.whitelist
             )
-            self.browser_monitor.start()
+            monitor.start()
+            self.browser_monitor = monitor
+            if hasattr(self, 'timer_tab'):
+                self.timer_tab._light_distractions = distractions
         except Exception as e:
             logger.warning(f"Warning: Could not start browser monitor: {e}")
     
@@ -39475,9 +38838,12 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
                 pass
             self.browser_monitor = None
     
-    def _on_browser_violation(self, domain: str) -> None:
+    @QtCore.Slot(str, str)
+    def _on_browser_violation(self, session_id: str, domain: str) -> None:
         """Handle when user visits a blocked site in Light Mode."""
-        # Show toast notification
+        if (self.blocker.session_id != session_id
+                or self.blocker.active_enforcement_mode != EnforcementMode.LIGHT):
+            return
         if self.tray_icon:
             self.tray_icon.showMessage(
                 "🔔 Focus Reminder",
@@ -39875,6 +39241,10 @@ def _configure_app_font_fallback(app: QtWidgets.QApplication) -> None:
 
 
 def main() -> None:
+    if "--version" in sys.argv:
+        print(APP_VERSION)
+        return
+
     # Deprecated compatibility flag: ignore any legacy startup delay request
     # so existing scheduled tasks start immediately.
     for arg in sys.argv:

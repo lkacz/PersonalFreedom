@@ -9,9 +9,11 @@ import random
 import re
 import hashlib
 import logging
+import math
 from datetime import datetime, timedelta
-from typing import Optional, Dict, TYPE_CHECKING
+from typing import Callable, Iterable, Literal, Optional, Dict, TYPE_CHECKING, TypedDict
 
+from app_utils import BASE_INVENTORY_CAPACITY, trim_inventory
 from emoji_tokens import (
     ACTIVITY_EMOJI,
     DAILY_LOGIN_REWARD_EMOJI,
@@ -122,7 +124,13 @@ def get_coin_cost(action: str, discount_percent: int = 0) -> int:
 # ============================================================================
 
 # Item rarities with colors and drop weights
-ITEM_RARITIES = {
+class _ItemRarity(TypedDict):
+    color: str
+    weight: int
+    adjectives: list[str]
+
+
+ITEM_RARITIES: dict[str, _ItemRarity] = {
     "Common": {"color": "#9e9e9e", "weight": 50, "adjectives": [
         "Rusty", "Worn-out", "Home-made", "Dusty", "Crooked", "Moth-eaten",
         "Crumbling", "Patched", "Wobbly", "Dented", "Tattered", "Chipped"
@@ -232,6 +240,8 @@ def _normalize_rarity_power_gates(gates: Optional[dict]) -> dict[str, int]:
         normalized[rarity] = current
         running_min = current
 
+    # A guaranteed item draw always has a base tier, even with custom profile gates.
+    normalized["Common"] = 0
     return normalized
 
 
@@ -323,7 +333,15 @@ def get_highest_unlocked_rarity_for_power(
     return highest
 
 
-def _build_rarity_roll_zones(rarities: list[str], weights: list) -> tuple[list[dict], float]:
+class _RarityRollZone(TypedDict):
+    rarity: str
+    weight: float
+    start: float
+    end: float
+    zone_pct: float
+
+
+def _build_rarity_roll_zones(rarities: list[str], weights: list) -> tuple[list[_RarityRollZone], float]:
     """Build normalized [0..100] roll zones for rarity weights."""
     normalized = []
     for raw in list(weights):
@@ -333,7 +351,7 @@ def _build_rarity_roll_zones(rarities: list[str], weights: list) -> tuple[list[d
             normalized.append(0.0)
 
     total = sum(normalized)
-    zones = []
+    zones: list[_RarityRollZone] = []
     if total <= 0:
         return zones, total
 
@@ -353,19 +371,30 @@ def _build_rarity_roll_zones(rarities: list[str], weights: list) -> tuple[list[d
     return zones, total
 
 
-def _rarity_from_roll_zones(zones: list[dict], roll: float, default: str = "Common") -> str:
+def _rarity_from_roll_zones(zones: list[_RarityRollZone], roll: float, default: str = "Common") -> str:
     """Resolve rarity from normalized roll zones."""
     if not zones:
         return default
 
     clamped_roll = max(0.0, min(100.0, float(roll)))
     for zone in zones:
-        if clamped_roll < zone["end"]:
+        if zone["weight"] > 0 and clamped_roll < zone["end"]:
             return zone["rarity"]
-    return zones[-1]["rarity"]
+    return next((zone["rarity"] for zone in reversed(zones) if zone["weight"] > 0), default)
 
 
-def _midpoint_roll_for_rarity(zones: list[dict], rarity: str) -> Optional[float]:
+def get_unlocked_rarity_probabilities(rarities, weights, locked_rarities):
+    """Return each tier's actual percentage after removing inaccessible roll zones."""
+    eligible = [max(0.0, float(weight)) if rarity not in locked_rarities else 0.0
+                for rarity, weight in zip(rarities, weights)]
+    total = sum(eligible)
+    if total:
+        return [100.0 * weight / total for weight in eligible]
+    fallback = next((rarity for rarity in reversed(rarities) if rarity not in locked_rarities), None)
+    return [100.0 if rarity == fallback else 0.0 for rarity in rarities]
+
+
+def _midpoint_roll_for_rarity(zones: list[_RarityRollZone], rarity: str) -> Optional[float]:
     """Return midpoint roll inside a rarity zone, or None if zone width is zero/missing."""
     for zone in zones:
         if zone["rarity"] != rarity:
@@ -398,6 +427,7 @@ def evaluate_power_gated_rarity_roll(
             "roll": 0.0,
             "roll_ceiling": 100.0,
             "locked_rarities": [],
+            "probabilities": [],
             "max_unlocked_rarity": "Common",
             "hero_power": hero_power,
             "all_weighted_locked": False,
@@ -449,8 +479,7 @@ def evaluate_power_gated_rarity_roll(
             roll_ceiling = max(0.0, min(100.0, float(first_locked_start)))
 
     all_weighted_locked = bool(has_power_gating and zones and roll_ceiling <= 0.0)
-    eps = 1e-6
-    max_roll_for_pick = max(0.0, roll_ceiling - eps)
+    max_roll_for_pick = math.nextafter(roll_ceiling, 0.0)
 
     downgraded = False
     original_rarity = None
@@ -496,13 +525,8 @@ def evaluate_power_gated_rarity_roll(
         original_roll = max(0.0, min(100.0, original_roll))
 
         original_rarity = _rarity_from_roll_zones(zones, original_roll, default=rarities[0])
-        if has_power_gating:
-            if roll is None:
-                effective_roll = random.random() * max(roll_ceiling, 0.0)
-            else:
-                effective_roll = max(0.0, min(original_roll, max_roll_for_pick))
-        else:
-            effective_roll = original_roll
+        # A supplied percentile must produce the same result as the same random draw.
+        effective_roll = min(original_roll / 100.0 * roll_ceiling, max_roll_for_pick)
 
         resolved_rarity = _rarity_from_roll_zones(zones, effective_roll, default=max_unlocked_rarity)
         if has_power_gating and not is_rarity_unlocked_for_power(
@@ -514,7 +538,7 @@ def evaluate_power_gated_rarity_roll(
             resolved_rarity = max_unlocked_rarity
             downgraded = True
 
-        if has_power_gating and original_rarity and original_rarity != resolved_rarity:
+        if original_rarity in locked_rarities:
             downgraded = True
 
     effective_roll = max(0.0, min(100.0, float(effective_roll)))
@@ -546,6 +570,9 @@ def evaluate_power_gated_rarity_roll(
         "roll": effective_roll,
         "roll_ceiling": roll_ceiling if has_power_gating else 100.0,
         "locked_rarities": locked_rarities,
+        "probabilities": get_unlocked_rarity_probabilities(
+            rarities, [zone["weight"] for zone in zones], locked_rarities
+        ),
         "max_unlocked_rarity": max_unlocked_rarity,
         "hero_power": resolved_power,
         "all_weighted_locked": all_weighted_locked,
@@ -592,7 +619,7 @@ def resolve_power_gated_reward_rarity(
     normalized_request = _coerce_rarity_to_reward_order(requested_rarity, active_rarities)
     gated = evaluate_power_gated_rarity_roll(
         active_rarities,
-        [1] * len(active_rarities),
+        [100 if tier == normalized_request else 0 for tier in active_rarities],
         adhd_buster=adhd_buster,
         hero_power=hero_power,
         preferred_rarity=normalized_request,
@@ -644,7 +671,7 @@ def get_next_rarity(rarity: str, max_rarity: Optional[str] = None) -> str:
     return order[min(idx + 1, len(order) - 1)]
 
 
-def generate_celestial_item(story_id: str = None, source: str = "celestial_special") -> dict:
+def generate_celestial_item(story_id: Optional[str] = None, source: str = "celestial_special") -> dict:
     """
     Generate a Celestial item via the dedicated special-acquisition path.
 
@@ -1502,7 +1529,7 @@ def get_story_gear_theme(story_id: str) -> dict:
     return theme
 
 
-def get_slot_display_name(slot: str, story_id: str = None) -> str:
+def get_slot_display_name(slot: str, story_id: Optional[str] = None) -> str:
     """
     Get the display name for a gear slot in a story's theme.
     
@@ -1516,10 +1543,11 @@ def get_slot_display_name(slot: str, story_id: str = None) -> str:
     if story_id is None:
         story_id = "warrior"
     theme = get_story_gear_theme(story_id)
-    return theme["slot_display"].get(slot, slot)
+    slot_display: dict[str, str] = theme["slot_display"]
+    return slot_display.get(slot, slot)
 
 
-def get_story_item_types(story_id: str = None) -> dict:
+def get_story_item_types(story_id: Optional[str] = None) -> dict:
     """
     Get the item types configuration for a story.
     
@@ -1529,7 +1557,8 @@ def get_story_item_types(story_id: str = None) -> dict:
     if story_id is None:
         story_id = "warrior"
     theme = get_story_gear_theme(story_id)
-    return theme["item_types"]
+    item_types: dict[str, list[str]] = theme["item_types"]
+    return item_types
 
 
 def _ensure_celestial_pool(theme_pool: dict, global_pool: dict) -> dict:
@@ -1554,7 +1583,7 @@ def _ensure_celestial_pool(theme_pool: dict, global_pool: dict) -> dict:
     return normalized
 
 
-def get_story_adjectives(story_id: str = None) -> dict:
+def get_story_adjectives(story_id: Optional[str] = None) -> dict:
     """
     Get the adjectives configuration for a story.
     
@@ -1568,7 +1597,7 @@ def get_story_adjectives(story_id: str = None) -> dict:
     return _ensure_celestial_pool(theme["adjectives"], global_adjectives)
 
 
-def get_story_suffixes(story_id: str = None) -> dict:
+def get_story_suffixes(story_id: Optional[str] = None) -> dict:
     """
     Get the suffixes configuration for a story.
     
@@ -1581,7 +1610,7 @@ def get_story_suffixes(story_id: str = None) -> dict:
     return _ensure_celestial_pool(theme["suffixes"], ITEM_SUFFIXES)
 
 
-def get_story_set_themes(story_id: str = None) -> dict:
+def get_story_set_themes(story_id: Optional[str] = None) -> dict:
     """
     Get the set bonus themes for a story.
     Merges story-specific themes with base themes.
@@ -1648,7 +1677,18 @@ RARITY_POWER = {
 # Lucky option types and their possible values
 # All options use weighted distribution - lower values are more common
 # Higher rarities slightly shift odds toward better values
-LUCKY_OPTION_TYPES = {
+class _LuckyOptionFields(TypedDict):
+    name: str
+    suffix: str
+    values: list[int]
+
+
+class _LuckyOption(_LuckyOptionFields, total=False):
+    weights: list[int]
+    skip_chance: int
+
+
+LUCKY_OPTION_TYPES: dict[str, _LuckyOption] = {
     "coin_discount": {
         "name": "Coin Discount", 
         "suffix": "% Off", 
@@ -1921,6 +1961,7 @@ def calculate_merge_discount(items: list | dict) -> int:
         return 0
 
     # Normalize to iterable of items
+    items_iterable: Iterable[dict]
     if isinstance(items, dict):
         items_iterable = items.values()
     elif isinstance(items, list):
@@ -2045,7 +2086,7 @@ def get_all_perk_bonuses(adhd_buster: dict) -> dict:
             - xp_bonus: int (% XP bonus)
             - coins_per_hour: float (passive city income rate)
     """
-    result = {
+    result: dict[str, float] = {
         "coin_discount": 0,
         "merge_luck": 0,
         "merge_success": 0,
@@ -2093,7 +2134,70 @@ def get_all_perk_bonuses(adhd_buster: dict) -> dict:
     return result
 
 
-def get_entity_merge_perk_contributors(adhd_buster: dict) -> dict:
+class _PerkContributors(TypedDict):
+    contributors: list[dict]
+
+
+class _MergePerkContributors(_PerkContributors):
+    total_merge_luck: int
+    total_coin_discount: int
+
+
+class _HydrationPerkContributors(_PerkContributors):
+    total_cooldown_reduction: int
+    total_cap_bonus: int
+
+
+class _QualityOfLifePerkContributors(_PerkContributors):
+    total_inventory_slots: int
+    total_eye_rest_cap: int
+    total_perfect_session: int
+
+
+class _ExperiencePerkContributors(_PerkContributors):
+    total_xp_bonus: int
+
+
+class _LuckPerkContributors(_PerkContributors):
+    total_rarity_bias: int
+    total_drop_luck: int
+
+
+class _PowerPerkContributors(_PerkContributors):
+    total_power: int
+
+
+class _ExperiencePerks(TypedDict):
+    xp_percent: int
+    xp_session: int
+    xp_long_session: int
+    xp_morning: int
+    xp_night: int
+    xp_story: int
+    total_bonus_percent: int
+    bonus_breakdown: list[str]
+
+
+class _CoinPerks(TypedDict):
+    coin_flat: int
+    coin_percent: int
+    salvage_bonus: int
+    store_discount: int
+    total_flat_bonus: int
+    total_percent_bonus: int
+    bonus_breakdown: list[str]
+
+
+class _LuckPerks(TypedDict):
+    drop_luck: int
+    streak_save: int
+    rarity_bias: int
+    pity_bonus: int
+    all_luck: int
+    bonus_breakdown: list[str]
+
+
+def get_entity_merge_perk_contributors(adhd_buster: dict) -> _MergePerkContributors:
     """
     Get merge-related entity perk bonuses with detailed contributor info.
     Used to display which entities contribute to merge bonuses.
@@ -2116,7 +2220,7 @@ def get_entity_merge_perk_contributors(adhd_buster: dict) -> dict:
                 - is_exceptional: bool
                 - description: str
     """
-    result = {
+    result: _MergePerkContributors = {
         "total_merge_luck": 0,
         "total_coin_discount": 0,
         "contributors": [],
@@ -2206,7 +2310,7 @@ def get_entity_merge_perk_contributors(adhd_buster: dict) -> dict:
     return result
 
 
-def get_entity_hydration_perk_contributors(adhd_buster: dict) -> dict:
+def get_entity_hydration_perk_contributors(adhd_buster: dict) -> _HydrationPerkContributors:
     """
     Get hydration-related entity perk bonuses with detailed contributor info.
     
@@ -2221,7 +2325,7 @@ def get_entity_hydration_perk_contributors(adhd_buster: dict) -> dict:
             - total_cap_bonus: int - Extra daily glasses
             - contributors: list of dicts with entity details
     """
-    result = {
+    result: _HydrationPerkContributors = {
         "total_cooldown_reduction": 0,
         "total_cap_bonus": 0,
         "contributors": [],
@@ -2306,7 +2410,7 @@ def get_entity_hydration_perk_contributors(adhd_buster: dict) -> dict:
     return result
 
 
-def get_entity_qol_perk_contributors(adhd_buster: dict) -> dict:
+def get_entity_qol_perk_contributors(adhd_buster: dict) -> _QualityOfLifePerkContributors:
     """
     Get quality-of-life entity perk bonuses with detailed contributor info.
     Includes inventory slots, eye rest cap, and perfect session bonuses.
@@ -2323,7 +2427,7 @@ def get_entity_qol_perk_contributors(adhd_buster: dict) -> dict:
             - total_perfect_session: int
             - contributors: list of dicts with entity details
     """
-    result = {
+    result: _QualityOfLifePerkContributors = {
         "total_inventory_slots": 0,
         "total_eye_rest_cap": 0,
         "total_perfect_session": 0,
@@ -2416,7 +2520,7 @@ def get_entity_qol_perk_contributors(adhd_buster: dict) -> dict:
 
 def get_entity_xp_perks(adhd_buster: dict, source: str = "session", 
                         session_minutes: int = 0, is_morning: bool = False,
-                        is_night: bool = False) -> dict:
+                        is_night: bool = False) -> _ExperiencePerks:
     """
     Get XP-related entity perk bonuses.
     
@@ -2430,7 +2534,7 @@ def get_entity_xp_perks(adhd_buster: dict, source: str = "session",
     Returns:
         Dict with keys: xp_percent, bonus_breakdown, total_bonus_percent
     """
-    result = {
+    result: _ExperiencePerks = {
         "xp_percent": 0,         # General XP bonus
         "xp_session": 0,         # Focus session XP bonus
         "xp_long_session": 0,    # Long session (>1h) bonus  
@@ -2500,7 +2604,7 @@ def get_entity_xp_perks(adhd_buster: dict, source: str = "session",
     return result
 
 
-def get_entity_xp_perk_contributors(adhd_buster: dict) -> dict:
+def get_entity_xp_perk_contributors(adhd_buster: dict) -> _ExperiencePerkContributors:
     """
     Get XP-related entity perk bonuses with detailed contributor info.
     Used to display which entities contribute to XP bonuses in Activity tab.
@@ -2522,7 +2626,7 @@ def get_entity_xp_perk_contributors(adhd_buster: dict) -> dict:
                 - is_exceptional: bool
                 - description: str
     """
-    result = {
+    result: _ExperiencePerkContributors = {
         "total_xp_bonus": 0,
         "contributors": [],
     }
@@ -2607,7 +2711,7 @@ def get_entity_xp_perk_contributors(adhd_buster: dict) -> dict:
     return result
 
 
-def get_entity_coin_perks(adhd_buster: dict, source: str = "session") -> dict:
+def get_entity_coin_perks(adhd_buster: dict, source: str = "session") -> _CoinPerks:
     """
     Get coin-related entity perk bonuses.
     
@@ -2619,7 +2723,7 @@ def get_entity_coin_perks(adhd_buster: dict, source: str = "session") -> dict:
         Dict with keys: coin_flat, coin_percent, salvage_bonus, store_discount, 
                        total_flat_bonus, total_percent_bonus, bonus_breakdown
     """
-    result = {
+    result: _CoinPerks = {
         "coin_flat": 0,          # Flat coins per session
         "coin_percent": 0,       # Percent bonus to all coins
         "salvage_bonus": 0,      # Bonus coins on salvage
@@ -2671,7 +2775,7 @@ def get_entity_coin_perks(adhd_buster: dict, source: str = "session") -> dict:
     return result
 
 
-def get_entity_luck_perks(adhd_buster: dict) -> dict:
+def get_entity_luck_perks(adhd_buster: dict) -> _LuckPerks:
     """
     Get luck-related entity perk bonuses.
     
@@ -2682,7 +2786,7 @@ def get_entity_luck_perks(adhd_buster: dict) -> dict:
         Dict with keys: drop_luck, streak_save, rarity_bias, pity_bonus, 
                        all_luck, bonus_breakdown
     """
-    result = {
+    result: _LuckPerks = {
         "drop_luck": 0,          # Item drop chance bonus
         "streak_save": 0,        # Streak save chance
         "rarity_bias": 0,        # Higher rarity chance
@@ -2733,7 +2837,7 @@ def get_entity_luck_perks(adhd_buster: dict) -> dict:
     return result
 
 
-def get_entity_luck_perk_contributors(adhd_buster: dict, perk_filter: str = None) -> dict:
+def get_entity_luck_perk_contributors(adhd_buster: dict, perk_filter: Optional[str] = None) -> _LuckPerkContributors:
     """
     Get luck-related entity perk bonuses with detailed contributor info.
     
@@ -2746,7 +2850,7 @@ def get_entity_luck_perk_contributors(adhd_buster: dict, perk_filter: str = None
     Returns:
         Dict with totals and list of contributor dicts with entity details
     """
-    result = {
+    result: _LuckPerkContributors = {
         "total_rarity_bias": 0,
         "total_drop_luck": 0,
         "contributors": [],
@@ -2836,7 +2940,7 @@ def get_entity_luck_perk_contributors(adhd_buster: dict, perk_filter: str = None
     return result
 
 
-def get_entity_qol_perks(adhd_buster: dict) -> dict:
+def get_entity_qol_perks(adhd_buster: dict) -> dict[str, int]:
     """
     Get quality-of-life entity perk bonuses.
     
@@ -2866,6 +2970,11 @@ def get_entity_qol_perks(adhd_buster: dict) -> dict:
         print(f"[Entity Perks] Error getting QoL perks: {e}")
         
     return result
+
+
+def calculate_inventory_capacity(adhd_buster: dict, base_capacity: int = BASE_INVENTORY_CAPACITY) -> int:
+    """Return the base inventory capacity plus earned slots."""
+    return base_capacity + get_entity_qol_perks(adhd_buster)["inventory_slots"]
 
 
 def get_entity_eye_perks(adhd_buster: dict) -> dict:
@@ -3256,7 +3365,7 @@ def get_entity_sell_perks(adhd_buster: dict) -> dict:
     return result
 
 
-def get_entity_power_perks(adhd_buster: dict) -> dict:
+def get_entity_power_perks(adhd_buster: dict) -> _PowerPerkContributors:
     """
     Get hero power bonuses from collected entities with contributor details.
     
@@ -3276,7 +3385,7 @@ def get_entity_power_perks(adhd_buster: dict) -> dict:
                 - is_exceptional: bool
                 - description: str - Perk description
     """
-    result = {
+    result: _PowerPerkContributors = {
         "total_power": 0,
         "contributors": [],
     }
@@ -3558,7 +3667,17 @@ def get_item_set_name(item: dict) -> str:
     return first_word
 
 
-def get_set_theme_data(set_name: str) -> dict:
+class _SetThemeFields(TypedDict):
+    bonus_per_match: int
+    emoji: str
+
+
+class _SetTheme(_SetThemeFields, total=False):
+    rarity: str
+    words: list[str]
+
+
+def get_set_theme_data(set_name: str) -> _SetTheme:
     """
     Get theme data for a set (bonus_per_match, emoji).
     
@@ -3576,7 +3695,7 @@ def get_set_theme_data(set_name: str) -> dict:
 
 # Backwards compatibility - ITEM_THEMES is now generated dynamically
 # This provides the old interface for code that still references ITEM_THEMES
-ITEM_THEMES = {}
+ITEM_THEMES: dict[str, _SetTheme] = {}
 for adj, bonus in SET_BONUS_BY_RARITY.items():
     rarity = ADJECTIVE_RARITY.get(adj, "Rare")
     emoji = SET_EMOJI_BY_RARITY.get(rarity, "\u2694\ufe0f")
@@ -3600,6 +3719,14 @@ def get_item_themes(item: dict) -> list:
     return []
 
 
+class _ActiveSet(TypedDict):
+    name: str
+    emoji: str
+    count: int
+    bonus: int
+    slots: list[str]
+
+
 def calculate_set_bonuses(equipped: dict) -> dict:
     """
     Calculate set bonuses from equipped items sharing the same first word (adjective).
@@ -3617,8 +3744,8 @@ def calculate_set_bonuses(equipped: dict) -> dict:
         return {"active_sets": [], "total_bonus": 0}
     
     # Count items by their first word (adjective)
-    adjective_counts = {}
-    adjective_items = {}
+    adjective_counts: dict[str, int] = {}
+    adjective_items: dict[str, list[str]] = {}
     
     for slot, item in equipped.items():
         if not item:
@@ -3632,7 +3759,7 @@ def calculate_set_bonuses(equipped: dict) -> dict:
         adjective_items[adjective].append(slot)
     
     # Calculate bonuses for adjectives with enough matches
-    active_sets = []
+    active_sets: list[_ActiveSet] = []
     total_bonus = 0
     
     for adjective, count in adjective_counts.items():
@@ -4023,7 +4150,7 @@ def get_random_tier_jump() -> int:
 
 def perform_lucky_merge(
     items: list,
-    story_id: str = None,
+    story_id: Optional[str] = None,
     items_merge_luck: int = 0,
     city_bonus: int = 0,
     tier_upgrade_enabled: bool = False,
@@ -4142,7 +4269,20 @@ def perform_lucky_merge(
 # that reflect the character's daily struggles in their world.
 # ============================================================================
 
-STORY_DIARY_THEMES = {
+class _DiaryThemeFields(TypedDict):
+    theme_name: str
+    verbs: dict[str, list[str]]
+    targets: dict[str, list[str]]
+    locations: dict[str, list[str]]
+    outcomes: dict[str, list[str]]
+    flavor: dict[str, list[str]]
+
+
+class _DiaryTheme(_DiaryThemeFields, total=False):
+    adjectives: dict[str, list[str]]
+
+
+STORY_DIARY_THEMES: dict[str, _DiaryTheme] = {
     # =========================================================================
     # WARRIOR DIARY - Classic Fantasy Adventures (EXPANDED)
     # =========================================================================
@@ -6568,8 +6708,8 @@ def calculate_session_tier_boost(session_minutes: int) -> int:
     return 0
 
 
-def generate_diary_entry(power: int, session_minutes: int = 25, equipped_items: dict = None,
-                         story_id: str = None) -> dict:
+def generate_diary_entry(power: int, session_minutes: int = 25, equipped_items: Optional[dict] = None,
+                         story_id: Optional[str] = None) -> dict:
     """
     Generate a hilarious diary entry based on character power level and story theme.
     
@@ -6788,7 +6928,7 @@ def calculate_rarity_bonuses(session_minutes: int = 0, streak_days: int = 0) -> 
         bonus_item_chance = 20
     
     # Streak bonus (adds to center tier)
-    streak_tier_bonus = 0
+    streak_tier_bonus: float = 0
     if streak_days >= 60:
         streak_tier_bonus = 0.5
     elif streak_days >= 30:
@@ -6819,7 +6959,7 @@ def get_focus_rarity_distribution(
     Compute the canonical focus-session rarity distribution used by generate_item().
     """
     rarities = get_standard_reward_rarity_order()
-    base_weights = [ITEM_RARITIES[r]["weight"] for r in rarities]
+    base_weights = [float(ITEM_RARITIES[r]["weight"]) for r in rarities]
 
     bonuses = calculate_rarity_bonuses(session_minutes, streak_days)
     center_tier = bonuses.get("center_tier", -1)
@@ -6844,25 +6984,31 @@ def get_focus_rarity_distribution(
             city_bonuses = _safe_get_city_bonuses(adhd_buster)
             city_rarity = city_bonuses.get("rarity_bias_bonus", 0)
             if city_rarity > 0:
-                city_rarity_bonus = city_rarity / 10.0
+                city_rarity_bonus = city_rarity / 100.0
         except Exception:
             pass
-
-        city_rarity_bonus = min(city_rarity_bonus, 0.2)
 
     total_modifier = min(streak_bonus + entity_rarity_bonus + city_rarity_bonus, 1.0)
     effective_center = center_tier + total_modifier
 
-    if effective_center >= 0:
+    if center_tier >= 0:
         window = [2, 20, 56, 20, 2]
-        weights = [0] * len(rarities)
-        rounded_center = round(effective_center)
+        weights = [0.0] * len(rarities)
         for offset, pct in zip([-2, -1, 0, 1, 2], window):
-            target_tier = rounded_center + offset
+            target_tier = center_tier + offset
             clamped_tier = max(0, min(len(rarities) - 1, target_tier))
             weights[clamped_tier] += pct
     else:
         weights = base_weights
+
+    # Each bonus point gives that fraction of draws a one-tier improvement.
+    # Preserve the probability mass of draws which already reached the top tier.
+    if total_modifier > 0:
+        improved = [0.0] * len(weights)
+        for index, weight in enumerate(weights):
+            improved[index] += weight * (1.0 - total_modifier)
+            improved[min(index + 1, len(improved) - 1)] += weight * total_modifier
+        weights = improved
 
     return {
         "rarities": rarities,
@@ -6947,19 +7093,20 @@ def get_boosted_rarity(current_tier: str) -> str:
     return get_next_rarity(current_tier, max_rarity=MAX_OBTAINABLE_RARITY)
 
 
-def generate_daily_reward_item(adhd_buster: dict, story_id: str = None) -> dict:
+def generate_daily_reward_item(adhd_buster: dict, story_id: Optional[str] = None) -> dict:
     """
     Generate a daily reward item - one tier higher than current equipped tier.
     Uses the active story's theme for item generation.
     """
     current_tier = get_current_tier(adhd_buster)
     boosted_rarity = get_boosted_rarity(current_tier)
+    rarity = resolve_power_gated_reward_rarity(boosted_rarity, adhd_buster=adhd_buster)["rarity"]
     
     # Get the active story if not specified
     if story_id is None:
         story_id = adhd_buster.get("active_story", "warrior")
     
-    return generate_item(rarity=boosted_rarity, story_id=story_id)
+    return generate_item(rarity=rarity, story_id=story_id)
 
 
 # Priority completion reward settings
@@ -6974,8 +7121,14 @@ PRIORITY_REWARD_WEIGHTS = {
 }
 
 
+def priority_completion_chance(logged_hours: float) -> int:
+    """Return the gift chance, in percent, advertised for a completed priority."""
+    hours = min(20.0, max(0.0, logged_hours))
+    return int(PRIORITY_BASE_COMPLETION_CHANCE + hours / 20 * 84)
+
+
 def roll_priority_completion_reward(
-    story_id: str = None,
+    story_id: Optional[str] = None,
     logged_hours: float = 0,
     adhd_buster: Optional[dict] = None,
     win_roll_override: Optional[float] = None,
@@ -6994,15 +7147,7 @@ def roll_priority_completion_reward(
     Returns:
         dict with 'won' (bool), 'item' (dict or None), 'message' (str), 'chance' (int)
     """
-    # Calculate chance based on logged hours
-    # 0h = 15%, 5h = 35%, 10h = 55%, 15h = 75%, 20h+ = 99%
-    if logged_hours >= 20:
-        chance = 99
-    elif logged_hours > 0:
-        # Linear scaling: 15% + (logged_hours / 20) * 84 = up to 99%
-        chance = min(99, int(PRIORITY_BASE_COMPLETION_CHANCE + (logged_hours / 20) * 84))
-    else:
-        chance = PRIORITY_BASE_COMPLETION_CHANCE
+    chance = priority_completion_chance(logged_hours)
     
     # First roll: did the user win?
     if win_roll_override is None:
@@ -7014,6 +7159,8 @@ def roll_priority_completion_reward(
             win_roll = random.random()
     win_roll = max(0.0, min(1.0, win_roll))
     won = win_roll < (chance / 100.0)
+    rarity_order = get_standard_reward_rarity_order()
+    rarity_weights = [PRIORITY_REWARD_WEIGHTS.get(r, 0) for r in rarity_order]
     if not won:
         return {
             "won": False,
@@ -7023,7 +7170,9 @@ def roll_priority_completion_reward(
             "win_roll": win_roll,
             "rarity_roll": None,
             "rarity": "",
-            "power_gating": None,
+            "power_gating": evaluate_power_gated_rarity_roll(
+                rarity_order, rarity_weights, adhd_buster=adhd_buster, roll=0.0
+            ),
         }
     
     # User won! Roll for rarity (weighted toward high tiers).
@@ -7035,10 +7184,6 @@ def roll_priority_completion_reward(
         except (TypeError, ValueError):
             rarity_roll = random.random() * 100.0
     rarity_roll = max(0.0, min(100.0, rarity_roll))
-    rarity_order = list(get_standard_reward_rarity_order()) or [
-        "Common", "Uncommon", "Rare", "Epic", "Legendary"
-    ]
-    rarity_weights = [PRIORITY_REWARD_WEIGHTS.get(r, 0) for r in rarity_order]
     gated_outcome = evaluate_power_gated_rarity_roll(
         rarity_order,
         rarity_weights,
@@ -7072,8 +7217,8 @@ def roll_priority_completion_reward(
     }
 
 
-def generate_item(rarity: str = None, session_minutes: int = 0, streak_days: int = 0,
-                  story_id: str = None, adhd_buster: dict = None) -> dict:
+def generate_item(rarity: Optional[str] = None, session_minutes: int = 0, streak_days: int = 0,
+                  story_id: Optional[str] = None, adhd_buster: Optional[dict] = None) -> dict:
     """
     Generate a random item with rarity influenced by session length and streak.
     
@@ -7093,14 +7238,12 @@ def generate_item(rarity: str = None, session_minutes: int = 0, streak_days: int
         dict with item properties including story_theme for display
     """
     if rarity is None:
-        distribution = get_focus_rarity_distribution(
+        outcome = roll_focus_reward_outcome(
             session_minutes=session_minutes,
             streak_days=streak_days,
             adhd_buster=adhd_buster,
         )
-        rarities = distribution["rarities"]
-        weights = distribution["weights"]
-        rarity = random.choices(rarities, weights=weights)[0]
+        rarity = outcome["rarity"]
     
     # Get story-themed item generation data
     if story_id and story_id in STORY_GEAR_THEMES:
@@ -7157,49 +7300,25 @@ def generate_item(rarity: str = None, session_minutes: int = 0, streak_days: int
     return item_data
 
 
+def roll_focus_bonus_item(session_minutes: int, streak_days: int = 0,
+                          story_id: Optional[str] = None, adhd_buster: Optional[dict] = None) -> Optional[dict]:
+    """Roll the independent long-session drop at the hero's highest unlocked standard tier."""
+    chance = calculate_rarity_bonuses(session_minutes, streak_days)["bonus_item_chance"]
+    if not chance or random.randint(1, 100) > chance:
+        return None
+    tier = resolve_power_gated_reward_rarity(get_standard_reward_rarity_order()[-1], adhd_buster=adhd_buster)
+    item = generate_item(rarity=tier["rarity"], story_id=story_id, adhd_buster=adhd_buster)
+    item["is_bonus"] = True
+    return item
+
+
 def generate_session_items(session_minutes: int = 0, streak_days: int = 0,
-                           story_id: str = None) -> list:
-    """
-    Generate items for a completed session, potentially including bonus items.
-    
-    For sessions 7hr+, there's a chance to get a bonus Legendary item:
-    - 7hr: 20% chance of bonus Legendary
-    - 8hr: 50% chance of bonus Legendary
-    
-    Args:
-        session_minutes: Session length in minutes
-        streak_days: Streak days for luck bonus
-        story_id: Story theme to use for item generation
-    
-    Returns:
-        List of generated items (1-2 items)
-    """
-    items = []
-    
-    # Generate primary item
-    primary_item = generate_item(
-        session_minutes=session_minutes,
-        streak_days=streak_days,
-        story_id=story_id
-    )
-    items.append(primary_item)
-    
-    # Check for bonus item (7hr+ sessions)
-    bonuses = calculate_rarity_bonuses(session_minutes, streak_days)
-    bonus_chance = bonuses.get("bonus_item_chance", 0)
-    
-    if bonus_chance > 0 and random.randint(1, 100) <= bonus_chance:
-        # Bonus item is always current top standard-reward tier.
-        bonus_item = generate_item(
-            rarity=get_standard_reward_rarity_order()[-1],
-            session_minutes=session_minutes,
-            streak_days=streak_days,
-            story_id=story_id
-        )
-        bonus_item["is_bonus"] = True  # Mark as bonus item
-        items.append(bonus_item)
-    
-    return items
+                           story_id: Optional[str] = None, adhd_buster: Optional[dict] = None) -> list:
+    """Generate a primary focus reward and any independent long-session bonus."""
+    outcome = roll_focus_reward_outcome(session_minutes, streak_days, adhd_buster)
+    primary = generate_item(rarity=outcome["rarity"], story_id=story_id, adhd_buster=adhd_buster)
+    bonus = roll_focus_bonus_item(session_minutes, streak_days, story_id, adhd_buster)
+    return [primary, bonus] if bonus else [primary]
 
 
 def calculate_character_power(adhd_buster: dict, include_set_bonus: bool = True,
@@ -7315,6 +7434,17 @@ def get_power_breakdown(adhd_buster: dict, include_neighbor_effects: bool = True
     }
 
 
+class _PotentialSet(TypedDict):
+    name: str
+    emoji: str
+    equipped_count: int
+    inventory_count: int
+    max_equippable: int
+    potential_bonus: int
+    current_bonus: int
+    slots: list[str]
+
+
 def find_potential_set_bonuses(inventory: list, equipped: dict) -> list:
     """
     Find potential set bonuses that could be activated from inventory items.
@@ -7364,7 +7494,7 @@ def find_potential_set_bonuses(inventory: list, equipped: dict) -> list:
             })
     
     # Find themes that could give bonuses (2+ items available)
-    potential_sets = []
+    potential_sets: list[_PotentialSet] = []
     for theme_name, items in theme_items.items():
         if len(items) < SET_BONUS_MIN_MATCHES:
             continue
@@ -7405,6 +7535,9 @@ def find_potential_set_bonuses(inventory: list, equipped: dict) -> list:
     return potential_sets
 
 
+_GearItemKey = tuple[str, Optional[str]] | tuple[str, Optional[str], Optional[str], Optional[str]]
+
+
 def optimize_equipped_gear(adhd_buster: dict, mode: str = "power", target_opt: str = "all") -> dict:
     """
     Find the optimal gear configuration.
@@ -7428,7 +7561,7 @@ def optimize_equipped_gear(adhd_buster: dict, mode: str = "power", target_opt: s
     # Use item_id for deduplication, falling back to (name, obtained_at, slot)
     # BUG FIX #37: Deep copy to prevent mutation
     all_items = [copy.deepcopy(item) for item in inventory if item]
-    seen_items = set()
+    seen_items: set[_GearItemKey] = set()
     for item in all_items:
         # Use item_id if available, else (name, obtained_at, slot)
         if item.get("item_id"):
@@ -7436,6 +7569,7 @@ def optimize_equipped_gear(adhd_buster: dict, mode: str = "power", target_opt: s
         else:
             seen_items.add(("key", item.get("name"), item.get("obtained_at"), item.get("slot")))
     
+    item_key: _GearItemKey
     for slot, item in current_equipped.items():
         if item:
             if item.get("item_id"):
@@ -7545,7 +7679,7 @@ def optimize_equipped_gear(adhd_buster: dict, mode: str = "power", target_opt: s
     # For larger ones, use a smarter greedy approach
     total_items = sum(len(items) for items in items_by_slot.values())
     
-    best_equipped = {}
+    best_equipped: dict[str, Optional[dict]] = {}
     best_score = -999999  # BUG FIX #30: Use large negative instead of -1 (scores can be negative)
     
     # Calculate complexity of brute force approach
@@ -15542,17 +15676,11 @@ def get_selected_story(adhd_buster: dict) -> str:
     """
     Get the currently selected story ID.
     Uses new hero management system - falls back to 'warrior' for backward compat.
-    Returns None if story mode is disabled.
+    Returns the last selected story for display even when story mode is disabled.
     """
     ensure_hero_structure(adhd_buster)
-    mode = adhd_buster.get("story_mode", STORY_MODE_ACTIVE)
-    
-    if mode != STORY_MODE_ACTIVE:
-        # Not in story mode - return the active_story for display purposes anyway
-        # This ensures UI can still show which story was last selected
-        return adhd_buster.get("active_story", "warrior")
-    
-    return adhd_buster.get("active_story", "warrior")
+    story_id: str = adhd_buster.get("active_story", "warrior")
+    return story_id
 
 
 def get_equipped_item(adhd_buster: dict, slot: str) -> Optional[dict]:
@@ -15569,7 +15697,7 @@ def get_equipped_item(adhd_buster: dict, slot: str) -> Optional[dict]:
     if not adhd_buster or not isinstance(adhd_buster, dict):
         return None
     
-    equipped = adhd_buster.get("equipped", {})
+    equipped: dict[str, Optional[dict]] = adhd_buster.get("equipped", {})
     if not isinstance(equipped, dict):
         return None
     
@@ -15710,13 +15838,14 @@ def get_story_progress(adhd_buster: dict) -> dict:
     }
 
 
-def get_decision_for_chapter(chapter_number: int, adhd_buster: dict = None) -> Optional[dict]:
+def get_decision_for_chapter(chapter_number: int, adhd_buster: Optional[dict] = None) -> Optional[dict]:
     """Get the decision info for a chapter, if it has one."""
     if adhd_buster:
         story_decisions, _ = get_story_data(adhd_buster)
     else:
         story_decisions = STORY_DECISIONS
-    return story_decisions.get(chapter_number)
+    decision: Optional[dict] = story_decisions.get(chapter_number)
+    return decision
 
 
 def has_made_decision(adhd_buster: dict, chapter_number: int) -> bool:
@@ -15795,7 +15924,8 @@ def get_decision_path(adhd_buster: dict) -> str:
 
 def get_chapters_read(adhd_buster: dict) -> list:
     """Get the list of chapter numbers that have been read for current story."""
-    return adhd_buster.get("chapters_read", [])
+    chapters_read: list[int] = adhd_buster.get("chapters_read", [])
+    return chapters_read
 
 
 def is_chapter_read(adhd_buster: dict, chapter_number: int) -> bool:
@@ -15969,6 +16099,7 @@ def get_chapter_content(chapter_number: int, adhd_buster: dict) -> Optional[dict
     decision_info = story_decisions.get(chapter_number)
     decision_made = has_made_decision(adhd_buster, chapter_number)
     
+    content: str
     # Chapter 7 has multiple endings based on all 3 decisions
     if chapter_number == 7:
         if len(decision_path) < 3:
@@ -16001,21 +16132,23 @@ Decisions made: {}/3
     
     # Chapters with variations based on previous decisions
     elif "content_variations" in chapter:
-        variations = chapter["content_variations"]
+        variations: dict[str, str] = chapter["content_variations"]
         # Find the best matching variation by progressively shortening the path
-        content = None
+        variant_content: Optional[str] = None
         # Try exact match first, then progressively shorter prefixes
         for length in range(len(decision_path), 0, -1):
             prefix = decision_path[:length]
             if prefix in variations:
-                content = variations[prefix]
+                variant_content = variations[prefix]
                 break
         # Fallback to first variation if no match, or chapter content
-        if content is None:
+        if variant_content is None:
             if variations:
                 content = list(variations.values())[0]
             else:
                 content = chapter.get("content", "")
+        else:
+            content = variant_content
     
     # Simple chapters
     else:
@@ -16195,7 +16328,7 @@ def ensure_hero_structure(adhd_buster: dict) -> dict:
     return adhd_buster
 
 
-def _sync_active_hero_to_flat_internal(adhd_buster: dict) -> None:
+def _sync_active_hero_to_flat_internal(adhd_buster: dict) -> dict:
     """
     Internal sync function that doesn't call ensure_hero_structure.
     Used during initialization to avoid infinite recursion.
@@ -16250,7 +16383,8 @@ def _sync_active_hero_to_flat_internal(adhd_buster: dict) -> None:
 def get_story_mode(adhd_buster: dict) -> str:
     """Get the current story mode."""
     ensure_hero_structure(adhd_buster)
-    return adhd_buster.get("story_mode", STORY_MODE_ACTIVE)
+    mode: str = adhd_buster.get("story_mode", STORY_MODE_ACTIVE)
+    return mode
 
 
 def set_story_mode(adhd_buster: dict, mode: str) -> bool:
@@ -16288,7 +16422,8 @@ def get_active_story_id(adhd_buster: dict) -> Optional[str]:
     if mode != STORY_MODE_ACTIVE:
         return None
     
-    return adhd_buster.get("active_story", "warrior")
+    story_id: str = adhd_buster.get("active_story", "warrior")
+    return story_id
 
 
 def get_active_hero(adhd_buster: dict) -> Optional[dict]:
@@ -16303,11 +16438,12 @@ def get_active_hero(adhd_buster: dict) -> Optional[dict]:
         return None
     
     if mode == STORY_MODE_HERO_ONLY:
-        return adhd_buster.get("free_hero", _create_empty_hero())
+        free_hero: dict = adhd_buster.get("free_hero", _create_empty_hero())
+        return free_hero
     
     # Story mode - get the hero for the active story
     story_id = adhd_buster.get("active_story", "warrior")
-    heroes = adhd_buster.get("story_heroes", {})
+    heroes: dict[str, dict] = adhd_buster.get("story_heroes", {})
     
     if story_id not in heroes:
         heroes[story_id] = _create_empty_hero()
@@ -16400,7 +16536,7 @@ def switch_story(adhd_buster: dict, story_id: str) -> bool:
     return True
 
 
-def restart_story(adhd_buster: dict, story_id: str = None) -> bool:
+def restart_story(adhd_buster: dict, story_id: Optional[str] = None) -> bool:
     """
     Restart a story with a fresh hero. Deletes all progress for that story.
     
@@ -16436,7 +16572,7 @@ def restart_story(adhd_buster: dict, story_id: str = None) -> bool:
     return True
 
 
-def get_hero_summary(adhd_buster: dict, story_id: str = None) -> Optional[dict]:
+def get_hero_summary(adhd_buster: dict, story_id: Optional[str] = None) -> Optional[dict]:
     """
     Get a summary of a hero's progress.
     
@@ -16540,14 +16676,12 @@ def get_all_heroes_summary(adhd_buster: dict) -> dict:
 
 def is_gamification_enabled(adhd_buster: dict) -> bool:
     """Check if gamification is enabled (not in disabled mode)."""
-    ensure_hero_structure(adhd_buster)
-    return adhd_buster.get("story_mode", STORY_MODE_ACTIVE) != STORY_MODE_DISABLED
+    return get_story_mode(adhd_buster) != STORY_MODE_DISABLED
 
 
 def is_story_enabled(adhd_buster: dict) -> bool:
     """Check if story mode is active (not hero-only or disabled)."""
-    ensure_hero_structure(adhd_buster)
-    return adhd_buster.get("story_mode", STORY_MODE_ACTIVE) == STORY_MODE_ACTIVE
+    return get_story_mode(adhd_buster) == STORY_MODE_ACTIVE
 
 
 def sync_hero_data(adhd_buster: dict) -> None:
@@ -16612,7 +16746,7 @@ SLEEP_DURATION_BY_AGE = [
 ]
 
 
-def calculate_age_from_birth(birth_year: int, birth_month: int = 1) -> int:
+def calculate_age_from_birth(birth_year: int, birth_month: int = 1, *, on_date: Optional[datetime] = None) -> Optional[int]:
     """
     Calculate age in years from birth year and month.
     
@@ -16626,7 +16760,7 @@ def calculate_age_from_birth(birth_year: int, birth_month: int = 1) -> int:
     if not birth_year or birth_year < 1900 or birth_year > 2100:
         return None
     
-    today = datetime.now()
+    today = on_date if on_date is not None else datetime.now()
     birth_month = max(1, min(12, birth_month or 1))
     
     age = today.year - birth_year
@@ -16639,7 +16773,7 @@ def calculate_age_from_birth(birth_year: int, birth_month: int = 1) -> int:
     return max(0, age)
 
 
-def get_bmi_thresholds_for_age(age: int, sex: str = "M") -> tuple:
+def get_bmi_thresholds_for_age(age: Optional[int], sex: Optional[str] = "M") -> tuple:
     """
     Get BMI thresholds (underweight, overweight, obese) for a specific age and sex.
     
@@ -16674,7 +16808,7 @@ def get_bmi_thresholds_for_age(age: int, sex: str = "M") -> tuple:
     return (18.5, 25.0, 30.0)
 
 
-def get_bmi_classification_for_age(bmi: float, age: int = None, sex: str = "M") -> tuple:
+def get_bmi_classification_for_age(bmi: float, age: Optional[int] = None, sex: Optional[str] = "M") -> tuple:
     """
     Get BMI classification considering age and sex.
     
@@ -16729,7 +16863,7 @@ def get_bmi_classification_for_age(bmi: float, age: int = None, sex: str = "M") 
             return ("Obese Class III", "#ff3232")
 
 
-def get_sleep_targets_for_age(age: int) -> dict:
+def get_sleep_targets_for_age(age: Optional[int]) -> dict:
     """
     Get sleep duration targets based on age.
     
@@ -16796,7 +16930,7 @@ def get_sleep_recommendation_text(age: int) -> str:
         return "consult pediatrician for age < 7"
 
 
-def get_ideal_weight_range_for_age(height_cm: float, age: int = None, sex: str = "M") -> tuple:
+def get_ideal_weight_range_for_age(height_cm: float, age: Optional[int] = None, sex: Optional[str] = "M") -> tuple:
     """
     Calculate ideal weight range based on height, age, and sex.
     
@@ -16849,9 +16983,9 @@ BMI_UNDERWEIGHT_THRESHOLD = 18.5
 BMI_OVERWEIGHT_THRESHOLD = 25.0
 
 
-def determine_weight_mode(current_weight: float, height_cm: float = None, 
-                          goal_weight: float = None, age: int = None,
-                          sex: str = None) -> str:
+def determine_weight_mode(current_weight: float, height_cm: Optional[float] = None,
+                          goal_weight: Optional[float] = None, age: Optional[int] = None,
+                          sex: Optional[str] = None) -> str:
     """
     Determine weight tracking mode based on BMI and goal.
     
@@ -17152,7 +17286,7 @@ def get_daily_weight_reward_weights(weight_loss_grams: float, legendary_bonus: i
 RARITY_ORDER = get_rarity_order()
 
 
-def _better_rarity(rarity_a: str, rarity_b: str) -> str:
+def _better_rarity(rarity_a: Optional[str], rarity_b: Optional[str]) -> str:
     """
     Return the better (higher tier) of two rarities.
     
@@ -17215,9 +17349,9 @@ def _apply_minimum_rarity(weights: list, min_rarity: str) -> list:
 
 
 def check_weight_entry_rewards(weight_entries: list, new_weight: float, 
-                                current_date: str, story_id: str = None,
-                                adhd_buster: dict = None, height_cm: float = None,
-                                goal_weight: float = None) -> dict:
+                                current_date: str, story_id: Optional[str] = None,
+                                adhd_buster: Optional[dict] = None, height_cm: Optional[float] = None,
+                                goal_weight: Optional[float] = None) -> dict:
     """
     Check and generate rewards for a new weight entry.
     
@@ -17247,7 +17381,8 @@ def check_weight_entry_rewards(weight_entries: list, new_weight: float,
             - entity_bonus: int (legendary bonus from entities)
             - weight_mode: str ('loss', 'gain', or 'maintain')
     """
-    result = {
+    messages: list[str] = []
+    result: dict[str, object] = {
         "daily_reward": None,
         "daily_reward_weights": None,
         "daily_power_gating": None,
@@ -17261,7 +17396,7 @@ def check_weight_entry_rewards(weight_entries: list, new_weight: float,
         "weekly_loss_grams": None,  # Legacy compatibility
         "monthly_change_grams": None,
         "monthly_loss_grams": None,  # Legacy compatibility
-        "messages": [],
+        "messages": messages,
         "entity_bonus": 0,
         "weight_mode": WEIGHT_MODE_LOSS,
     }
@@ -17384,12 +17519,13 @@ def check_weight_entry_rewards(weight_entries: list, new_weight: float,
                     else get_daily_weight_reward_weights(raw_change, legendary_bonus)
                 )
                 if progress_weights:
-                    result["daily_reward_weights"] = _apply_minimum_rarity(progress_weights, base_rarity)
+                    daily_reward_weights = _apply_minimum_rarity(progress_weights, base_rarity)
                 else:
-                    result["daily_reward_weights"] = _weights_for_rarity(rarity)
+                    daily_reward_weights = _weights_for_rarity(rarity)
+                result["daily_reward_weights"] = daily_reward_weights
                 final_gate_outcome = evaluate_power_gated_rarity_roll(
                     get_standard_reward_rarity_order(),
-                    result["daily_reward_weights"],
+                    daily_reward_weights,
                     adhd_buster=adhd_buster,
                     preferred_rarity=rarity,
                 )
@@ -17399,23 +17535,23 @@ def check_weight_entry_rewards(weight_entries: list, new_weight: float,
                     lock_message = final_gate_outcome.get("message") or (
                         f"Tier gated by power. Current cap: {final_gate_outcome.get('max_unlocked_rarity', 'Unknown')}."
                     )
-                    result["messages"].append(f"🔒 {lock_message}")
+                    messages.append(f"🔒 {lock_message}")
                 result["daily_reward"] = generate_item(rarity=rarity, story_id=story_id)
                 bonus_note = f" (+{legendary_bonus}% 🐀)" if legendary_bonus > 0 else ""
-                result["messages"].append(
+                messages.append(
                     f"🎉 Daily Progress: Lost {raw_change:.0f}g! {bonus_msg} Earned a {rarity} item!{bonus_note}"
                 )
             elif raw_change == 0:
                 rarity = _better_rarity(base_rarity, "Common")
                 result["daily_reward_weights"] = _weights_for_rarity(rarity)
                 result["daily_reward"] = generate_item(rarity=rarity, story_id=story_id)
-                result["messages"].append(f"💪 Maintained weight! {bonus_msg} Earned a {rarity} item.")
+                messages.append(f"💪 Maintained weight! {bonus_msg} Earned a {rarity} item.")
             else:
                 # Going wrong direction - still reward for logging, but base tier
                 rarity = base_rarity
                 result["daily_reward_weights"] = _weights_for_rarity(rarity)
                 result["daily_reward"] = generate_item(rarity=rarity, story_id=story_id)
-                result["messages"].append(f"📈 Weight up {abs(raw_change):.0f}g - keep tracking! Earned a {rarity} item.")
+                messages.append(f"📈 Weight up {abs(raw_change):.0f}g - keep tracking! Earned a {rarity} item.")
         
         # GAIN mode: reward weight gain (for underweight users)
         elif weight_mode == WEIGHT_MODE_GAIN:
@@ -17439,12 +17575,13 @@ def check_weight_entry_rewards(weight_entries: list, new_weight: float,
                     else get_daily_weight_reward_weights(weight_gain, legendary_bonus)
                 )
                 if progress_weights:
-                    result["daily_reward_weights"] = _apply_minimum_rarity(progress_weights, base_rarity)
+                    daily_reward_weights = _apply_minimum_rarity(progress_weights, base_rarity)
                 else:
-                    result["daily_reward_weights"] = _weights_for_rarity(rarity)
+                    daily_reward_weights = _weights_for_rarity(rarity)
+                result["daily_reward_weights"] = daily_reward_weights
                 final_gate_outcome = evaluate_power_gated_rarity_roll(
                     get_standard_reward_rarity_order(),
-                    result["daily_reward_weights"],
+                    daily_reward_weights,
                     adhd_buster=adhd_buster,
                     preferred_rarity=rarity,
                 )
@@ -17454,23 +17591,23 @@ def check_weight_entry_rewards(weight_entries: list, new_weight: float,
                     lock_message = final_gate_outcome.get("message") or (
                         f"Tier gated by power. Current cap: {final_gate_outcome.get('max_unlocked_rarity', 'Unknown')}."
                     )
-                    result["messages"].append(f"🔒 {lock_message}")
+                    messages.append(f"🔒 {lock_message}")
                 result["daily_reward"] = generate_item(rarity=rarity, story_id=story_id)
                 bonus_note = f" (+{legendary_bonus}% 🐀)" if legendary_bonus > 0 else ""
-                result["messages"].append(
+                messages.append(
                     f"💪 Healthy Gain: +{weight_gain:.0f}g! {bonus_msg} Earned a {rarity} item!{bonus_note}"
                 )
             elif weight_gain == 0:
                 rarity = _better_rarity(base_rarity, "Common")
                 result["daily_reward_weights"] = _weights_for_rarity(rarity)
                 result["daily_reward"] = generate_item(rarity=rarity, story_id=story_id)
-                result["messages"].append(f"⚖️ Stable weight - {bonus_msg} Earned a {rarity} item.")
+                messages.append(f"⚖️ Stable weight - {bonus_msg} Earned a {rarity} item.")
             else:
                 # Going wrong direction - still reward for logging
                 rarity = base_rarity
                 result["daily_reward_weights"] = _weights_for_rarity(rarity)
                 result["daily_reward"] = generate_item(rarity=rarity, story_id=story_id)
-                result["messages"].append(f"📉 Weight down {abs(weight_gain):.0f}g - keep tracking! Earned a {rarity} item.")
+                messages.append(f"📉 Weight down {abs(weight_gain):.0f}g - keep tracking! Earned a {rarity} item.")
         
         # MAINTAIN mode: reward staying within range
         else:  # WEIGHT_MODE_MAINTAIN
@@ -17480,14 +17617,14 @@ def check_weight_entry_rewards(weight_entries: list, new_weight: float,
                 rarity = _better_rarity("Rare", base_rarity)
                 result["daily_reward_weights"] = _weights_for_rarity(rarity)
                 result["daily_reward"] = generate_item(rarity=rarity, story_id=story_id)
-                result["messages"].append(
+                messages.append(
                     f"⚖️ Perfect maintenance! (±{abs_change:.0f}g) {bonus_msg} Earned a {rarity} item!"
                 )
             elif abs_change <= 200:  # Within 200g is good
                 rarity = _better_rarity("Uncommon", base_rarity)
                 result["daily_reward_weights"] = _weights_for_rarity(rarity)
                 result["daily_reward"] = generate_item(rarity=rarity, story_id=story_id)
-                result["messages"].append(
+                messages.append(
                     f"⚖️ Good stability! (±{abs_change:.0f}g) {bonus_msg} Earned a {rarity} item."
                 )
             elif abs_change <= 500:  # Within 500g is acceptable
@@ -17495,7 +17632,7 @@ def check_weight_entry_rewards(weight_entries: list, new_weight: float,
                 result["daily_reward_weights"] = _weights_for_rarity(rarity)
                 result["daily_reward"] = generate_item(rarity=rarity, story_id=story_id)
                 change_dir = "up" if raw_change < 0 else "down"
-                result["messages"].append(
+                messages.append(
                     f"⚖️ Weight {change_dir} {abs_change:.0f}g - {bonus_msg} Earned a {rarity} item."
                 )
             else:
@@ -17504,7 +17641,7 @@ def check_weight_entry_rewards(weight_entries: list, new_weight: float,
                 rarity = base_rarity
                 result["daily_reward_weights"] = _weights_for_rarity(rarity)
                 result["daily_reward"] = generate_item(rarity=rarity, story_id=story_id)
-                result["messages"].append(
+                messages.append(
                     f"📊 Weight {change_dir} {abs_change:.0f}g - keep tracking! Earned a {rarity} item."
                 )
     else:
@@ -17524,7 +17661,7 @@ def check_weight_entry_rewards(weight_entries: list, new_weight: float,
         
         result["daily_reward_weights"] = _weights_for_rarity(rarity)
         result["daily_reward"] = generate_item(rarity=rarity, story_id=story_id)
-        result["messages"].append(f"📝 Weight logged! {bonus_msg} Earned a {rarity} item.")
+        messages.append(f"📝 Weight logged! {bonus_msg} Earned a {rarity} item.")
     
     # Calculate date 7 days ago for weekly check
     from datetime import datetime, timedelta
@@ -17547,44 +17684,44 @@ def check_weight_entry_rewards(weight_entries: list, new_weight: float,
             weekly_gain = -weekly_change
             if weekly_gain >= WEIGHT_WEEKLY_LEGENDARY_THRESHOLD:
                 final_rarity, lock_message = _set_timed_reward("weekly", "Legendary")
-                result["messages"].append(
+                messages.append(
                     f"🌟 WEEKLY {final_rarity.upper()}! Gained {weekly_gain:.0f}g this week! "
                     f"(vs {week_ago_entry['date']})"
                 )
                 if lock_message:
-                    result["messages"].append(f"🔒 {lock_message}")
+                    messages.append(f"🔒 {lock_message}")
             elif weekly_gain >= 300:
                 final_rarity, lock_message = _set_timed_reward("weekly", "Epic")
-                result["messages"].append(
+                messages.append(
                     f"🏆 Great week! Gained {weekly_gain:.0f}g - {final_rarity} reward!"
                 )
                 if lock_message:
-                    result["messages"].append(f"🔒 {lock_message}")
+                    messages.append(f"🔒 {lock_message}")
         elif weight_mode == WEIGHT_MODE_MAINTAIN:
             abs_weekly = abs(weekly_change)
             if abs_weekly <= 200:  # Very stable week
                 final_rarity, lock_message = _set_timed_reward("weekly", "Rare")
-                result["messages"].append(
+                messages.append(
                     f"⚖️ Stable week! (±{abs_weekly:.0f}g) {final_rarity} reward!"
                 )
                 if lock_message:
-                    result["messages"].append(f"🔒 {lock_message}")
+                    messages.append(f"🔒 {lock_message}")
         else:  # WEIGHT_MODE_LOSS
             if weekly_change >= WEIGHT_WEEKLY_LEGENDARY_THRESHOLD:
                 final_rarity, lock_message = _set_timed_reward("weekly", "Legendary")
-                result["messages"].append(
+                messages.append(
                     f"🌟 WEEKLY {final_rarity.upper()}! Lost {weekly_change:.0f}g this week! "
                     f"(vs {week_ago_entry['date']})"
                 )
                 if lock_message:
-                    result["messages"].append(f"🔒 {lock_message}")
+                    messages.append(f"🔒 {lock_message}")
             elif weekly_change >= 300:
                 final_rarity, lock_message = _set_timed_reward("weekly", "Epic")
-                result["messages"].append(
+                messages.append(
                     f"🏆 Great week! Lost {weekly_change:.0f}g - {final_rarity} reward!"
                 )
                 if lock_message:
-                    result["messages"].append(f"🔒 {lock_message}")
+                    messages.append(f"🔒 {lock_message}")
     
     # Check monthly progress (vs ~30 days ago)
     month_ago_entry = get_closest_weight_before_date(weight_entries, month_ago_date)
@@ -17597,51 +17734,51 @@ def check_weight_entry_rewards(weight_entries: list, new_weight: float,
             monthly_gain = -monthly_change
             if monthly_gain >= WEIGHT_MONTHLY_LEGENDARY_THRESHOLD:
                 final_rarity, lock_message = _set_timed_reward("monthly", "Legendary")
-                result["messages"].append(
+                messages.append(
                     f"💒 MONTHLY {final_rarity.upper()}! Gained {monthly_gain/1000:.1f}kg this month! "
                     f"(vs {month_ago_entry['date']})"
                 )
                 if lock_message:
-                    result["messages"].append(f"🔒 {lock_message}")
+                    messages.append(f"🔒 {lock_message}")
             elif monthly_gain >= 1500:
                 final_rarity, lock_message = _set_timed_reward("monthly", "Epic")
-                result["messages"].append(
+                messages.append(
                     f"🎊 Amazing month! Gained {monthly_gain/1000:.1f}kg - {final_rarity} reward!"
                 )
                 if lock_message:
-                    result["messages"].append(f"🔒 {lock_message}")
+                    messages.append(f"🔒 {lock_message}")
         elif weight_mode == WEIGHT_MODE_MAINTAIN:
             abs_monthly = abs(monthly_change)
             if abs_monthly <= 500:  # Very stable month
                 final_rarity, lock_message = _set_timed_reward("monthly", "Epic")
-                result["messages"].append(
+                messages.append(
                     f"⚖️ Rock-solid month! (±{abs_monthly:.0f}g) {final_rarity} reward!"
                 )
                 if lock_message:
-                    result["messages"].append(f"🔒 {lock_message}")
+                    messages.append(f"🔒 {lock_message}")
             elif abs_monthly <= 1000:  # Fairly stable
                 final_rarity, lock_message = _set_timed_reward("monthly", "Rare")
-                result["messages"].append(
+                messages.append(
                     f"⚖️ Good month! (±{abs_monthly:.0f}g) {final_rarity} reward!"
                 )
                 if lock_message:
-                    result["messages"].append(f"🔒 {lock_message}")
+                    messages.append(f"🔒 {lock_message}")
         else:  # WEIGHT_MODE_LOSS
             if monthly_change >= WEIGHT_MONTHLY_LEGENDARY_THRESHOLD:
                 final_rarity, lock_message = _set_timed_reward("monthly", "Legendary")
-                result["messages"].append(
+                messages.append(
                     f"💒 MONTHLY {final_rarity.upper()}! Lost {monthly_change/1000:.1f}kg this month! "
                     f"(vs {month_ago_entry['date']})"
                 )
                 if lock_message:
-                    result["messages"].append(f"🔒 {lock_message}")
+                    messages.append(f"🔒 {lock_message}")
             elif monthly_change >= 1500:
                 final_rarity, lock_message = _set_timed_reward("monthly", "Epic")
-                result["messages"].append(
+                messages.append(
                     f"🎊 Amazing month! Lost {monthly_change/1000:.1f}kg - {final_rarity} reward!"
                 )
                 if lock_message:
-                    result["messages"].append(f"🔒 {lock_message}")
+                    messages.append(f"🔒 {lock_message}")
     
     return result
 
@@ -17764,7 +17901,14 @@ WEIGHT_STREAK_THRESHOLDS = {
 }
 
 # Milestone definitions (one-time achievements)
-WEIGHT_MILESTONES = {
+class _WeightMilestone(TypedDict):
+    name: str
+    description: str
+    rarity: str
+    check: Callable[[list, Optional[float], Optional[float]], bool]
+
+
+WEIGHT_MILESTONES: dict[str, _WeightMilestone] = {
     "first_entry": {
         "name": "First Step",
         "description": "Log your first weight entry",
@@ -17906,7 +18050,7 @@ def _check_streak(weight_entries: list) -> int:
     return streak
 
 
-def _check_weight_loss(weight_entries: list, starting_weight: float, target_loss_kg: float) -> bool:
+def _check_weight_loss(weight_entries: list, starting_weight: Optional[float], target_loss_kg: float) -> bool:
     """Check if user has lost at least target_loss_kg from starting weight."""
     if not weight_entries or starting_weight is None:
         return False
@@ -17928,7 +18072,7 @@ def _check_weight_loss(weight_entries: list, starting_weight: float, target_loss
     return (starting_weight - current) >= target_loss_kg
 
 
-def _check_goal_reached(weight_entries: list, goal: float) -> bool:
+def _check_goal_reached(weight_entries: list, goal: Optional[float]) -> bool:
     """Check if user has reached their goal weight (works for both loss and gain goals)."""
     if not weight_entries or goal is None:
         return False
@@ -17963,7 +18107,7 @@ def _check_goal_reached(weight_entries: list, goal: float) -> bool:
 def check_weight_streak_reward(
     weight_entries: list,
     achieved_milestones: list,
-    story_id: str = None,
+    story_id: Optional[str] = None,
     adhd_buster: Optional[dict] = None,
 ) -> Optional[dict]:
     """
@@ -18007,7 +18151,7 @@ def check_weight_milestones(
     weight_entries: list,
     goal: float,
     achieved_milestones: list,
-    story_id: str = None,
+    story_id: Optional[str] = None,
     adhd_buster: Optional[dict] = None,
 ) -> list:
     """
@@ -18022,7 +18166,7 @@ def check_weight_milestones(
     Returns:
         List of newly achieved milestone dicts with rewards
     """
-    new_milestones = []
+    new_milestones: list[dict] = []
     
     if not weight_entries:
         return new_milestones
@@ -18075,7 +18219,7 @@ def check_weight_milestones(
 def check_weight_maintenance(
     weight_entries: list,
     goal: float,
-    story_id: str = None,
+    story_id: Optional[str] = None,
     adhd_buster: Optional[dict] = None,
 ) -> Optional[dict]:
     """
@@ -18168,8 +18312,8 @@ def check_weight_maintenance(
 
 def check_all_weight_rewards(weight_entries: list, new_weight: float, current_date: str,
                              goal: float, achieved_milestones: list, 
-                             story_id: str = None, adhd_buster: dict = None,
-                             height_cm: float = None) -> dict:
+                             story_id: Optional[str] = None, adhd_buster: Optional[dict] = None,
+                             height_cm: Optional[float] = None) -> dict:
     """
     Comprehensive check for all weight-related rewards.
     
@@ -18282,7 +18426,7 @@ def calculate_bmi(weight_kg: float, height_cm: float) -> Optional[float]:
     return weight_kg / (height_m ** 2)
 
 
-def get_bmi_classification(bmi: float, age: int = None, sex: str = None) -> tuple:
+def get_bmi_classification(bmi: float, age: Optional[int] = None, sex: Optional[str] = None) -> tuple:
     """
     Get BMI classification and color.
     
@@ -18312,7 +18456,7 @@ def get_bmi_classification(bmi: float, age: int = None, sex: str = None) -> tupl
     return ("Unknown", "#888888")
 
 
-def get_ideal_weight_range(height_cm: float, age: int = None, sex: str = None) -> tuple:
+def get_ideal_weight_range(height_cm: float, age: Optional[int] = None, sex: Optional[str] = None) -> tuple:
     """
     Calculate ideal weight range based on height and optionally age/sex.
     
@@ -18343,7 +18487,7 @@ def get_ideal_weight_range(height_cm: float, age: int = None, sex: str = None) -
 
 
 def predict_goal_date(weight_entries: list, goal_weight: float, 
-                      current_weight: float = None) -> Optional[dict]:
+                      current_weight: Optional[float] = None) -> Optional[dict]:
     """
     Predict when goal weight will be reached based on current trend.
     
@@ -18520,8 +18664,8 @@ def predict_goal_date(weight_entries: list, goal_weight: float,
     }
 
 
-def get_historical_comparisons(weight_entries: list, current_date: str = None, 
-                                current_context: str = None) -> dict:
+def get_historical_comparisons(weight_entries: list, current_date: Optional[str] = None,
+                                current_context: Optional[str] = None) -> dict:
     """
     Get weight comparisons vs historical dates.
     
@@ -18647,7 +18791,7 @@ def get_historical_comparisons(weight_entries: list, current_date: str = None,
 
 
 def get_weekly_insights(weight_entries: list, achieved_milestones: list,
-                        current_streak: int, goal: float = None) -> dict:
+                        current_streak: int, goal: Optional[float] = None) -> dict:
     """
     Generate weekly insights summary.
     
@@ -18862,7 +19006,19 @@ ACTIVITY_STREAK_THRESHOLDS = [
 ]
 
 # Milestones for activity tracking
-ACTIVITY_MILESTONES = [
+class _TrackerMilestoneFields(TypedDict):
+    id: str
+    name: str
+    description: str
+    check: str
+    rarity: str
+
+
+class _TrackerMilestone(_TrackerMilestoneFields, total=False):
+    threshold: int
+
+
+ACTIVITY_MILESTONES: list[_TrackerMilestone] = [
     {"id": "first_activity", "name": "First Workout", "description": "Log your first activity", 
      "check": "first_entry", "rarity": "Uncommon"},
     {"id": "total_1hr", "name": "Hour Hero", "description": "1 hour total activity time",
@@ -19082,9 +19238,19 @@ def check_activity_streak(activity_entries: list) -> int:
     return streak
 
 
+class _ActivityReward(TypedDict):
+    reward: Optional[dict]
+    effective_minutes: float
+    rarity: Optional[str]
+    rarity_roll: Optional[float]
+    rarity_weights: Optional[list]
+    power_gating: Optional[dict]
+    messages: list[str]
+
+
 def check_activity_entry_reward(duration_minutes: int, activity_id: str,
-                                 intensity_id: str, story_id: str = None,
-                                 adhd_buster: Optional[dict] = None) -> dict:
+                                 intensity_id: str, story_id: Optional[str] = None,
+                                 adhd_buster: Optional[dict] = None) -> _ActivityReward:
     """
     Check what reward an activity entry earns.
     
@@ -19097,7 +19263,7 @@ def check_activity_entry_reward(duration_minutes: int, activity_id: str,
     Returns:
         Dict with reward info
     """
-    result = {
+    result: _ActivityReward = {
         "reward": None,
         "effective_minutes": 0,
         "rarity": None,
@@ -19158,7 +19324,7 @@ def check_activity_entry_reward(duration_minutes: int, activity_id: str,
 def check_activity_streak_reward(
     activity_entries: list,
     achieved_milestones: list,
-    story_id: str = None,
+    story_id: Optional[str] = None,
     adhd_buster: Optional[dict] = None,
 ) -> Optional[dict]:
     """
@@ -19201,7 +19367,7 @@ def check_activity_streak_reward(
 def check_activity_milestones(
     activity_entries: list,
     achieved_milestones: list,
-    story_id: str = None,
+    story_id: Optional[str] = None,
     adhd_buster: Optional[dict] = None,
 ) -> list:
     """
@@ -19215,7 +19381,7 @@ def check_activity_milestones(
     Returns:
         List of newly achieved milestones with rewards
     """
-    new_milestones = []
+    new_milestones: list[dict] = []
     
     if not activity_entries:
         return new_milestones
@@ -19280,7 +19446,7 @@ def check_activity_milestones(
 def check_all_activity_rewards(activity_entries: list, duration_minutes: int,
                                 activity_id: str, intensity_id: str, 
                                 current_date: str, achieved_milestones: list,
-                                story_id: str = None,
+                                story_id: Optional[str] = None,
                                 adhd_buster: Optional[dict] = None) -> dict:
     """
     Comprehensive check for all activity-related rewards.
@@ -19341,11 +19507,11 @@ def check_all_activity_rewards(activity_entries: list, duration_minutes: int,
     
     # Add streak message
     if streak_reward:
-        result["messages"].append(streak_reward["message"])
+        base_rewards["messages"].append(streak_reward["message"])
     
     # Add milestone messages
     for milestone in new_milestones:
-        result["messages"].append(milestone["message"])
+        base_rewards["messages"].append(milestone["message"])
     
     return result
 
@@ -19387,7 +19553,7 @@ def get_activity_stats(activity_entries: list) -> dict:
                      if e.get("date", "") >= month_ago)
     
     # Favorite activity
-    activity_counts = {}
+    activity_counts: dict[str, int] = {}
     for entry in activity_entries:
         a_type = entry.get("activity_type", "other")
         activity_counts[a_type] = activity_counts.get(a_type, 0) + 1
@@ -19497,7 +19663,7 @@ SLEEP_STREAK_THRESHOLDS = [
 ]
 
 # Sleep milestones
-SLEEP_MILESTONES = [
+SLEEP_MILESTONES: list[_TrackerMilestone] = [
     {"id": "first_sleep", "name": "First Log", "description": "Log your first sleep entry",
      "check": "first_entry", "rarity": "Uncommon"},
     {"id": "week_tracked", "name": "Week Tracker", "description": "Track sleep for 7 days",
@@ -19615,7 +19781,7 @@ def calculate_bedtime_score(bedtime: str, chronotype_id: str) -> tuple:
     return (score, msg)
 
 
-def calculate_duration_score(sleep_hours: float, age: int = None) -> tuple:
+def calculate_duration_score(sleep_hours: float, age: Optional[int] = None) -> tuple:
     """
     Calculate duration score based on age-appropriate recommended sleep.
     
@@ -19667,7 +19833,7 @@ def calculate_duration_score(sleep_hours: float, age: int = None) -> tuple:
 
 
 def calculate_sleep_score(sleep_hours: float, bedtime: str, quality_id: str,
-                          disruptions: list, chronotype_id: str, age: int = None) -> dict:
+                          disruptions: list, chronotype_id: str, age: Optional[int] = None) -> dict:
     """
     Calculate comprehensive sleep score.
     
@@ -19731,6 +19897,24 @@ def calculate_sleep_score(sleep_hours: float, bedtime: str, quality_id: str,
         "disruption_penalty": disruption_penalty,
         "disruption_details": disruption_msgs,
     }
+
+
+def recover_unscored_sleep_entries(entries: list, chronotype: str, birth_year: Optional[int], birth_month: Optional[int]) -> None:
+    """Recover full-night entries saved with a zero score by older versions."""
+    for entry in entries:
+        if entry.get("score") != 0 or not 3 <= entry["sleep_hours"] <= 24:
+            continue
+        logged_date = safe_parse_date(entry.get("date"))
+        bedtime = entry.get("bedtime")
+        quality = entry.get("quality")
+        disruptions = entry.get("disruptions")
+        if (logged_date is None or safe_parse_date(bedtime, "%H:%M") is None
+                or not get_sleep_quality(quality) or not isinstance(disruptions, list)):
+            continue
+        age = calculate_age_from_birth(birth_year, birth_month, on_date=logged_date) if birth_year and birth_month else None
+        entry["score"] = calculate_sleep_score(
+            entry["sleep_hours"], bedtime, quality, disruptions, chronotype, age
+        )["total_score"]
 
 
 def check_sleep_streak(sleep_entries: list) -> int:
@@ -19840,7 +20024,7 @@ def get_hydration_cooldown_minutes(adhd_buster: dict) -> int:
         return base_minutes
 
 
-def get_hydration_daily_cap(adhd_buster: dict) -> int:
+def get_hydration_daily_cap(adhd_buster: Optional[dict]) -> int:
     """
     Get the daily hydration glass cap, increased by entity perks.
     
@@ -19854,6 +20038,8 @@ def get_hydration_daily_cap(adhd_buster: dict) -> int:
         Maximum glasses per day
     """
     base_cap = HYDRATION_MAX_DAILY_GLASSES
+    if not adhd_buster:
+        return base_cap
     
     try:
         from entitidex.entity_perks import calculate_active_perks, PerkType
@@ -19891,11 +20077,12 @@ def roll_water_reward_outcome(
     """
     import random
 
-    if glass_number < 1 or glass_number > HYDRATION_MAX_DAILY_GLASSES:
+    if glass_number < 1 or glass_number > get_hydration_daily_cap(adhd_buster):
         return {
             "base_rarity": None,
             "success_rate": 0.0,
             "rolled_tier": None,
+            "reward_tier": None,
             "success_roll": None,
             "tier_roll": None,
             "weights": [0, 0, 0, 0, 0],
@@ -19946,7 +20133,7 @@ def roll_water_reward_outcome(
 
 def get_water_reward_rarity(
     glass_number: int,
-    success_roll: float = None,
+    success_roll: Optional[float] = None,
     adhd_buster: Optional[dict] = None,
 ) -> tuple:
     """
@@ -20017,7 +20204,8 @@ def can_log_water(water_entries: list, current_time: Optional[str] = None,
         and perk_bonus_applied (bool) if perks modified the result
     """
     from datetime import datetime, timedelta
-    from app_utils import get_activity_date
+    from math import ceil
+    from app_utils import DAILY_RESET_HOUR, get_activity_date
     
     now = datetime.now()
     if current_time is not None:
@@ -20064,30 +20252,36 @@ def can_log_water(water_entries: list, current_time: Optional[str] = None,
         }
     
     # Check timing (using perk-modified cooldown)
-    if today_entries:
-        last_entry = max(today_entries, key=lambda e: e.get("time", "00:00"))
-        last_time_str = last_entry.get("time", "00:00")
-        last_time = safe_parse_date(f"{today} {last_time_str}", "%Y-%m-%d %H:%M")
-        if last_time:
-            next_available = last_time + timedelta(minutes=cooldown_minutes)
-            
-            if now < next_available:
-                minutes_remaining = int((next_available - now).total_seconds() / 60)
-                reason = f"⏳ Wait {minutes_remaining} min for healthy absorption."
-                if cooldown_bonus:
-                    original_remaining = int((last_time + timedelta(hours=HYDRATION_MIN_INTERVAL_HOURS) - now).total_seconds() / 60)
-                    saved = original_remaining - minutes_remaining
-                    if saved > 0:
-                        reason += f" ✨ (Saved {saved} min from perks!)"
-                return {
-                    "can_log": False,
-                    "reason": reason,
-                    "next_available_time": next_available.strftime("%H:%M"),
-                    "glasses_today": glasses_today,
-                    "minutes_remaining": minutes_remaining,
-                    "daily_cap": daily_cap,
-                    "perk_bonus_applied": cooldown_bonus
-                }
+    recent_days = (today, get_activity_date(now - timedelta(days=1)))
+    last_time = None
+    for entry in water_entries:
+        if not isinstance(entry, dict) or entry.get("date") not in recent_days:
+            continue
+        logged_at = safe_parse_date(f"{entry['date']} {entry.get('time', '')}", "%Y-%m-%d %H:%M")
+        if logged_at is None:
+            continue
+        # The stored date is the activity day, while the stored time is wall time.
+        if logged_at.hour < DAILY_RESET_HOUR:
+            logged_at += timedelta(days=1)
+        if logged_at <= now and (last_time is None or logged_at > last_time):
+            last_time = logged_at
+    if last_time is not None:
+        next_available = last_time + timedelta(minutes=cooldown_minutes)
+        if now < next_available:
+            minutes_remaining = ceil((next_available - now).total_seconds() / 60)
+            reason = f"⏳ Wait {minutes_remaining} min for healthy absorption."
+            if cooldown_bonus:
+                saved = HYDRATION_MIN_INTERVAL_HOURS * 60 - cooldown_minutes
+                reason += f" ✨ (Saved {saved} min from perks!)"
+            return {
+                "can_log": False,
+                "reason": reason,
+                "next_available_time": next_available.strftime("%H:%M"),
+                "glasses_today": glasses_today,
+                "minutes_remaining": minutes_remaining,
+                "daily_cap": daily_cap,
+                "perk_bonus_applied": cooldown_bonus
+            }
     
     return {
         "can_log": True,
@@ -20100,12 +20294,21 @@ def can_log_water(water_entries: list, current_time: Optional[str] = None,
     }
 
 
+class _WaterEntryReward(TypedDict):
+    glass_reward: Optional[dict]
+    streak_bonus: Optional[dict]
+    items: list[dict]
+    messages: list[str]
+    glasses_today: int
+    is_complete: bool
+
+
 def check_water_entry_reward(
     glasses_today: int,
     streak_days: int,
     story_id: str = "warrior",
     adhd_buster: Optional[dict] = None,
-) -> dict:
+) -> _WaterEntryReward:
     """
     Check all rewards for logging a glass of water.
     
@@ -20119,7 +20322,7 @@ def check_water_entry_reward(
     """
     new_glass_number = glasses_today + 1
     
-    result = {
+    result: _WaterEntryReward = {
         "glass_reward": None,
         "streak_bonus": None,
         "items": [],
@@ -20129,7 +20332,7 @@ def check_water_entry_reward(
     }
     
     # Per-glass reward with escalating rarity
-    if new_glass_number <= HYDRATION_MAX_DAILY_GLASSES:
+    if new_glass_number <= get_hydration_daily_cap(adhd_buster):
         _, _, rolled_tier = get_water_reward_rarity(
             new_glass_number,
             adhd_buster=adhd_buster,
@@ -20204,7 +20407,7 @@ def get_hydration_stats(water_entries: list, daily_goal: int = HYDRATION_MAX_DAI
     today = get_activity_date()
     
     # Group by date
-    daily_totals = {}
+    daily_totals: dict[str, int] = {}
     for entry in water_entries:
         if not isinstance(entry, dict):
             continue
@@ -20230,7 +20433,7 @@ def get_hydration_stats(water_entries: list, daily_goal: int = HYDRATION_MAX_DAI
 
     # Current streak: start from today or yesterday only.
     current_streak = 0
-    now = datetime.now().date()
+    now = datetime.strptime(today, "%Y-%m-%d").date()
     anchor = None
     today_str = now.strftime("%Y-%m-%d")
     yesterday = now - timedelta(days=1)
@@ -20333,6 +20536,21 @@ def get_screen_off_bonus_weights(screen_off_time: str) -> Optional[list]:
         weights[clamped_tier] += pct
     
     return weights
+
+
+def get_sleep_now_weights(screen_off_time: str, adhd_buster: dict) -> Optional[list]:
+    """Return the bedtime claim probabilities after applying power limits and the owl perk."""
+    weights = get_screen_off_bonus_weights(screen_off_time)
+    if not weights:
+        return None
+    rarities = get_standard_reward_rarity_order()
+    gate = evaluate_power_gated_rarity_roll(rarities, weights, adhd_buster=adhd_buster, roll=0)
+    bonus = get_entity_sleep_perks(adhd_buster).get("sleep_tier_bonus", 0)
+    cap = rarities.index(gate["max_unlocked_rarity"])
+    boosted = [0.0] * len(rarities)
+    for index, probability in enumerate(gate["probabilities"]):
+        boosted[min(index + bonus, cap)] += probability
+    return boosted
 
 
 def get_screen_off_bonus_rarity(
@@ -20470,10 +20688,21 @@ def get_sleep_reward_weights(score: int) -> Optional[list]:
     return weights
 
 
+class _SleepEntryReward(TypedDict):
+    reward: Optional[dict]
+    score: int
+    score_breakdown: dict
+    rarity: Optional[str]
+    reward_roll: Optional[float]
+    reward_weights: Optional[list]
+    power_gating: Optional[dict]
+    messages: list[str]
+
+
 def check_sleep_entry_reward(sleep_hours: float, bedtime: str, quality_id: str,
                               disruptions: list, chronotype_id: str,
-                              story_id: str = None, age: int = None,
-                              adhd_buster: Optional[dict] = None) -> dict:
+                              story_id: Optional[str] = None, age: Optional[int] = None,
+                              adhd_buster: Optional[dict] = None) -> _SleepEntryReward:
     """
     Check what reward a sleep entry earns.
     
@@ -20489,7 +20718,7 @@ def check_sleep_entry_reward(sleep_hours: float, bedtime: str, quality_id: str,
     Returns:
         Dict with reward info
     """
-    result = {
+    result: _SleepEntryReward = {
         "reward": None,
         "score": 0,
         "score_breakdown": {},
@@ -20555,7 +20784,7 @@ def check_sleep_entry_reward(sleep_hours: float, bedtime: str, quality_id: str,
 def check_sleep_streak_reward(
     sleep_entries: list,
     achieved_milestones: list,
-    story_id: str = None,
+    story_id: Optional[str] = None,
     adhd_buster: Optional[dict] = None,
 ) -> Optional[dict]:
     """
@@ -20599,7 +20828,7 @@ def check_sleep_milestones(
     sleep_entries: list,
     achieved_milestones: list,
     chronotype_id: str = "moderate",
-    story_id: str = None,
+    story_id: Optional[str] = None,
     adhd_buster: Optional[dict] = None,
 ) -> list:
     """
@@ -20614,7 +20843,7 @@ def check_sleep_milestones(
     Returns:
         List of newly achieved milestones with rewards
     """
-    new_milestones = []
+    new_milestones: list[dict] = []
     
     if not sleep_entries:
         return new_milestones
@@ -20814,7 +21043,7 @@ def check_all_sleep_rewards(sleep_entries: list, sleep_hours: float, bedtime: st
                              wake_time: str, quality_id: str, disruptions: list,
                              current_date: str, achieved_milestones: list,
                              chronotype_id: str = "moderate",
-                             story_id: str = None, age: int = None,
+                             story_id: Optional[str] = None, age: Optional[int] = None,
                              adhd_buster: Optional[dict] = None) -> dict:
     """
     Comprehensive check for all sleep-related rewards.
@@ -20886,11 +21115,11 @@ def check_all_sleep_rewards(sleep_entries: list, sleep_hours: float, bedtime: st
     
     # Add streak message
     if streak_reward:
-        result["messages"].append(streak_reward["message"])
+        base_rewards["messages"].append(streak_reward["message"])
     
     # Add milestone messages
     for milestone in new_milestones:
-        result["messages"].append(milestone["message"])
+        base_rewards["messages"].append(milestone["message"])
     
     return result
 
@@ -21111,7 +21340,7 @@ XP_REWARDS = {
 
 def calculate_session_xp(duration_minutes: int, streak_days: int = 0, 
                          multiplier: float = 1.0, lucky_xp_bonus: int = 0,
-                         adhd_buster: dict = None) -> dict:
+                         adhd_buster: Optional[dict] = None) -> dict:
     """
     Calculate XP earned from a focus session.
     
@@ -21340,7 +21569,7 @@ def get_daily_login_reward(login_streak: int) -> dict:
     }
 
 
-def get_work_day_date(dt: datetime = None) -> str:
+def get_work_day_date(dt: Optional[datetime] = None) -> str:
     """
     Get the 'work day' date string for a given datetime.
     
@@ -21363,7 +21592,7 @@ def get_work_day_date(dt: datetime = None) -> str:
     return dt.strftime("%Y-%m-%d")
 
 
-def claim_daily_login(adhd_buster: dict, story_id: str = None) -> dict:
+def claim_daily_login(adhd_buster: dict, story_id: Optional[str] = None) -> dict:
     """
     Claim daily login reward. Should be called once per day.
     
@@ -21452,9 +21681,7 @@ def claim_daily_login(adhd_buster: dict, story_id: str = None) -> dict:
             adhd_buster["inventory"] = []
         adhd_buster["inventory"].append(item)
         result["items_granted"].append(item)
-        # Cap inventory
-        if len(adhd_buster["inventory"]) > 500:
-            adhd_buster["inventory"] = adhd_buster["inventory"][-500:]
+        trim_inventory(adhd_buster, calculate_inventory_capacity(adhd_buster))
         
     elif reward["type"] == "streak_freeze":
         adhd_buster["streak_freeze_tokens"] = adhd_buster.get("streak_freeze_tokens", 0) + reward["amount"]
@@ -21507,7 +21734,17 @@ def get_active_multiplier(adhd_buster: dict) -> float:
 # MYSTERY BOXES (VARIABLE REWARDS)
 # ============================================================================
 
-MYSTERY_BOX_TIERS = {
+class _MysteryBox(TypedDict):
+    name: str
+    emoji: str
+    color: str
+    xp_range: tuple[int, int]
+    item_chances: dict[str, int]
+    item_count: tuple[int, int]
+    streak_freeze_chance: int
+
+
+MYSTERY_BOX_TIERS: dict[str, _MysteryBox] = {
     "bronze": {
         "name": "Bronze Mystery Box",
         "emoji": "🥉",
@@ -21556,7 +21793,7 @@ MYSTERY_BOX_TIERS = {
 }
 
 
-def open_mystery_box(adhd_buster: dict, tier: str = "bronze", story_id: str = None) -> dict:
+def open_mystery_box(adhd_buster: dict, tier: str = "bronze", story_id: Optional[str] = None) -> dict:
     """
     Open a mystery box and grant random rewards.
     
@@ -21566,14 +21803,16 @@ def open_mystery_box(adhd_buster: dict, tier: str = "bronze", story_id: str = No
     if tier not in MYSTERY_BOX_TIERS:
         tier = "bronze"
     box = MYSTERY_BOX_TIERS[tier]
-    result = {
+    items: list[dict] = []
+    rewards_summary: list[str] = []
+    result: dict[str, object] = {
         "box_tier": tier,
         "box_name": box["name"],
         "box_emoji": box["emoji"],
-        "items": [],
+        "items": items,
         "xp": 0,
         "streak_freeze": 0,
-        "rewards_summary": [],
+        "rewards_summary": rewards_summary,
     }
     
     # Random XP
@@ -21581,7 +21820,7 @@ def open_mystery_box(adhd_buster: dict, tier: str = "bronze", story_id: str = No
     xp_result = award_xp(adhd_buster, xp_amount, f"mystery_box_{tier}")
     result["xp"] = xp_amount
     result["xp_result"] = xp_result
-    result["rewards_summary"].append(f"✨ {xp_amount} XP")
+    rewards_summary.append(f"✨ {xp_amount} XP")
     
     # Random items
     num_items = random.randint(*box["item_count"])
@@ -21604,19 +21843,18 @@ def open_mystery_box(adhd_buster: dict, tier: str = "bronze", story_id: str = No
         if "inventory" not in adhd_buster:
             adhd_buster["inventory"] = []
         adhd_buster["inventory"].append(item)
-        result["items"].append(item)
-        rarity_color = ITEM_RARITIES.get(chosen_rarity, {}).get('color', '#FFFFFF')
-        result["rewards_summary"].append(f"{rarity_color} {item['name']}")
+        items.append(item)
+        rarity_data = ITEM_RARITIES.get(chosen_rarity)
+        rarity_color = rarity_data.get("color", "#FFFFFF") if rarity_data else "#FFFFFF"
+        rewards_summary.append(f"{rarity_color} {item['name']}")
     
-    # Cap inventory
-    if len(adhd_buster["inventory"]) > 500:
-        adhd_buster["inventory"] = adhd_buster["inventory"][-500:]
+    trim_inventory(adhd_buster, calculate_inventory_capacity(adhd_buster))
     
     # Chance for streak freeze
     if random.randint(1, 100) <= box["streak_freeze_chance"]:
         adhd_buster["streak_freeze_tokens"] = adhd_buster.get("streak_freeze_tokens", 0) + 1
         result["streak_freeze"] = 1
-        result["rewards_summary"].append("🧊 Streak Freeze Token")
+        rewards_summary.append("🧊 Streak Freeze Token")
     
     return result
 
@@ -21760,7 +21998,7 @@ CHALLENGE_TEMPLATES = {
 }
 
 
-def generate_daily_challenges(seed_date: str = None) -> list:
+def generate_daily_challenges(seed_date: Optional[str] = None) -> list:
     """
     Generate 3 daily challenges for the given date.
     Uses date as seed for consistent challenges per day.
@@ -21811,7 +22049,7 @@ def generate_daily_challenges(seed_date: str = None) -> list:
     return challenges
 
 
-def generate_weekly_challenges(week_start: str = None) -> list:
+def generate_weekly_challenges(week_start: Optional[str] = None) -> list:
     """
     Generate 2 weekly challenges for the given week.
     """
@@ -21872,7 +22110,7 @@ def update_challenge_progress(adhd_buster: dict, event_type: str, amount: int = 
         adhd_buster["weekly_challenges"] = generate_weekly_challenges(week_start)
         adhd_buster["weekly_challenges_start"] = week_start
     
-    newly_completed = []
+    newly_completed: list[dict] = []
     
     # Map event types to requirement types
     event_to_req = {
@@ -22022,13 +22260,13 @@ def use_streak_freeze(adhd_buster: dict, streak_type: str = "focus") -> dict:
     }
 
 
-def check_streak_frozen(adhd_buster: dict, streak_type: str, check_date: str = None) -> bool:
+def check_streak_frozen(adhd_buster: dict, streak_type: str, check_date: Optional[str] = None) -> bool:
     """Check if a streak was frozen on a given date."""
     if check_date is None:
         yesterday = datetime.now() - timedelta(days=1)
         check_date = yesterday.strftime("%Y-%m-%d")
     
-    frozen_streaks = adhd_buster.get("frozen_streaks", {})
+    frozen_streaks: dict[str, str] = adhd_buster.get("frozen_streaks", {})
     return frozen_streaks.get(streak_type) == check_date
 
 
@@ -22723,7 +22961,7 @@ def get_entitidex_stats(adhd_buster: dict) -> dict:
         collection_by_theme[story_id] = collected_in_theme
     
     # Group by rarity
-    collection_by_rarity = {
+    collection_by_rarity: dict[str, list[str]] = {
         "common": [],
         "uncommon": [],
         "rare": [],
@@ -22783,18 +23021,19 @@ def get_bookmark_entity_status(adhd_buster: dict) -> dict:
     if has_exceptional:
         max_free_slots = SAVE_SLOTS_EXCEPTIONAL
         # Exceptional: flat 100 coins per extra slot
-        def extra_slot_cost(slot_index: int) -> int:
+        def extra_slot_cost(slot_index: int) -> int | float:
             return 100
     elif has_normal:
         max_free_slots = SAVE_SLOTS_NORMAL
         # Normal: exponential cost (1, 10, 100, 1000, ...)
-        def extra_slot_cost(slot_index: int) -> int:
+        def extra_slot_cost(slot_index: int) -> int | float:
             extra_position = slot_index - max_free_slots  # 0-based position beyond free slots
-            return 10 ** extra_position  # 1, 10, 100, 1000, ...
+            cost: int | float = 10 ** extra_position  # 1, 10, 100, 1000, ...
+            return cost
     else:
         max_free_slots = SAVE_SLOTS_BASE
         # No bookmark: cannot save beyond base limit
-        def extra_slot_cost(slot_index: int) -> int:
+        def extra_slot_cost(slot_index: int) -> int | float:
             return -1  # -1 indicates "not available"
     
     return {
@@ -22859,7 +23098,7 @@ def save_encounter_for_later(
     catch_probability: float = 0.5,
     encounter_perk_bonus: float = 0.0,
     capture_perk_bonus: float = 0.0,
-    exceptional_colors: dict = None,
+    exceptional_colors: Optional[dict] = None,
     session_minutes: int = 0,
     was_perfect_session: bool = False,
     coin_cost: int = 0,
@@ -23088,7 +23327,7 @@ def _calculate_power_for_story(adhd_buster: dict, story_id: str) -> int:
         include_set_bonus=True,
         include_neighbor_effects=False  # System removed anyway
     )
-    gear_power = power_breakdown["total_power"]
+    gear_power: int = power_breakdown["total_power"]
     
     # Add Entity Perks (SHARED across all heroes)
     perk_power = 0
@@ -23419,7 +23658,14 @@ RAD_NARRATIVES = [
 # Track narrative rotation (persists across sessions, resets after all used)
 # Each character has their own shuffled queue. One narrative per occasion.
 # After all 25 are shown, reshuffle and start again.
-_narrative_state = {
+class _NarrativeState(TypedDict):
+    chad_pool: list[str]
+    chad_shown: Optional[str]
+    rad_pool: list[str]
+    rad_shown: Optional[str]
+
+
+_narrative_state: _NarrativeState = {
     "chad_pool": [],      # Shuffled queue of narratives
     "chad_shown": None,   # Currently shown narrative (same until next occasion)
     "rad_pool": [],
@@ -23445,6 +23691,8 @@ def _get_current_narrative(narrative_type: str, advance: bool = False) -> str:
     """
     import random
     
+    pool_key: Literal["chad_pool", "rad_pool"]
+    shown_key: Literal["chad_shown", "rad_shown"]
     if narrative_type == "chad":
         pool_key = "chad_pool"
         shown_key = "chad_shown"
@@ -23461,10 +23709,10 @@ def _get_current_narrative(narrative_type: str, advance: bool = False) -> str:
         _narrative_state[pool_key] = pool_copy
     
     # If no current narrative shown, get one from pool
-    if _narrative_state[shown_key] is None:
-        _narrative_state[shown_key] = _narrative_state[pool_key].pop(0)
-    
     current = _narrative_state[shown_key]
+    if current is None:
+        current = _narrative_state[pool_key].pop(0)
+        _narrative_state[shown_key] = current
     
     # Advance to next narrative if requested (when actually displayed)
     if advance:
@@ -24035,7 +24283,29 @@ def _build_recalc_tooltip(entity_id: str, is_exceptional: bool, risky: bool = Fa
     return template.format(name=name)
 
 
-def get_recalculate_perks_status(adhd_buster: dict) -> dict:
+class _RecalculationProvider(TypedDict):
+    entity_id: str
+    name: str
+    is_exceptional: bool
+    is_unlocked: bool
+    perk_label: str
+    description: str
+    tooltip: str
+    icon: str
+
+
+class _RecalculationPerksStatus(TypedDict):
+    has_paid_recalculate: bool
+    has_risky_recalculate: bool
+    paid_recalculate_provider: Optional[_RecalculationProvider]
+    risky_recalculate_provider: Optional[_RecalculationProvider]
+    paid_providers: list[_RecalculationProvider]
+    risky_providers: list[_RecalculationProvider]
+    risky_success_rate: float
+    risky_success_percent: str
+
+
+def get_recalculate_perks_status(adhd_buster: dict) -> _RecalculationPerksStatus:
     """
     Get the status of recalculate perks for UI display.
     
@@ -24051,7 +24321,7 @@ def get_recalculate_perks_status(adhd_buster: dict) -> dict:
     
     manager = get_entitidex_manager(adhd_buster)
     
-    result = {
+    result: _RecalculationPerksStatus = {
         "has_paid_recalculate": has_paid,
         "has_risky_recalculate": has_risky,
         "paid_recalculate_provider": None,  # First unlocked paid provider (backward compat)
@@ -24076,7 +24346,7 @@ def get_recalculate_perks_status(adhd_buster: dict) -> dict:
             if perk.perk_type == PerkType.RECALC_PAID:
                 # Normal variant
                 if perk.normal_value > 0 and is_collected:
-                    provider = {
+                    provider: _RecalculationProvider = {
                         "entity_id": entity_id,
                         "name": entity.name,
                         "is_exceptional": False,

@@ -3,6 +3,8 @@ Core logic for Personal Liberty - Website Blocker
 Separated from UI for better architecture.
 """
 
+from __future__ import annotations
+
 import os
 import sys
 import json
@@ -11,9 +13,11 @@ import subprocess
 import re
 import uuid
 import logging
+import math
 import tempfile
 import shutil
-from typing import Dict, Optional, Any
+from typing import TYPE_CHECKING, Any, Callable, Dict, Optional, TypedDict
+from urllib.parse import urlsplit
 
 try:
     import bcrypt
@@ -22,7 +26,12 @@ except ImportError:
 
 from pathlib import Path
 from datetime import datetime
+from app_utils import get_app_data_dir
 from user_manager import UserManager
+
+if TYPE_CHECKING:
+    from bypass_logger import BypassLogger as BypassLoggerType
+    from gamification import _LuckPerks
 
 # Setup logger
 logger = logging.getLogger(__name__)
@@ -42,25 +51,35 @@ except ImportError:
 LOCAL_AI_AVAILABLE = False
 
 # Import bypass logger
+BypassLogger: type[BypassLoggerType] | None = None
+get_bypass_logger: Callable[[], BypassLoggerType] | None = None
+create_bypass_logger_for_user: Callable[[Path], BypassLoggerType] | None = None
 try:
-    from bypass_logger import get_bypass_logger, BypassLogger, create_bypass_logger_for_user
+    from bypass_logger import BypassLogger as _BypassLogger
+    from bypass_logger import create_bypass_logger_for_user as _create_bypass_logger
+    from bypass_logger import get_bypass_logger as _get_bypass_logger
+
+    BypassLogger = _BypassLogger
+    get_bypass_logger = _get_bypass_logger
+    create_bypass_logger_for_user = _create_bypass_logger
     BYPASS_LOGGER_AVAILABLE = True
 except ImportError:
     BYPASS_LOGGER_AVAILABLE = False
-    get_bypass_logger = None  # type: ignore[assignment]
-    BypassLogger = None  # type: ignore[assignment]
-    create_bypass_logger_for_user = None  # type: ignore[assignment]
     logger.info("Bypass logger not available")
 
 # Import gamification hero management (optional)
+_ensure_hero_structure: Callable[[dict[str, Any]], dict[str, Any]] | None = None
+_get_entity_luck_perks: Callable[[dict[str, Any]], _LuckPerks] | None = None
+_recover_unscored_sleep_entries: Callable[[list, str, Optional[int], Optional[int]], None] | None = None
 try:
-    from gamification import ensure_hero_structure as _ensure_hero_structure
-    from gamification import get_entity_luck_perks as _get_entity_luck_perks
+    from gamification import ensure_hero_structure, get_entity_luck_perks, recover_unscored_sleep_entries
+
+    _ensure_hero_structure = ensure_hero_structure
+    _get_entity_luck_perks = get_entity_luck_perks
+    _recover_unscored_sleep_entries = recover_unscored_sleep_entries
     HERO_MANAGEMENT_AVAILABLE = True
 except ImportError:
     HERO_MANAGEMENT_AVAILABLE = False
-    _ensure_hero_structure = None  # type: ignore[assignment]
-    _get_entity_luck_perks = None  # type: ignore[assignment]
 
 # Windows hosts file path
 system_root = os.environ.get('SystemRoot', r'C:\Windows')
@@ -70,12 +89,8 @@ MARKER_START = "# === Personal Liberty BLOCK START ==="
 MARKER_END = "# === Personal Liberty BLOCK END ==="
 
 # Config file paths
-if getattr(sys, 'frozen', False):
-    # When running as executable, use AppData for user-writable files
-    APP_DIR = Path(os.environ.get('APPDATA', os.path.expanduser('~'))) / "PersonalLiberty"
-    APP_DIR.mkdir(parents=True, exist_ok=True)
-else:
-    APP_DIR = Path(__file__).parent
+APP_DIR = get_app_data_dir()
+APP_DIR.mkdir(parents=True, exist_ok=True)
 
 CONFIG_PATH = APP_DIR / "config.json"
 STATS_PATH = APP_DIR / "stats.json"
@@ -84,7 +99,7 @@ SESSION_STATE_PATH = APP_DIR / ".session_state.json"  # Crash recovery file
 
 # Schema version for config migrations
 # Increment when config structure changes in a breaking way
-CONFIG_SCHEMA_VERSION = 1
+CONFIG_SCHEMA_VERSION = 2
 
 # Auto-backup settings
 MAX_AUTO_BACKUPS = 5  # Keep this many periodic backups
@@ -132,9 +147,16 @@ def create_auto_backup(config_path: Path, backup_dir: Path, prefix: str = "auto"
         return None
 
 
-def get_available_backups(backup_dir: Path) -> list:
+class BackupInfo(TypedDict):
+    path: Path
+    name: str
+    date: datetime
+    size: int
+
+
+def get_available_backups(backup_dir: Path) -> list[BackupInfo]:
     """Get list of available backups sorted by date (newest first)."""
-    backups = []
+    backups: list[BackupInfo] = []
     try:
         for backup_file in backup_dir.glob("*_config_*.json"):
             try:
@@ -153,7 +175,7 @@ def get_available_backups(backup_dir: Path) -> list:
     return backups
 
 
-def atomic_write_json(filepath: Path, data: dict) -> None:
+def atomic_write_json(filepath: Path, data: object) -> None:
     """
     Atomically write JSON data to a file.
     
@@ -169,15 +191,7 @@ def atomic_write_json(filepath: Path, data: dict) -> None:
     try:
         with os.fdopen(fd, 'w', encoding='utf-8') as f:
             json.dump(data, f, indent=2)
-        # Use os.replace for atomic rename (works on Windows and Unix)
-        # os.replace is atomic and will overwrite the destination if it exists
-        try:
-            os.replace(temp_path, filepath)
-        except OSError:
-            # Fallback for very old Windows or cross-filesystem moves
-            if sys.platform == 'win32' and filepath.exists():
-                filepath.unlink()
-            shutil.move(temp_path, filepath)
+        os.replace(temp_path, filepath)
     except Exception:
         # Clean up temp file on error
         try:
@@ -247,10 +261,14 @@ class EnforcementMode:
 class BlockerCore:
     """Core blocking engine with enhanced features"""
 
+    _SESSION_COUNTERS = ("sessions_completed", "sessions_cancelled", "best_streak", "streak_days",
+                         "early_sessions", "night_sessions", "strict_sessions", "pomodoro_sessions")
+
     def __init__(self, username: Optional[str] = None):
         # Initialize paths
         self.user_manager = UserManager(APP_DIR)
         self.username = username  # Store for later validation
+        self.user_dir: Optional[Path]
         
         if username:
             try:
@@ -270,32 +288,36 @@ class BlockerCore:
             self.goals_path = GOALS_PATH
             self.session_state_path = SESSION_STATE_PATH
 
-        self.blacklist = []
-        self.whitelist = []
-        self.categories_enabled = {}
+        self.blacklist: list[str] = []
+        self.whitelist: list[str] = []
+        self.categories_enabled: dict[str, bool] = {}
         self.is_blocking = False
         self.end_time = None
         self.mode = BlockMode.NORMAL
-        self.password_hash = None
-        self.session_id = None
+        self.active_enforcement_mode: Optional[str] = None
+        self.password_hash: Optional[str] = None
+        self.session_id: Optional[str] = None
 
         # Pomodoro settings
-        self.pomodoro_work = 25
-        self.pomodoro_break = 5
-        self.pomodoro_long_break = 15
+        self.pomodoro_work: int | float = 25
+        self.pomodoro_break: int | float = 5
+        self.pomodoro_long_break: int | float = 15
         self.pomodoro_sessions_before_long = 4
         self.pomodoro_current_session = 0
         self.is_break = False
+        self.last_session_mode = BlockMode.NORMAL
+        self.last_session_duration = 25
+        self.last_notify_mode = "both"
 
         # Schedule
-        self.schedules = []
+        self.schedules: list[dict[str, Any]] = []
         
         # Priorities (My Priorities feature)
-        self.priorities = []
+        self.priorities: list[dict[str, Any]] = []
         self.show_priorities_on_startup = False
         self.ask_priority_on_session_start = True  # Ask which priority to work on when starting
         self.priority_checkin_enabled = False
-        self.priority_checkin_interval = 30  # minutes
+        self.priority_checkin_interval: int | float = 30  # minutes
         
         # UI preferences
         self.minimize_to_tray = True  # Close button minimizes to tray
@@ -308,51 +330,51 @@ class BlockerCore:
         self.enforcement_mode = EnforcementMode.FULL
         
         # System permission preferences (for "Don't ask again" dialogs)
-        self.system_permissions = {}  # Dict of action -> True/False
+        self.system_permissions: dict[str, bool] = {}  # Dict of action -> True/False
         
         # ADHD Buster gamification
-        self.adhd_buster = {"inventory": [], "equipped": {}, "coins": 200}
+        self.adhd_buster: dict[str, Any] = {"inventory": [], "equipped": {}, "coins": 200}
         
         # Weight tracking
-        self.weight_entries = []  # List of {"date": "YYYY-MM-DD", "weight": float, "note": str}
+        self.weight_entries: list[dict[str, Any]] = []  # List of {"date": "YYYY-MM-DD", "weight": float, "note": str}
         self.weight_unit = "kg"  # or "lbs"
         self.weight_goal = None  # Target weight
-        self.weight_milestones = []  # List of achieved milestone IDs
+        self.weight_milestones: list[str] = []  # List of achieved milestone IDs
         self.weight_height = None  # Height in cm for BMI calculation
         self.weight_reminder_enabled = False  # Daily reminder
         self.weight_reminder_time = "08:00"  # Reminder time HH:MM
         self.weight_last_reminder_date = None  # Last reminder shown
         
         # User profile for age/sex-specific norms
-        self.user_birth_year = None  # Year of birth (e.g., 2010)
-        self.user_birth_month = None  # Month of birth (1-12)
+        self.user_birth_year: Optional[int] = None  # Year of birth (e.g., 2010)
+        self.user_birth_month: Optional[int] = None  # Month of birth (1-12)
         self.user_gender = None  # "M" or "F"
         
         # Activity tracking
-        self.activity_entries = []  # List of {"date": "YYYY-MM-DD", "duration": int, "activity_type": str, "intensity": str, "note": str}
-        self.activity_milestones = []  # List of achieved milestone IDs
+        self.activity_entries: list[dict[str, Any]] = []  # List of {"date": "YYYY-MM-DD", "duration": int, "activity_type": str, "intensity": str, "note": str}
+        self.activity_milestones: list[str] = []  # List of achieved milestone IDs
         self.activity_reminder_enabled = False  # Daily reminder
         self.activity_reminder_time = "18:00"  # Reminder time HH:MM
         self.activity_last_reminder_date = None  # Last reminder shown
         
         # Sleep tracking
-        self.sleep_entries = []  # List of {"date": "YYYY-MM-DD", "sleep_hours": float, "bedtime": "HH:MM", "wake_time": "HH:MM", "quality": str, "disruptions": list, "score": int, "note": str}
-        self.sleep_milestones = []  # List of achieved milestone IDs
+        self.sleep_entries: list[dict[str, Any]] = []  # List of {"date": "YYYY-MM-DD", "sleep_hours": float, "bedtime": "HH:MM", "wake_time": "HH:MM", "quality": str, "disruptions": list, "score": int, "note": str}
+        self.sleep_milestones: list[str] = []  # List of achieved milestone IDs
         self.sleep_chronotype = "moderate"  # early_bird, moderate, night_owl
         self.sleep_reminder_enabled = False  # Daily reminder
         self.sleep_reminder_time = "21:00"  # Reminder time HH:MM (bedtime reminder)
         self.sleep_last_reminder_date = None  # Last reminder shown
         
         # Hydration tracking
-        self.water_entries = []  # List of {"date": "YYYY-MM-DD", "time": "HH:MM", "glasses": 1}
+        self.water_entries: list[dict[str, Any]] = []  # List of {"date": "YYYY-MM-DD", "time": "HH:MM", "glasses": 1}
         self.water_reminder_enabled = False  # Periodic hydration reminder
-        self.water_reminder_interval = 60  # Minutes between reminders
+        self.water_reminder_interval: int | float = 60  # Minutes between reminders
         self.water_last_reminder_time = None  # Last reminder timestamp
         self.water_lottery_attempts = 0  # Cumulative lottery rolls (win chance +1% per attempt)
         
         # Eye & Breath tracking
         self.eye_reminder_enabled = False  # Periodic eye routine reminder
-        self.eye_reminder_interval = 60  # Minutes between reminders (default 1 hour)
+        self.eye_reminder_interval: int | float = 60  # Minutes between reminders (default 1 hour)
         self.eye_last_reminder_time = None  # Last reminder timestamp
         
         # Developer mode (hidden by default)
@@ -362,12 +384,12 @@ class BlockerCore:
         self.stats = self._default_stats()
         
         # Bypass logger - use per-user storage for privacy
-        self.bypass_logger = None
+        self.bypass_logger: BypassLoggerType | None = None
         if BYPASS_LOGGER_AVAILABLE:
-            if self.user_dir and create_bypass_logger_for_user:
+            if self.user_dir and create_bypass_logger_for_user is not None:
                 # User-specific bypass logger for privacy isolation
                 self.bypass_logger = create_bypass_logger_for_user(self.user_dir)
-            elif get_bypass_logger:
+            elif get_bypass_logger is not None:
                 # Fallback to global singleton
                 self.bypass_logger = get_bypass_logger()
 
@@ -387,17 +409,35 @@ class BlockerCore:
             "startup_times": [],   # List of {timestamp} when app starts
         }
 
-    def load_config(self) -> None:
-        """Load configuration from file"""
-        default_blacklist = []
-        for sites in SITE_CATEGORIES.values():
-            default_blacklist.extend(sites)
+    @staticmethod
+    def _custom_blacklist(config: dict) -> list[str]:
+        sites = config.get("blacklist", [])
+        if not isinstance(sites, list) or not all(isinstance(site, str) for site in sites):
+            raise ValueError("Invalid blacklist in profile settings.")
+        if config.get("_schema_version") in (None, 1):
+            # Old profiles were initialized with every built-in site on the custom list.
+            # Preserve partial lists, which may contain deliberately selected overrides.
+            built_in = {site for category in SITE_CATEGORIES.values() for site in category}
+            if built_in.issubset(sites):
+                return [site for site in sites if site not in built_in]
+        return sites
 
-        if self.config_path.exists():
+    @staticmethod
+    def _pomodoro_minutes(value: object, default: int, maximum: int) -> int | float:
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 < value <= maximum:
+            return default
+        return int(value) if int(value) == value else value
+
+    def load_config(self, *, strict: bool = False) -> None:
+        """Load configuration, propagating read failures during backup restore."""
+
+        if strict or self.config_path.exists():
             try:
                 with open(self.config_path, 'r', encoding='utf-8') as f:
                     config = json.load(f)
-                    self.blacklist = config.get('blacklist', default_blacklist)
+                    if not isinstance(config, dict):
+                        raise ValueError("Expected a JSON object in profile settings.")
+                    self.blacklist = self._custom_blacklist(config)
                     self.whitelist = config.get('whitelist', [])
                     # Merge loaded categories with current defaults (for new categories)
                     default_categories = {cat: True for cat in SITE_CATEGORIES}
@@ -407,12 +447,16 @@ class BlockerCore:
                     self.categories_enabled = {**default_categories, **loaded_categories}
                     self.password_hash = config.get('password_hash')
                     # Validate numeric config values to prevent crashes from corrupted config
-                    pomo_work = config.get('pomodoro_work', 25)
-                    self.pomodoro_work = pomo_work if isinstance(pomo_work, (int, float)) and pomo_work > 0 else 25
-                    pomo_break = config.get('pomodoro_break', 5)
-                    self.pomodoro_break = pomo_break if isinstance(pomo_break, (int, float)) and pomo_break > 0 else 5
-                    pomo_long = config.get('pomodoro_long_break', 15)
-                    self.pomodoro_long_break = pomo_long if isinstance(pomo_long, (int, float)) and pomo_long > 0 else 15
+                    self.pomodoro_work = self._pomodoro_minutes(config.get('pomodoro_work'), 25, 120)
+                    self.pomodoro_break = self._pomodoro_minutes(config.get('pomodoro_break'), 5, 60)
+                    self.pomodoro_long_break = self._pomodoro_minutes(config.get('pomodoro_long_break'), 15, 60)
+                    mode = config.get('last_session_mode')
+                    timer_modes = (BlockMode.NORMAL, BlockMode.STRICT, BlockMode.HARDCORE, BlockMode.POMODORO)
+                    self.last_session_mode = mode if mode in timer_modes else BlockMode.NORMAL
+                    duration = config.get('last_session_duration')
+                    self.last_session_duration = duration if type(duration) is int and 5 <= duration <= 240 else 25
+                    notify = config.get('last_notify_mode')
+                    self.last_notify_mode = notify if notify in ('none', 'dialog', 'sound', 'both') else 'both'
                     self.schedules = config.get('schedules', [])
                     self.priorities = config.get('priorities', [])
                     self.show_priorities_on_startup = config.get('show_priorities_on_startup', False)
@@ -421,7 +465,8 @@ class BlockerCore:
                     checkin_interval = config.get('priority_checkin_interval', 30)
                     self.priority_checkin_interval = checkin_interval if isinstance(checkin_interval, (int, float)) and checkin_interval > 0 else 30
                     self.minimize_to_tray = config.get('minimize_to_tray', True)
-                    self.toggle_hotkey = config.get('toggle_hotkey', "")
+                    toggle_hotkey = config.get('toggle_hotkey', "")
+                    self.toggle_hotkey = toggle_hotkey if isinstance(toggle_hotkey, str) else ""
                     self.startup_sound_enabled = config.get('startup_sound_enabled', True)
                     self.lottery_sound_enabled = config.get('lottery_sound_enabled', True)
                     # Load enforcement mode (full = hosts file, light = notifications only)
@@ -434,6 +479,8 @@ class BlockerCore:
                     self.adhd_buster = config.get('adhd_buster', {})
                     if not isinstance(self.adhd_buster, dict):
                         self.adhd_buster = {}
+                    if config.get("enforcement_mode_set_by_installer") is True:
+                        self.adhd_buster["enforcement_mode_configured"] = True
                     # Ensure all required adhd_buster fields exist with correct types
                     adhd_defaults = {
                         "inventory": [],
@@ -460,8 +507,8 @@ class BlockerCore:
                         e for e in raw_entries
                         if isinstance(e, dict) 
                         and e.get("date") 
-                        and isinstance(e.get("weight"), (int, float)) 
-                        and e.get("weight") > 0
+                        and isinstance(weight := e.get("weight"), (int, float))
+                        and weight > 0
                     ]
                     self.weight_unit = config.get('weight_unit', 'kg')
                     self.weight_goal = config.get('weight_goal', None)
@@ -483,8 +530,8 @@ class BlockerCore:
                         e for e in raw_activity
                         if isinstance(e, dict)
                         and e.get("date")
-                        and isinstance(e.get("duration"), (int, float))
-                        and e.get("duration") > 0
+                        and isinstance(duration := e.get("duration"), (int, float))
+                        and duration > 0
                     ]
                     self.activity_milestones = config.get('activity_milestones', [])
                     self.activity_reminder_enabled = config.get('activity_reminder_enabled', False)
@@ -496,11 +543,15 @@ class BlockerCore:
                         e for e in raw_sleep
                         if isinstance(e, dict)
                         and e.get("date")
-                        and isinstance(e.get("sleep_hours"), (int, float))
-                        and e.get("sleep_hours") > 0
+                        and isinstance(hours := e.get("sleep_hours"), (int, float))
+                        and hours > 0
                     ]
                     self.sleep_milestones = config.get('sleep_milestones', [])
                     self.sleep_chronotype = config.get('sleep_chronotype', 'moderate')
+                    if _recover_unscored_sleep_entries is not None:
+                        _recover_unscored_sleep_entries(
+                            self.sleep_entries, self.sleep_chronotype, self.user_birth_year, self.user_birth_month
+                        )
                     self.sleep_reminder_enabled = config.get('sleep_reminder_enabled', False)
                     self.sleep_reminder_time = config.get('sleep_reminder_time', '21:00')
                     self.sleep_last_reminder_date = config.get('sleep_last_reminder_date', None)
@@ -529,9 +580,11 @@ class BlockerCore:
                     # Developer mode (hidden by default, enabled by tapping version 7 times)
                     self.dev_mode_enabled = config.get('dev_mode_enabled', False)
                     # Initialize/migrate hero management structure
-                    if HERO_MANAGEMENT_AVAILABLE and _ensure_hero_structure:
+                    if HERO_MANAGEMENT_AVAILABLE and _ensure_hero_structure is not None:
                         _ensure_hero_structure(self.adhd_buster)
-            except (json.JSONDecodeError, IOError, OSError) as e:
+            except (ValueError, OSError) as e:
+                if strict:
+                    raise
                 # Backup corrupted config to aid recovery/debugging
                 try:
                     if self.config_path.exists():
@@ -543,14 +596,31 @@ class BlockerCore:
                     logger.warning(f"Failed to back up corrupted config: {backup_error}")
                 
                 logger.warning(f"Could not load config ({e}), using defaults")
-                self.blacklist = default_blacklist
+                self.blacklist = []
                 self.categories_enabled = {cat: True for cat in SITE_CATEGORIES}
         else:
-            self.blacklist = default_blacklist
+            self.blacklist = []
             self.categories_enabled = {cat: True for cat in SITE_CATEGORIES}
+            if getattr(sys, "frozen", False):
+                self._apply_installer_defaults()
             self.save_config()
 
-    def save_config(self, create_backup: bool = False) -> None:
+    def _apply_installer_defaults(self) -> None:
+        """Apply the Windows setup choice when creating an installed profile."""
+        defaults_path = Path(sys.executable).with_name("installer_defaults.json")
+        try:
+            defaults = json.loads(defaults_path.read_text(encoding="utf-8-sig"))
+        except FileNotFoundError:
+            return  # A portable copy prompts on first launch.
+        except (OSError, ValueError) as error:
+            logger.warning("Cannot read installer defaults: %s", error)
+            return
+        mode = defaults.get("enforcement_mode") if isinstance(defaults, dict) else None
+        if mode in (EnforcementMode.FULL, EnforcementMode.LIGHT):
+            self.enforcement_mode = mode
+            self.adhd_buster["enforcement_mode_configured"] = True
+
+    def save_config(self, create_backup: bool = False) -> bool:
         """Save configuration to file atomically (crash-safe)
         
         Args:
@@ -565,70 +635,78 @@ class BlockerCore:
                 backup_dir = ensure_backup_dir(self.user_dir)
                 create_auto_backup(self.config_path, backup_dir)
             
-            config = {
-                # Schema metadata for future migrations
-                '_schema_version': CONFIG_SCHEMA_VERSION,
-                '_last_modified': datetime.now().isoformat(),
-                # Settings
-                'blacklist': self.blacklist,
-                'whitelist': self.whitelist,
-                'categories_enabled': self.categories_enabled,
-                'password_hash': self.password_hash,
-                'pomodoro_work': self.pomodoro_work,
-                'pomodoro_break': self.pomodoro_break,
-                'pomodoro_long_break': self.pomodoro_long_break,
-                'schedules': self.schedules,
-                'priorities': self.priorities,
-                'show_priorities_on_startup': self.show_priorities_on_startup,
-                'ask_priority_on_session_start': self.ask_priority_on_session_start,
-                'priority_checkin_enabled': self.priority_checkin_enabled,
-                'priority_checkin_interval': self.priority_checkin_interval,
-                'minimize_to_tray': self.minimize_to_tray,
-                'toggle_hotkey': self.toggle_hotkey,
-                'startup_sound_enabled': self.startup_sound_enabled,
-                'lottery_sound_enabled': self.lottery_sound_enabled,
-                'enforcement_mode': self.enforcement_mode,
-                'system_permissions': self.system_permissions,
-                'adhd_buster': self.adhd_buster,
-                'weight_entries': self.weight_entries,
-                'weight_unit': self.weight_unit,
-                'weight_goal': self.weight_goal,
-                'weight_milestones': self.weight_milestones,
-                'weight_height': self.weight_height,
-                'weight_reminder_enabled': self.weight_reminder_enabled,
-                'weight_reminder_time': self.weight_reminder_time,
-                'weight_last_reminder_date': self.weight_last_reminder_date,
-                'user_birth_year': self.user_birth_year,
-                'user_birth_month': self.user_birth_month,
-                'user_gender': self.user_gender,
-                'activity_entries': self.activity_entries,
-                'activity_milestones': self.activity_milestones,
-                'activity_reminder_enabled': self.activity_reminder_enabled,
-                'activity_reminder_time': self.activity_reminder_time,
-                'activity_last_reminder_date': self.activity_last_reminder_date,
-                'sleep_entries': self.sleep_entries,
-                'sleep_milestones': self.sleep_milestones,
-                'sleep_chronotype': self.sleep_chronotype,
-                'sleep_reminder_enabled': self.sleep_reminder_enabled,
-                'sleep_reminder_time': self.sleep_reminder_time,
-                'sleep_last_reminder_date': self.sleep_last_reminder_date,
-                'water_entries': self.water_entries,
-                'water_reminder_enabled': self.water_reminder_enabled,
-                'water_reminder_interval': self.water_reminder_interval,
-                'water_last_reminder_time': self.water_last_reminder_time,
-                'water_lottery_attempts': self.water_lottery_attempts,
-                'eye_reminder_enabled': self.eye_reminder_enabled,
-                'eye_reminder_interval': self.eye_reminder_interval,
-                'eye_last_reminder_time': self.eye_last_reminder_time,
-                'eye_reminder_notification_type': getattr(self, 'eye_reminder_notification_type', 'Toast'),
-                'eye_reminder_message_index': getattr(self, 'eye_reminder_message_index', 0),
-                'water_reminder_notification_type': getattr(self, 'water_reminder_notification_type', 'Toast'),
-                'water_reminder_message_index': getattr(self, 'water_reminder_message_index', 0),
-                'dev_mode_enabled': self.dev_mode_enabled,
-            }
-            atomic_write_json(self.config_path, config)
+            atomic_write_json(self.config_path, self._config_data())
+            return True
         except (IOError, OSError) as e:
             logger.error(f"Could not save config: {e}")
+            return False
+
+    def _config_data(self) -> dict[str, Any]:
+        """Return the persisted profile settings, including tracking history."""
+        return {
+            # Schema metadata for future migrations
+            '_schema_version': CONFIG_SCHEMA_VERSION,
+            '_last_modified': datetime.now().isoformat(),
+            # Settings
+            'blacklist': self.blacklist,
+            'whitelist': self.whitelist,
+            'categories_enabled': self.categories_enabled,
+            'password_hash': self.password_hash,
+            'pomodoro_work': self.pomodoro_work,
+            'pomodoro_break': self.pomodoro_break,
+            'pomodoro_long_break': self.pomodoro_long_break,
+            'last_session_mode': self.last_session_mode,
+            'last_session_duration': self.last_session_duration,
+            'last_notify_mode': self.last_notify_mode,
+            'schedules': self.schedules,
+            'priorities': self.priorities,
+            'show_priorities_on_startup': self.show_priorities_on_startup,
+            'ask_priority_on_session_start': self.ask_priority_on_session_start,
+            'priority_checkin_enabled': self.priority_checkin_enabled,
+            'priority_checkin_interval': self.priority_checkin_interval,
+            'minimize_to_tray': self.minimize_to_tray,
+            'toggle_hotkey': self.toggle_hotkey,
+            'startup_sound_enabled': self.startup_sound_enabled,
+            'lottery_sound_enabled': self.lottery_sound_enabled,
+            'enforcement_mode': self.enforcement_mode,
+            'system_permissions': self.system_permissions,
+            'adhd_buster': self.adhd_buster,
+            'weight_entries': self.weight_entries,
+            'weight_unit': self.weight_unit,
+            'weight_goal': self.weight_goal,
+            'weight_milestones': self.weight_milestones,
+            'weight_height': self.weight_height,
+            'weight_reminder_enabled': self.weight_reminder_enabled,
+            'weight_reminder_time': self.weight_reminder_time,
+            'weight_last_reminder_date': self.weight_last_reminder_date,
+            'user_birth_year': self.user_birth_year,
+            'user_birth_month': self.user_birth_month,
+            'user_gender': self.user_gender,
+            'activity_entries': self.activity_entries,
+            'activity_milestones': self.activity_milestones,
+            'activity_reminder_enabled': self.activity_reminder_enabled,
+            'activity_reminder_time': self.activity_reminder_time,
+            'activity_last_reminder_date': self.activity_last_reminder_date,
+            'sleep_entries': self.sleep_entries,
+            'sleep_milestones': self.sleep_milestones,
+            'sleep_chronotype': self.sleep_chronotype,
+            'sleep_reminder_enabled': self.sleep_reminder_enabled,
+            'sleep_reminder_time': self.sleep_reminder_time,
+            'sleep_last_reminder_date': self.sleep_last_reminder_date,
+            'water_entries': self.water_entries,
+            'water_reminder_enabled': self.water_reminder_enabled,
+            'water_reminder_interval': self.water_reminder_interval,
+            'water_last_reminder_time': self.water_last_reminder_time,
+            'water_lottery_attempts': self.water_lottery_attempts,
+            'eye_reminder_enabled': self.eye_reminder_enabled,
+            'eye_reminder_interval': self.eye_reminder_interval,
+            'eye_last_reminder_time': self.eye_last_reminder_time,
+            'eye_reminder_notification_type': getattr(self, 'eye_reminder_notification_type', 'Toast'),
+            'eye_reminder_message_index': getattr(self, 'eye_reminder_message_index', 0),
+            'water_reminder_notification_type': getattr(self, 'water_reminder_notification_type', 'Toast'),
+            'water_reminder_message_index': getattr(self, 'water_reminder_message_index', 0),
+            'dev_mode_enabled': self.dev_mode_enabled,
+        }
 
     def load_stats(self):
         """Load statistics from file"""
@@ -636,8 +714,16 @@ class BlockerCore:
             try:
                 with open(self.stats_path, 'r', encoding='utf-8') as f:
                     loaded = json.load(f)
-                    self.stats = {**self._default_stats(), **loaded}
-            except (json.JSONDecodeError, IOError) as e:
+                if not isinstance(loaded, dict):
+                    raise ValueError("Expected a JSON object in profile statistics.")
+                # Older restore versions accepted quoted counts. Recover numeric
+                # values in place so the next session can add to them.
+                for key in ("total_focus_time", *self._SESSION_COUNTERS):
+                    value = loaded.get(key)
+                    if isinstance(value, str) and value.isascii() and value.isdecimal():
+                        loaded[key] = int(value)
+                self.stats = {**self._default_stats(), **loaded}
+            except (ValueError, OSError) as e:
                 logger.warning(f"Could not load stats ({e}), using defaults")
 
     def save_stats(self):
@@ -646,6 +732,182 @@ class BlockerCore:
             atomic_write_json(self.stats_path, self.stats)
         except (IOError, OSError) as e:
             logger.error(f"Could not save stats: {e}")
+
+    def create_profile_backup(self, backup_path: Path, version: str) -> None:
+        """Save the profile's settings, statistics and goals to a JSON backup."""
+        config = self._config_data()
+        config.pop("password_hash")
+        goals = json.loads(self.goals_path.read_text(encoding="utf-8")) if self.goals_path.exists() else []
+        atomic_write_json(backup_path, {
+            "backup_version": version,
+            "backup_date": datetime.now().isoformat(),
+            "config": config,
+            "stats": self.stats,
+            "goals": goals,
+        })
+
+    def _restored_stats(self, stats: dict[str, Any]) -> dict[str, Any]:
+        """Validate fields used by the session recorder before replacing profile files."""
+        restored = {**self._default_stats(), **stats}
+
+        def check_number(value: object, key: str, *, integer: bool = False) -> None:
+            if (isinstance(value, bool) or not isinstance(value, (int, float))
+                    or value < 0 or (isinstance(value, float) and (integer or not math.isfinite(value)))):
+                raise ValueError(f"The backup contains an invalid value for {key}.")
+
+        check_number(restored["total_focus_time"], "total_focus_time")
+        for key in self._SESSION_COUNTERS:
+            if key in restored:
+                check_number(restored[key], key, integer=True)
+        if restored["last_session_date"] is not None:
+            if not isinstance(restored["last_session_date"], str):
+                raise ValueError("The backup contains an invalid last_session_date.")
+            datetime.strptime(restored["last_session_date"], "%Y-%m-%d")
+        for key in ("startup_times", "shutdown_times"):
+            if not isinstance(restored[key], list) or not all(isinstance(item, dict) for item in restored[key]):
+                raise ValueError(f"The backup contains an invalid value for {key}.")
+        unlocked = restored.get("achievements_unlocked", [])
+        if not isinstance(unlocked, list) or not all(isinstance(item, str) for item in unlocked):
+            raise ValueError("The backup contains invalid achievements_unlocked.")
+
+        days = restored["daily_stats"]
+        if not isinstance(days, dict):
+            raise ValueError("The backup contains invalid daily_stats.")
+        daily_stats = {}
+        for day, record in days.items():
+            if not isinstance(record, dict):
+                raise ValueError(f"The backup contains an invalid daily_stats entry for {day}.")
+            day_stats = {"focus_time": 0, "sessions": 0, "hourly": {}, **record}
+            check_number(day_stats["focus_time"], "daily focus_time")
+            check_number(day_stats["sessions"], "daily sessions", integer=True)
+            for key in ("completed_sessions", "pomodoro_cycles", "longest_completed_session"):
+                if key in day_stats:
+                    check_number(day_stats[key], key, integer=key != "longest_completed_session")
+            if not isinstance(day_stats["hourly"], dict):
+                raise ValueError("The backup contains invalid hourly statistics.")
+            for value in day_stats["hourly"].values():
+                check_number(value, "hourly focus time")
+            daily_stats[day] = day_stats
+        restored["daily_stats"] = daily_stats
+        return restored
+
+    def restore_profile_backup(self, backup: object) -> None:
+        """Restore saved profile files, preserving fields omitted by older backups."""
+        if self.is_blocking:
+            raise RuntimeError("End the active focus session before restoring a backup.")
+        if not isinstance(backup, dict) or not isinstance(backup.get("backup_version"), str):
+            raise ValueError("This is not a valid Personal Liberty backup.")
+
+        config = self._config_data()
+        settings = backup.get("config")
+        stats = backup.get("stats", self.stats)
+        if not isinstance(settings, dict) or not isinstance(stats, dict):
+            raise ValueError("The backup contains invalid settings or statistics.")
+        nullable_types = {
+            "weight_goal": float, "weight_height": float,
+            "user_birth_year": int, "user_birth_month": int, "user_gender": str,
+            "weight_last_reminder_date": str, "activity_last_reminder_date": str,
+            "sleep_last_reminder_date": str, "water_last_reminder_time": str,
+            "eye_last_reminder_time": str,
+        }
+        restorable_keys = (config.keys() & settings.keys()) - {"password_hash", "_schema_version", "_last_modified"}
+        for key in restorable_keys:
+            restored_value = settings[key]
+            expected_type = nullable_types.get(key, type(config[key]))
+            if restored_value is None and key in nullable_types:
+                valid = True
+            elif expected_type in (int, float):
+                valid = isinstance(restored_value, (int, float)) and not isinstance(restored_value, bool)
+            else:
+                valid = isinstance(restored_value, expected_type)
+            if not valid:
+                raise ValueError(f"The backup contains an invalid value for {key}.")
+            config[key] = self._custom_blacklist(settings) if key == "blacklist" else restored_value
+
+        restored_stats = self._restored_stats(stats)
+
+        files: dict[Path, object] = {self.config_path: config, self.stats_path: restored_stats}
+        if "goals" in backup:
+            goals = backup["goals"]
+            if not isinstance(goals, list) or not all(isinstance(goal, dict) for goal in goals):
+                raise ValueError("The backup contains invalid goals.")
+            files[self.goals_path] = goals
+
+        hero_data = self.adhd_buster
+        # Preserve the last good files during replacement and reload.
+        backups = self.config_path.parent.resolve() / "backups"
+        if backups.resolve() != backups:
+            raise OSError("Could not verify the profile backup directory.")
+        backups.mkdir(exist_ok=True)
+        originals_dir = Path(tempfile.mkdtemp(prefix="restore_", dir=backups))
+        preserve_originals = False
+        try:
+            originals: dict[Path, Path] = {}
+            for path in files:
+                if path.exists():
+                    original = originals_dir / path.name
+                    shutil.copyfile(path, original)
+                    originals[path] = original
+
+            updated: list[Path] = []
+            reloading = False
+            try:
+                for path, data in files.items():
+                    atomic_write_json(path, data)
+                    updated.append(path)
+                reloading = True
+                self.load_config(strict=True)
+            except Exception as restore_error:
+                for path in reversed(updated):
+                    try:
+                        if path in originals:
+                            os.replace(originals[path], path)
+                        else:
+                            path.unlink(missing_ok=True)
+                    except OSError:
+                        preserve_originals = True
+                        logger.exception("Could not roll back profile file %s", path)
+                if preserve_originals:
+                    raise OSError(
+                        f"Could not roll back all changes. The remaining originals are in {originals_dir}."
+                    ) from restore_error
+                if reloading:
+                    self.load_config()
+                    self.adhd_buster = hero_data
+                raise
+        finally:
+            if not preserve_originals:
+                shutil.rmtree(originals_dir, ignore_errors=True)
+
+        # Keep live views such as the city tab attached to the restored hero data.
+        hero_data.clear()
+        hero_data.update(self.adhd_buster)
+        self.adhd_buster = hero_data
+        self.stats = restored_stats
+
+    def reset_profile_data(self) -> None:
+        """Delete the current profile's data files while retaining the profile name."""
+        if self.is_blocking or self._has_active_blocks():
+            raise RuntimeError("End blocking or finish crash recovery before resetting this profile.")
+
+        profile_dir = self.config_path.parent.resolve()
+        if self.user_dir and profile_dir != self.user_manager.users_dir.resolve() / self.user_dir.name:
+            raise OSError("Could not verify the profile directory.")
+        backups = profile_dir / "backups"
+        if backups.resolve() != backups:
+            raise OSError("Could not verify the profile backup directory.")
+        if backups.exists():
+            shutil.rmtree(backups)
+
+        paths = [
+            self.goals_path, self.stats_path, profile_dir / "bypass_attempts.json",
+            profile_dir / "bypass_attempts.tmp", *profile_dir.glob("config.corrupted.*.bak"),
+            self.config_path,
+        ]
+        for filename in (self.config_path.stem, self.stats_path.stem, self.goals_path.stem):
+            paths.extend(profile_dir.glob(f"{filename}_*.tmp"))
+        for path in paths:
+            path.unlink(missing_ok=True)
 
     def export_all_data(self, export_path: Path) -> dict:
         """
@@ -674,16 +936,20 @@ class BlockerCore:
                 zf.writestr("_export_metadata.json", json.dumps(metadata, indent=2))
                 exported_files.append("_export_metadata.json")
                 
-                # Export config (remove password hash for privacy)
-                if self.config_path.exists():
+                # Redact password hashes from both the live config and backup snapshots.
+                backup_dir = self.config_path.parent / "backups"
+                configs = [(self.config_path, "config.json")] if self.config_path.exists() else []
+                configs.extend((path, f"backups/{path.name}") for path in sorted(backup_dir.glob("*.json")))
+                for config_path, filename in configs:
                     try:
-                        with open(self.config_path, 'r', encoding='utf-8') as f:
-                            config_data = json.load(f)
-                        config_data.pop('password_hash', None)
-                        zf.writestr("config.json", json.dumps(config_data, indent=2))
-                        exported_files.append("config.json")
-                    except Exception as e:
-                        logger.warning(f"Config not included in data export: {e}")
+                        config_data = json.loads(config_path.read_text(encoding="utf-8"))
+                        if not isinstance(config_data, dict):
+                            raise ValueError("Expected a JSON object")
+                        config_data.pop("password_hash", None)
+                        zf.writestr(filename, json.dumps(config_data, indent=2))
+                        exported_files.append(filename)
+                    except (OSError, ValueError) as e:
+                        logger.warning("Config snapshot %s omitted from data export: %s", config_path.name, e)
                 
                 # Export stats
                 if self.stats_path.exists():
@@ -694,14 +960,6 @@ class BlockerCore:
                 if self.goals_path.exists():
                     zf.write(self.goals_path, "goals.json")
                     exported_files.append("goals.json")
-                
-                # Export backups folder if exists
-                backup_dir = ensure_backup_dir(self.user_dir)
-                if backup_dir.exists():
-                    for backup_file in backup_dir.glob("*.json"):
-                        arcname = f"backups/{backup_file.name}"
-                        zf.write(backup_file, arcname)
-                        exported_files.append(arcname)
                 
                 # Create human-readable summary
                 summary = self._create_export_summary()
@@ -790,64 +1048,121 @@ class BlockerCore:
 
     # === Crash Recovery Methods ===
 
-    def save_session_state(self, duration_seconds: int) -> None:
-        """Save current session state for crash recovery.
-        
-        This file is created when blocking starts and deleted when blocking ends.
-        If it exists on startup, the previous session crashed.
-        """
+    def save_session_state(self, duration_seconds: int, *, mode: Optional[str] = None) -> None:
+        """Persist the recovery record before installing any hosts entries."""
         state = {
             "session_id": self.session_id,
-            "start_time": datetime.now().isoformat(),
+            "start_time": datetime.now().astimezone().isoformat(),
             "planned_duration": duration_seconds,
-            "mode": self.mode,
+            "mode": self.mode if mode is None else mode,
             "pid": os.getpid(),
         }
-        try:
-            atomic_write_json(self.session_state_path, state)
-        except (IOError, OSError) as e:
-            logger.warning(f"Could not save session state: {e}")
+        atomic_write_json(self.session_state_path, state)
 
     def clear_session_state(self) -> None:
-        """Remove the session state file (called on clean shutdown)."""
+        """Remove the session record after the hosts entries are gone."""
+        self._clear_session_state_file(self.session_state_path)
+
+    @staticmethod
+    def _clear_session_state_file(path: Path) -> None:
         try:
-            if self.session_state_path.exists():
-                self.session_state_path.unlink()
-        except (IOError, OSError) as e:
-            logger.warning(f"Could not clear session state: {e}")
+            path.unlink(missing_ok=True)
+        except OSError as e:
+            logger.warning("Could not clear session state at %s: %s", path, e)
 
     def check_orphaned_session(self) -> Optional[Dict[str, Any]]:
         """Check if there's an orphaned session from a crash.
         
         Returns session info if orphaned session found, None otherwise.
         """
-        if not self.session_state_path.exists():
+        if self.is_blocking:
             return None
+        # Hosts entries are system-wide. A crash may belong to another profile
+        # or an older version that failed to write a journal.
+        has_blocks = self._has_active_blocks()
+        unknown = {"unknown": True, "start_time": "unknown"}
+        orphaned = None
+        paths = dict.fromkeys((
+            self.session_state_path,
+            SESSION_STATE_PATH,
+            *self.user_manager.users_dir.glob("*/.session_state.json"),
+        ))
+        for path in paths:
+            try:
+                state = json.loads(path.read_text(encoding="utf-8"))
+                if not isinstance(state, dict):
+                    raise ValueError("Expected a JSON object")
+            except FileNotFoundError:
+                continue
+            except (OSError, ValueError) as e:
+                logger.warning("Could not read session state at %s: %s", path, e)
+                state = unknown
 
-        try:
-            with open(self.session_state_path, 'r', encoding='utf-8') as f:
-                state = json.load(f)
-
-            # Check if the old process is still running
             old_pid = state.get("pid")
-            if old_pid and self._is_process_running(old_pid):
-                # Another instance is still running, not orphaned
+            if isinstance(old_pid, int) and old_pid > 0 and self._session_owner_running(
+                old_pid, state.get("start_time")
+            ):
                 return None
+            if has_blocks is False:
+                self._clear_session_state_file(path)
+            elif orphaned is None or orphaned.get("unknown"):
+                orphaned = state
 
-            # Check if blocks are actually in hosts file
-            if not self._has_active_blocks():
-                # No blocks in hosts file, just clean up the state file
-                self.clear_session_state()
-                return None
+        return orphaned or (unknown if has_blocks else None)
 
-            return state
+    def _session_owner_running(self, pid: int, start_time: object) -> bool:
+        """Check that the live PID was already running when the session started."""
+        if not self._is_process_running(pid):
+            return False
+        if not isinstance(start_time, str):
+            return True
+        try:
+            session_started = datetime.fromisoformat(start_time).timestamp()
+        except (ValueError, OverflowError, OSError):
+            return True
+        try:
+            process_created = self._get_process_creation_timestamp(pid)
+        except (AttributeError, OSError):
+            return True
+        return process_created is None or process_created <= session_started
 
-        except (json.JSONDecodeError, IOError, OSError) as e:
-            logger.warning(f"Could not read session state: {e}")
-            # If we can't read it, check if hosts has blocks
-            if self._has_active_blocks():
-                return {"unknown": True, "start_time": "unknown"}
+    @staticmethod
+    def _get_process_creation_timestamp(pid: int) -> Optional[float]:
+        """Read a Windows process creation time as a Unix timestamp."""
+        if sys.platform != "win32":
             return None
+
+        from ctypes import wintypes
+
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        open_process = kernel32.OpenProcess
+        open_process.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        open_process.restype = wintypes.HANDLE
+        close_handle = kernel32.CloseHandle
+        close_handle.argtypes = [wintypes.HANDLE]
+        close_handle.restype = wintypes.BOOL
+        get_process_times = kernel32.GetProcessTimes
+        get_process_times.argtypes = [wintypes.HANDLE] + [ctypes.POINTER(wintypes.FILETIME)] * 4
+        get_process_times.restype = wintypes.BOOL
+
+        process_query_limited_information = 0x1000
+        handle = open_process(process_query_limited_information, False, pid)
+        if not handle:
+            return None
+        try:
+            created = wintypes.FILETIME()
+            exited = wintypes.FILETIME()
+            kernel_time = wintypes.FILETIME()
+            user_time = wintypes.FILETIME()
+            if not get_process_times(
+                handle, ctypes.byref(created), ctypes.byref(exited),
+                ctypes.byref(kernel_time), ctypes.byref(user_time),
+            ):
+                return None
+            ticks = (created.dwHighDateTime << 32) | created.dwLowDateTime
+            return (ticks - 116_444_736_000_000_000) / 10_000_000
+        finally:
+            close_handle(handle)
 
     def _is_process_running(self, pid: int) -> bool:
         """Check if a process with given PID is running."""
@@ -868,40 +1183,67 @@ class BlockerCore:
         except (OSError, PermissionError):
             return False
 
-    def _has_active_blocks(self) -> bool:
-        """Check if our block markers exist in the hosts file."""
+    def _has_active_blocks(self) -> Optional[bool]:
+        """Return whether hosts markers are present, or None if unreadable."""
         try:
-            with open(HOSTS_PATH, 'r', encoding='utf-8', errors='ignore') as f:
-                content = f.read()
-            return MARKER_START in content and MARKER_END in content
-        except (IOError, OSError):
-            return False
+            with open(HOSTS_PATH, 'r', encoding='utf-8', errors='surrogateescape') as f:
+                return any(line.rstrip('\r\n') in (MARKER_START, MARKER_END) for line in f)
+        except OSError as e:
+            logger.debug("Could not check hosts file for active blocks: %s", e)
+            return None
 
     def recover_from_crash(self) -> tuple:
         """Clean up after a crash - remove all blocks.
         
         Returns tuple (success, message)
         """
-        # Clear the session state file first
-        self.clear_session_state()
-        
-        # Use emergency cleanup to remove blocks
-        return self.emergency_cleanup()
+        success, message = self.emergency_cleanup()
+        if success:
+            self.check_orphaned_session()
+        return success, message
 
-    def update_stats(self, focus_seconds, completed=True):
-        """Update session statistics"""
-        today = datetime.now().strftime("%Y-%m-%d")
-        current_hour = datetime.now().hour
+    def session_streak_options(self, today: str) -> tuple[int, int]:
+        """Return the ordinary next streak and the percent chance of saving a broken streak."""
+        try:
+            last = datetime.strptime(self.stats.get("last_session_date") or "", "%Y-%m-%d")
+        except (ValueError, TypeError):
+            return 1, 0
+        days_gap = (datetime.strptime(today, "%Y-%m-%d") - last).days
+        current = self.stats.get("streak_days", 0)
+        if days_gap <= 1:
+            return current + int(days_gap == 1), 0
+        if days_gap == 2 and _get_entity_luck_perks is not None:
+            perks = _get_entity_luck_perks(self.adhd_buster)
+            return 1, int(perks.get("streak_save", 0))
+        return 1, 0
+
+    def update_stats(self, focus_seconds, completed=True, *, ended_at=None, mode=None):
+        """Record elapsed work in its local clock hours and count the session once at its end."""
+        end_timestamp = int(datetime.now().timestamp() if ended_at is None else ended_at)
+        end = datetime.fromtimestamp(end_timestamp)
+        today = end.date().isoformat()
+        current_hour = end.hour
+        session_mode = self.mode if mode is None else mode
+        daily = self.stats.setdefault("daily_stats", {})
+        finish_day = daily.setdefault(today, {"focus_time": 0, "sessions": 0, "hourly": {}})
+        if "completed_sessions" not in finish_day:
+            # Legacy daily counts include cancellations. Only carry over provable completions.
+            finish_day["completed_sessions"] = max(0, finish_day["sessions"] - self.stats["sessions_cancelled"])
+        finish_day["sessions"] += 1
 
         self.stats["total_focus_time"] += focus_seconds
 
         if completed:
             self.stats["sessions_completed"] += 1
+            finish_day["completed_sessions"] += 1
+            finish_day["longest_completed_session"] = max(finish_day.get("longest_completed_session", 0), focus_seconds)
+            if session_mode == BlockMode.POMODORO:
+                finish_day["pomodoro_cycles"] = finish_day.get("pomodoro_cycles", 0) + 1
         else:
             self.stats["sessions_cancelled"] += 1
 
         # Track session types for achievements (AI feature)
-        if AI_AVAILABLE:
+        if AI_AVAILABLE and completed:
             # Track early morning sessions (5 AM - 9 AM)
             if 5 <= current_hour < 9:
                 self.stats["early_sessions"] = self.stats.get("early_sessions", 0) + 1
@@ -911,29 +1253,25 @@ class BlockerCore:
                 self.stats["night_sessions"] = self.stats.get("night_sessions", 0) + 1
 
             # Track strict mode sessions
-            if self.mode == BlockMode.STRICT:
+            if session_mode == BlockMode.STRICT:
                 self.stats["strict_sessions"] = self.stats.get("strict_sessions", 0) + 1
 
             # Track pomodoro sessions
-            if self.mode == BlockMode.POMODORO:
+            if session_mode == BlockMode.POMODORO:
                 self.stats["pomodoro_sessions"] = self.stats.get("pomodoro_sessions", 0) + 1
 
-        if "daily_stats" not in self.stats:
-            self.stats["daily_stats"] = {}
-
-        if today not in self.stats["daily_stats"]:
-            self.stats["daily_stats"][today] = {"focus_time": 0, "sessions": 0, "hourly": {}}
-
-        self.stats["daily_stats"][today]["focus_time"] += focus_seconds
-        self.stats["daily_stats"][today]["sessions"] += 1
-        
-        # Track hourly focus time distribution (for 24h timeline)
-        if "hourly" not in self.stats["daily_stats"][today]:
-            self.stats["daily_stats"][today]["hourly"] = {}
-        hour_key = str(current_hour)
-        if hour_key not in self.stats["daily_stats"][today]["hourly"]:
-            self.stats["daily_stats"][today]["hourly"][hour_key] = 0
-        self.stats["daily_stats"][today]["hourly"][hour_key] += focus_seconds
+        cursor = end_timestamp - focus_seconds
+        while cursor < end_timestamp:
+            local = datetime.fromtimestamp(cursor)
+            day = daily.setdefault(local.date().isoformat(), {"focus_time": 0, "sessions": 0, "hourly": {}})
+            next_hour = math.floor(cursor) + 3600 - local.minute * 60 - local.second
+            stop = min(end_timestamp, next_hour)
+            seconds = stop - cursor
+            day["focus_time"] += seconds
+            hourly = day.setdefault("hourly", {})
+            hour = str(local.hour)
+            hourly[hour] = hourly.get(hour, 0) + seconds
+            cursor = stop
         
         # Cap daily_stats to last 365 days to prevent unbounded growth
         MAX_DAILY_STATS_DAYS = 365
@@ -942,37 +1280,15 @@ class BlockerCore:
             for old_date in sorted_dates[:-MAX_DAILY_STATS_DAYS]:
                 del self.stats["daily_stats"][old_date]
 
-        # Update streak
-        if self.stats.get("last_session_date"):
-            try:
-                last_date = datetime.strptime(self.stats["last_session_date"], "%Y-%m-%d")
-                today_date = datetime.strptime(today, "%Y-%m-%d")
-                days_gap = (today_date - last_date).days
-
-                if days_gap == 1:
-                    self.stats["streak_days"] = self.stats.get("streak_days", 0) + 1
-                elif days_gap > 1:
-                    # ✨ ENTITY PERK: Check for streak_save perk (chance to save streak)
-                    streak_saved = False
-                    if days_gap == 2 and _get_entity_luck_perks and hasattr(self, 'adhd_buster'):
-                        luck_perks = _get_entity_luck_perks(self.adhd_buster)
-                        streak_save_chance = luck_perks.get("streak_save", 0)
-                        if streak_save_chance > 0:
-                            import random
-                            if random.randint(1, 100) <= streak_save_chance:
-                                streak_saved = True
-                                self.stats["streak_days"] = self.stats.get("streak_days", 0) + 1
-                                self.adhd_buster["entity_streak_saves"] = self.adhd_buster.get("entity_streak_saves", 0) + 1
-                                self.stats["entity_streak_saved"] = True  # Flag for UI to show message
-                                logger.info(f"[Entity Perks] ✨ Streak saved by Brass Compass! ({streak_save_chance}% chance)")
-                    
-                    if not streak_saved:
-                        self.stats["streak_days"] = 1
-                        self.stats["entity_streak_saved"] = False
-            except ValueError:
-                self.stats["streak_days"] = 1
-        else:
-            self.stats["streak_days"] = 1
+        streak, save_chance = self.session_streak_options(today)
+        self.stats["entity_streak_saved"] = False
+        if save_chance:
+            import random
+            if random.randint(1, 100) <= save_chance:
+                streak = self.stats.get("streak_days", 0) + 1
+                self.adhd_buster["entity_streak_saves"] = self.adhd_buster.get("entity_streak_saves", 0) + 1
+                self.stats["entity_streak_saved"] = True
+        self.stats["streak_days"] = streak
 
         # Update best streak
         if self.stats["streak_days"] > self.stats.get("best_streak", 0):
@@ -1085,7 +1401,7 @@ class BlockerCore:
         hosts_dir = os.path.dirname(HOSTS_PATH)
         fd, temp_path = tempfile.mkstemp(dir=hosts_dir, prefix='hosts.', suffix='.tmp')
         try:
-            with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            with os.fdopen(fd, 'w', encoding='utf-8', errors='surrogateescape', newline='') as f:
                 f.write(content)
             os.replace(temp_path, HOSTS_PATH)
         except Exception:
@@ -1094,6 +1410,28 @@ class BlockerCore:
             except OSError:
                 pass
             raise
+
+    def _remove_hosts_blocks(self) -> None:
+        """Remove application-owned sections while preserving the other lines."""
+        with open(HOSTS_PATH, 'r', encoding='utf-8', errors='surrogateescape', newline='') as f:
+            lines = f.readlines()
+
+        retained = []
+        in_block = False
+        for line in lines:
+            marker = line.rstrip('\r\n')
+            if marker == MARKER_START and not in_block:
+                in_block = True
+            elif marker == MARKER_END and in_block:
+                in_block = False
+            elif marker in (MARKER_START, MARKER_END):
+                raise OSError("The hosts file contains mismatched Personal Liberty markers.")
+            elif not in_block:
+                retained.append(line)
+        if in_block:
+            raise OSError("The hosts file contains an incomplete Personal Liberty block.")
+        if len(retained) != len(lines):
+            self._write_hosts_file(''.join(retained))
 
     def get_effective_blacklist(self):
         """Get the effective blacklist considering categories and whitelist"""
@@ -1108,11 +1446,12 @@ class BlockerCore:
 
         return list(effective)
 
-    def block_sites(self, duration_seconds: int = 0):
+    def block_sites(self, duration_seconds: int = 0, *, mode: Optional[str] = None) -> tuple[bool, str]:
         """Add blocked sites to hosts file (full mode) or start monitoring (light mode)
         
         Args:
             duration_seconds: Planned session duration for crash recovery
+            mode: Kind of session to activate once blocking succeeds
         """
         # State validation: prevent double-blocking
         if self.is_blocking:
@@ -1122,12 +1461,13 @@ class BlockerCore:
         if not sites_to_block:
             return False, "No sites to block! Add some sites in the Sites or Categories tab first."
 
-        # Light mode: just start session tracking without hosts file modification
-        if self.enforcement_mode == EnforcementMode.LIGHT:
+        selected_mode = self.mode if mode is None else mode
+        enforcement_mode = self.enforcement_mode
+        if enforcement_mode == EnforcementMode.LIGHT:
+            self.mode = selected_mode
+            self.active_enforcement_mode = enforcement_mode
             self.is_blocking = True
             self.session_id = str(uuid.uuid4())
-            # Save session state for crash recovery
-            self.save_session_state(duration_seconds)
             return True, f"🔔 Light Mode: Monitoring {len(sites_to_block)} sites (no blocking)"
         
         # Full mode: requires admin privileges to modify hosts file
@@ -1138,48 +1478,48 @@ class BlockerCore:
         # This check is performed in the UI before calling this method
         
         try:
-            with open(HOSTS_PATH, 'r', encoding='utf-8', errors='ignore') as f:
-                content = f.read()
+            with open(HOSTS_PATH, 'r', encoding='utf-8', errors='surrogateescape', newline='') as f:
+                lines = f.readlines()
+            if any(line.rstrip('\r\n') in (MARKER_START, MARKER_END) for line in lines):
+                return False, "Previous blocks are still in place. Use Emergency Cleanup to remove them first."
 
-            if MARKER_START in content and MARKER_END in content:
-                start_idx = content.find(MARKER_START)
-                end_idx = content.find(MARKER_END) + len(MARKER_END)
-                if start_idx < end_idx:
-                    content = content[:start_idx] + content[end_idx:]
+            newline = '\r\n' if any(line.endswith('\r\n') for line in lines) else '\n'
+            content = ''.join(lines)
+            if content and not content.endswith(('\n', '\r')):
+                content += newline
 
-            block_entries = [f"\n{MARKER_START}"]
+            block_entries = [MARKER_START]
             for site in sites_to_block:
                 clean_site = site.strip().lower()
                 if clean_site and self._is_valid_hostname(clean_site):
                     block_entries.append(f"{REDIRECT_IP} {clean_site}")
-            block_entries.append(f"{MARKER_END}\n")
+            block_entries.extend((MARKER_END, ''))
 
-            # Persist crash-recovery state BEFORE touching the hosts file.
-            # check_orphaned_session() keys off this file existing: if we wrote
-            # the hosts file first and crashed before saving state (the window
-            # spans the DNS flush and the bypass server's port-80 bind), the
-            # blocks would be invisible to recovery and never cleaned up.
-            # Writing state first guarantees the invariant: whenever blocks
-            # exist in the hosts file, a session-state file exists to find and
-            # remove them on the next launch.
             self.session_id = str(uuid.uuid4())
-            self.save_session_state(duration_seconds)
+            try:
+                self.save_session_state(duration_seconds, mode=selected_mode)
+            except OSError as e:
+                self.session_id = None
+                logger.warning("Could not save crash recovery state: %s", e)
+                return False, f"Could not save the crash recovery record: {e}"
 
             try:
-                self._write_hosts_file(content.strip() + '\n' + '\n'.join(block_entries))
+                self._write_hosts_file(content + newline.join(block_entries))
             except Exception:
-                # Hosts write failed - roll back recovery state so we don't
-                # leave a phantom session pointing at a hosts file with no blocks.
                 self.session_id = None
                 self.clear_session_state()
                 raise
 
+            self.mode = selected_mode
+            self.active_enforcement_mode = enforcement_mode
             self.is_blocking = True
             self._flush_dns()
 
-            # Start bypass attempt logger
             if self.bypass_logger:
-                self.bypass_logger.start_server()
+                try:
+                    self.bypass_logger.start_server()
+                except Exception:
+                    logger.exception("Could not start the bypass attempt logger")
 
             return True, f"Blocking {len(sites_to_block)} sites!"
 
@@ -1190,81 +1530,44 @@ class BlockerCore:
         except Exception as e:
             return False, f"Error: {str(e)}"
 
-    def unblock_sites(self, password=None, force=False):
+    def unblock_sites(self, password=None, force=False) -> tuple[bool, str]:
         """Remove blocked sites from hosts file
 
         Args:
             password: Password for strict mode
             force: If True, bypass password check (used for natural timer completion)
         """
-        # Light mode: just clear session state, no hosts file changes
-        if self.enforcement_mode == EnforcementMode.LIGHT:
-            if self.mode == BlockMode.STRICT and self.is_blocking and not force:
-                if self.password_hash and not self.verify_password(password or ""):
-                    return False, "Incorrect password!"
-            self.is_blocking = False
-            self.session_id = None
-            self.clear_session_state()
+        if not self.is_blocking:
             return True, "Session ended!"
-        
-        # Full mode: requires admin privileges
-        if not self.is_admin():
-            return False, "Administrator privileges required!"
 
-        if self.mode == BlockMode.STRICT and self.is_blocking and not force:
+        if self.mode == BlockMode.STRICT and not force:
             if self.password_hash and not self.verify_password(password or ""):
                 return False, "Incorrect password!"
 
-        try:
-            with open(HOSTS_PATH, 'r', encoding='utf-8', errors='ignore') as f:
-                content = f.read()
-
-            if MARKER_START in content and MARKER_END in content:
-                start_idx = content.find(MARKER_START)
-                end_idx = content.find(MARKER_END) + len(MARKER_END)
-                if start_idx < end_idx:
-                    content = content[:start_idx] + content[end_idx:]
-
-            self._write_hosts_file(content.strip() + '\n')
-
+        if self.active_enforcement_mode == EnforcementMode.LIGHT:
             self.is_blocking = False
+            self.active_enforcement_mode = None
             self.session_id = None
-            self._flush_dns()
-            
-            # Stop bypass attempt logger
-            if self.bypass_logger:
-                self.bypass_logger.stop_server()
-            
-            # Clear session state (crash recovery no longer needed)
-            self.clear_session_state()
-            
-            return True, "Sites unblocked!"
+            self.end_time = None
+            return True, "Session ended!"
 
-        except PermissionError:
-            return False, "Permission denied!"
-        except Exception as e:
-            return False, f"Error: {str(e)}"
+        return self.emergency_cleanup()
 
     def add_site(self, site):
         """Add a site to the blacklist"""
-        site = self._normalize_site(site)
-        if not site:
+        return self._add_site_to_list(self.blacklist, site)
+
+    def _add_site_to_list(self, sites: list[str], site: object) -> bool:
+        base = self._normalize_site(site)
+        if base is None:
             return False
 
-        added = False
-        if site not in self.blacklist:
-            self.blacklist.append(site)
-            added = True
-
-        if not site.startswith('www.'):
-            www_site = f"www.{site}"
-            if www_site not in self.blacklist:
-                self.blacklist.append(www_site)
-                added = True
-
-        if added:
-            self.save_config()
-        return added
+        additions = [host for host in (base, f"www.{base}") if host not in sites]
+        if not additions:
+            return False
+        sites.extend(additions)
+        self.save_config()
+        return True
 
     def remove_site(self, site):
         """Remove a site from the blacklist"""
@@ -1276,17 +1579,7 @@ class BlockerCore:
 
     def add_to_whitelist(self, site):
         """Add a site to the whitelist"""
-        site = self._normalize_site(site)
-        if not site:
-            return False
-
-        if site not in self.whitelist:
-            self.whitelist.append(site)
-            if not site.startswith('www.'):
-                self.whitelist.append(f"www.{site}")
-            self.save_config()
-            return True
-        return False
+        return self._add_site_to_list(self.whitelist, site)
 
     def remove_from_whitelist(self, site):
         """Remove a site from whitelist"""
@@ -1296,7 +1589,7 @@ class BlockerCore:
             return True
         return False
 
-    def emergency_cleanup(self):
+    def emergency_cleanup(self) -> tuple[bool, str]:
         """
         Emergency system cleanup - removes ALL traces of the app's activity:
         - Removes all blocked sites from hosts file
@@ -1307,52 +1600,24 @@ class BlockerCore:
         if not self.is_admin():
             return False, "Administrator privileges required!"
 
-        errors = []
+        try:
+            self._remove_hosts_blocks()
+        except OSError as e:
+            return False, f"Could not clean the hosts file: {e}"
 
-        # 1. Force stop any active blocking (bypass password)
         self.is_blocking = False
+        self.active_enforcement_mode = None
         self.session_id = None
         self.end_time = None
+        self.clear_session_state()
 
-        # Stop the bypass logger HTTP server so no local port stays bound
         try:
             if self.bypass_logger:
                 self.bypass_logger.stop_server()
         except Exception as e:
-            errors.append(f"Bypass logger: {str(e)}")
+            logger.warning("Could not stop the bypass attempt logger: %s", e)
 
-        # 2. Clean hosts file - remove our markers section only
-        try:
-            with open(HOSTS_PATH, 'r', encoding='utf-8', errors='ignore') as f:
-                content = f.read()
-
-            # Remove our block section (between markers)
-            if MARKER_START in content and MARKER_END in content:
-                start_idx = content.find(MARKER_START)
-                end_idx = content.find(MARKER_END) + len(MARKER_END)
-                if start_idx < end_idx:
-                    content = content[:start_idx] + content[end_idx:]
-            
-            # Clean up any extra blank lines left over
-            while '\n\n\n' in content:
-                content = content.replace('\n\n\n', '\n\n')
-
-            self._write_hosts_file(content.strip() + '\n')
-
-        except Exception as e:
-            errors.append(f"Hosts file: {str(e)}")
-
-        # 3. Flush DNS cache
-        try:
-            self._flush_dns()
-        except Exception as e:
-            errors.append(f"DNS flush: {str(e)}")
-
-        # 4. Remove crash-recovery session state (no longer relevant)
-        self.clear_session_state()
-
-        if errors:
-            return True, f"Cleanup completed with warnings: {'; '.join(errors)}"
+        self._flush_dns()
         return True, "System cleanup complete! All blocks removed."
 
     def export_config(self, filepath):
@@ -1370,41 +1635,67 @@ class BlockerCore:
             logger.warning(f"Failed to export config: {e}")
             return False
 
-    def _normalize_site(self, site) -> Optional[str]:
+    def _normalize_site(self, site: object, *, keep_www: bool = False) -> Optional[str]:
         """Normalize a site entry to a bare hostname; None if invalid."""
         if not site or not isinstance(site, str):
             return None
         site = site.lower().strip()
-        for prefix in ['https://', 'http://', 'www.']:
-            if site.startswith(prefix):
-                site = site[len(prefix):]
-        site = site.split('/')[0].strip()
+        try:
+            address = urlsplit(site if site.startswith(('https://', 'http://')) else '//' + site)
+            if address.username is not None or (address.port is None and address.netloc.endswith(':')):
+                return None
+            site = (address.hostname or '').rstrip('.')
+        except ValueError:
+            return None
+        if not keep_www:
+            site = site.removeprefix('www.')
         if not site or not self._is_valid_hostname(site):
             return None
         return site
 
     def import_config(self, filepath):
-        """Import configuration from file"""
+        """Merge site rules and apply category settings from a site-list export."""
         try:
             with open(filepath, 'r', encoding='utf-8') as f:
                 config = json.load(f)
-            if 'blacklist' in config:
-                blacklist_data = config['blacklist']
-                if isinstance(blacklist_data, list):
-                    for raw in blacklist_data:
-                        site = self._normalize_site(raw)
-                        if site and site not in self.blacklist:
-                            self.blacklist.append(site)
-            if 'whitelist' in config:
-                whitelist_data = config['whitelist']
-                if isinstance(whitelist_data, list):
-                    for raw in whitelist_data:
-                        site = self._normalize_site(raw)
-                        if site and site not in self.whitelist:
-                            self.whitelist.append(site)
-            self.save_config()
+            if not isinstance(config, dict) or 'backup_version' in config:
+                return False
+            imported: dict[str, list[str]] = {}
+            for key in ('blacklist', 'whitelist'):
+                entries = config.get(key, [])
+                if not isinstance(entries, list):
+                    return False
+                sites = []
+                for entry in entries:
+                    host = self._normalize_site(entry, keep_www=True)
+                    if host:
+                        # Exported hostnames are exact rules. Pasted URLs follow the Add dialog.
+                        if entry.lower().strip().startswith(('http://', 'https://')):
+                            base = host.removeprefix('www.')
+                            sites.extend((base, f'www.{base}'))
+                        else:
+                            sites.append(host)
+                imported[key] = sites
+            categories = config.get('categories_enabled', {})
+            if not isinstance(categories, dict):
+                return False
+            category_updates = {name: flag for name, flag in categories.items() if name in SITE_CATEGORIES}
+            if any(not isinstance(flag, bool) for flag in category_updates.values()):
+                return False
+            if not (imported['blacklist'] or imported['whitelist'] or category_updates):
+                return False
+
+            blacklist = list(dict.fromkeys([*self.blacklist, *imported['blacklist']]))
+            whitelist = list(dict.fromkeys([*self.whitelist, *imported['whitelist']]))
+            categories_enabled = {**self.categories_enabled, **category_updates}
+            settings = self._config_data()
+            settings.update(blacklist=blacklist, whitelist=whitelist, categories_enabled=categories_enabled)
+            atomic_write_json(self.config_path, settings)
+            self.blacklist = blacklist
+            self.whitelist = whitelist
+            self.categories_enabled = categories_enabled
             return True
-        except (IOError, OSError, json.JSONDecodeError, KeyError, TypeError) as e:
+        except (OSError, ValueError, TypeError) as e:
             logger.warning(f"Failed to import config: {e}")
             return False
 

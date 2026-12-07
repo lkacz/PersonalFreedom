@@ -627,7 +627,7 @@ class EntitidexProgress:
         if not isinstance(data, dict):
             return progress
 
-        def _as_non_negative_int(value, default=0) -> int:
+        def _as_non_negative_int(value, default: int = 0) -> int:
             try:
                 parsed = int(value)
             except (TypeError, ValueError):

@@ -197,7 +197,7 @@ class TestGenerateDailyRewardItem(unittest.TestCase):
     
     def test_generate_daily_reward_with_legendary(self) -> None:
         """Test daily reward with Legendary equipped stays Legendary."""
-        adhd = {"equipped": {"weapon": {"rarity": "Legendary"}}}
+        adhd = {"equipped": {"Weapon": {"rarity": "Legendary", "power": 500}}}
         item = generate_daily_reward_item(adhd)
         # Can't go higher than Legendary
         self.assertEqual(item["rarity"], "Legendary")

@@ -10,6 +10,7 @@ import random
 import time
 from typing import Optional, Callable
 from PySide6 import QtWidgets, QtCore, QtGui
+from gamification import PRIORITY_REWARD_WEIGHTS, get_focus_rarity_distribution, get_unlocked_rarity_probabilities
 
 
 # ============================================================================
@@ -129,6 +130,9 @@ def _extract_power_gate_ui_state(power_gating: Optional[dict]) -> tuple[set[str]
     except (TypeError, ValueError):
         roll_ceiling = 100.0
     roll_ceiling = max(0.0, min(100.0, roll_ceiling))
+    if gating.get("all_weighted_locked"):
+        # The entire bar represents the guaranteed highest unlocked tier.
+        roll_ceiling = 100.0
 
     message = gating.get("message", "")
     if not isinstance(message, str):
@@ -136,6 +140,17 @@ def _extract_power_gate_ui_state(power_gating: Optional[dict]) -> tuple[set[str]
     message = message.strip()
 
     return locked_tiers, roll_ceiling, message
+
+
+def _rarity_bar_distribution(tiers, weights, locked):
+    """Keep the original bar coordinates and label each tier with its obtainable odds."""
+    odds = get_unlocked_rarity_probabilities(tiers, weights, locked)
+    if any(w > 0 and tier not in locked for tier, w in zip(tiers, weights)):
+        total = sum(weights)
+        widths = [w * 100.0 / total for w in weights]
+    else:
+        widths = odds
+    return widths, dict(zip(tiers, odds))
 
 
 def _build_bounce_path(
@@ -1662,13 +1677,7 @@ class PriorityLotteryDialog(QtWidgets.QDialog):
     finished_signal = QtCore.Signal(bool, str, object)
     
     # Rarity weights for priority rewards (inverted - high tiers more common!)
-    RARITY_WEIGHTS = {
-        "Common": 5,
-        "Uncommon": 10,
-        "Rare": 30,
-        "Epic": 35,
-        "Legendary": 20
-    }
+    RARITY_WEIGHTS = PRIORITY_REWARD_WEIGHTS
     
     def __init__(
         self,
@@ -1724,6 +1733,11 @@ class PriorityLotteryDialog(QtWidgets.QDialog):
         self.rarity_locked_tiers, self.rarity_roll_ceiling, self.rarity_lock_message = _extract_power_gate_ui_state(
             self._pre_rolled_result.get("power_gating")
         )
+        tiers = list(PRIORITY_REWARD_WEIGHTS)
+        widths, self.rarity_odds = _rarity_bar_distribution(
+            tiers, list(PRIORITY_REWARD_WEIGHTS.values()), self.rarity_locked_tiers
+        )
+        self.RARITY_WEIGHTS = dict(zip(tiers, widths))
 
         chance_from_backend = self._pre_rolled_result.get("chance")
         if isinstance(chance_from_backend, (int, float)):
@@ -1920,20 +1934,11 @@ class PriorityLotteryDialog(QtWidgets.QDialog):
         self.stage2_title = QtWidgets.QLabel("✨ Stage 2: Rarity Roll")
         self.stage2_title.setStyleSheet("color: #666; font-size: 12px; font-weight: bold;")
         # Add tooltip explaining rarity distribution (inverted for priorities!)
-        total_weight = sum(self.RARITY_WEIGHTS.values())
-        rarity_breakdown = "\n".join([
-            f"{r}: {self.RARITY_WEIGHTS[r]}% ({self.RARITY_WEIGHTS[r]*100//total_weight}% actual)"
-            for r in ["Legendary", "Epic", "Rare", "Uncommon", "Common"]
-        ])
+        rarity_breakdown = "\n".join(f"{r}: {p:.1f}%" for r, p in reversed(self.rarity_odds.items()))
         self.stage2_title.setToolTip(
             f"🎲 Rarity Distribution (Priority Rewards):\n"
             f"──────────────────────\n"
-            f"Legendary: {self.RARITY_WEIGHTS['Legendary']}%\n"
-            f"Epic: {self.RARITY_WEIGHTS['Epic']}%\n"
-            f"Rare: {self.RARITY_WEIGHTS['Rare']}%\n"
-            f"Uncommon: {self.RARITY_WEIGHTS['Uncommon']}%\n"
-            f"Common: {self.RARITY_WEIGHTS['Common']}%\n\n"
-            f"⭐ Priority rewards favor high tiers!"
+            f"{rarity_breakdown}"
         )
         stage2_layout.addWidget(self.stage2_title)
         
@@ -2058,7 +2063,6 @@ class PriorityLotteryDialog(QtWidgets.QDialog):
     
     def _on_stage2_complete(self):
         """Handle rarity roll completion."""
-        self.won_rarity = self.stage2_slider.get_rarity_at_position(self.rarity_roll)
         rarity_colors = {
             "Common": "#9e9e9e",
             "Uncommon": "#4caf50",
@@ -2818,13 +2822,21 @@ class MergeTwoStageLotteryDialog(QtWidgets.QDialog):
             if isinstance(tier_weights, list) and len(tier_weights) == len(self.TIERS)
             else self._calculate_tier_weights()
         )
+        self.tier_weights, self.tier_odds = _rarity_bar_distribution(self.TIERS, self.tier_weights, self.locked_tiers)
         
         # Pre-roll tier (only matters if success). If pre-rolled values are provided,
         # use them so animation only reveals backend-authoritative outcomes.
         if tier_roll is None and rolled_tier in self.TIERS:
             tier_roll = self._midpoint_roll_for_tier(rolled_tier)
-        self.tier_roll = float(tier_roll) if tier_roll is not None else (random.random() * 100.0)
-        self.tier_roll = max(0.0, min(self.tier_roll_ceiling, self.tier_roll))
+        if tier_roll is None:
+            self.tier_roll_percentile = random.random() * 100.0
+            self.tier_roll = self.tier_roll_percentile / 100.0 * self.tier_roll_ceiling
+            if power_gating and power_gating.get("all_weighted_locked"):
+                self.tier_roll = 0.0
+        else:
+            self.tier_roll = float(tier_roll)
+            self.tier_roll_percentile = self.tier_roll / self.tier_roll_ceiling * 100.0 if self.tier_roll_ceiling else 0.0
+        self.tier_roll = max(0.0, min(math.nextafter(self.tier_roll_ceiling, 0.0), self.tier_roll))
         self.rolled_tier = rolled_tier if rolled_tier in self.TIERS else self._determine_tier(self.tier_roll)
         self.rolled_tier = _coerce_unlocked_tier(self.rolled_tier, self.TIERS, self.locked_tiers)
         resolved_celestial_roll = celestial_roll
@@ -2992,6 +3004,8 @@ class MergeTwoStageLotteryDialog(QtWidgets.QDialog):
             celestial_chance=self.celestial_chance,
             locked_tiers=list(self.locked_tiers),
         )
+        self.stage1_slider.tier_weights = list(self.tier_weights)
+        self.stage1_slider.total = sum(self.tier_weights)
         self.stage1_slider.setFixedHeight(60)
         stage1_layout.addWidget(self.stage1_slider)
 
@@ -3087,7 +3101,7 @@ class MergeTwoStageLotteryDialog(QtWidgets.QDialog):
         for tier, weight in zip(self.TIERS, self.tier_weights):
             if weight <= 0:
                 continue
-            pct = (weight / total) * 100.0 * base_scale
+            pct = self.tier_odds[tier] * base_scale
             color = self.TIER_COLORS.get(tier, "#888")
             if tier in self.locked_tiers:
                 label = QtWidgets.QLabel(f"<b style='color:#888;'>🔒</b>:{pct:.0f}%")
@@ -3536,6 +3550,7 @@ class WaterTierSliderWidget(QtWidgets.QWidget):
         self.position = 0.0
         self.zone_widths = self._calculate_zone_widths()
         self.locked_tiers = _normalize_locked_tiers(locked_tiers)
+        self.zone_widths, self.odds = _rarity_bar_distribution(self.TIERS, self.zone_widths, self.locked_tiers)
         self.setMinimumSize(400, 60)
     
     # Moving window: [5, 15, 60, 15, 5] centered on glass tier (same as merge)
@@ -3976,20 +3991,10 @@ class WaterLotteryDialog(QtWidgets.QDialog):
         
         self.stage1_title = QtWidgets.QLabel(f"✨ Stage 1: What Tier? (Glass #{self.glass_number})")
         self.stage1_title.setFont(QtGui.QFont("Arial", 12, QtGui.QFont.Bold))
-        # Add tooltip explaining tier distribution
-        center_tier = min(self.glass_number - 1, 4)
-        tier_names = ["Common", "Uncommon", "Rare", "Epic", "Legendary"]
-        self.stage1_title.setToolTip(
-            f"🎲 Tier Distribution for Glass #{self.glass_number}\n"
-            f"──────────────────────\n"
-            f"Center tier: {tier_names[center_tier]}\n"
-            f"Distribution: [5%, 15%, 60%, 15%, 5%]\n"
-            f"centered on {tier_names[center_tier]}\n\n"
-            f"Drink more glasses for higher tiers!"
-        )
         stage1_layout.addWidget(self.stage1_title)
         
         self.tier_slider = WaterTierSliderWidget(self.glass_number, locked_tiers=list(self.tier_locked_tiers))
+        self.stage1_title.setToolTip("\n".join(f"{tier}: {pct:.1f}%" for tier, pct in self.tier_slider.odds.items()))
         stage1_layout.addWidget(self.tier_slider)
 
         if self.tier_lock_message and self.tier_locked_tiers:
@@ -4140,7 +4145,6 @@ class WaterLotteryDialog(QtWidgets.QDialog):
     
     def _finish_stage_1(self):
         """Finish tier roll, show result and start stage 2."""
-        self.rolled_tier = self.tier_slider.get_tier_at_position(self.tier_roll)
         tier_colors = {
             "Common": "#9e9e9e", "Uncommon": "#4caf50", "Rare": "#2196f3",
             "Epic": "#9c27b0", "Legendary": "#ff9800"
@@ -4342,6 +4346,7 @@ class FocusTimerTierSliderWidget(QtWidgets.QWidget):
         )
         self.zone_widths = self._calculate_zone_widths()
         self.locked_tiers = _normalize_locked_tiers(locked_tiers)
+        self.zone_widths, self.odds = _rarity_bar_distribution(self.TIERS, self.zone_widths, self.locked_tiers)
         self.position = 50.0
         self.result_tier = None
         self.setMinimumSize(400, 70)
@@ -4351,54 +4356,7 @@ class FocusTimerTierSliderWidget(QtWidgets.QWidget):
         if self._explicit_tier_weights and sum(self._explicit_tier_weights) > 0:
             return self._explicit_tier_weights
 
-        # Session length to center tier mapping (must match calculate_rarity_bonuses)
-        # <30min: -1 (base weights), 30min: 0, 1hr: 1, 2hr: 2, 3hr: 3, 4hr+: 4, 5hr+: 5, 6hr+: 6
-        if self.session_minutes >= 360:      # 6hr+ = 100% Legendary
-            center_tier = 6  # Far enough that window gives 100% Legendary
-        elif self.session_minutes >= 300:    # 5hr
-            center_tier = 5
-        elif self.session_minutes >= 240:    # 4hr
-            center_tier = 4
-        elif self.session_minutes >= 180:    # 3hr
-            center_tier = 3
-        elif self.session_minutes >= 120:    # 2hr
-            center_tier = 2
-        elif self.session_minutes >= 60:     # 1hr
-            center_tier = 1
-        elif self.session_minutes >= 30:     # 30min
-            center_tier = 0
-        else:
-            center_tier = -1  # Use base distribution for <30min
-        
-        # Streak bonus (must match calculate_rarity_bonuses)
-        if self.streak_days >= 60:
-            streak_bonus = 0.5
-        elif self.streak_days >= 30:
-            streak_bonus = 0.35
-        elif self.streak_days >= 14:
-            streak_bonus = 0.2
-        elif self.streak_days >= 7:
-            streak_bonus = 0.1
-        else:
-            streak_bonus = 0
-        
-        effective_center = center_tier + streak_bonus
-        
-        if effective_center >= 0:
-            # Moving window must match generate_item().
-            window = [2, 20, 56, 20, 2]
-            weights = [0, 0, 0, 0, 0]
-            
-            for offset, pct in zip([-2, -1, 0, 1, 2], window):
-                # Use round() instead of int() for proper rounding (matches generate_item fix)
-                target_tier = round(effective_center + offset)
-                clamped_tier = max(0, min(4, target_tier))
-                weights[clamped_tier] += pct
-            
-            return weights
-        else:
-            # Base distribution (<30min) - must match ITEM_RARITIES weights
-            return [50, 30, 15, 4, 1]  # Common-heavy
+        return get_focus_rarity_distribution(self.session_minutes, self.streak_days)["weights"]
     
     def set_position(self, pos: float):
         """Set marker position (0-100)."""
@@ -4485,7 +4443,7 @@ class FocusTimerTierSliderWidget(QtWidgets.QWidget):
                 painter.setOpacity(1.0)
                 painter.setPen(_PaintCache.COLOR_GRAY if tier_locked else _PaintCache.COLOR_WHITE)
                 painter.setFont(_PaintCache.FONT_LABEL_MEDIUM)
-                label = f"{'🔒' if tier_locked else tier[:3]}:{width:.0f}%"
+                label = f"{'🔒' if tier_locked else tier[:3]}:{self.odds[tier]:.1f}%"
                 painter.drawText(
                     int(cumulative_x), bar_y,
                     int(zone_width), bar_height,
@@ -4852,8 +4810,7 @@ class FocusTimerLotteryDialog(QtWidgets.QDialog):
     
     def _show_result(self):
         """Show the won item."""
-        tier = self.tier_slider.get_tier_at_position(self.tier_roll)
-        self.rolled_tier = tier
+        tier = self.rolled_tier
         tier_colors = {
             "Common": "#9e9e9e", "Uncommon": "#4caf50", "Rare": "#2196f3",
             "Epic": "#9c27b0", "Legendary": "#ff9800"
@@ -5008,6 +4965,10 @@ class ActivityLotteryDialog(QtWidgets.QDialog):
             self.tier_weights = self._calculate_tier_weights()
 
         # Pre-roll the position (0-100) for animation target
+        if (self.item is not None and resolved_tier_roll is None and self.power_gating
+                and self.power_gating.get("original_roll") is not None):
+            resolved_tier_roll = self.power_gating.get("roll")
+        self.tier_weights, _ = _rarity_bar_distribution(self.TIERS, self.tier_weights, self.locked_tiers)
         if resolved_tier_roll is None:
             self.tier_roll = self._get_position_for_tier(self.rolled_tier)
         else:
@@ -5234,7 +5195,6 @@ class ActivityLotteryDialog(QtWidgets.QDialog):
     
     def _finish_animation(self):
         """Show final result."""
-        self.rolled_tier = self.tier_slider.get_tier_at_position(self.tier_roll)
         color = self.TIER_COLORS.get(self.rolled_tier, "#aaa")
         
         # Set result on slider to trigger glow effect
@@ -5291,8 +5251,8 @@ class ActivityTierSliderWidget(QtWidgets.QWidget):
     
     def __init__(self, tier_weights: list, locked_tiers: Optional[list] = None, parent=None):
         super().__init__(parent)
-        self.tier_weights = tier_weights  # [Common%, Uncommon%, Rare%, Epic%, Legendary%]
         self.locked_tiers = _normalize_locked_tiers(locked_tiers)
+        self.tier_weights, self.odds = _rarity_bar_distribution(self.TIERS, tier_weights, self.locked_tiers)
         self.position = 0.0
         self.result_tier = None  # For glow effect after result
         self.setMinimumSize(400, 60)
@@ -5374,7 +5334,7 @@ class ActivityTierSliderWidget(QtWidgets.QWidget):
                 painter.setOpacity(1.0)
                 painter.setPen(_PaintCache.COLOR_GRAY if tier_locked else _PaintCache.COLOR_WHITE)
                 painter.setFont(_PaintCache.FONT_LABEL_MEDIUM)
-                label = f"{'🔒' if tier_locked else tier[:3]}:{weight:.0f}%"
+                label = f"{'🔒' if tier_locked else tier[:3]}:{self.odds[tier]:.1f}%"
                 painter.drawText(
                     int(cumulative_x), bar_y,
                     int(zone_width), bar_height,
@@ -5481,7 +5441,8 @@ class WeightLotteryDialog(QtWidgets.QDialog):
         self.power_gating = power_gating
         self.locked_tiers, self.roll_ceiling, self.lock_message = _extract_power_gate_ui_state(self.power_gating)
         self.tier_weights = list(tier_weights) if isinstance(tier_weights, (list, tuple)) and len(tier_weights) == len(self.TIERS) else None
-        resolved_tier_roll = None
+        resolved_tier_roll = (power_gating.get("roll") if power_gating
+                              and power_gating.get("original_roll") is not None else None)
 
         # Dialog-owned canonical generation for daily progress rewards.
         if self.item is None and daily_progress_grams is not None:
@@ -5747,8 +5708,7 @@ class WeightLotteryDialog(QtWidgets.QDialog):
     
     def _show_result(self):
         """Show the won item with polished reveal."""
-        tier = self.tier_slider.get_tier_at_position(self.tier_roll)
-        self.rolled_tier = tier
+        tier = self.rolled_tier
         color = self.TIER_COLORS.get(tier, "#fff")
         
         # Update slider with result (triggers glow effect)
@@ -5863,7 +5823,8 @@ class SleepLotteryDialog(QtWidgets.QDialog):
         self.power_gating = power_gating
         self.locked_tiers, self.roll_ceiling, self.lock_message = _extract_power_gate_ui_state(self.power_gating)
         self.tier_weights = list(tier_weights) if isinstance(tier_weights, (list, tuple)) and len(tier_weights) == len(self.TIERS) else None
-        resolved_tier_roll = None
+        resolved_tier_roll = (power_gating.get("roll") if power_gating
+                              and power_gating.get("original_roll") is not None else None)
 
         # Dialog-owned canonical generation for base sleep rewards.
         if self.item is None and sleep_score is not None:
@@ -6126,8 +6087,7 @@ class SleepLotteryDialog(QtWidgets.QDialog):
     
     def _show_result(self):
         """Show the won item with polished reveal."""
-        tier = self.tier_slider.get_tier_at_position(self.tier_roll)
-        self.rolled_tier = tier
+        tier = self.rolled_tier
         color = self.TIER_COLORS.get(tier, "#fff")
         
         # Update slider with result (triggers glow effect)

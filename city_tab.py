@@ -1629,7 +1629,7 @@ class BuildingPickerDialog(StyledDialog):
         effect_tooltips = {
             "passive_income": "💰 Generates coins automatically over time",
             "merge_success_bonus": "🔧 Increases item merge success chance",
-            "rarity_bias_bonus": "✨ Better chance for rare item drops",
+            "rarity_bias_bonus": "✨ Higher rarity odds for focus-session gear",
             "entity_catch_bonus": "🎯 Higher chance to catch entities",
             "entity_encounter_bonus": "👁️ More entity encounters during sessions",
             "power_bonus": "⚔️ Multiplies your total Power stat",
@@ -2668,7 +2668,7 @@ class BuildingCompleteDialog(StyledDialog):
             base = effect.get("bonus_percent", 0)
             scaling = level_scaling.get("bonus_percent", 0)
             total = base + (level - 1) * scaling
-            return f"✨ +{total}% chance for higher rarity item drops"
+            return f"✨ +{total}% chance to improve a focus-session gear drop by one tier"
         
         elif effect_type == "entity_catch_bonus":
             base = effect.get("bonus_percent", 0)
@@ -2927,7 +2927,7 @@ class BuildingDetailsDialog(StyledDialog):
         effect_tooltips = {
             "passive_income": f"💰 Passive Income: +{current_value:.1f} coins/hour\n\nThis building generates coins automatically over time.\nCoins accumulate even when you're away.\n\n(The architect insisted on 24/7 productivity.\nWe didn't have the heart to tell them about weekends.)",
             "merge_success_bonus": f"🔧 Merge Success Bonus: +{current_value:.0f}%\n\nIncreases your chance of successful item merges.\nMerging combines two identical items into higher rarity.\n\n(Some call it gambling. We call it 'strategic probability enhancement.')",
-            "rarity_bias_bonus": f"✨ Rarity Bias Bonus: +{current_value:.0f}%\n\nBetter chance to receive Rare, Exceptional, or\nLegendary items from all drop sources.\n\n(The RNG gods smile upon this building's residents.)",
+            "rarity_bias_bonus": f"✨ Focus-session gear bonus: +{current_value:.0f}%\n\nShifts focus-session gear odds up one tier before hero power is applied.\nThe tiers are Common, Uncommon, Rare, Epic, and Legendary.",
             "entity_catch_bonus": f"🎯 Entity Catch Bonus: +{current_value:.0f}%\n\nIncreases your chance to successfully catch\nentities when they appear.\n\n(Entities have started calling this building 'The Trap House.')",
             "entity_encounter_bonus": f"👁️ Entity Encounter Bonus: +{current_value:.0f}%\n\nEntities appear more frequently during sessions.\nMore encounters = more collection opportunities!\n\n(Word spreads fast in the entity community, apparently.)",
             "power_bonus": f"⚔️ Power Bonus: +{current_value:.0f}%\n\nMultiplies your total Power stat.\nPower is calculated from all equipped gear.\n\n(Your equipment is literally glowing with approval.)",
@@ -2952,7 +2952,7 @@ class BuildingDetailsDialog(StyledDialog):
             if multi_bonuses.get("scrap_chance_bonus", 0) > 0:
                 bonus_lines.append(f"• Scrap Chance: +{multi_bonuses['scrap_chance_bonus']:.1f}%")
             if multi_bonuses.get("rarity_bias_bonus", 0) > 0:
-                bonus_lines.append(f"• Rarity Bias: +{multi_bonuses['rarity_bias_bonus']:.0f}%")
+                bonus_lines.append(f"• Focus-session gear rarity: +{multi_bonuses['rarity_bias_bonus']:.0f}%")
             if multi_bonuses.get("entity_catch_bonus", 0) > 0:
                 bonus_lines.append(f"• Entity Catch: +{multi_bonuses['entity_catch_bonus']:.0f}%")
             if multi_bonuses.get("xp_bonus", 0) > 0:
@@ -3746,7 +3746,7 @@ class CityTab(QtWidgets.QWidget):
             # Rarity bias (Artisan Guild)
             rarity_bonus = bonuses.get("rarity_bias_bonus", 0)
             if rarity_bonus > 0:
-                bonus_parts.append(f"🎨 +{rarity_bonus}% Rarity")
+                bonus_parts.append(f"🎨 +{rarity_bonus}% Focus Gear Rarity")
             
             # Coin discount (Market)
             coin_discount = bonuses.get("coin_discount", 0)

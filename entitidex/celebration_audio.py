@@ -16,7 +16,7 @@ import logging
 import math
 import struct
 import time
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, SupportsFloat, SupportsIndex, SupportsInt, Tuple
 
 from PySide6.QtCore import QBuffer, QByteArray, QIODevice, QObject, QSettings, Signal, Slot, QThread, QTimer
 from PySide6.QtMultimedia import QAudio, QAudioDevice, QAudioFormat, QAudioSink, QMediaDevices
@@ -540,6 +540,8 @@ class CelebrationAudioManager(QObject):
     @staticmethod
     def _sanitize_volume(value: object, default: float) -> float:
         """Convert persisted values safely to a finite 0..1 range."""
+        if not isinstance(value, (str, bytes, bytearray, memoryview, SupportsFloat, SupportsIndex)):
+            return default
         try:
             vol = float(value)
         except (TypeError, ValueError):
@@ -552,7 +554,7 @@ class CelebrationAudioManager(QObject):
     def _device_key(device: QAudioDevice) -> str:
         """Build a stable-ish key for detecting output device changes."""
         try:
-            raw_id = bytes(device.id())
+            raw_id = bytes(device.id().data())
             if raw_id:
                 return raw_id.hex()
         except Exception:
@@ -566,9 +568,12 @@ class CelebrationAudioManager(QObject):
     def _audio_error_code(error_obj: object) -> int:
         """Normalize Qt audio error enums/values to an int code."""
         try:
-            return int(getattr(error_obj, "value", error_obj))
+            code: object = getattr(error_obj, "value", error_obj)
+            if isinstance(code, (str, bytes, bytearray, SupportsInt, SupportsIndex)):
+                return int(code)
         except Exception:
-            return -1
+            pass
+        return -1
 
     def set_sound_volume(self, vol: float):
         """Set sound effects volume (0.0 to 1.0)."""
@@ -679,7 +684,7 @@ class CelebrationAudioManager(QObject):
             return data
 
         samples = array.array("h")
-        samples.frombytes(bytes(data))
+        samples.frombytes(data.data())
         if not samples:
             return data
 
@@ -725,7 +730,7 @@ class CelebrationAudioManager(QObject):
 
         if state == QAudio.State.StoppedState:
             try:
-                sink_error = self._sink.error()
+                sink_error: object = self._sink.error()
             except Exception:
                 sink_error = QAudio.Error.NoError
             if self._audio_error_code(sink_error) != self._audio_error_code(QAudio.Error.NoError):
@@ -857,7 +862,7 @@ class CelebrationAudioManager(QObject):
             return False
 
     @classmethod
-    def get_instance(cls):
+    def get_instance(cls) -> "CelebrationAudioManager":
         if cls._instance is None:
             cls._instance = cls()
         return cls._instance
@@ -885,7 +890,7 @@ class CelebrationAudioManager(QObject):
         if QThread.currentThread() is not self.thread():
             self._play_requested.emit(QByteArray(data), bool(is_voice))
             return True
-        return self._play_buffer_internal(data, is_voice)
+        return bool(self._play_buffer_internal(data, is_voice))
 
     @Slot(QByteArray, bool)
     def _play_buffer_internal(self, data: QByteArray, is_voice: bool = False) -> bool:

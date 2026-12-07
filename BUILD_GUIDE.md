@@ -34,6 +34,8 @@ Professional installer with Start menu, shortcuts, autostart option.
   > were removed in v5.0.0 — the app now uses lightweight pattern analysis and
   > these are explicitly excluded from the PyInstaller bundle. Do not install them.
 
+- The first Windows build downloads two pinned Piper voice models (about 184 MB total) and verifies their checksums. For an offline build, run `python tools/prepare_voice_models.py` while connected, then keep the verified files in `voices/`.
+
 ### For Building Installer (Optional):
 - [Inno Setup 6.0+](https://jrsoftware.org/isinfo.php) (free)
 

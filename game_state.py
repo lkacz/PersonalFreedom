@@ -19,13 +19,18 @@ Race Condition Prevention:
 """
 
 from PySide6 import QtCore
-from typing import Optional, Dict, Any, List, Callable
+from typing import Optional, Dict, List, Callable, TYPE_CHECKING
 from contextlib import contextmanager
 import copy
 import logging
 import uuid
 
+from app_utils import BASE_INVENTORY_CAPACITY, identify_inventory, trim_inventory
+
 logger = logging.getLogger(__name__)
+
+if TYPE_CHECKING:
+    from core_logic import BlockerCore
 
 
 def deep_copy_item(item: dict) -> dict:
@@ -130,7 +135,7 @@ class GameStateManager(QtCore.QObject):
     config_saved = QtCore.Signal()
     config_loaded = QtCore.Signal()
     
-    def __init__(self, blocker, parent: Optional[QtCore.QObject] = None):
+    def __init__(self, blocker: "BlockerCore", parent: Optional[QtCore.QObject] = None):
         super().__init__(parent)
         self._blocker = blocker
         self._batch_depth = 0  # Support nested batch operations
@@ -157,22 +162,26 @@ class GameStateManager(QtCore.QObject):
     @property
     def inventory(self) -> list:
         """Access to inventory list."""
-        return self.adhd_buster.get("inventory", [])
+        inventory: list[dict] = self.adhd_buster.get("inventory", [])
+        return inventory
     
     @property
     def equipped(self) -> dict:
         """Access to equipped items dict."""
-        return self.adhd_buster.get("equipped", {})
+        equipped: dict[str, dict] = self.adhd_buster.get("equipped", {})
+        return equipped
     
     @property
     def coins(self) -> int:
         """Get current coin count."""
-        return self.adhd_buster.get("coins", 0)
+        coins: int = self.adhd_buster.get("coins", 0)
+        return coins
     
     @property
     def materials(self) -> int:
         """Get current materials count (merge leftovers/crafting)."""
-        return self.adhd_buster.get("materials", 0)
+        materials: int = self.adhd_buster.get("materials", 0)
+        return materials
     
     # === Batch Operations ===
     
@@ -247,6 +256,29 @@ class GameStateManager(QtCore.QObject):
             # All signals emitted here, single save
         """
         return _BatchContext(self)
+
+    @contextmanager
+    def reward_transaction(self):
+        """Persist a confirmed reward before publishing its signals or revealing it."""
+        if self._batch_mode:
+            raise RuntimeError("A reward transaction must own the outermost batch")
+        from gamification import sync_hero_data
+
+        before = copy.deepcopy(self.adhd_buster)
+        self.begin_batch()
+        try:
+            yield
+            sync_hero_data(self.adhd_buster)
+            if self._blocker.save_config() is False:
+                raise OSError("Could not save the reward to the profile")
+        except BaseException:
+            self.adhd_buster.clear()
+            self.adhd_buster.update(before)
+            self._pending_signals.clear()
+            raise
+        finally:
+            self._save_pending = False
+            self.end_batch()
     
     def _sync_and_save(self):
         """Sync gamification data and save to disk."""
@@ -287,7 +319,7 @@ class GameStateManager(QtCore.QObject):
     # === State Modification Methods ===
     
     # Base maximum inventory size to prevent unbounded growth
-    MAX_INVENTORY_SIZE = 500
+    MAX_INVENTORY_SIZE = BASE_INVENTORY_CAPACITY
     
     # Valid equipment slots (must match GEAR_SLOTS in gamification.py)
     VALID_SLOTS = {"Helmet", "Chestplate", "Gauntlets", "Boots", "Shield", "Weapon", "Cloak", "Amulet"}
@@ -295,10 +327,8 @@ class GameStateManager(QtCore.QObject):
     def get_max_inventory_size(self) -> int:
         """Get maximum inventory size including entity perk bonuses."""
         try:
-            from gamification import get_entity_qol_perks
-            qol_perks = get_entity_qol_perks(self.adhd_buster)
-            bonus_slots = qol_perks.get("inventory_slots", 0)
-            return self.MAX_INVENTORY_SIZE + bonus_slots
+            from gamification import calculate_inventory_capacity
+            return calculate_inventory_capacity(self.adhd_buster, self.MAX_INVENTORY_SIZE)
         except Exception:
             return self.MAX_INVENTORY_SIZE
     
@@ -366,9 +396,7 @@ class GameStateManager(QtCore.QObject):
             self.adhd_buster["total_collected"] = self.adhd_buster.get("total_collected", 0) + 1
         
         # Cap inventory size (with entity perk bonus) to prevent unbounded growth
-        max_size = self.get_max_inventory_size()
-        if len(inventory) > max_size:
-            self.adhd_buster["inventory"] = inventory[-max_size:]
+        trim_inventory(self.adhd_buster, self.get_max_inventory_size())
         
         self._save_config()
         
@@ -384,15 +412,8 @@ class GameStateManager(QtCore.QObject):
             logger.warning("remove_item called with empty item_id")
             return False
         
-        inventory = self.adhd_buster.get("inventory", [])
-        for i, item in enumerate(inventory):
-            if self._match_item(item, item_id):
-                inventory.pop(i)
-                self._save_config()
-                self._emit(self.item_removed, item_id)
-                self._emit(self.inventory_changed)
-                return True
-        return False
+        items = self._items_by_identifiers([item_id])
+        return bool(items and self.bulk_remove_items(items))
     
     def equip_item(self, slot: str, item: dict) -> bool:
         """Equip an item to a slot.
@@ -415,17 +436,13 @@ class GameStateManager(QtCore.QObject):
             # Allow it anyway for forward compatibility with new slots
         
         equipped = self.adhd_buster.setdefault("equipped", {})
-        old_item = equipped.get(slot)
+        trim_inventory(self.adhd_buster, self.get_max_inventory_size())
         
         # Deep copy to prevent external code from retaining references that could mutate equipped gear
         item_copy = deep_copy_item(item)
         
-        # Ensure item has a unique item_id (for reliable identification)
-        if not item_copy.get("item_id"):
-            import uuid
-            item_copy["item_id"] = str(uuid.uuid4())
-        
         equipped[slot] = item_copy
+        trim_inventory(self.adhd_buster, self.get_max_inventory_size())
         self._save_config()
         
         self._emit(self.item_equipped, slot, item_copy)
@@ -454,6 +471,8 @@ class GameStateManager(QtCore.QObject):
             self._save_config()
             self._emit(self.equipment_changed, slot)
             return None
+
+        trim_inventory(self.adhd_buster, self.get_max_inventory_size())
         
         # Remove from equipped (item remains in inventory)
         del equipped[slot]
@@ -475,9 +494,9 @@ class GameStateManager(QtCore.QObject):
         """
         if amount < 0:
             logger.warning(f"add_coins called with negative amount {amount}, use spend_coins instead")
-            return self.adhd_buster.get("coins", 0)
+            return self.coins
         
-        current = self.adhd_buster.get("coins", 0)
+        current = self.coins
         # Cap coins to prevent integer overflow (2 billion max)
         new_total = min(current + amount, 2_000_000_000)
         self.adhd_buster["coins"] = new_total
@@ -498,9 +517,9 @@ class GameStateManager(QtCore.QObject):
             amount: Materials to add (must be non-negative)
         """
         if amount <= 0:
-            return self.adhd_buster.get("materials", 0)
+            return self.materials
         
-        current = self.adhd_buster.get("materials", 0)
+        current = self.materials
         # Cap materials to reasonable maximum (999,999)
         new_total = min(current + amount, 999_999)
         self.adhd_buster["materials"] = new_total
@@ -531,7 +550,7 @@ class GameStateManager(QtCore.QObject):
             return new_total
         except ImportError:
             # City module not available, store in adhd_buster directly
-            current = self.adhd_buster.get("scrap", 0)
+            current: int = self.adhd_buster.get("scrap", 0)
             new_total = min(current + amount, 999_999)
             self.adhd_buster["scrap"] = new_total
             self._save_config()
@@ -543,11 +562,11 @@ class GameStateManager(QtCore.QObject):
         Args:
             amount: Luck bonus to add (must be non-negative)
         """
+        current: int = self.adhd_buster.get("luck_bonus", 0)
         if amount < 0:
             logger.warning(f"add_luck_bonus called with negative amount {amount}")
-            return self.adhd_buster.get("luck_bonus", 0)
+            return current
         
-        current = self.adhd_buster.get("luck_bonus", 0)
         # Cap luck bonus to reasonable maximum (10000)
         new_total = min(current + amount, 10_000)
         self.adhd_buster["luck_bonus"] = new_total
@@ -565,7 +584,7 @@ class GameStateManager(QtCore.QObject):
         """
         import time
         
-        current = self.adhd_buster.get("luck_bonus", 0)
+        current: int = self.adhd_buster.get("luck_bonus", 0)
         if current <= 0:
             return 0
         
@@ -580,71 +599,56 @@ class GameStateManager(QtCore.QObject):
         logger.info(f"Luck bonus decayed: {current} -> {new_total} (-{amount})")
         return new_total
     
+    def sellable_inventory(self) -> list[dict]:
+        """Get unequipped gear with stable identifiers for dialog selections."""
+        inventory = identify_inventory(self.adhd_buster)
+        equipped_ids = {item["item_id"] for item in self.equipped.values() if item}
+        return [item for item in inventory if item["item_id"] not in equipped_ids]
+
+    def _owned_selection(self, items: List[dict]) -> list[dict]:
+        available = {item["item_id"]: item for item in self.sellable_inventory()}
+        selected = []
+        for requested in items:
+            if not requested:
+                continue
+            item_id = requested.get("item_id")
+            if not item_id:
+                # A legacy caller may hold a copy made before UUID assignment.
+                item_id = next((key for key, owned in available.items()
+                                if all(owned.get(k) == v for k, v in requested.items())), None)
+            owned = available.pop(item_id, None)
+            if owned is not None:
+                selected.append(owned)
+        return selected
+
+    def _consume_inventory(self, items: list[dict]) -> None:
+        removed_ids = {item["item_id"] for item in items}
+        self.inventory[:] = [item for item in self.inventory if item["item_id"] not in removed_ids]
+        for item in items:
+            self._emit(self.item_removed, item["item_id"])
+        self._emit(self.inventory_changed)
+        self._save_config()
+
     def bulk_remove_items(self, items: List[dict]) -> int:
-        """Remove multiple items from inventory. Returns number removed.
-        
-        Matches items by item_id, obtained_at+slot, or name+slot+rarity.
-        """
-        if not items:
-            return 0
-        
-        self.begin_batch()
-        try:
-            inventory = self.adhd_buster.get("inventory", [])
-            
-            # Build removal set using multiple identifiers (priority: item_id > timestamp+slot > key)
-            items_to_remove = set()
-            for i in items:
-                # Use item_id if available (most reliable)
-                if i.get("item_id"):
-                    items_to_remove.add(("id", i.get("item_id")))
-                # Use timestamp+slot as secondary identifier
-                elif i.get("obtained_at"):
-                    items_to_remove.add(("ts_slot", (i.get("obtained_at"), i.get("slot"))))
-                # Fallback for legacy items
-                else:
-                    items_to_remove.add(("key", (i.get("name"), i.get("slot"), i.get("rarity"))))
-            
-            removed_keys = set()
-            new_inventory = []
-            removed_count = 0
-            
-            for item in inventory:
-                item_id = item.get("item_id")
-                item_ts = item.get("obtained_at")
-                item_slot = item.get("slot")
-                item_key = (item.get("name"), item.get("slot"), item.get("rarity"))
-                
-                should_remove = False
-                # Check by item_id first
-                if item_id and ("id", item_id) in items_to_remove and ("id", item_id) not in removed_keys:
-                    should_remove = True
-                    removed_keys.add(("id", item_id))
-                # Check by timestamp+slot
-                elif item_ts and ("ts_slot", (item_ts, item_slot)) in items_to_remove and ("ts_slot", (item_ts, item_slot)) not in removed_keys:
-                    should_remove = True
-                    removed_keys.add(("ts_slot", (item_ts, item_slot)))
-                # Fallback for items without timestamp or id
-                elif not item_ts and not item_id and ("key", item_key) in items_to_remove:
-                    remove_identifier = ("key_instance", item_key)
-                    if remove_identifier not in removed_keys:
-                        should_remove = True
-                        removed_keys.add(remove_identifier)
-                
-                if should_remove:
-                    removed_count += 1
-                    self._emit(self.item_removed, item.get("id") or item.get("obtained_at") or "")
-                else:
-                    new_inventory.append(item)
-            
-            self.adhd_buster["inventory"] = new_inventory
-            self._save_config()
-            self._emit(self.inventory_changed)
-            
-            return removed_count
-        finally:
-            self.end_batch()
-    
+        """Remove the requested unequipped gear, once per owned item."""
+        with self.batch():
+            owned = self._owned_selection(items)
+            if owned:
+                self._consume_inventory(owned)
+            return len(owned)
+
+    def sell_inventory_items(self, items: List[dict], total_value: int) -> bool:
+        """Commit an entire confirmed sale at its quoted price."""
+        if not items or total_value < 0:
+            return False
+        with self.batch():
+            owned = self._owned_selection(items)
+            if len(owned) != len(items):
+                return False
+            self._consume_inventory(owned)
+            self.add_coins(total_value)
+        return True
+
     def spend_coins(self, amount: int) -> bool:
         """Spend coins if sufficient. Returns True if successful.
         
@@ -737,139 +741,67 @@ class GameStateManager(QtCore.QObject):
         
         return (new_xp, new_level, leveled_up)
     
-    def merge_items(self, item_ids: List[str], result_item: dict) -> bool:
-        """Merge items into a new item.
-        
-        Uses flexible item matching that handles items without 'id' fields.
-        Deep copies the result_item to ensure isolation.
-        """
-        if not item_ids:
-            logger.warning("merge_items called with empty item_ids list")
-            return False
-        if not result_item:
-            logger.warning("merge_items called with empty result_item")
-            return False
-        
-        inventory = self.adhd_buster.get("inventory", [])
-        
-        # Find and remove source items using flexible matching
-        items_to_remove = set()
-        for item_id in item_ids:
-            for idx, item in enumerate(inventory):
-                if idx not in items_to_remove and self._match_item(item, item_id):
-                    items_to_remove.add(idx)
+    def _items_by_identifiers(self, identifiers: List[str]) -> list[dict]:
+        available = self.sellable_inventory()
+        selected = []
+        for identifier in identifiers:
+            for index, item in enumerate(available):
+                if self._match_item(item, identifier):
+                    selected.append(available.pop(index))
                     break
-        
-        if len(items_to_remove) != len(item_ids):
-            logger.warning(f"merge_items: only found {len(items_to_remove)}/{len(item_ids)} items")
-            return False  # Not all items found
-        
-        # Remove items in reverse order to maintain indices
-        new_inventory = [item for idx, item in enumerate(inventory) if idx not in items_to_remove]
-        
-        # Deep copy result item to ensure isolation
-        result_copy = deep_copy_item(result_item)
-        # Ensure item has a unique item_id (for reliable identification)
-        if not result_copy.get("item_id"):
-            import uuid
-            result_copy["item_id"] = str(uuid.uuid4())
-        new_inventory.append(result_copy)
-        self.adhd_buster["inventory"] = new_inventory
-        self._save_config()
-        
-        self._emit(self.items_merged, result_copy)
-        self._emit(self.inventory_changed)
-        self._emit_power_update()  # In case merged item is equipped
-        return True
-    
-    def perform_merge(self, items: List[dict], result_item: Optional[dict], 
-                      success: bool) -> bool:
-        """
-        Perform a merge operation - remove source items, add result if successful.
-        
-        This is the preferred method for UI code to perform merges. It handles:
-        - Removing source items by matching obtained_at or name+slot+rarity
-        - Adding the result item (deep copied) on success
-        - Proper signal emission
-        
-        Args:
-            items: List of source items to remove
-            result_item: The result item to add (None if merge failed)
-            success: Whether the merge succeeded
-        
-        Returns:
-            True if operation completed successfully
-        """
-        if not items:
-            logger.warning("perform_merge called with empty items list")
+        return selected
+
+    def merge_items(self, item_ids: List[str], result_item: dict) -> bool:
+        """Merge the specified owned gear into a new item."""
+        if not result_item:
             return False
-        
-        self.begin_batch()
-        try:
-            inventory = self.adhd_buster.get("inventory", [])
-            
-            # Build removal set using multiple identifiers (priority: item_id > timestamp > key)
-            items_to_remove = set()
-            for i in items:
-                # Use item_id if available (most reliable)
-                if i.get("item_id"):
-                    items_to_remove.add(("id", i.get("item_id")))
-                # Use timestamp+slot as secondary identifier
-                elif i.get("obtained_at"):
-                    items_to_remove.add(("ts_slot", (i.get("obtained_at"), i.get("slot"))))
-                # Also add name+slot+rarity as fallback identifier
-                else:
-                    items_to_remove.add(("key", (i.get("name"), i.get("slot"), i.get("rarity"))))
-            
-            # Track which items have been removed (to handle duplicates correctly)
-            removed_keys = set()
-            new_inventory = []
-            for item in inventory:
-                item_id = item.get("item_id")
-                item_ts = item.get("obtained_at")
-                item_slot = item.get("slot")
-                item_key = (item.get("name"), item.get("slot"), item.get("rarity"))
-                
-                # Check if this item should be removed
-                should_remove = False
-                
-                # Check by item_id first
-                if item_id and ("id", item_id) in items_to_remove and ("id", item_id) not in removed_keys:
-                    should_remove = True
-                    removed_keys.add(("id", item_id))
-                # Check by timestamp+slot
-                elif item_ts and ("ts_slot", (item_ts, item_slot)) in items_to_remove and ("ts_slot", (item_ts, item_slot)) not in removed_keys:
-                    should_remove = True
-                    removed_keys.add(("ts_slot", (item_ts, item_slot)))
-                # Fallback for items without timestamp or id
-                elif not item_ts and not item_id and ("key", item_key) in items_to_remove:
-                    remove_identifier = ("key_instance", item_key)
-                    if remove_identifier not in removed_keys:
-                        should_remove = True
-                        removed_keys.add(remove_identifier)
-                
-                if not should_remove:
-                    new_inventory.append(item)
-            
-            # Add result item if merge succeeded
-            if success and result_item:
-                result_copy = deep_copy_item(result_item)
-                # Ensure item has a unique item_id (for reliable identification)
-                if not result_copy.get("item_id"):
-                    import uuid
-                    result_copy["item_id"] = str(uuid.uuid4())
-                new_inventory.append(result_copy)
+        items = self._items_by_identifiers(item_ids)
+        return len(items) == len(item_ids) and self.perform_merge(items, result_item, True)
+
+    def perform_merge(self, items: List[dict], result_item: Optional[dict],
+                      success: bool, *, cost: int = 0, salvaged_item: Optional[dict] = None,
+                      scrap: int = 0) -> bool:
+        """Validate all inputs and commit gear, costs and scrap in one save."""
+        if not items or cost < 0 or (success and not result_item):
+            return False
+        owned = self._owned_selection(items)
+        if len(owned) != len(items) or self.coins < cost:
+            return False
+        if salvaged_item is not None:
+            saved_id = salvaged_item.get("item_id")
+            if not saved_id or not any(item["item_id"] == saved_id for item in owned):
+                return False
+            owned = [item for item in owned if item["item_id"] != saved_id]
+
+        return self._settle_merge_items(owned, result_item if success else None, cost, scrap)
+
+    def settle_merge_followup(self, previous_reward: Optional[dict], reward: Optional[dict],
+                              cost: int = 0) -> bool:
+        """Exchange a committed merge prize or purchase recovery after a loss."""
+        owned = self._owned_selection([previous_reward]) if previous_reward else []
+        if (previous_reward and not owned) or cost < 0 or self.coins < cost:
+            return False
+        return self._settle_merge_items(owned, reward, cost, 0)
+
+    def _settle_merge_items(self, owned: list[dict], reward: Optional[dict],
+                            cost: int, scrap: int) -> bool:
+        result_copy = deep_copy_item(reward) if reward else None
+        if result_copy and not result_copy.get("item_id"):
+            result_copy["item_id"] = str(uuid.uuid4())
+
+        with self.reward_transaction():
+            if cost and not self.spend_coins(cost):
+                return False
+            self._consume_inventory(owned)
+            if result_copy:
+                self.inventory.append(result_copy)
+                trim_inventory(self.adhd_buster, self.get_max_inventory_size())
                 self._emit(self.items_merged, result_copy)
-            
-            self.adhd_buster["inventory"] = new_inventory
-            self._save_config()
-            self._emit(self.inventory_changed)
+            if scrap:
+                self.add_scrap(scrap)
             self._emit_power_update()
-            
-            return True
-        finally:
-            self.end_batch()
-    
+        return True
+
     def set_all_equipped(self, new_equipped: Dict[str, dict]) -> None:
         """
         Replace all equipped items with a new configuration.
@@ -883,17 +815,14 @@ class GameStateManager(QtCore.QObject):
         self.begin_batch()
         try:
             # Deep copy each equipped item
+            trim_inventory(self.adhd_buster, self.get_max_inventory_size())
             copied_equipped = {}
             for slot, item in new_equipped.items():
                 if item and isinstance(item, dict):
                     copied_equipped[slot] = deep_copy_item(item)
-                else:
-                    copied_equipped[slot] = None
-            
-            # Remove None values
-            copied_equipped = {k: v for k, v in copied_equipped.items() if v}
             
             self.adhd_buster["equipped"] = copied_equipped
+            trim_inventory(self.adhd_buster, self.get_max_inventory_size())
             self._save_config()
             
             # Emit signal for each slot that changed
@@ -931,7 +860,7 @@ class GameStateManager(QtCore.QObject):
         self._emit(self.inventory_changed)
         self._emit_power_update()
     
-    def notify_water_changed(self, count: int = None) -> None:
+    def notify_water_changed(self, count: Optional[int] = None) -> None:
         """Notify that water/hydration tracking changed."""
         if count is None:
             # Calculate today's count if not provided
@@ -949,7 +878,7 @@ class GameStateManager(QtCore.QObject):
         self._log_change("water_changed", str(count))
         self._emit(self.water_changed, count)
     
-    def notify_eye_routine_changed(self, count: int = None) -> None:
+    def notify_eye_routine_changed(self, count: Optional[int] = None) -> None:
         """Notify that eye routine count changed."""
         if count is None:
             # Get today's count from stats if not provided
@@ -987,7 +916,7 @@ class GameStateManager(QtCore.QObject):
         self._log_change("weight_entry_changed", "")
         self._emit(self.weight_entry_changed)
 
-    def notify_focus_time_changed(self, seconds: int = None) -> None:
+    def notify_focus_time_changed(self, seconds: Optional[int] = None) -> None:
         """Notify that today's focus time changed."""
         if seconds is None:
             # Calculate from stats if not provided
@@ -1075,7 +1004,7 @@ class GameStateManager(QtCore.QObject):
         self.begin_batch()
         try:
             equipped = self.adhd_buster.setdefault("equipped", {})
-            self.adhd_buster.setdefault("inventory", [])
+            trim_inventory(self.adhd_buster, self.get_max_inventory_size())
             
             old_item = equipped.get(slot)
             
@@ -1087,6 +1016,7 @@ class GameStateManager(QtCore.QObject):
             if new_item and isinstance(new_item, dict):
                 # Deep copy the new item to ensure equipped version is isolated
                 equipped[slot] = deep_copy_item(new_item)
+                trim_inventory(self.adhd_buster, self.get_max_inventory_size())
                 self._emit(self.item_equipped, slot, equipped[slot])
             else:
                 # Just unequip
@@ -1130,22 +1060,12 @@ class GameStateManager(QtCore.QObject):
             self.end_batch()
     
     def bulk_sell_items(self, item_ids: List[str], total_value: int) -> int:
-        """Sell multiple items. Returns number of items successfully sold."""
-        self.begin_batch()
-        try:
-            sold_count = 0
-            for item_id in item_ids:
-                if self.remove_item(item_id):
-                    sold_count += 1
-            
-            if sold_count > 0:
-                self.add_coins(total_value)
-            
-            self._log_change("bulk_sell", f"sold={sold_count}/{len(item_ids)}, value={total_value}")
-            return sold_count
-        finally:
-            self.end_batch()
-    
+        """Sell the complete set of quoted items, or leave the sale pending."""
+        items = self._items_by_identifiers(item_ids)
+        if len(items) == len(item_ids) and self.sell_inventory_items(items, total_value):
+            return len(items)
+        return 0
+
     def get_current_power(self) -> int:
         """Get current character power (convenience method)."""
         try:
@@ -1156,7 +1076,7 @@ class GameStateManager(QtCore.QObject):
     
     def get_current_coins(self) -> int:
         """Get current coin count (convenience method)."""
-        return self.adhd_buster.get("coins", 0)
+        return self.coins
     
     def force_save(self) -> None:
         """Force save config and emit saved signal."""
@@ -1222,9 +1142,8 @@ class GameStateManager(QtCore.QObject):
             if items:
                 self.adhd_buster["total_collected"] = self.adhd_buster.get("total_collected", 0) + len(items)
             
-            # Cap inventory size to prevent unbounded growth
-            if len(inventory) > self.MAX_INVENTORY_SIZE:
-                self.adhd_buster["inventory"] = inventory[-self.MAX_INVENTORY_SIZE:]
+            # Respect the same earned inventory capacity as single-item awards.
+            trim_inventory(self.adhd_buster, self.get_max_inventory_size())
             
             # Add coins
             new_coin_total = None
@@ -1283,7 +1202,7 @@ def init_game_state(blocker) -> GameStateManager:
     return _game_state
 
 
-def get_max_inventory_size(adhd_buster: dict = None) -> int:
+def get_max_inventory_size(adhd_buster: Optional[dict] = None) -> int:
     """Module-level wrapper to get max inventory size including entity perk bonuses.
     
     Args:
@@ -1293,10 +1212,8 @@ def get_max_inventory_size(adhd_buster: dict = None) -> int:
         Maximum inventory capacity (base 500 + entity perk bonuses).
     """
     try:
-        from gamification import get_entity_qol_perks
-        qol_perks = get_entity_qol_perks(adhd_buster or {})
-        bonus_slots = qol_perks.get("inventory_slots", 0)
-        return GameStateManager.MAX_INVENTORY_SIZE + bonus_slots
+        from gamification import calculate_inventory_capacity
+        return calculate_inventory_capacity(adhd_buster or {}, GameStateManager.MAX_INVENTORY_SIZE)
     except Exception:
         return GameStateManager.MAX_INVENTORY_SIZE
 

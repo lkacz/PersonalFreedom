@@ -7,6 +7,8 @@ any browser request to those sites will hit this server instead.
 We log these attempts to help users understand their distraction patterns.
 """
 
+from __future__ import annotations
+
 import threading
 import json
 import logging
@@ -33,7 +35,7 @@ class BypassAttemptHandler(BaseHTTPRequestHandler):
     """HTTP handler that logs bypass attempts and shows a focus reminder."""
     
     # Class variable to store the logger instance
-    bypass_logger = None
+    bypass_logger: BypassLogger | None = None
     
     def log_message(self, format, *args):
         """Suppress default HTTP logging."""
@@ -164,7 +166,7 @@ class BypassAttemptHandler(BaseHTTPRequestHandler):
 class BypassLogger:
     """Logs and tracks bypass attempts during focus sessions."""
     
-    def __init__(self, log_path: Path = None):
+    def __init__(self, log_path: Path | None = None):
         """Initialize the bypass logger.
         
         Args:
@@ -175,9 +177,11 @@ class BypassLogger:
         self._lock = threading.Lock()  # Thread safety for shared state
         self._log_path = log_path if log_path else BYPASS_LOG_PATH
         self.attempts = self._load_attempts()
-        self.server = None
-        self.server_thread = None
-        self.current_session_attempts = []
+        self.server: HTTPServer | None = None
+        self.server_thread: threading.Thread | None = None
+        self.current_session_attempts: list[dict[str, str]] = []
+        # Retain the completed session's result after stop_server clears its working list.
+        self.session_was_clean: bool | None = None
         self._running = False
     
     def _load_attempts(self) -> dict:
@@ -278,6 +282,7 @@ class BypassLogger:
             self.attempts["daily_attempts"][today] += 1
             
             # Current session
+            self.session_was_clean = False
             self.current_session_attempts.append(attempt)
             
             # Save periodically (every 5 attempts)
@@ -293,18 +298,31 @@ class BypassLogger:
         with self._lock:
             if self._running:
                 return True
+            self.session_was_clean = None
         
-        # Set the handler's logger reference
-        BypassAttemptHandler.bypass_logger = self
+        # A second profile's bind attempt must not redirect this server's requests.
+        class ProfileAttemptHandler(BypassAttemptHandler):
+            bypass_logger = self
         
         try:
             # Try to bind to port 80 first
-            self.server = HTTPServer(('127.0.0.1', port), BypassAttemptHandler)
+            self.server = HTTPServer(('127.0.0.1', port), ProfileAttemptHandler)
             with self._lock:
+                self.session_was_clean = True
                 self._running = True
             
             self.server_thread = threading.Thread(target=self._run_server, daemon=True)
-            self.server_thread.start()
+            try:
+                self.server_thread.start()
+            except RuntimeError as e:
+                with self._lock:
+                    self._running = False
+                    self.session_was_clean = None
+                self.server.server_close()
+                self.server = None
+                self.server_thread = None
+                logger.error("Could not start bypass logger thread: %s", e)
+                return False
             
             logger.info(f"Bypass logger server started on port {port}")
             return True
@@ -326,6 +344,9 @@ class BypassLogger:
             logger.error(f"Bypass logger server error: {e}")
         finally:
             with self._lock:
+                if self._running and self.session_was_clean is True:
+                    # Monitoring ended before the session did.
+                    self.session_was_clean = None
                 self._running = False
     
     def stop_server(self):

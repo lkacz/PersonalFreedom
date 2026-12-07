@@ -11,6 +11,7 @@ import logging
 from typing import Optional, Dict, Any, Tuple, List
 
 from .entity import Entity, EntityCapture
+from .entity_perks import PerkType
 from .entity_pools import get_entities_for_story, get_entity_by_id
 from .progress_tracker import EntitidexProgress
 from .catch_mechanics import (
@@ -93,7 +94,7 @@ class EntitidexManager:
         story_id: str = "warrior",
         hero_power: int = 0,
         luck_bonus: float = 0.0,
-        active_perks: Optional[Dict] = None,
+        active_perks: Optional[Dict[PerkType, float]] = None,
         city_catch_bonus: float = 0.0,
         city_encounter_bonus: float = 0.0,
     ):
@@ -137,7 +138,7 @@ class EntitidexManager:
         """Update luck bonus from equipped items."""
         self.luck_bonus = bonus
     
-    def set_active_perks(self, perks: Dict) -> None:
+    def set_active_perks(self, perks: Dict[PerkType, float]) -> None:
         """Update active entity perks."""
         self.active_perks = perks or {}
 
@@ -145,14 +146,12 @@ class EntitidexManager:
         """Get capture bonus percentage from active entity perks."""
         if not self.active_perks:
             return 0.0
-        from .entity_perks import PerkType
         return self.active_perks.get(PerkType.CAPTURE_BONUS, 0)
 
     def _get_effective_failed_attempts(self, failed_attempts: int) -> int:
         """Apply pity acceleration perks to failed-attempt count."""
         effective_failed_attempts = failed_attempts
         if self.active_perks:
-            from .entity_perks import PerkType
             pity_bonus_pct = self.active_perks.get(PerkType.PITY_BONUS, 0)
             if pity_bonus_pct > 0:
                 # e.g. 20% bonus with 5 fails => 6 effective fails.
@@ -235,7 +234,6 @@ class EntitidexManager:
         total_luck_bonus, capture_perk = self._get_total_luck_bonus()
         encounter_perk = 0.0
         if self.active_perks:
-            from .entity_perks import PerkType
             encounter_bonus = self.active_perks.get(PerkType.ENCOUNTER_CHANCE, 0)
             if capture_perk > 0:
                 logger.debug(

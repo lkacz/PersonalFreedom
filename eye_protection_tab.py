@@ -15,7 +15,7 @@ from typing import Dict, List, Optional, Tuple
 from PySide6 import QtWidgets, QtCore, QtGui, QtSvg
 from PySide6.QtCore import QSettings
 
-from gamification import generate_item, get_entity_qol_perks, get_entity_eye_perks
+from gamification import generate_item, get_entity_qol_perks, get_entity_eye_perks, is_gamification_enabled
 from game_state import get_game_state
 from entitidex.celebration_audio import CelebrationAudioManager, Synthesizer
 from styled_dialog import styled_info, styled_warning, add_tab_help_button
@@ -2594,6 +2594,8 @@ class EyeProtectionTab(QtWidgets.QWidget):
             self.step_phase = "idle"  # Reset to idle state on error
 
     def complete_routine(self):
+        if not self.is_running:
+            return
         self.is_running = False
         self.main_action_btn.setEnabled(True)
         self.main_action_btn.setText("✅ COMPLETE!")
@@ -2601,8 +2603,86 @@ class EyeProtectionTab(QtWidgets.QWidget):
         
         # Update stats
         current_count = self.get_daily_count()
-        new_count = min(current_count + 1, 20)  # Cap at 20
+        if current_count >= self.get_daily_cap():
+            self._update_cooldown_display()
+            return
+        new_count = current_count + 1
+        tier = self._roll_routine_reward(new_count) if is_gamification_enabled(self.blocker.adhd_buster) else None
+        # Prepare stats containers; persist only after lottery resolves.
+        if "eye_protection" not in self.blocker.stats:
+            self.blocker.stats["eye_protection"] = {}
+
+        # Get today's date for history
+        from app_utils import get_activity_date
+        today_str = get_activity_date()
+
+        # Initialize history array if needed
+        if "history" not in self.blocker.stats["eye_protection"]:
+            self.blocker.stats["eye_protection"]["history"] = []
+
+        history = self.blocker.stats["eye_protection"]["history"]
+
+        # Find or create today's entry
+        today_entry = None
+        for entry in history:
+            if entry.get("date") == today_str:
+                today_entry = entry
+                break
+
+        if today_entry is None:
+            today_entry = {"date": today_str, "count": 0, "items_won": 0, "tiers": []}
+            history.append(today_entry)
+
+        # Persist routine progress only after lottery is complete.
+        today_entry["count"] = new_count
+        if tier:
+            today_entry["items_won"] = today_entry.get("items_won", 0) + 1
+            if "tiers" not in today_entry:
+                today_entry["tiers"] = []
+            today_entry["tiers"].append(tier)
+
+        self.blocker.stats["eye_protection"]["last_date"] = datetime.now().isoformat()
+        self.blocker.stats["eye_protection"]["daily_count"] = new_count
+        self.blocker.save_stats()
+
+        # Notify timeline/state subscribers only after persistence is complete.
+        try:
+            from game_state import get_game_state
+            game_state = get_game_state()
+            if game_state:
+                game_state.notify_eye_routine_changed(new_count)
+        except Exception as e:
+            logger.debug(f"Eye routine change notification failed: {e}")
+
+        # Refresh tab UI now that final outcome has been committed.
+        self._update_cooldown_display()
+        self.update_stats_display()
         
+        # Refresh chart with new data
+        self._refresh_chart()
+
+        if tier:
+            # Generate Item
+            adhd_data = getattr(self.blocker, 'adhd_buster', {})
+            story_theme = adhd_data.get('active_story', 'warrior') if adhd_data else 'warrior'
+
+            new_item = generate_item(rarity=tier, story_id=story_theme, adhd_buster=adhd_data)
+
+            # Validate generated item before adding
+            if not new_item or not isinstance(new_item, dict):
+                self.routine_completed.emit({})
+                return
+
+            # Use GameStateManager to add item safely
+            gs = get_game_state(self.blocker)
+            if gs:
+                gs.add_item(new_item)
+
+            self.routine_completed.emit(new_item)
+        else:
+            self.routine_completed.emit({})
+
+    def _roll_routine_reward(self, new_count: int) -> Optional[str]:
         # Moving window: Every 4 routines = +1 tier, cap at tier 4 (Legendary)
         # Routines 1-4: Tier 0 (Common-centered)
         # Routines 5-8: Tier 1 (Uncommon-centered)
@@ -2610,7 +2690,7 @@ class EyeProtectionTab(QtWidgets.QWidget):
         # Routines 13-16: Tier 3 (Epic-centered)
         # Routines 17-20: Tier 4 (Legendary-centered)
         window_tier = min((new_count - 1) // 4, 4)
-        
+
         # Get entity perk tier bonus and reroll chance
         tier_bonus = 0
         reroll_chance = 0
@@ -2624,47 +2704,22 @@ class EyeProtectionTab(QtWidgets.QWidget):
                 entity_name = eye_perks.get("entity_name", "")
         except Exception:
             pass
-        
+
         # Apply tier bonus (capped at tier 4 = Legendary)
         effective_tier = min(window_tier + tier_bonus, 4)
-        
+
         # Success rate decreases: 99%, 80%, 60%, 40%, 20%
         success_rates = [0.99, 0.80, 0.60, 0.40, 0.20]
         success_rate = success_rates[min(window_tier, len(success_rates) - 1)]
-        
+
         # Map tier to base rarity (using effective tier with bonus!)
         tier_names = ["Common", "Uncommon", "Rare", "Epic", "Legendary"]
         base_rarity = tier_names[effective_tier]
-        
-        # Prepare stats containers; persist only after lottery resolves.
-        if "eye_protection" not in self.blocker.stats:
-            self.blocker.stats["eye_protection"] = {}
-        
-        # Get today's date for history
-        from app_utils import get_activity_date
-        today_str = get_activity_date()
-        
-        # Initialize history array if needed
-        if "history" not in self.blocker.stats["eye_protection"]:
-            self.blocker.stats["eye_protection"]["history"] = []
-        
-        history = self.blocker.stats["eye_protection"]["history"]
-        
-        # Find or create today's entry
-        today_entry = None
-        for entry in history:
-            if entry.get("date") == today_str:
-                today_entry = entry
-                break
-        
-        if today_entry is None:
-            today_entry = {"date": today_str, "count": 0, "items_won": 0, "tiers": []}
-            history.append(today_entry)
-        
+
         # Import backend roller + merge lottery dialog for moving window animation
         from gamification import roll_eye_routine_reward_outcome
         from lottery_animation import MergeTwoStageLotteryDialog
-        
+
         adhd_data = getattr(self.blocker, "adhd_buster", None)
         # Probe lock metadata once so stage-1 rendering reflects unlocked spans,
         # while the actual success/tier rolls are generated by the animation.
@@ -2693,22 +2748,22 @@ class EyeProtectionTab(QtWidgets.QWidget):
             base_rarity=base_rarity,
             adhd_buster=adhd_data,
             success_roll=getattr(lottery, "success_roll", None),
-            tier_roll=getattr(lottery, "tier_roll", None),
+            tier_roll=getattr(lottery, "tier_roll_percentile", getattr(lottery, "tier_roll", None)),
         )
         won_item = bool(lottery_outcome.get("success", False))
-        tier = lottery_outcome.get("rolled_tier", "")        
+        tier = lottery_outcome.get("rolled_tier", "")
         # ✨ REROLL MECHANIC: If failed and have reroll chance, try again (50% probability)
         if not won_item and reroll_chance > 0:
             # 50% chance to get the opportunity to reroll
             if random.randint(1, 100) <= reroll_chance:
                 # Show reroll message
                 styled_info(
-                    self, 
+                    self,
                     f"{entity_name}'s Second Chance! 🌵",
                     f"{entity_name} grants you another roll!\n\n"
                     f"\"If I can survive fluorescent lights, you can survive this!\""
                 )
-                
+
                 # Do the reroll with same parameters
                 lottery2 = MergeTwoStageLotteryDialog(
                     success_roll=-1.0,
@@ -2726,56 +2781,9 @@ class EyeProtectionTab(QtWidgets.QWidget):
                     base_rarity=base_rarity,
                     adhd_buster=adhd_data,
                     success_roll=getattr(lottery2, "success_roll", None),
-                    tier_roll=getattr(lottery2, "tier_roll", None),
+                    tier_roll=getattr(lottery2, "tier_roll_percentile", getattr(lottery2, "tier_roll", None)),
                 )
                 won_item = bool(reroll_outcome.get("success", False))
                 tier = reroll_outcome.get("rolled_tier", "")
-        # Persist routine progress only after lottery is complete.
-        today_entry["count"] = new_count
-        if won_item and tier:
-            today_entry["items_won"] = today_entry.get("items_won", 0) + 1
-            if "tiers" not in today_entry:
-                today_entry["tiers"] = []
-            today_entry["tiers"].append(tier)
-
-        self.blocker.stats["eye_protection"]["last_date"] = datetime.now().isoformat()
-        self.blocker.stats["eye_protection"]["daily_count"] = new_count
-        self.blocker.save_stats()
-
-        # Notify timeline/state subscribers only after persistence is complete.
-        try:
-            from game_state import get_game_state
-            game_state = get_game_state()
-            if game_state:
-                game_state.notify_eye_routine_changed(new_count)
-        except Exception as e:
-            logger.debug(f"Eye routine change notification failed: {e}")
-
-        # Refresh tab UI now that final outcome has been committed.
-        self._update_cooldown_display()
-        self.update_stats_display()
-        
-        # Refresh chart with new data
-        self._refresh_chart()
-        
-        if won_item:
-            # Generate Item
-            adhd_data = getattr(self.blocker, 'adhd_buster', {})
-            story_theme = adhd_data.get('active_story', 'warrior') if adhd_data else 'warrior'
-            
-            new_item = generate_item(rarity=tier, story_id=story_theme, adhd_buster=adhd_data)
-            
-            # Validate generated item before adding
-            if not new_item or not isinstance(new_item, dict):
-                self.routine_completed.emit({})
-                return
-            
-            # Use GameStateManager to add item safely
-            gs = get_game_state(self.blocker)
-            if gs:
-                gs.add_item(new_item)
-            
-            self.routine_completed.emit(new_item)
-        else:
-            self.routine_completed.emit({})
+        return tier if won_item else None
 

@@ -5,12 +5,64 @@ Provides cross-platform and PyInstaller-compatible helpers.
 
 import sys
 import os
+from copy import deepcopy
 from pathlib import Path
 from datetime import datetime, timedelta
 from typing import Optional
+from uuid import uuid4
 
 # The hour at which daily counters reset (5 AM = activities can span past midnight)
 DAILY_RESET_HOUR = 5
+BASE_INVENTORY_CAPACITY = 500
+
+
+def _legacy_gear_match(item: dict, other: dict) -> bool:
+    if item.get("obtained_at") or other.get("obtained_at"):
+        return (item.get("obtained_at"), item.get("slot")) == (other.get("obtained_at"), other.get("slot"))
+    return all(item.get(key) == other.get(key) for key in ("name", "slot", "rarity"))
+
+
+def identify_inventory(gear: dict) -> list[dict]:
+    """Give legacy items stable identities and keep an owned copy of equipped gear."""
+    inventory: list[dict] = gear.setdefault("inventory", [])
+    identified = {item["item_id"] for item in inventory if item.get("item_id")}
+    for equipped in gear.get("equipped", {}).values():
+        if not equipped or equipped.get("item_id") in identified:
+            continue
+        # Older profiles may identify only one of the two copies. Prefer an
+        # exact match before falling back to the identifiers old saves recorded.
+        candidates = [item for item in inventory
+                      if not (equipped.get("item_id") and item.get("item_id"))
+                      and _legacy_gear_match(item, equipped)]
+        details = {k: v for k, v in equipped.items() if k != "item_id"}
+        owned = next((item for item in candidates if
+                      {k: v for k, v in item.items() if k != "item_id"} == details), None)
+        if owned is None:
+            owned = candidates[0] if candidates else deepcopy(equipped)
+            if not candidates:
+                # Previous overflow handling could leave the equipped copy alone.
+                inventory.append(owned)
+        item_id = equipped.get("item_id") or owned.get("item_id") or str(uuid4())
+        owned["item_id"] = equipped["item_id"] = item_id
+        identified.add(item_id)
+    seen = set()
+    for item in inventory:
+        if not item.get("item_id") or item["item_id"] in seen:
+            item["item_id"] = str(uuid4())
+        seen.add(item["item_id"])
+    return inventory
+
+
+def trim_inventory(gear: dict, capacity: int) -> None:
+    """Evict the oldest unequipped items first, preserving inventory order."""
+    inventory = identify_inventory(gear)
+    excess = len(inventory) - capacity
+    if excess <= 0:
+        return
+    equipped_ids = {item["item_id"] for item in gear.get("equipped", {}).values() if item}
+    evicted = [i for i, item in enumerate(inventory) if item["item_id"] not in equipped_ids][:excess]
+    removed = set(evicted)
+    inventory[:] = [item for i, item in enumerate(inventory) if i not in removed]
 
 
 def get_activity_date(dt: Optional[datetime] = None) -> str:
@@ -63,23 +115,21 @@ def get_activity_day_start(dt: Optional[datetime] = None) -> datetime:
 
 
 def get_app_dir() -> Path:
-    """
-    Get the application directory, handling both development and PyInstaller bundle modes.
-    
-    In development: Returns the directory containing the source files.
-    In PyInstaller bundle: Returns sys._MEIPASS where bundled resources are extracted.
-    
-    Use this for accessing bundled resources like icons, voices, sounds, etc.
-    
-    Returns:
-        Path to the application's resource directory
-    """
-    if getattr(sys, 'frozen', False):
-        # Running as PyInstaller bundle - use _MEIPASS for bundled resources
-        return Path(sys._MEIPASS)
-    else:
-        # Running in development mode - use directory of this file
-        return Path(__file__).parent
+    """Find bundled assets in a source checkout, a wheel, or a frozen app."""
+    source_dir = Path(__file__).resolve().parent
+    extracted_dir = getattr(sys, "_MEIPASS", None)
+    if extracted_dir is not None:
+        return Path(extracted_dir)
+    wheel_assets = source_dir / "personal_liberty_assets"
+    return wheel_assets if wheel_assets.is_dir() else source_dir
+
+
+def get_app_data_dir() -> Path:
+    """Keep installed app data in the user's profile and source data in the checkout."""
+    source_dir = Path(__file__).resolve().parent
+    if getattr(sys, "frozen", False) or (source_dir / "personal_liberty_assets").is_dir():
+        return Path(os.environ.get("APPDATA", str(Path.home()))) / "PersonalLiberty"
+    return source_dir
 
 
 def get_resource_path(*path_parts) -> Path:
