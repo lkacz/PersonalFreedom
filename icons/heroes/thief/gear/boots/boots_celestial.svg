@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="c_boot_shell" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#4f6276"/>
-      <stop offset="100%" stop-color="#1e2c3b"/>
+      <stop offset="0%" stop-color="#E1C7FF"/>
+      <stop offset="100%" stop-color="#3B0873"/>
     </linearGradient>
     <linearGradient id="c_boot_highlight" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#c7deed" stop-opacity="0.78"/>
-      <stop offset="100%" stop-color="#c7deed" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#AF74FF" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#AF74FF" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="c_boot_sole" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#b9cfdd"/>
-      <stop offset="100%" stop-color="#738b9c"/>
+      <stop offset="0%" stop-color="#00BB87"/>
+      <stop offset="100%" stop-color="#1C164C"/>
     </linearGradient>
     <linearGradient id="c_toe_cap" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#18bcd2"/>
-      <stop offset="100%" stop-color="#0a7a8b"/>
+      <stop offset="0%" stop-color="#E1C7FF"/>
+      <stop offset="100%" stop-color="#3B0873"/>
     </linearGradient>
     <radialGradient id="c_glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#bff8ff" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#D9FFF1" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#00C68E" stop-opacity="0"/>
     </radialGradient>
     <filter id="c_soft_glow" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="0.85"/>
@@ -45,7 +45,7 @@
     <!-- Fuzzy Wrapper for Boot Body -->
     <g filter="url(#shadowDissolve)">
         <!-- Main Boot Body -->
-        <path d="M59 193 L82 193 L80 209 L58 209 Z" fill="url(#c_boot_shell)" stroke="#00E5FF" stroke-width="0.5"/>
+        <path d="M59 193 L82 193 L80 209 L58 209 Z" fill="url(#c_boot_shell)" stroke="#82FFFE" stroke-width="0.5"/>
     </g>
 
     <!-- Details on top (crisp) or fuzzy? User said "fuzzy effect fot the shoes". 
@@ -54,19 +54,19 @@
          Let's put the main body in the fuzz. -->
 
     <!-- Glowing Trim (Edge) -->
-    <path d="M59 193 L62 209" stroke="#00FFFF" stroke-width="1.5" opacity="0.8" filter="url(#c_soft_glow)">
+    <path d="M59 193 L62 209" stroke="#DFFFFF" stroke-width="1.5" opacity="0.8" filter="url(#c_soft_glow)">
         <animate attributeName="opacity" values="0.8;0.4;0.8" dur="2s" repeatCount="indefinite"/>
     </path>
     
     <path d="M60 194 L75 194 L74 206 L60 206 Z" fill="url(#c_boot_highlight)" opacity="0.5"/>
     <rect x="60.0" y="205.0" width="18.8" height="2.3" rx="0.8" fill="url(#c_toe_cap)" opacity="0.97">
-        <animate attributeName="fill" values="#18bcd2;#E0FFFF;#18bcd2" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="fill" values="#04F9FB;#ECD9FF;#04F9FB" dur="3s" repeatCount="indefinite"/>
     </rect>
     <path d="M58 207 L80 207 L79 210 L57 210 Z" fill="url(#c_boot_sole)"/>
     
     <!-- Laces/Energy Lines -->
     <path d="M62.0 196.8 L76.7 196.8 M61.8 199.4 L76.5 199.4 M61.6 202.0 L76.3 202.0" 
-          stroke="#00e5ff" stroke-width="1.05" stroke-linecap="round" filter="url(#c_soft_glow)"/>
+          stroke="#82FFFE" stroke-width="1.05" stroke-linecap="round" filter="url(#c_soft_glow)"/>
 
     <!-- Floating Particles -->
     <circle cx="55" cy="205" r="1" fill="#FFFFFF" opacity="0">
@@ -79,23 +79,23 @@
     <!-- Fuzzy Wrapper -->
     <g filter="url(#shadowDissolve)">
         <!-- Main Boot Body -->
-        <path d="M88 193 L112 193 L114 209 L88 209 Z" fill="url(#c_boot_shell)" stroke="#00E5FF" stroke-width="0.5"/>
+        <path d="M88 193 L112 193 L114 209 L88 209 Z" fill="url(#c_boot_shell)" stroke="#82FFFE" stroke-width="0.5"/>
     </g>
 
     <!-- Glowing Trim -->
-    <path d="M112 193 L114 209" stroke="#00FFFF" stroke-width="1.5" opacity="0.8" filter="url(#c_soft_glow)">
+    <path d="M112 193 L114 209" stroke="#DFFFFF" stroke-width="1.5" opacity="0.8" filter="url(#c_soft_glow)">
         <animate attributeName="opacity" values="0.8;0.4;0.8" dur="2s" repeatCount="indefinite"/>
     </path>
     
     <path d="M89 194 L105 194 L106 206 L92 206 Z" fill="url(#c_boot_highlight)" opacity="0.5"/>
     <rect x="92.2" y="205.0" width="18.8" height="2.3" rx="0.8" fill="url(#c_toe_cap)" opacity="0.97">
-        <animate attributeName="fill" values="#18bcd2;#E0FFFF;#18bcd2" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="fill" values="#04F9FB;#ECD9FF;#04F9FB" dur="3s" repeatCount="indefinite"/>
     </rect>
     <path d="M91 207 L114 207 L113 210 L94 210 Z" fill="url(#c_boot_sole)"/>
     
     <!-- Laces -->
     <path d="M94.3 196.8 L109.0 196.8 M94.5 199.4 L109.2 199.4 M94.7 202.0 L109.4 202.0" 
-          stroke="#00e5ff" stroke-width="1.05" stroke-linecap="round" filter="url(#c_soft_glow)"/>
+          stroke="#82FFFE" stroke-width="1.05" stroke-linecap="round" filter="url(#c_soft_glow)"/>
 
     <!-- Floating Particles -->
     <circle cx="119" cy="205" r="1" fill="#FFFFFF" opacity="0">

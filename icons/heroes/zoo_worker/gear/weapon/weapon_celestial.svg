@@ -2,40 +2,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothzweaponcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#b2b68b"/>
-      <stop offset="50%" stop-color="#708766"/>
-      <stop offset="100%" stop-color="#475f54"/>
+      <stop offset="0%" stop-color="#FFC6E4"/>
+      <stop offset="50%" stop-color="#E80074"/>
+      <stop offset="100%" stop-color="#531068"/>
     </linearGradient>
     <linearGradient id="ateliermetalzweaponcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#916245"/>
-      <stop offset="33%" stop-color="#ddb478"/>
-      <stop offset="67%" stop-color="#f6dfaa"/>
-      <stop offset="100%" stop-color="#97704b"/>
+      <stop offset="0%" stop-color="#B54532"/>
+      <stop offset="33%" stop-color="#FFED0C"/>
+      <stop offset="67%" stop-color="#FFF7A0"/>
+      <stop offset="100%" stop-color="#C1542A"/>
     </linearGradient>
     <linearGradient id="atelieredgezweaponcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#d8e1d3"/>
-      <stop offset="50%" stop-color="#a0b0aa"/>
-      <stop offset="100%" stop-color="#637e78"/>
+      <stop offset="0%" stop-color="#FFD8EF"/>
+      <stop offset="50%" stop-color="#FE006E"/>
+      <stop offset="100%" stop-color="#A90674"/>
     </linearGradient>
 
     <linearGradient id="atelierleatherzweaponcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#aa7e52"/>
-      <stop offset="50%" stop-color="#805a3b"/>
-      <stop offset="100%" stop-color="#4a3830"/>
+      <stop offset="0%" stop-color="#F1A213"/>
+      <stop offset="50%" stop-color="#B64731"/>
+      <stop offset="100%" stop-color="#521748"/>
     </linearGradient>
   </defs>
   <defs>
     <linearGradient id="ce_shaft" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#9a825f"/>
-      <stop offset="100%" stop-color="#604831"/>
+      <stop offset="0%" stop-color="#FFC6E4"/>
+      <stop offset="100%" stop-color="#531068"/>
     </linearGradient>
     <linearGradient id="ce_blade" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#dffcff"/>
-      <stop offset="100%" stop-color="#72ecff"/>
+      <stop offset="0%" stop-color="#FFC6E4"/>
+      <stop offset="100%" stop-color="#531068"/>
     </linearGradient>
     <radialGradient id="ce_core" cx="50%" cy="50%" r="58%">
-      <stop offset="0%" stop-color="#e9fdff" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#DFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#00A5DD" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
@@ -46,17 +46,17 @@
   <g id="weapon_celestial" transform="translate(90 122) scale(1.0) translate(-90 -122)">
     <!-- Ember beacon lance -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M107 147 L108 134 120 87 123 85 123 90 111 137 111 147Z" fill="url(#atelierclothzweaponcelestial)" stroke="#384b45" stroke-width="1.1"/>
-      <path d="M117 103 L120 91 123 88 123 94 121 103Z" fill="url(#ateliermetalzweaponcelestial)" stroke="#463e35" stroke-width="0.8"/>
-      <path d="M119 92 Q114 87 117 80 L119 84 119 75 123 68 Q124 76 129 78 L127 82 130 81 Q129 90 122 94Z" fill="url(#ateliermetalzweaponcelestial)" stroke="#463e35" stroke-width="1"/>
-      <path d="M120 89 Q118 85 122 80 L123 75 Q125 80 126 82 Q127 87 122 90Z" fill="#8aebee" stroke="#384b45" stroke-width="0.65"/>
+      <path d="M107 147 L108 134 120 87 123 85 123 90 111 137 111 147Z" fill="url(#atelierclothzweaponcelestial)" stroke="#008E6F" stroke-width="1.1"/>
+      <path d="M117 103 L120 91 123 88 123 94 121 103Z" fill="url(#ateliermetalzweaponcelestial)" stroke="#6126BD" stroke-width="0.8"/>
+      <path d="M119 92 Q114 87 117 80 L119 84 119 75 123 68 Q124 76 129 78 L127 82 130 81 Q129 90 122 94Z" fill="url(#ateliermetalzweaponcelestial)" stroke="#6126BD" stroke-width="1"/>
+      <path d="M120 89 Q118 85 122 80 L123 75 Q125 80 126 82 Q127 87 122 90Z" fill="#9EFFFE" stroke="#008E6F" stroke-width="0.65"/>
       <path d="M122 87 L124 81" fill="none" stroke="#ecfff1" stroke-width="1.25"/>
       <path d="M119 96 L113 91 115 98 118 101Z" fill="url(#atelieredgezweaponcelestial)" stroke="url(#ateliermetalzweaponcelestial)" stroke-width="0.7"/>
       <path d="M122 97 L130 91 126 98 121 102Z" fill="url(#atelieredgezweaponcelestial)" stroke="url(#ateliermetalzweaponcelestial)" stroke-width="0.7"/>
       <path d="M115 108 Q109 109 108 103 Q109 96 116 97" fill="none" stroke="url(#ateliermetalzweaponcelestial)" stroke-width="1.05"/>
       <circle cx="108.5" cy="103" r="2.3" fill="url(#atelierclothzweaponcelestial)" stroke="url(#ateliermetalzweaponcelestial)" stroke-width="0.7"/>
-      <circle cx="108.5" cy="103" r="1.1" fill="#8aebee"/>
-      <path d="M108.2 121.5 L113.4 121.3 113 128 110 131 107.5 129Z" fill="url(#atelierleatherzweaponcelestial)" stroke="#463e35" stroke-width="0.7"/>
+      <circle cx="108.5" cy="103" r="1.1" fill="#9EFFFE"/>
+      <path d="M108.2 121.5 L113.4 121.3 113 128 110 131 107.5 129Z" fill="url(#atelierleatherzweaponcelestial)" stroke="#6126BD" stroke-width="0.7"/>
       <path d="M108.8 124 L112.2 122.8 M108.5 127 L112 125.5" fill="none" stroke="url(#ateliermetalzweaponcelestial)" stroke-width="0.8"/>
     </g>
 
@@ -64,7 +64,7 @@
       <animate attributeName="r" values="2.8;6.2;2.8" dur="1.35s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0.12;0.85;0.12" dur="1.35s" repeatCount="indefinite"/>
     </circle>
-    <ellipse cx="108.2" cy="103.9" rx="10.6" ry="2.1" fill="none" stroke="#7df7ff" stroke-width="0.76" stroke-dasharray="1.2 1.8" opacity="0.9">
+    <ellipse cx="108.2" cy="103.9" rx="10.6" ry="2.1" fill="none" stroke="#DFFFFF" stroke-width="0.76" stroke-dasharray="1.2 1.8" opacity="0.9">
       <animate attributeName="stroke-dashoffset" values="0;9" dur="1.35s" repeatCount="indefinite"/>
     </ellipse>
   </g>

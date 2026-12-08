@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothsamuletcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#526679"/>
-      <stop offset="33%" stop-color="#32455b"/>
-      <stop offset="67%" stop-color="#1d2b3e"/>
-      <stop offset="100%" stop-color="#273647"/>
+      <stop offset="0%" stop-color="#B0FFFF"/>
+      <stop offset="33%" stop-color="#00ACDF"/>
+      <stop offset="67%" stop-color="#20216E"/>
+      <stop offset="100%" stop-color="#1155B2"/>
     </linearGradient>
     <linearGradient id="ateliermetalsamuletcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#714f3e"/>
-      <stop offset="25%" stop-color="#d1ab6f"/>
-      <stop offset="50%" stop-color="#f4ddaa"/>
-      <stop offset="75%" stop-color="#a77754"/>
-      <stop offset="100%" stop-color="#58473f"/>
+      <stop offset="0%" stop-color="#CE6520"/>
+      <stop offset="25%" stop-color="#FFF109"/>
+      <stop offset="50%" stop-color="#FFF7A0"/>
+      <stop offset="75%" stop-color="#F8BC1A"/>
+      <stop offset="100%" stop-color="#B54532"/>
     </linearGradient>
     <linearGradient id="atelieredgesamuletcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#e1e6dd"/>
-      <stop offset="33%" stop-color="#a9c1c8"/>
-      <stop offset="67%" stop-color="#58788b"/>
-      <stop offset="100%" stop-color="#334256"/>
+      <stop offset="0%" stop-color="#CFFFFF"/>
+      <stop offset="33%" stop-color="#05FFFD"/>
+      <stop offset="67%" stop-color="#0097D8"/>
+      <stop offset="100%" stop-color="#1155B2"/>
     </linearGradient>
     <linearGradient id="atelierliningsamuletcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#518e9a"/>
-      <stop offset="50%" stop-color="#4e414b"/>
-      <stop offset="100%" stop-color="#332f3d"/>
+      <stop offset="0%" stop-color="#E00076"/>
+      <stop offset="50%" stop-color="#521067"/>
+      <stop offset="100%" stop-color="#360653"/>
     </linearGradient>
 
   </defs>
@@ -36,21 +36,21 @@
       <g transform="translate(90 99.5) scale(4.4)" stroke-linejoin="round" stroke-linecap="round">
         <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="url(#ateliermetalsamuletcelestial)"/>
       </g>
-      <circle cx="90" cy="99.5" r="1.05" fill="#8aebee"/>
-      <path d="M81 85 L83 89 M97 89 L99 85" fill="none" stroke="#8aebee" stroke-width="0.8"/>
+      <circle cx="90" cy="99.5" r="1.05" fill="#9EFFFE"/>
+      <path d="M81 85 L83 89 M97 89 L99 85" fill="none" stroke="#9EFFFE" stroke-width="0.8"/>
       <circle cx="90" cy="92.9" r="1.3" fill="url(#ateliermetalsamuletcelestial)"/>
       <path d="M84.5 98 L82 96 82.4 101 85 103 M95.5 98 L98 96 97.6 101 95 103" fill="url(#atelieredgesamuletcelestial)" stroke="url(#ateliermetalsamuletcelestial)" stroke-width="0.65"/>
       <path d="M88.5 106 L90 110 91.5 106Z" fill="url(#atelieredgesamuletcelestial)" stroke="url(#ateliermetalsamuletcelestial)" stroke-width="0.6"/>
       <g transform="translate(83 104) scale(1.3)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#8aebee"/>
+        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#9EFFFE"/>
       </g>
       <g transform="translate(98 96) scale(1.6)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#8aebee"/>
+        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#9EFFFE"/>
       </g>
     </g>
 
-    <circle cx="90" cy="100" r="10.4" fill="none" stroke="#00E5FF" stroke-width="0.9" opacity="0.45"><animateTransform attributeName="transform" type="rotate" values="0 90 100;360 90 100" dur="8s" repeatCount="indefinite"/></circle>
-    <circle cx="90" cy="100" r="2.8" fill="#00E5FF" opacity="0.24"><animate attributeName="r" values="2.2;4.6;2.2" dur="2s" repeatCount="indefinite"/></circle>
+    <circle cx="90" cy="100" r="10.4" fill="none" stroke="#82FFFE" stroke-width="0.9" opacity="0.45"><animateTransform attributeName="transform" type="rotate" values="0 90 100;360 90 100" dur="8s" repeatCount="indefinite"/></circle>
+    <circle cx="90" cy="100" r="2.8" fill="#82FFFE" opacity="0.24"><animate attributeName="r" values="2.2;4.6;2.2" dur="2s" repeatCount="indefinite"/></circle>
   </g>
 
 </svg>

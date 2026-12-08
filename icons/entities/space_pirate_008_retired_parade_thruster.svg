@@ -1,86 +1,106 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Space Pirate 008: Retired Parade Thruster (Normal) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Retired Parade Thruster</title>
   <defs>
     <linearGradient id="chromeDented" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#455A64"/>
-      <stop offset="20%" stop-color="#B0BEC5"/>
-      <stop offset="40%" stop-color="#CFD8DC"/> <!-- Dent Highlight -->
-      <stop offset="50%" stop-color="#546E7A"/> <!-- Dent Shadow -->
-      <stop offset="80%" stop-color="#ECEFF1"/>
-      <stop offset="100%" stop-color="#455A64"/>
+      <stop offset="0%" stop-color="#1A9B7B" />
+      <stop offset="20%" stop-color="#3BF8BA" />
+      <stop offset="40%" stop-color="#7EFCD7" />
+      <!-- Dent Highlight -->
+      <stop offset="50%" stop-color="#1E8C75" />
+      <!-- Dent Shadow -->
+      <stop offset="80%" stop-color="#BDFFF1" />
+      <stop offset="100%" stop-color="#265C60" />
     </linearGradient>
-
     <linearGradient id="emberFlame" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FF6F00"/>
-      <stop offset="50%" stop-color="#FFAB00"/>
-      <stop offset="100%" stop-color="#FF3D00" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#18E2EC" />
+      <stop offset="50%" stop-color="#18E2EC" />
+      <stop offset="100%" stop-color="#18E2EC" stop-opacity="0" />
     </linearGradient>
-
     <filter id="heatHaze" x="-20%" y="-20%" width="140%" height="140%">
       <feTurbulence type="turbulence" baseFrequency="0.05" numOctaves="2" result="turbulence">
-        <animate attributeName="baseFrequency" values="0.05;0.08;0.05" dur="1s" repeatCount="indefinite"/>
+        <animate attributeName="baseFrequency" values="0.05;0.08;0.05" dur="3.69s" repeatCount="indefinite" />
       </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="10"/>
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="10" />
     </filter>
+    <linearGradient id="ent-space-pirate-08-n-424242" x1=".08" y1="0" x2=".84" y2="1">
+      <stop offset="0" stop-color="#5F5388" />
+      <stop offset=".32" stop-color="#49376E" />
+      <stop offset=".61" stop-color="#3E2D61" />
+      <stop offset="1" stop-color="#39295D" />
+    </linearGradient>
+    <linearGradient id="ent-space-pirate-08-n-90a4ae" x1=".08" y1="0" x2=".84" y2="1">
+      <stop offset="0" stop-color="#9E9DCD" />
+      <stop offset=".32" stop-color="#9493C6" />
+      <stop offset=".61" stop-color="#8C8BBF" />
+      <stop offset="1" stop-color="#6A659F" />
+    </linearGradient>
+    <radialGradient id="parade-hot-plume-light" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F4FFFF" stop-opacity="0.410" />
+      <stop offset=".27" stop-color="#2CFFFD" stop-opacity="0.377" />
+      <stop offset=".61" stop-color="#2CFFFD" stop-opacity="0.164" />
+      <stop offset="1" stop-color="#2CFFFD" stop-opacity="0.000" />
+    </radialGradient>
   </defs>
-
-  <!-- Background Space -->
-  <rect x="0" y="0" width="512" height="512" fill="#1A1A1A" rx="32" opacity="0"/> 
-
-  <!-- Floating Thruster Group -->
-  <g transform="translate(256, 200)">
-    <!-- Main Sputter/Wobble Motion -->
-    <animateTransform attributeName="transform" type="rotate"
-      values="0; 2; -2; 1; -3; 0"
-      dur="3.5s"
-      repeatCount="indefinite"/>
-    <animateTransform attributeName="transform" type="translate"
-      values="256, 200; 256, 210; 260, 205; 250, 200; 256, 200"
-      dur="3.5s"
-      repeatCount="indefinite"
-      additive="sum"/>
-
-    <!-- The Sputtering Flame (Behind) -->
-    <g transform="translate(0, 120)" filter="url(#heatHaze)">
-       <path d="M-40,0 Q-60,50 0,160 Q60,50 40,0 Z" fill="url(#emberFlame)" opacity="0.8">
-           <!-- Sputter scale -->
-           <animateTransform attributeName="transform" type="scale" values="1,1; 0.8,0.6; 1.1,1.2; 0.9,0.8; 1,1" dur="0.2s" repeatCount="indefinite"/>
-       </path>
-       <circle cx="0" cy="20" r="10" fill="#FFF" opacity="0.6">
-           <animate attributeName="opacity" values="0.6; 0; 0.6" dur="0.24s" repeatCount="indefinite"/>
-       </circle>
-    </g>
-
-    <!-- Main Engine Canister -->
-    <path d="M-70,-100 L70,-100 L80,120 L-80,120 Z" fill="url(#chromeDented)" stroke="#37474F" stroke-width="2"/>
-    
-    <!-- Top Cap (Decorative Dome) -->
-    <path d="M-70,-100 Q0,-160 70,-100 Z" fill="#1A237E" stroke="#37474F" stroke-width="2"/>
-    
-    <!-- Decorative Bands (Cobalt) -->
-    <rect x="-72" y="-60" width="144" height="20" fill="#283593"/>
-    <rect x="-76" y="20" width="152" height="20" fill="#283593"/>
-    
-    <!-- Patched Nozzle Area -->
-    <path d="M-50,80 L50,80 L40,140 L-40,140 Z" fill="#424242" stroke="#FF6F00" stroke-width="1"/>
-    <!-- Duct Tape Patch -->
-    <rect x="-20" y="100" width="40" height="15" fill="#9E9E9E" transform="rotate(-5)"/>
-
-    <!-- Tassels (Waving) -->
-    <g transform="translate(-72, -60)">
-        <path d="M0,20 Q-10,40 -5,60" stroke="#FFD700" stroke-width="3" fill="none">
-             <animate attributeName="d" values="M0,20 Q-10,40 -5,60; M0,20 Q5,40 10,60; M0,20 Q-10,40 -5,60" dur="1s" repeatCount="indefinite"/>
+  <g transform="translate(32 32) scale(0.135417) translate(-254.72 -261.12)">
+    <!-- Space Pirate 008: Retired Parade Thruster (Normal) -->
+    <!-- Background Space -->
+    <rect x="0" y="0" width="512" height="512" fill="#160C30" rx="32" opacity="0" />
+    <!-- Floating Thruster Group -->
+    <g transform="translate(256, 200)">
+      <!-- Drift moves the engine anchor. Sputter adds a local yaw. -->
+      <animateTransform attributeName="transform" type="translate" values="256 200;256 207;260 205;252 200;256 200" dur="3.5s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0;2;-2;1;0" dur="3.5s" repeatCount="indefinite" additive="sum" />
+      <!-- The Sputtering Flame (Behind) -->
+      <g transform="translate(0, 120)" filter="url(#heatHaze)">
+        <path d="M-40,0 Q-60,50 0,160 Q60,50 40,0 Z" fill="url(#emberFlame)" opacity="0.8">
+          <!-- Sputter scale -->
+          <animateTransform attributeName="transform" type="scale" values="1,1; 0.8,0.6; 1.1,1.2; 0.9,0.8; 1,1" dur="3.42s" repeatCount="indefinite" />
         </path>
-    </g>
-    <g transform="translate(72, -60)">
-        <path d="M0,20 Q10,40 5,60" stroke="#FFD700" stroke-width="3" fill="none">
-             <animate attributeName="d" values="M0,20 Q10,40 5,60; M0,20 Q-5,40 -10,60; M0,20 Q10,40 5,60" dur="1.2s" repeatCount="indefinite"/>
+        <circle cx="0" cy="20" r="10" fill="#FFF8F2" opacity="0.6">
+          <animate attributeName="opacity" values="0.6; 0; 0.6" dur="3.43s" repeatCount="indefinite" />
+        </circle>
+        <ellipse cx="0" cy="38.4" rx="49.5" ry="88" fill="url(#parade-hot-plume-light)" opacity=".82" pointer-events="none">
+          <animate attributeName="opacity" values=".82;1;.82" dur="5.8s" repeatCount="indefinite" />
+        </ellipse>
+      </g>
+      <!-- Main Engine Canister -->
+      <path d="M-70,-100 L70,-100 L80,120 L-80,120 Z" fill="url(#chromeDented)" stroke="#1A0C37" stroke-width="2" />
+      <!-- Top Cap (Decorative Dome) -->
+      <path d="M-70,-100 Q0,-160 70,-100 Z" fill="#265A5F" stroke="#1A0C37" stroke-width="2" />
+      <!-- Decorative Bands (Cobalt) -->
+      <rect x="-72" y="-60" width="144" height="20" fill="#25736B" />
+      <rect x="-76" y="20" width="152" height="20" fill="#25736B" />
+      <!-- Patched Nozzle Area -->
+      <path d="M-50,80 L50,80 L40,140 L-40,140 Z" fill="url(#ent-space-pirate-08-n-424242)" stroke="#5D2AAB" stroke-width="1" />
+      <!-- Duct Tape Patch -->
+      <rect x="-20" y="100" width="40" height="15" fill="#8D88BB" transform="rotate(-5)" />
+      <!-- Tassels (Waving) -->
+      <g transform="translate(-72, -60)">
+        <path d="M0,20 Q-10,40 -5,60" stroke="#5D2AAB" stroke-width="3" fill="none">
+          <animate attributeName="d" values="M0,20 Q-10,40 -5,60; M0,20 Q5,40 10,60; M0,20 Q-10,40 -5,60" dur="3.69s" repeatCount="indefinite" />
         </path>
+      </g>
+      <g transform="translate(72, -60)">
+        <path d="M0,20 Q10,40 5,60" stroke="#5D2AAB" stroke-width="3" fill="none">
+          <animate attributeName="d" values="M0,20 Q10,40 5,60; M0,20 Q-5,40 -10,60; M0,20 Q10,40 5,60" dur="3.76s" repeatCount="indefinite" />
+        </path>
+      </g>
+      <!-- Side Fins (Bent) -->
+      <path d="M-75,0 L-120,40 L-120,80 L-77,60" fill="url(#ent-space-pirate-08-n-90a4ae)" stroke="#1A0C37" stroke-width="2" />
+      <path d="M75,0 L120,40 L120,80 L77,60" fill="url(#ent-space-pirate-08-n-90a4ae)" stroke="#1A0C37" stroke-width="2" transform="rotate(5, 75, 40)" />
+      <!-- Bent fin -->
+      <g transform="matrix(7.3846 0 0 7.3846 -237.587 -175.187)">
+        <path d="M25 24h13m-12 5h12m-13 7 3 2h10m-12 2h11m-9 5h7" fill="none" stroke="#1A0C36" stroke-width="1.13" opacity=".66" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M25 24h13m-12 5h12m-13 7 3 2h10m-12 2h11m-9 5h7" fill="none" stroke="#9767E5" stroke-width=".47" opacity=".9" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="26" cy="23" r="1" fill="#25505A" opacity=".82" />
+        <circle cx="25.8" cy="22.76" r=".46" fill="#FF75B2" />
+        <circle cx="38" cy="23" r="1" fill="#25505A" opacity=".82" />
+        <circle cx="37.8" cy="22.76" r=".46" fill="#FF75B2" />
+        <circle cx="26" cy="38" r="1" fill="#25505A" opacity=".82" />
+        <circle cx="25.8" cy="37.76" r=".46" fill="#FF75B2" />
+        <circle cx="38" cy="38" r="1" fill="#25505A" opacity=".82" />
+        <circle cx="37.8" cy="37.76" r=".46" fill="#FF75B2" />
+      </g>
     </g>
-
-    <!-- Side Fins (Bent) -->
-    <path d="M-75,0 L-120,40 L-120,80 L-77,60" fill="#90A4AE" stroke="#37474F" stroke-width="2"/>
-    <path d="M75,0 L120,40 L120,80 L77,60" fill="#90A4AE" stroke="#37474F" stroke-width="2" transform="rotate(5, 75, 40)"/> <!-- Bent fin -->
-
   </g>
 </svg>

@@ -2,21 +2,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220">
 <defs>
         <linearGradient id="civicCowlcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-          <stop offset="0%" stop-color="#4a8796"/>
-          <stop offset="33%" stop-color="#285565"/>
-          <stop offset="67%" stop-color="#17202b"/>
-          <stop offset="100%" stop-color="#285565"/>
+          <stop offset="0%" stop-color="#E1C7FF"/>
+          <stop offset="33%" stop-color="#934EFA"/>
+          <stop offset="67%" stop-color="#3B0873"/>
+          <stop offset="100%" stop-color="#934EFA"/>
         </linearGradient>
     <linearGradient id="hoodieCelestial" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#B2FFFF"/>
-        <stop offset="40%" stop-color="#00E5FF"/>
-        <stop offset="100%" stop-color="#008EA0"/>
+        <stop offset="0%" stop-color="#E1C7FF"/>
+        <stop offset="40%" stop-color="#BB86FF"/>
+        <stop offset="100%" stop-color="#3B0873"/>
     </linearGradient>
 
     <linearGradient id="stringGradCelestial" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#E8FFFF"/>
-        <stop offset="45%" stop-color="#00E5FF"/>
-        <stop offset="100%" stop-color="#00E5FF"/>
+        <stop offset="0%" stop-color="#E1C7FF"/>
+        <stop offset="45%" stop-color="#3B0873"/>
+        <stop offset="100%" stop-color="#3B0873"/>
     </linearGradient>
 
     <radialGradient id="humanIrisCelestial" cx="50%" cy="50%" r="50%">
@@ -78,20 +78,20 @@
       <path d="M129 -10 Q114 -65 53 -86 Q24 -95 8 -91 Q48 -66 64 -26 Q76 12 60 49 L89 54 Q115 30 127 14Z" fill="url(#civicCowlcelestial)"/>
       <path d="M-126 22 Q-96 56 -60 53 L-42 73 -18 88 Q-48 103 -77 96 Q-112 73 -126 39Z" fill="url(#civicCowlcelestial)"/>
       <path d="M126 25 Q99 56 60 53 L41 72 17 89 Q42 104 77 96 Q111 75 126 43Z" fill="url(#civicCowlcelestial)"/>
-      <path d="M-124 -13 Q-98 -68 -53 -82 M18 -92 Q76 -90 111 -52 M-115 50 Q-92 78 -61 80 M61 79 Q89 74 107 58" fill="none" stroke="#a6ebed" stroke-width="2.4"/>
-      <path d="M-52 -116 Q-15 -134 9 -125 L31 -115 M-109 19 L-86 30 M92 27 L108 15" fill="none" stroke="#a6ebed" stroke-width="2"/>
-      <path d="M-7 -139 L7 -140 17 -131 8 -120 -4 -122 -12 -130Z" fill="#285565" stroke="#a6ebed" stroke-width="2"/>
-      <path d="M-5 -130 L0 -126 9 -134" fill="none" stroke="#a6ebed" stroke-width="2.2"/>
-      <path d="M-99 -25 L-89 -38 M99 -25 L89 -38" fill="none" stroke="#a6ebed" stroke-width="2.5"/>
-      <path d="M-115 8 L-101 -6 -96 -5 M115 8 L101 -6 96 -5" fill="none" stroke="#8aebee" stroke-width="3"/>
-      <path d="M-84 -95 L-51 -114 -43 -110 -66 -99Z" fill="#4a8796" stroke="#a6ebed" stroke-width="1.7"/>
-      <path d="M81 -95 L50 -111 44 -109 65 -99Z" fill="#4a8796" stroke="#a6ebed" stroke-width="1.7"/>
-      <path d="M-92 67 Q-70 81 -59 80 M91 67 Q72 80 60 80" fill="none" stroke="#8aebee" stroke-width="3"/>
+      <path d="M-124 -13 Q-98 -68 -53 -82 M18 -92 Q76 -90 111 -52 M-115 50 Q-92 78 -61 80 M61 79 Q89 74 107 58" fill="none" stroke="#99FFFE" stroke-width="2.4"/>
+      <path d="M-52 -116 Q-15 -134 9 -125 L31 -115 M-109 19 L-86 30 M92 27 L108 15" fill="none" stroke="#99FFFE" stroke-width="2"/>
+      <path d="M-7 -139 L7 -140 17 -131 8 -120 -4 -122 -12 -130Z" fill="#6F2ED4" stroke="#99FFFE" stroke-width="2"/>
+      <path d="M-5 -130 L0 -126 9 -134" fill="none" stroke="#99FFFE" stroke-width="2.2"/>
+      <path d="M-99 -25 L-89 -38 M99 -25 L89 -38" fill="none" stroke="#99FFFE" stroke-width="2.5"/>
+      <path d="M-115 8 L-101 -6 -96 -5 M115 8 L101 -6 96 -5" fill="none" stroke="#9EFFFE" stroke-width="3"/>
+      <path d="M-84 -95 L-51 -114 -43 -110 -66 -99Z" fill="#8F4AF6" stroke="#99FFFE" stroke-width="1.7"/>
+      <path d="M81 -95 L50 -111 44 -109 65 -99Z" fill="#8F4AF6" stroke="#99FFFE" stroke-width="1.7"/>
+      <path d="M-92 67 Q-70 81 -59 80 M91 67 Q72 80 60 80" fill="none" stroke="#9EFFFE" stroke-width="3"/>
       <g transform="translate(3 -131) scale(4)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#8aebee"/>
+        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#9EFFFE"/>
       </g>
-      <circle cx="-101" cy="-15" r="2.6" fill="#8aebee"/>
-      <circle cx="101" cy="-15" r="2.6" fill="#8aebee"/>
+      <circle cx="-101" cy="-15" r="2.6" fill="#9EFFFE"/>
+      <circle cx="101" cy="-15" r="2.6" fill="#9EFFFE"/>
     </g>
     <ellipse cx="0" cy="10" rx="60" ry="70" fill="#020304" filter="url(#shadowDissolve)"/>
 
@@ -104,7 +104,7 @@
 
             <!-- Left Eye -->
             <g transform="translate(-25, 0)">
-                <circle r="16" fill="#E0FFFF"/> <!-- Sclera/Iris base -->
+                <circle r="16" fill="#ECD9FF"/> <!-- Sclera/Iris base -->
 
                 <!-- Saccadic Pupil Movement -->
                 <circle cx="0" cy="0" r="10" fill="#000000">
@@ -123,7 +123,7 @@
 
             <!-- Right Eye -->
             <g transform="translate(25, 0)">
-                <circle r="16" fill="#E0FFFF"/>
+                <circle r="16" fill="#ECD9FF"/>
 
                 <!-- Saccadic Pupil Movement (Synced with Left) -->
                 <circle cx="0" cy="0" r="10" fill="#000000">
@@ -149,7 +149,7 @@
                     values="M-40 60 Q-42 90 -38 130; M-40 60 Q-38 90 -40 130; M-40 60 Q-42 90 -38 130"
                     dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
             </path>
-            <rect x="-41" y="130" width="6" height="15" rx="1" fill="#E0F7FA">
+            <rect x="-41" y="130" width="6" height="15" rx="1" fill="#EAD6FF">
                 <animate attributeName="x" values="-41;-43;-41" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
                 <animateTransform attributeName="transform" type="rotate" values="3 -38 130; -3 -38 130; 3 -38 130" dur="3s" repeatCount="indefinite"/>
             </rect>
@@ -161,7 +161,7 @@
                     values="M40 60 Q38 95 42 135; M40 60 Q42 95 40 135; M40 60 Q38 95 42 135"
                     dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
             </path>
-            <rect x="39" y="135" width="6" height="15" rx="1" fill="#E0F7FA">
+            <rect x="39" y="135" width="6" height="15" rx="1" fill="#EAD6FF">
                 <animate attributeName="x" values="39;37;39" dur="4s" repeatCount="indefinite"/>
                 <animateTransform attributeName="transform" type="rotate" values="-2 41 135; 2 41 135; -2 41 135" dur="4s" repeatCount="indefinite"/>
             </rect>

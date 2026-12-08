@@ -1,139 +1,108 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Training Ground Level 2 - Modern Athletic Complex -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Training Ground, level 2</title>
   <defs>
-    <linearGradient id="turfGround" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#4CAF50"/>
-      <stop offset="50%" style="stop-color:#43A047"/>
-      <stop offset="100%" style="stop-color:#388E3C"/>
+    <linearGradient id="city-training_ground-sky" x2="0" y2="1">
+      <stop stop-color="#45426B"/>
+      <stop offset=".68" stop-color="#A3C6CB"/>
+      <stop offset="1" stop-color="#ADC9C9"/>
     </linearGradient>
-    <linearGradient id="trackSurface" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#F44336"/>
-      <stop offset="50%" style="stop-color:#E53935"/>
-      <stop offset="100%" style="stop-color:#D32F2F"/>
+    <radialGradient id="city-training_ground-dawn" gradientUnits="userSpaceOnUse" cx="26" cy="30" r="32">
+      <stop stop-color="#C4ECEB" stop-opacity=".63"/>
+      <stop offset=".45" stop-color="#D7FBF3" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="city-training_ground-grass" x2="0" y2="1">
+      <stop stop-color="#788F98"/>
+      <stop offset="1" stop-color="#42586B"/>
     </linearGradient>
-    <linearGradient id="metalEquip" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#78909C"/>
-      <stop offset="50%" style="stop-color:#607D8B"/>
-      <stop offset="100%" style="stop-color:#546E7A"/>
+    <linearGradient id="city-training_ground-sandstone" x2=".95" y2="1">
+      <stop stop-color="#BA91FF"/>
+      <stop offset=".6" stop-color="#754ACD"/>
+      <stop offset="1" stop-color="#240046"/>
     </linearGradient>
-    <linearGradient id="rubberMat" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#455A64"/>
-      <stop offset="100%" style="stop-color:#37474F"/>
-    </linearGradient>
-    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4da6ff"/>
-      <stop offset="100%" style="stop-color:#87ceeb"/>
-    </linearGradient>
-    <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#7cb342"/>
-      <stop offset="100%" style="stop-color:#558b2f"/>
-    </linearGradient>
-    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="2" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.2"/>
-    </filter>
+    <linearGradient id="finish-training-ground-l2-lavender" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#E4D6FF"/><stop offset=".34" stop-color="#9E82C9"/><stop offset=".68" stop-color="#655294"/><stop offset="1" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="finish-training-ground-l2-lemon" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFFFD6"/><stop offset=".34" stop-color="#FFFB00"/><stop offset=".68" stop-color="#EEA328"/><stop offset="1" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="finish-training-ground-l2-mint" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BAFFDB"/><stop offset=".34" stop-color="#00F5A0"/><stop offset=".68" stop-color="#0E9A76"/><stop offset="1" stop-color="#196764"/></linearGradient>
+    <linearGradient id="finish-training-ground-l2-pink" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFD0E4"/><stop offset=".34" stop-color="#FF006E"/><stop offset=".68" stop-color="#AA176B"/><stop offset="1" stop-color="#742854"/></linearGradient>
+    <linearGradient id="finish-training-ground-l2-violet" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BA91FF"/><stop offset=".34" stop-color="#754ACD"/><stop offset=".68" stop-color="#403178"/><stop offset="1" stop-color="#240046"/></linearGradient>
   </defs>
-  
-  <!-- Background: Blue sky -->
-  <rect width="128" height="128" fill="url(#sky)"/>
-  
-  <!-- Distant hills -->
-  <path d="M-10,78 Q30,65 64,72 Q98,79 138,68 L138,88 L-10,88 Z" fill="#8bc34a" opacity="0.6"/>
-  
-  <!-- Main ground -->
-  <path d="M-10,128 L-10,88 Q30,82 64,85 Q98,88 138,82 L138,128 Z" fill="url(#grass)"/>
-  
-  <!-- Running track (oval) -->
-  <ellipse cx="64" cy="100" rx="58" ry="22" fill="url(#trackSurface)"/>
-  <ellipse cx="64" cy="100" rx="48" ry="16" fill="url(#turfGround)"/>
-  
-  <!-- Track lanes -->
-  <ellipse cx="64" cy="100" rx="54" ry="19" fill="none" stroke="#FFFFFF" stroke-width="0.5" opacity="0.6"/>
-  <ellipse cx="64" cy="100" rx="52" ry="18" fill="none" stroke="#FFFFFF" stroke-width="0.5" opacity="0.6"/>
-  
-  <!-- Stadium lights - left -->
-  <rect x="6" y="40" width="4" height="50" fill="url(#metalEquip)"/>
-  <rect x="2" y="36" width="12" height="6" fill="#455A64"/>
-  <rect x="4" y="38" width="3" height="2" fill="#FFEB3B"/>
-  <rect x="9" y="38" width="3" height="2" fill="#FFEB3B"/>
-  
-  <!-- Stadium lights - right -->
-  <rect x="118" y="40" width="4" height="50" fill="url(#metalEquip)"/>
-  <rect x="114" y="36" width="12" height="6" fill="#455A64"/>
-  <rect x="116" y="38" width="3" height="2" fill="#FFEB3B"/>
-  <rect x="121" y="38" width="3" height="2" fill="#FFEB3B"/>
-  
-  <!-- Gym equipment area - left side -->
-  <rect x="14" y="70" width="24" height="18" fill="url(#rubberMat)" rx="2"/>
-  
-  <!-- Weight bench -->
-  <rect x="18" y="76" width="16" height="3" fill="#795548"/>
-  <rect x="16" y="74" width="4" height="8" fill="url(#metalEquip)"/>
-  <rect x="32" y="74" width="4" height="8" fill="url(#metalEquip)"/>
-  <rect x="17" y="72" width="2" height="2" fill="#424242"/>
-  <rect x="33" y="72" width="2" height="2" fill="#424242"/>
-  
-  <!-- Barbell -->
-  <rect x="14" y="70" width="24" height="2" fill="url(#metalEquip)"/>
-  <circle cx="16" cy="71" r="3" fill="#424242"/>
-  <circle cx="36" cy="71" r="3" fill="#424242"/>
-  
-  <!-- Gym equipment area - right side -->
-  <rect x="90" y="70" width="24" height="18" fill="url(#rubberMat)" rx="2"/>
-  
-  <!-- Punching bag -->
-  <rect x="96" y="68" width="2" height="6" fill="url(#metalEquip)"/>
-  <ellipse cx="97" cy="80" rx="5" ry="8" fill="#C62828"/>
-  
-  <!-- Speed bag -->
-  <rect x="108" y="68" width="1" height="4" fill="url(#metalEquip)"/>
-  <ellipse cx="108" cy="75" rx="3" ry="4" fill="#795548"/>
-  
-  <!-- Bleachers/seating in background -->
-  <rect x="20" y="48" width="88" height="16" fill="#607D8B" rx="2"/>
-  <g fill="#78909C">
-    <rect x="22" y="50" width="20" height="4"/>
-    <rect x="44" y="50" width="20" height="4"/>
-    <rect x="66" y="50" width="20" height="4"/>
-    <rect x="88" y="50" width="18" height="4"/>
-    <rect x="22" y="56" width="20" height="4"/>
-    <rect x="44" y="56" width="20" height="4"/>
-    <rect x="66" y="56" width="20" height="4"/>
-    <rect x="88" y="56" width="18" height="4"/>
+  <g>
+    <rect width="128" height="128" fill="url(#city-training_ground-sky)"/>
+    <rect width="128" height="75" fill="url(#city-training_ground-dawn)"/>
+    <path d="M0 56Q24 47 42 56t27 3q17-6 28-2t31-5v7q-20 8-33 5t-29 1q-13 3-30-4T0 63Z" fill="#CBEBEC" opacity=".48"/>
+    <path d="M0 75 13 61l16-9 12 7 11 2 17 10 14-8 12-11 13-6 20 13v36H0Z" fill="#8DA7B5"/>
+    <path d="M17 60l12-8 12 7 11 2-11 2-10-4-7 4Zm77-7 14-7 16 11-13-3-7 3Z" fill="#B7D1CF" opacity=".78"/>
+    <path d="M0 84Q15 69 37 75q20 10 37-3t54 4v36H0Z" fill="#678897"/>
+    <path d="M0 95q22-15 41-15t33 1q22-7 54 4v43H0Z" fill="url(#city-training_ground-grass)"/>
+    <path d="M2 93q18-10 34-10m58 0q16-2 30 3" fill="none" stroke="#AEC2C4" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 118q27-13 55-8 21 4 43-1 16-4 30-1v20H0Z" fill="#344260" opacity=".55"/>
+    <path d="M3 108l8-2 6 1m87-4l8-2 12 1M9 115l6-1m83 1l5-1m12 6 6-1" fill="none" stroke="#9BB6BC" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity=".66"/>
+    <g transform="translate(2 65) scale(0.72)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(10 73) scale(0.56)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(111 65) scale(0.8)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(122 75) scale(0.48)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
   </g>
-  
-  <!-- Scoreboard -->
-  <rect x="46" y="28" width="36" height="16" fill="#263238" rx="2"/>
-  <rect x="48" y="30" width="14" height="10" fill="#1B5E20"/>
-  <text x="55" y="38" font-size="6" fill="#4CAF50" text-anchor="middle">00</text>
-  <rect x="66" y="30" width="14" height="10" fill="#B71C1C"/>
-  <text x="73" y="38" font-size="6" fill="#EF5350" text-anchor="middle">00</text>
-  
-  <!-- Hurdles on track -->
-  <g fill="url(#metalEquip)">
-    <rect x="24" y="94" width="8" height="1"/>
-    <rect x="24" y="95" width="1" height="4"/>
-    <rect x="31" y="95" width="1" height="4"/>
+  <g>
+    <ellipse cx="65" cy="107" rx="53" ry="13" fill="#273d37" opacity=".53"/>
+    <path d="M15 92q9-22 52-24t49 26l-1 13q-13 16-58 14T12 106Z" fill="#322559" stroke="#231739" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 92q10-21 52-24t49 26q-1 19-48 21T15 92Z" fill="url(#city-training_ground-sandstone)" stroke="#231739" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26 92q16-14 46-14t32 17q-4 13-37 14T26 92Z" fill="#6363A5"/>
+    <path d="M21 91q8-11 28-15m-24 25q9 9 44 8m16-2q18-4 21-10" fill="none" stroke="#DBD4FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 108q9 8 22 9m3 1q14 2 24 2m7 0q21-2 32-8" fill="none" stroke="#96ECB3" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M46 97q1-12 21-13t19 10q-2 10-22 10t-18-7Z" fill="none" stroke="#C8FFD8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M65 86v15m-17-6 34-2" fill="none" stroke="#C8FFD8" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 77h11V52H18Z" fill="url(#finish-training-ground-l2-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M29 77l6-3V49l-6 3Z" fill="url(#finish-training-ground-l2-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 51l14 1 7-3v-4l-7 3-14-1Z" fill="url(#finish-training-ground-l2-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 69h9q3-10 14-10t15 8h7V53h-9v-5h-9v5h-9v-5h-9v5h-9Z" fill="url(#finish-training-ground-l2-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M78 76h10V50H78Z" fill="url(#finish-training-ground-l2-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M88 76l6-3V47l-6 3Z" fill="url(#finish-training-ground-l2-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M76 49l14 1 6-4v-4l-6 4-14-1Z" fill="url(#finish-training-ground-l2-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19 54v20m60-22v21m-47-17h11m8-1h10m4 0h8" fill="none" stroke="#efcf98" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 58h6m-5 7h5m57-8h5m-6 8h6" fill="none" stroke="#847965" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 58v-20" fill="none" stroke="#2e4650" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="22" cy="38" r="1.35" fill="url(#finish-training-ground-l2-lemon)"/>
+    <path d="M22 39l15 -1l-4 4l4 4l-15 -1Z" fill="url(#finish-training-ground-l2-pink)" stroke="#231739" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M83 56v-20" fill="none" stroke="#2e4650" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="83" cy="36" r="1.35" fill="url(#finish-training-ground-l2-lemon)"/>
+    <path d="M83 37l-15 -1l4 4l-4 4l15 -1Z" fill="url(#finish-training-ground-l2-mint)" stroke="#231739" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M23.95 93l-5.3999999999999995 17m9.9 -16l11.25 16" fill="none" stroke="#231739" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="28" cy="92" rx="9" ry="7.74" fill="#634443"/>
+    <ellipse cx="27.15" cy="91.5" rx="7.4" ry="6.364" fill="url(#finish-training-ground-l2-lemon)"/>
+    <ellipse cx="27.15" cy="91.5" rx="5.3999999999999995" ry="4.5" fill="url(#finish-training-ground-l2-pink)"/>
+    <ellipse cx="27.15" cy="91.5" rx="3.15" ry="2.61" fill="#FFFDC7"/>
+    <circle cx="27.15" cy="91.5" r="1.3499999999999999" fill="url(#finish-training-ground-l2-pink)"/>
+    <path d="M74.4 88l-4.8 16m8.8 -15l10.0 15" fill="none" stroke="#231739" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="78" cy="87" rx="8" ry="6.88" fill="#634443"/>
+    <ellipse cx="77.15" cy="86.5" rx="6.4" ry="5.5040000000000004" fill="url(#finish-training-ground-l2-lemon)"/>
+    <ellipse cx="77.15" cy="86.5" rx="4.8" ry="4.0" fill="url(#finish-training-ground-l2-pink)"/>
+    <ellipse cx="77.15" cy="86.5" rx="2.8" ry="2.32" fill="#FFFDC7"/>
+    <circle cx="77.15" cy="86.5" r="1.2" fill="url(#finish-training-ground-l2-pink)"/>
+    <path d="M103 106h10l2 5h-13Z" fill="#977457" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M104 108l1-20m2 18 3-19m0 20 3-15" fill="none" stroke="#433d44" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M104 90 106 86l.5 4m4-1 2-4v4" fill="none" stroke="#E6DFFF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 110h14m-10 4h11m20 1h6" fill="none" stroke="#9a795d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <g fill="url(#metalEquip)">
-    <rect x="44" y="92" width="8" height="1"/>
-    <rect x="44" y="93" width="1" height="4"/>
-    <rect x="51" y="93" width="1" height="4"/>
+  <g>
+    <path d="M4 123l3-2m-1 4 4-2m9 2 4-3m1 3 2-4m87 3 3-4m-1 6 4-2m4 0 2-2" fill="none" stroke="#A2BFC0" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16" cy="123" r="1.05" fill="url(#finish-training-ground-l2-lemon)"/>
+    <circle cx="108" cy="124" r="1.0" fill="#FFFDC7"/>
+    <path d="M5 100l1-2m-2 1 4-1M118 96l1-3m-2 2 3-2" fill="none" stroke="#A5B6C5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  
-  <!-- Athletes/training figures (simple) -->
-  <ellipse cx="64" cy="100" rx="3" ry="4" fill="#FF9800"/>
-  <circle cx="64" cy="95" r="2" fill="#FFCC80"/>
-  
-  <ellipse cx="80" cy="104" rx="3" ry="4" fill="#2196F3"/>
-  <circle cx="80" cy="99" r="2" fill="#FFCC80"/>
-  
-  <!-- Goal posts -->
-  <rect x="60" y="84" width="2" height="10" fill="#FFFFFF"/>
-  <rect x="66" y="84" width="2" height="10" fill="#FFFFFF"/>
-  <rect x="60" y="82" width="8" height="2" fill="#FFFFFF"/>
-  
-  <!-- Soccer ball -->
-  <circle cx="72" cy="102" r="3" fill="#FFFFFF"/>
-  <path d="M70,102 L72,100 L74,102 L73,104 L71,104 Z" fill="#1A1A1A"/>
 </svg>

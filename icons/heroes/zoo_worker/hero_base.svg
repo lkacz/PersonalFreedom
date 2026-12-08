@@ -7,9 +7,9 @@
       <stop offset="100%" stop-color="#304746"/>
     </linearGradient>
     <linearGradient id="fieldCanvas" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#ecdaad"/>
-      <stop offset="50%" stop-color="#c8b287"/>
-      <stop offset="100%" stop-color="#928165"/>
+      <stop offset="0%" stop-color="#FFEBBB"/>
+      <stop offset="50%" stop-color="#CCA978"/>
+      <stop offset="100%" stop-color="#887555"/>
     </linearGradient>
     <linearGradient id="fieldHide" x1="0%" y1="0%" x2="95%" y2="84%">
       <stop offset="0%" stop-color="#b78052"/>
@@ -17,14 +17,14 @@
       <stop offset="100%" stop-color="#4a3931"/>
     </linearGradient>
     <linearGradient id="fieldCopper" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#f0ca80"/>
-      <stop offset="50%" stop-color="#c38953"/>
-      <stop offset="100%" stop-color="#865b43"/>
+      <stop offset="0%" stop-color="#FFF17D"/>
+      <stop offset="50%" stop-color="#D89A54"/>
+      <stop offset="100%" stop-color="#82574C"/>
     </linearGradient>
     <linearGradient id="fieldEmber" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#eab16d"/>
-      <stop offset="50%" stop-color="#bd674c"/>
-      <stop offset="100%" stop-color="#82473e"/>
+      <stop offset="0%" stop-color="#FFC974"/>
+      <stop offset="50%" stop-color="#DD7350"/>
+      <stop offset="100%" stop-color="#8E484A"/>
     </linearGradient>
     <linearGradient id="fieldHair" x1="0%" y1="0%" x2="95%" y2="84%">
       <stop offset="0%" stop-color="#654636"/>

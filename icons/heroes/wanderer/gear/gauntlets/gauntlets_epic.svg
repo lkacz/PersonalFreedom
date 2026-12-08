@@ -2,87 +2,87 @@
 <title>Epic dreamweaver gauntlets</title>
 <defs>
 <linearGradient id="dWrap3Weave" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#9a86c6"/>
-      <stop offset="45%" stop-color="#473a68"/>
-      <stop offset="100%" stop-color="#33294c"/>
+      <stop offset="0%" stop-color="#FFC6E4"/>
+      <stop offset="45%" stop-color="#B90476"/>
+      <stop offset="100%" stop-color="#531068"/>
     </linearGradient>
     <linearGradient id="dWrap3Deep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#473a68"/>
-      <stop offset="100%" stop-color="#221b36"/>
+      <stop offset="0%" stop-color="#F1A213"/>
+      <stop offset="100%" stop-color="#521748"/>
     </linearGradient>
     <radialGradient id="dWrap3Aura" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#9C27B0" stop-opacity="0.5"/>
-      <stop offset="70%" stop-color="#9C27B0" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#9C27B0" stop-opacity="0.0"/>
+      <stop offset="0%" stop-color="#C496FF" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#C496FF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#C496FF" stop-opacity="0.0"/>
     </radialGradient>
 <linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#d5a6bf"/>
-<stop offset="31%" stop-color="#8a659d"/>
-<stop offset="54%" stop-color="#533d79"/>
-<stop offset="88%" stop-color="#8a659d"/>
-<stop offset="100%" stop-color="#291f42"/>
+<stop offset="0%" stop-color="#FFC6E4"/>
+<stop offset="31%" stop-color="#FF167B"/>
+<stop offset="54%" stop-color="#D60078"/>
+<stop offset="88%" stop-color="#FF167B"/>
+<stop offset="100%" stop-color="#531068"/>
 </linearGradient>
 <linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#fff0d3"/>
-<stop offset="31%" stop-color="#d5a6bf"/>
-<stop offset="54%" stop-color="#8a659d"/>
-<stop offset="88%" stop-color="#fff0d3"/>
-<stop offset="100%" stop-color="#533d79"/>
+<stop offset="0%" stop-color="#FFD8EF"/>
+<stop offset="31%" stop-color="#FF4095"/>
+<stop offset="54%" stop-color="#D70078"/>
+<stop offset="88%" stop-color="#FFD8EF"/>
+<stop offset="100%" stop-color="#A90674"/>
 </linearGradient>
 <linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#d5a6bf"/>
-<stop offset="17%" stop-color="#8a659d"/>
-<stop offset="47%" stop-color="#533d79"/>
-<stop offset="84%" stop-color="#291f42"/>
-<stop offset="100%" stop-color="#533d79"/>
+<stop offset="0%" stop-color="#FFC6E4"/>
+<stop offset="17%" stop-color="#FF167B"/>
+<stop offset="47%" stop-color="#D60078"/>
+<stop offset="84%" stop-color="#531068"/>
+<stop offset="100%" stop-color="#D60078"/>
 </linearGradient>
 <linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#fff0bd"/>
-<stop offset="24%" stop-color="#f3cba4"/>
-<stop offset="57%" stop-color="#925957"/>
-<stop offset="75%" stop-color="#f3cba4"/>
-<stop offset="100%" stop-color="#925957"/>
+<stop offset="0%" stop-color="#FFF7A0"/>
+<stop offset="24%" stop-color="#FFFA2C"/>
+<stop offset="57%" stop-color="#B54532"/>
+<stop offset="75%" stop-color="#FFFA2C"/>
+<stop offset="100%" stop-color="#B54532"/>
 </linearGradient>
 <linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#ffffff"/>
-<stop offset="26%" stop-color="#e99bf5"/>
-<stop offset="68%" stop-color="#8a659d"/>
-<stop offset="100%" stop-color="#291f42"/>
+<stop offset="0%" stop-color="#ECD9FF"/>
+<stop offset="26%" stop-color="#CBA2FF"/>
+<stop offset="68%" stop-color="#6F2ED4"/>
+<stop offset="100%" stop-color="#30045C"/>
 </linearGradient>
 </defs>
 <g id="gauntlets_epic">
 <g transform="translate(56 130) rotate(0) scale(1 1)">
-<path d="M-3-14l8 1-2 12-1 7-5 3-4-4 3-6Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.1"/>
-<path d="M-3-15l8 1-1 4-8-2Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.85"/>
-<path d="M-3-7l6 3-7 2 6 3" fill="none" stroke="#f3cba4" stroke-width="1.15"/>
-<path d="M0 -2A2 2 0 1 0 1.80 1.00 Q-1.40 0.40 0 -2Z" fill="#d5a6bf" transform="translate(-1 2)"/>
+<path d="M-3-14l8 1-2 12-1 7-5 3-4-4 3-6Z" fill="url(#fabric)" stroke="#2C0356" stroke-width="1.1"/>
+<path d="M-3-15l8 1-1 4-8-2Z" fill="url(#edgeMetal)" stroke="#2C0356" stroke-width="0.85"/>
+<path d="M-3-7l6 3-7 2 6 3" fill="none" stroke="#FFF86F" stroke-width="1.15"/>
+<path d="M0 -2A2 2 0 1 0 1.80 1.00 Q-1.40 0.40 0 -2Z" fill="#FF5EA8" transform="translate(-1 2)"/>
 </g>
 <g transform="translate(56 130) rotate(0) scale(1 1)">
-<path d="M-4-10q-10 -2 -9 -7l4 4 6 1Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.75"/>
+<path d="M-4-10q-10 -2 -9 -7l4 4 6 1Z" fill="url(#edgeMetal)" stroke="#2C0356" stroke-width="0.75"/>
 <g transform="translate(1 -8)">
-<path d="M0 -2.8 2 0 0 2.8 -2 0Z" fill="url(#brass)" stroke="#191d2c" stroke-width="0.8"/>
+<path d="M0 -2.8 2 0 0 2.8 -2 0Z" fill="url(#brass)" stroke="#2C0356" stroke-width="0.8"/>
 <path d="M0 -1.96 1.36 0 0 1.96 -1.36 0Z" fill="url(#jewel)"/>
-<path d="M0 -1.96 0 0 -1.36 0Z" fill="#fff0d3"/>
+<path d="M0 -1.96 0 0 -1.36 0Z" fill="#FFCFEA"/>
 </g>
 </g>
 <g transform="translate(124 129) rotate(0) scale(-1 1)">
-<path d="M-3-14l8 1-2 12-1 7-5 3-4-4 3-6Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.1"/>
-<path d="M-3-15l8 1-1 4-8-2Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.85"/>
-<path d="M-3-7l6 3-7 2 6 3" fill="none" stroke="#f3cba4" stroke-width="1.15"/>
-<path d="M0 -2A2 2 0 1 0 1.80 1.00 Q-1.40 0.40 0 -2Z" fill="#d5a6bf" transform="translate(-1 2)"/>
+<path d="M-3-14l8 1-2 12-1 7-5 3-4-4 3-6Z" fill="url(#fabric)" stroke="#2C0356" stroke-width="1.1"/>
+<path d="M-3-15l8 1-1 4-8-2Z" fill="url(#edgeMetal)" stroke="#2C0356" stroke-width="0.85"/>
+<path d="M-3-7l6 3-7 2 6 3" fill="none" stroke="#FFF86F" stroke-width="1.15"/>
+<path d="M0 -2A2 2 0 1 0 1.80 1.00 Q-1.40 0.40 0 -2Z" fill="#FF5EA8" transform="translate(-1 2)"/>
 </g>
 <g transform="translate(124 129) rotate(0) scale(-1 1)">
-<path d="M-4-10q-10 -2 -9 -7l4 4 6 1Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.75"/>
+<path d="M-4-10q-10 -2 -9 -7l4 4 6 1Z" fill="url(#edgeMetal)" stroke="#2C0356" stroke-width="0.75"/>
 <g transform="translate(1 -8)">
-<path d="M0 -2.8 2 0 0 2.8 -2 0Z" fill="url(#brass)" stroke="#191d2c" stroke-width="0.8"/>
+<path d="M0 -2.8 2 0 0 2.8 -2 0Z" fill="url(#brass)" stroke="#2C0356" stroke-width="0.8"/>
 <path d="M0 -1.96 1.36 0 0 1.96 -1.36 0Z" fill="url(#jewel)"/>
-<path d="M0 -1.96 0 0 -1.36 0Z" fill="#fff0d3"/>
+<path d="M0 -1.96 0 0 -1.36 0Z" fill="#FFCFEA"/>
 </g>
 </g>
 <g opacity=".85">
 <g >
-<path d="M0 -1.7 Q0.22 -0.22 1.7 0 Q0.22 0.22 0 1.7 Q-0.22 0.22 -1.7 0 Q-0.22 -0.22 0 -1.7Z" fill="#fff0d3" transform="translate(55 131)"/>
-<ellipse cx="125" cy="130" rx="1" ry="1" fill="#e99bf5"/>
+<path d="M0 -1.7 Q0.22 -0.22 1.7 0 Q0.22 0.22 0 1.7 Q-0.22 0.22 -1.7 0 Q-0.22 -0.22 0 -1.7Z" fill="#FFCFEA" transform="translate(55 131)"/>
+<ellipse cx="125" cy="130" rx="1" ry="1" fill="#FFF877"/>
 </g>
 <animate attributeName="opacity" values=".65;1;.65" dur="3.3099999999999996s" repeatCount="indefinite"/>
 </g>

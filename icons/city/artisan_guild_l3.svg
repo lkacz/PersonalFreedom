@@ -1,148 +1,135 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Artisan Guild Level 3 - Futuristic Nano-Fabrication Studio -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Artisan Guild, level 3</title>
   <defs>
-    <linearGradient id="techWall" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#263238"/>
-      <stop offset="50%" style="stop-color:#37474F"/>
-      <stop offset="100%" style="stop-color:#263238"/>
+    <linearGradient id="city-artisan_guild-sky" x2="0" y2="1">
+      <stop stop-color="#45426B"/>
+      <stop offset=".68" stop-color="#A3C6CB"/>
+      <stop offset="1" stop-color="#ADC9C9"/>
     </linearGradient>
-    <linearGradient id="holoPanel" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#00E5FF" stop-opacity="0.3"/>
-      <stop offset="100%" style="stop-color:#00BCD4" stop-opacity="0.1"/>
-    </linearGradient>
-    <radialGradient id="fabricatorGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#E040FB" stop-opacity="0.8"/>
-      <stop offset="100%" style="stop-color:#7C4DFF" stop-opacity="0"/>
+    <radialGradient id="city-artisan_guild-dawn" gradientUnits="userSpaceOnUse" cx="26" cy="30" r="32">
+      <stop stop-color="#C4ECEB" stop-opacity=".63"/>
+      <stop offset=".45" stop-color="#D7FBF3" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="cyanGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#00E5FF" stop-opacity="0.6"/>
-      <stop offset="100%" style="stop-color:#00E5FF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="magenta" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#E040FB"/>
-      <stop offset="100%" style="stop-color:#AA00FF"/>
+    <linearGradient id="city-artisan_guild-grass" x2="0" y2="1">
+      <stop stop-color="#788F98"/>
+      <stop offset="1" stop-color="#42586B"/>
     </linearGradient>
-    <linearGradient id="cyan" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#18FFFF"/>
-      <stop offset="100%" style="stop-color:#00BCD4"/>
+    <linearGradient id="city-artisan_guild-sandstone" x2=".95" y2="1">
+      <stop stop-color="#FFF3D2"/>
+      <stop offset=".6" stop-color="#D5B4C5"/>
+      <stop offset="1" stop-color="#725786"/>
     </linearGradient>
-    <linearGradient id="lime" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#B2FF59"/>
-      <stop offset="100%" style="stop-color:#76FF03"/>
-    </linearGradient>
-    <linearGradient id="amber" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD740"/>
-      <stop offset="100%" style="stop-color:#FFC400"/>
-    </linearGradient>
-    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4da6ff"/>
-      <stop offset="100%" style="stop-color:#87ceeb"/>
-    </linearGradient>
-    <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#7cb342"/>
-      <stop offset="100%" style="stop-color:#558b2f"/>
-    </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="finish-artisan-guild-l3-cyan" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#B2FFFF"/><stop offset=".34" stop-color="#05FFFD"/><stop offset=".68" stop-color="#168CBC"/><stop offset="1" stop-color="#19638C"/></linearGradient>
+    <linearGradient id="finish-artisan-guild-l3-lavender" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#E4D6FF"/><stop offset=".34" stop-color="#9E82C9"/><stop offset=".68" stop-color="#655294"/><stop offset="1" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="finish-artisan-guild-l3-lemon" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFFFD6"/><stop offset=".34" stop-color="#FFFB00"/><stop offset=".68" stop-color="#EEA328"/><stop offset="1" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="finish-artisan-guild-l3-mint" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BAFFDB"/><stop offset=".34" stop-color="#00F5A0"/><stop offset=".68" stop-color="#0E9A76"/><stop offset="1" stop-color="#196764"/></linearGradient>
+    <linearGradient id="finish-artisan-guild-l3-pink" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFD0E4"/><stop offset=".34" stop-color="#FF006E"/><stop offset=".68" stop-color="#AA176B"/><stop offset="1" stop-color="#742854"/></linearGradient>
+    <linearGradient id="finish-artisan-guild-l3-violet" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BA91FF"/><stop offset=".34" stop-color="#754ACD"/><stop offset=".68" stop-color="#403178"/><stop offset="1" stop-color="#240046"/></linearGradient>
   </defs>
-  
-  <!-- Background: Blue sky -->
-  <rect width="128" height="128" fill="url(#sky)"/>
-  
-  <!-- Distant hills -->
-  <path d="M-10,78 Q30,65 64,72 Q98,79 138,68 L138,88 L-10,88 Z" fill="#8bc34a" opacity="0.6"/>
-  
-  <!-- Main ground -->
-  <path d="M-10,128 L-10,88 Q30,82 64,85 Q98,88 138,82 L138,128 Z" fill="url(#grass)"/>
-
-  <!-- Main futuristic building -->
-  <rect x="6" y="36" width="116" height="84" fill="url(#techWall)" rx="4"/>
-  
-  <!-- Curved futuristic roof -->
-  <path d="M2,36 Q64,4 126,36" fill="#1A1A1A" stroke="#263238" stroke-width="2"/>
-  
-  <!-- Roof antenna array -->
-  <line x1="64" y1="2" x2="64" y2="18" stroke="#455A64" stroke-width="2"/>
-  <circle cx="64" cy="0" r="3" fill="#E040FB" filter="url(#glow)"/>
-  <line x1="44" y1="8" x2="44" y2="22" stroke="#455A64" stroke-width="1"/>
-  <circle cx="44" cy="6" r="2" fill="#00E5FF"/>
-  <line x1="84" y1="8" x2="84" y2="22" stroke="#455A64" stroke-width="1"/>
-  <circle cx="84" cy="6" r="2" fill="#00E5FF"/>
-  
-  <!-- LED strip accents -->
-  <rect x="6" y="36" width="116" height="2" fill="#00E5FF" opacity="0.8"/>
-  <rect x="6" y="70" width="116" height="1" fill="#E040FB" opacity="0.5"/>
-  
-  <!-- Holographic display windows -->
-  <rect x="12" y="42" width="46" height="24" fill="url(#holoPanel)" rx="2"/>
-  <rect x="70" y="42" width="46" height="24" fill="url(#holoPanel)" rx="2"/>
-  
-  <!-- 3D holographic artwork in windows -->
-  <polygon points="24,48 32,56 24,64 16,56" fill="#E040FB" opacity="0.6"/>
-  <circle cx="42" cy="54" r="6" fill="#00E5FF" opacity="0.5"/>
-  <rect x="80" y="48" width="12" height="14" fill="#B2FF59" opacity="0.4" rx="1"/>
-  <polygon points="100,52 108,60 100,66 92,60" fill="#FFD740" opacity="0.5"/>
-  
-  <!-- Nano-fabricator chamber -->
-  <rect x="14" y="72" width="44" height="44" fill="#1A1A1A" rx="3"/>
-  <rect x="16" y="74" width="40" height="40" fill="#0D0D0D" rx="2"/>
-  
-  <!-- Fabricator containment ring -->
-  <ellipse cx="36" cy="94" rx="16" ry="14" fill="none" stroke="#E040FB" stroke-width="2"/>
-  <ellipse cx="36" cy="94" rx="12" ry="10" fill="url(#fabricatorGlow)"/>
-  
-  <!-- Materializing object -->
-  <polygon points="32,88 40,88 44,98 36,104 28,98" fill="#18FFFF" opacity="0.8"/>
-  
-  <!-- Nano material cartridges -->
-  <rect x="62" y="76" width="8" height="16" fill="url(#magenta)" rx="2"/>
-  <rect x="72" y="76" width="8" height="16" fill="url(#cyan)" rx="2"/>
-  <rect x="82" y="76" width="8" height="16" fill="url(#lime)" rx="2"/>
-  <rect x="92" y="76" width="8" height="16" fill="url(#amber)" rx="2"/>
-  
-  <!-- Robotic sculpting arm -->
-  <rect x="70" y="96" width="42" height="8" fill="#455A64" rx="1"/>
-  <circle cx="74" cy="100" r="4" fill="#37474F"/>
-  <rect x="80" y="98" width="20" height="4" fill="#546E7A"/>
-  <circle cx="108" cy="100" r="5" fill="#37474F"/>
-  
-  <!-- Precision laser tip -->
-  <polygon points="108,94 114,100 108,106" fill="#78909C"/>
-  <circle cx="114" cy="100" r="2" fill="#E040FB"/>
-  
-  <!-- Holographic control interface -->
-  <rect x="70" y="108" width="44" height="8" fill="#00E5FF" opacity="0.2" rx="1"/>
-  <circle cx="78" cy="112" r="2" fill="#4CAF50"/>
-  <circle cx="86" cy="112" r="2" fill="#00E5FF"/>
-  <circle cx="94" cy="112" r="2" fill="#E040FB"/>
-  <rect x="100" y="110" width="10" height="4" fill="#00E5FF" opacity="0.4"/>
-  
-  <!-- Finished nano-crafted items -->
-  <circle cx="18" cy="118" r="4" fill="#E040FB" filter="url(#glow)"/>
-  <polygon points="28,114 32,118 28,122 24,118" fill="#00E5FF"/>
-  <rect x="36" y="114" width="6" height="8" fill="#B2FF59" rx="1"/>
-  <polygon points="48,112 54,118 48,124 42,118" fill="#FFD740"/>
-  
-  <!-- Energy conduits on walls -->
-  <line x1="6" y1="50" x2="6" y2="100" stroke="#7C4DFF" stroke-width="2" opacity="0.6"/>
-  <line x1="122" y1="50" x2="122" y2="100" stroke="#7C4DFF" stroke-width="2" opacity="0.6"/>
-  
-  <!-- Tech particles -->
-  <g fill="#00E5FF" opacity="0.7">
-    <circle cx="26" cy="82" r="1"/>
-    <circle cx="46" cy="86" r="1"/>
-    <circle cx="34" cy="102" r="1"/>
+  <g>
+    <rect width="128" height="128" fill="url(#city-artisan_guild-sky)"/>
+    <rect width="128" height="75" fill="url(#city-artisan_guild-dawn)"/>
+    <path d="M0 56Q24 47 42 56t27 3q17-6 28-2t31-5v7q-20 8-33 5t-29 1q-13 3-30-4T0 63Z" fill="#CBEBEC" opacity=".48"/>
+    <path d="M0 75 13 61l16-9 12 7 11 2 17 10 14-8 12-11 13-6 20 13v36H0Z" fill="#8DA7B5"/>
+    <path d="M17 60l12-8 12 7 11 2-11 2-10-4-7 4Zm77-7 14-7 16 11-13-3-7 3Z" fill="#B7D1CF" opacity=".78"/>
+    <path d="M0 84Q15 69 37 75q20 10 37-3t54 4v36H0Z" fill="#678897"/>
+    <path d="M0 95q22-15 41-15t33 1q22-7 54 4v43H0Z" fill="url(#city-artisan_guild-grass)"/>
+    <path d="M2 93q18-10 34-10m58 0q16-2 30 3" fill="none" stroke="#AEC2C4" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 118q27-13 55-8 21 4 43-1 16-4 30-1v20H0Z" fill="#344260" opacity=".55"/>
+    <path d="M3 108l8-2 6 1m87-4l8-2 12 1M9 115l6-1m83 1l5-1m12 6 6-1" fill="none" stroke="#9BB6BC" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity=".66"/>
+    <g transform="translate(2 65) scale(0.72)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(10 73) scale(0.56)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(111 65) scale(0.8)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(122 75) scale(0.48)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
   </g>
-  
-  <!-- Guild holographic sign -->
-  <rect x="48" y="24" width="32" height="10" fill="#00E5FF" opacity="0.2" rx="2"/>
-  <ellipse cx="56" cy="29" rx="4" ry="3" fill="#18FFFF" opacity="0.6"/>
-  <circle cx="68" cy="28" r="3" fill="#E040FB" opacity="0.5"/>
-  <polygon points="76,26 80,29 76,32" fill="#B2FF59" opacity="0.6"/>
+  <g>
+    <ellipse cx="63" cy="104" rx="50" ry="12" fill="#293e3b" opacity=".48"/>
+    <path d="M11 112l40-19 45 4 18 13-27 12-61-4Z" fill="#8585AC"/>
+    <path d="M15 111l7 3 19 2m39 3 25-8m-71-14 3 4" fill="none" stroke="#cdc19a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M79 98v-21h28v21Z" fill="#d3b98e" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M107 98l10 -7v-21l-10 7Z" fill="url(#finish-artisan-guild-l3-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M77 77L93.0 68l10 -7l16.0 9l-10 7Z" fill="url(#finish-artisan-guild-l3-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M93.0 68l10 -7l16.0 9l-10 7Z" fill="url(#finish-artisan-guild-l3-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M77 77L93.0 68l16.0 9Z" fill="#d3b98e" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M77 77L93.0 68l16.0 10" fill="none" stroke="#C3DBFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M97.0 69l6 -6M110 80l6 -6" fill="none" stroke="#C3DBFF" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M80 79h26M81 81v14" fill="none" stroke="#C3DBFF" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M80 79l25 16m-24 0 23-16M80 79h27" fill="none" stroke="#78585b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M84 80h20v15H84Z" fill="#775b58" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M88 82v12m4-12v12m4-12v12m4-12v12" fill="none" stroke="#eed392" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 87v-42h27v42Z" fill="#ddc298" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M43 87l10 -6v-42l-10 6Z" fill="url(#finish-artisan-guild-l3-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 45L29.5 37l10 -6l15.5 8l-10 6Z" fill="url(#finish-artisan-guild-l3-cyan)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M29.5 37l10 -6l15.5 8l-10 6Z" fill="url(#finish-artisan-guild-l3-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 45L29.5 37l15.5 8Z" fill="#ddc298" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 45L29.5 37l15.5 9" fill="none" stroke="#e4c990" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M33.5 38l6 -5M46 48l6 -5" fill="none" stroke="#e4c990" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M17 47h25M18 49v35" fill="none" stroke="#e4c990" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 46 27 15l13 8 7 19-17 7Z" fill="url(#finish-artisan-guild-l3-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 46l13-31 6 3-11 26Z" fill="url(#finish-artisan-guild-l3-cyan)"/>
+    <path d="M27 15l6 3 14 24" fill="none" stroke="#FFFFD6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 50l20 13m-21 0 20 14m-19 0 20-13m-21-1 20-13" fill="none" stroke="#815e55" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M23 58v-9.0a4.0 4.0 0 0 1 8 0v9.0Z" fill="url(#finish-artisan-guild-l3-violet)" stroke="#e1bf89" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 74h18v7H20Z" fill="url(#finish-artisan-guild-l3-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M33 102v-35h56v35Z" fill="url(#city-artisan_guild-sandstone)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M89 102l17 -11v-35l-17 11Z" fill="url(#finish-artisan-guild-l3-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31 67L61.0 50l17 -11l30.0 17l-17 11Z" fill="url(#finish-artisan-guild-l3-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M61.0 50l17 -11l30.0 17l-17 11Z" fill="url(#finish-artisan-guild-l3-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31 67L61.0 50l30.0 17Z" fill="url(#city-artisan_guild-sandstone)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31 67L61.0 50l30.0 18" fill="none" stroke="#CCFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M65.0 51l13 -10M92 70l13 -10" fill="none" stroke="#CCFFFF" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M34 69h54M35 71v28" fill="none" stroke="#CCFFFF" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M34 69h48m-37 0v32m21-32v32m-32-15h47m-37 0-11 15m33-14 14 13" fill="none" stroke="#755452" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44 67l12-15 12 15m-12-19v19" fill="none" stroke="#785651" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 71h5v29m41-28-3 15m11-15 10-6 7 14" fill="none" stroke="#f0d7a4" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50 102v-19.0a7.0 7.0 0 0 1 14 0v19.0Z" fill="#272344" stroke="#765454" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M57 82v17m-3-4h5" fill="none" stroke="#a37d64" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M68 85v-8.0a4.0 4.0 0 0 1 8 0v8.0Z" fill="#22153D" stroke="#DBE9F9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M69 83v-6h6v6Z" fill="url(#finish-artisan-guild-l3-mint)"/>
+    <path d="M72.0 83v-8M69 80h6" fill="none" stroke="#231739" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 84v-8.0a3.0 3.0 0 0 1 6 0v8.0Z" fill="#22153D" stroke="#DBE9F9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M37 82v-5h4v5Z" fill="url(#finish-artisan-guild-l3-lemon)"/>
+    <path d="M39.0 82v-7M37 79h4" fill="none" stroke="#231739" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M85 71h12m-7 0v5m4-5v5" fill="none" stroke="#523837" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M87 76h10v8l-5 4-5-4Z" fill="#305759" stroke="#ddc38f" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M90 78h4m-4 5h4m-3-5v5m2-5v5" fill="none" stroke="#D2FDFF" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M48 104h19l4 4H46Z" fill="none" stroke="#f0c58c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13 100v-19m13 19V79m-13 5 13-1" fill="none" stroke="#755453" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 84l10-1v13l-10 2Z" fill="url(#finish-artisan-guild-l3-pink)" stroke="#394252" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 87l7-1m-7 8 7-1" fill="none" stroke="#f5d399" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 106h11l-2 7h-7Z" fill="url(#finish-artisan-guild-l3-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 106h11m-9 3 7 1" fill="none" stroke="#e0d1a5" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M97 104l12-2-2 7-10 2Z" fill="url(#finish-artisan-guild-l3-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M98 105l8-2" fill="none" stroke="#D2FDFF" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M88 63v-20" fill="none" stroke="#2e4650" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="88" cy="43" r="1.35" fill="url(#finish-artisan-guild-l3-lemon)"/>
+    <path d="M88 44l15 -1l-4 4l4 4l-15 -1Z" fill="url(#finish-artisan-guild-l3-cyan)" stroke="#231739" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M29 37v-20" fill="none" stroke="#2e4650" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="29" cy="17" r="1.35" fill="url(#finish-artisan-guild-l3-lemon)"/>
+    <path d="M29 18l-15 -1l4 4l-4 4l15 -1Z" fill="url(#finish-artisan-guild-l3-pink)" stroke="#231739" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M17 39l7 1 4-10 4 10 5 1-3 4H20Z" fill="#ddb776" stroke="#325764" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g>
+    <path d="M4 123l3-2m-1 4 4-2m9 2 4-3m1 3 2-4m87 3 3-4m-1 6 4-2m4 0 2-2" fill="none" stroke="#A2BFC0" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16" cy="123" r="1.05" fill="url(#finish-artisan-guild-l3-lemon)"/>
+    <circle cx="108" cy="124" r="1.0" fill="#D2FDFF"/>
+    <path d="M5 100l1-2m-2 1 4-1M118 96l1-3m-2 2 3-2" fill="none" stroke="#A5B6C5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>

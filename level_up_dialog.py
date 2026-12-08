@@ -49,33 +49,32 @@ class StatShowcaseWidget(QtWidgets.QWidget):
         old_label = QtWidgets.QLabel(f"Level\n{self.old_level}")
         old_label.setAlignment(QtCore.Qt.AlignCenter)
         old_label.setStyleSheet("""
-            background-color: #e0e0e0;
+            background-color: palette(alternate-base);
             border-radius: 8px;
             padding: 16px;
             font-size: 18px;
             font-weight: bold;
-            color: #666;
+            color: palette(placeholder-text);
         """)
         layout.addWidget(old_label)
         
         # Arrow
         arrow_label = QtWidgets.QLabel("→")
         arrow_label.setAlignment(QtCore.Qt.AlignCenter)
-        arrow_label.setStyleSheet("font-size: 32px; color: #4caf50;")
+        arrow_label.setStyleSheet("font-size: 32px; color: palette(link);")
         layout.addWidget(arrow_label)
         
         # New level (highlighted)
         new_label = QtWidgets.QLabel(f"Level\n{self.new_level}")
         new_label.setAlignment(QtCore.Qt.AlignCenter)
         new_label.setStyleSheet("""
-            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                                         stop:0 #66bb6a, stop:1 #43a047);
+            background: palette(highlight);
             border-radius: 8px;
             padding: 16px;
             font-size: 22px;
             font-weight: bold;
-            color: white;
-            border: 2px solid #388e3c;
+            color: palette(highlighted-text);
+            border: 2px solid palette(highlight);
         """)
         layout.addWidget(new_label)
         
@@ -111,7 +110,8 @@ class StatShowcaseWidget(QtWidgets.QWidget):
     
     def _create_stat_card(self, emoji: str, label: str, value) -> QtWidgets.QWidget:
         """Create individual stat card."""
-        card = QtWidgets.QWidget()
+        card = QtWidgets.QFrame()
+        card.setObjectName("levelUpStatCard")
         layout = QtWidgets.QVBoxLayout(card)
         layout.setSpacing(4)
         
@@ -124,20 +124,20 @@ class StatShowcaseWidget(QtWidgets.QWidget):
         # Value
         value_label = QtWidgets.QLabel(str(value))
         value_label.setAlignment(QtCore.Qt.AlignCenter)
-        value_label.setStyleSheet("font-size: 18px; font-weight: bold; color: #333;")
+        value_label.setStyleSheet("font-size: 18px; font-weight: bold; color: palette(window-text);")
         layout.addWidget(value_label)
         
         # Label
         text_label = QtWidgets.QLabel(label)
         text_label.setAlignment(QtCore.Qt.AlignCenter)
         text_label.setWordWrap(True)
-        text_label.setStyleSheet("font-size: 11px; color: #666;")
+        text_label.setStyleSheet("font-size: 11px; color: palette(placeholder-text);")
         layout.addWidget(text_label)
         
         card.setStyleSheet("""
-            QWidget {
-                background-color: white;
-                border: 1px solid #e0e0e0;
+            QFrame#levelUpStatCard {
+                background-color: palette(base);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
                 padding: 12px;
             }
@@ -147,7 +147,8 @@ class StatShowcaseWidget(QtWidgets.QWidget):
     
     def _create_unlocks_section(self) -> QtWidgets.QWidget:
         """Create unlocks/rewards section."""
-        widget = QtWidgets.QWidget()
+        widget = QtWidgets.QFrame()
+        widget.setObjectName("levelUpUnlocksPanel")
         layout = QtWidgets.QVBoxLayout(widget)
         layout.setSpacing(8)
         
@@ -157,7 +158,7 @@ class StatShowcaseWidget(QtWidgets.QWidget):
         header.setStyleSheet("""
             font-size: 14px;
             font-weight: bold;
-            color: #ff9800;
+            color: palette(link-visited);
             padding: 8px;
         """)
         layout.addWidget(header)
@@ -167,13 +168,13 @@ class StatShowcaseWidget(QtWidgets.QWidget):
         for unlock in unlocks:
             unlock_label = QtWidgets.QLabel(f"✨ {unlock}")
             unlock_label.setAlignment(QtCore.Qt.AlignCenter)
-            unlock_label.setStyleSheet("font-size: 12px; color: #555;")
+            unlock_label.setStyleSheet("font-size: 12px; color: palette(window-text);")
             layout.addWidget(unlock_label)
         
         widget.setStyleSheet("""
-            QWidget {
-                background-color: #fff8e1;
-                border: 2px solid #ffb74d;
+            QFrame#levelUpUnlocksPanel {
+                background-color: palette(base);
+                border: 2px solid palette(link-visited);
                 border-radius: 8px;
                 padding: 12px;
             }
@@ -187,7 +188,7 @@ class EnhancedLevelUpDialog(StyledDialog):
     Enhanced level-up dialog with full celebration experience.
     
     Features:
-    - Consistent StyledDialog design with gold accents
+    - Consistent StyledDialog design with a celebration accent
     - Animated stat showcase
     - Level progression visual
     - Unlocks and rewards
@@ -242,12 +243,12 @@ class EnhancedLevelUpDialog(StyledDialog):
         # Celebration header (animated)
         self.header_label = QtWidgets.QLabel("🎊 LEVEL UP! 🎊")
         self.header_label.setAlignment(QtCore.Qt.AlignCenter)
-        # Smaller header for windowed mode, gold color to match theme
+        # Smaller header for windowed mode
         header_size = "48px" if self.fullscreen_mode else "32px"
         self.header_label.setStyleSheet(f"""
             font-size: {header_size};
             font-weight: bold;
-            color: {self.BORDER_COLOR};
+            color: palette(link-visited);
             padding: 15px;
             background: transparent;
         """)
@@ -263,7 +264,7 @@ class EnhancedLevelUpDialog(StyledDialog):
             multi_label.setStyleSheet(f"""
                 font-size: {multi_size};
                 font-weight: bold;
-                color: #ff9800;
+                color: palette(link-visited);
                 padding: 8px;
                 background: transparent;
             """)
@@ -297,7 +298,7 @@ class EnhancedLevelUpDialog(StyledDialog):
         msg_label.setStyleSheet(f"""
             font-size: {msg_size};
             font-weight: bold;
-            color: {self.TEXT_COLOR};
+            color: palette(window-text);
             padding: 8px;
             background: transparent;
         """)
@@ -351,8 +352,8 @@ class EnhancedLevelUpDialog(StyledDialog):
         
         self.header_label.setText(f"{emoji} LEVEL UP! {emoji}")
         
-        # Color pulse with gold theme
-        colors = [self.BORDER_COLOR, "#FFEB3B", "#FFC107", "#FFEB3B"]
+        # Pulse through palette accents so the header stays legible in light themes.
+        colors = ("palette(link-visited)", "palette(link)", "palette(highlight)", "palette(link)")
         color = colors[self._animation_step % len(colors)]
         header_size = "48px" if self.fullscreen_mode else "32px"
         self.header_label.setStyleSheet(f"""

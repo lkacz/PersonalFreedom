@@ -1,92 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <g transform="translate(256 256) scale(1.14) translate(-256 -256)">
-
-  <!-- Robot 007: Inspection Drone Iris (Perspective: Banked 45*) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Inspection Drone Iris</title>
   <defs>
-    <!-- Brushed Silver Shell -->
-    <linearGradient id="body-silver" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#cfd8dc" />
-      <stop offset="50%" stop-color="#90a4ae" />
-      <stop offset="100%" stop-color="#546e7a" />
+    <linearGradient id="ent-robot-07-n-37474f" x1=".08" y1="0" x2=".84" y2="1">
+      <stop offset="0" stop-color="#53638C" />
+      <stop offset=".32" stop-color="#414170" />
+      <stop offset=".61" stop-color="#373663" />
+      <stop offset="1" stop-color="#2D3969" />
     </linearGradient>
-
-    <!-- Lens Glass (Analytic Blue) -->
-    <radialGradient id="lens-blue" cx="30%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#80d8ff" stop-opacity="0.9" />
-      <stop offset="60%" stop-color="#0091ea" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#006064" stop-opacity="1" />
+    <linearGradient id="ent-robot-07-n-263238" x1=".08" y1="0" x2=".84" y2="1">
+      <stop offset="0" stop-color="#4C5580" />
+      <stop offset=".32" stop-color="#35325F" />
+      <stop offset=".61" stop-color="#282E5A" />
+      <stop offset="1" stop-color="#262C59" />
+    </linearGradient>
+    <radialGradient id="inspection-lens-light" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F4FFFB" stop-opacity="0.410" />
+      <stop offset=".27" stop-color="#63F9C5" stop-opacity="0.377" />
+      <stop offset=".61" stop-color="#63F9C5" stop-opacity="0.164" />
+      <stop offset="1" stop-color="#63F9C5" stop-opacity="0.000" />
     </radialGradient>
-    
-    <!-- Scan Line Gradient -->
-    <linearGradient id="scan-beam" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0" />
-      <stop offset="50%" stop-color="#00e5ff" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0" />
-    </linearGradient>
   </defs>
-
-  <g transform="translate(256, 256)">
-    
-    <!-- Hovering/Bobbing motion -->
-    <animateTransform attributeName="transform" type="translate" values="0,-10; 0,10; 0,-10" dur="4s" repeatCount="indefinite" additive="sum" />
-
-    <!-- Rotors / Stabilizers (Behind) -->
-    <g transform="translate(-140, -40)">
-       <ellipse cx="0" cy="0" rx="40" ry="10" fill="#455a64" opacity="0.5">
-          <animate attributeName="rx" values="40; 38; 40" dur="0.24s" repeatCount="indefinite" />
-       </ellipse>
-       <!-- Motion Blur Propeller -->
-       <ellipse cx="0" cy="0" rx="45" ry="5" fill="#fff" opacity="0.2">
-          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.24s" repeatCount="indefinite" />
-       </ellipse>
-    </g>
-
-    <!-- Main Chassis (Tilted Disk) -->
-    <!-- Undercarriage (Thickness) -->
-    <path d="M-130,20 Q0,90 130,0 L130,20 Q0,110 -130,40 Z" fill="#37474f" />
-    
-    <!-- Top Shell -->
-    <ellipse cx="0" cy="0" rx="140" ry="70" fill="url(#body-silver)" stroke="#eceff1" stroke-width="2" />
-    
-    <!-- Panel Lines -->
-    <path d="M-100,-50 Q-50,0 -100,50" fill="none" stroke="#546e7a" stroke-width="1" />
-    <path d="M100,-50 Q50,0 100,50" fill="none" stroke="#546e7a" stroke-width="1" />
-
-    <!-- Eye Housing (Protruding slightly) -->
-    <ellipse cx="0" cy="10" rx="70" ry="35" fill="#263238" stroke="#455a64" />
-    
-    <!-- The Lens (Iris) -->
-    <g>
-       <clipPath id="lens-clip">
-          <ellipse cx="0" cy="10" rx="60" ry="30" />
-       </clipPath>
-       
-       <!-- Glass Surface -->
-       <ellipse cx="0" cy="10" rx="60" ry="30" fill="url(#lens-blue)" clip-path="url(#lens-clip)" />
-       
-       <!-- Aperture Blades (Geometric overlay) -->
-       <g clip-path="url(#lens-clip)" opacity="0.7">
-          <path d="M-60,10 L0,-40 L60,10 L0,60 Z" fill="none" stroke="#00bcd4" stroke-width="20">
+  <g transform="translate(32 32) scale(0.142045) translate(-234.24 -263.68)">
+    <g transform="translate(256 256) scale(1.14) translate(-256 -256)">
+      <!-- Robot 007: Inspection Drone Iris (Perspective: Banked 45*) -->
+      <defs>
+        <!-- Brushed Silver Shell -->
+        <linearGradient id="body-silver" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FF7FB9" />
+          <stop offset="50%" stop-color="#FF147A" />
+          <stop offset="100%" stop-color="#7C1356" />
+        </linearGradient>
+        <!-- Lens Glass (Analytic Blue) -->
+        <radialGradient id="lens-blue" cx="30%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#43F8B9" stop-opacity="0.9" />
+          <stop offset="60%" stop-color="#18D3A0" stop-opacity="0.8" />
+          <stop offset="100%" stop-color="#1A3A50" stop-opacity="1" />
+        </radialGradient>
+        <!-- Scan Line Gradient -->
+        <linearGradient id="scan-beam" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#11DDA0" stop-opacity="0" />
+          <stop offset="50%" stop-color="#11DDA0" stop-opacity="0.8" />
+          <stop offset="100%" stop-color="#11DDA0" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g transform="translate(256, 256)">
+        <!-- Hovering/Bobbing motion -->
+        <animateTransform attributeName="transform" type="translate" values="0,-10; 0,10; 0,-10" dur="4s" repeatCount="indefinite" additive="sum" />
+        <!-- The stabilizer is mounted on a fixed outrigger. -->
+        <path d="M-140-40l46 18 14 9" fill="none" stroke="#2B7AA8" stroke-width="13" stroke-linecap="round"/>
+        <!-- Rotors / Stabilizers (Behind) -->
+        <g transform="translate(-140, -40)">
+          <ellipse cx="0" cy="0" rx="40" ry="10" fill="#354D88" opacity="0.5">
+            <animate attributeName="rx" values="40; 38; 40" dur="3.43s" repeatCount="indefinite" />
+          </ellipse>
+          <!-- Motion Blur Propeller -->
+          <ellipse cx="0" cy="0" rx="45" ry="5" fill="#FFF8F2" opacity="0.2">
+            <animate attributeName="opacity" values=".13;.3;.13" dur="2.1s" repeatCount="indefinite" />
+          </ellipse>
+        </g>
+        <!-- Main Chassis (Tilted Disk) -->
+        <!-- Undercarriage (Thickness) -->
+        <path d="M-130,20 Q0,90 130,0 L130,20 Q0,110 -130,40 Z" fill="url(#ent-robot-07-n-37474f)" />
+        <!-- Top Shell -->
+        <ellipse cx="0" cy="0" rx="140" ry="70" fill="url(#body-silver)" stroke="#F7F2EC" stroke-width="2" />
+        <!-- Panel Lines -->
+        <path d="M-100,-50 Q-50,0 -100,50" fill="none" stroke="#2A7EAA" stroke-width="1" />
+        <path d="M100,-50 Q50,0 100,50" fill="none" stroke="#2A7EAA" stroke-width="1" />
+        <!-- Eye Housing (Protruding slightly) -->
+        <ellipse cx="0" cy="10" rx="70" ry="35" fill="url(#ent-robot-07-n-263238)" stroke="#354D88" />
+        <!-- The Lens (Iris) -->
+        <g>
+          <clipPath id="lens-clip">
+            <ellipse cx="0" cy="10" rx="60" ry="30" />
+          </clipPath>
+          <!-- Glass Surface -->
+          <ellipse cx="0" cy="10" rx="60" ry="30" fill="url(#lens-blue)" clip-path="url(#lens-clip)" />
+          <!-- Aperture Blades (Geometric overlay) -->
+          <g clip-path="url(#lens-clip)" opacity="0.7">
+            <path d="M-60,10 L0,-40 L60,10 L0,60 Z" fill="none" stroke="#2787B0" stroke-width="20">
               <animateTransform attributeName="transform" type="rotate" values="0 0 10; 45 0 10; 0 0 10" dur="3s" repeatCount="indefinite" />
               <animate attributeName="stroke-width" values="20; 5; 20" dur="3s" repeatCount="indefinite" />
-          </path>
-       </g>
-
-       <!-- Scan Line Sweep -->
-       <rect x="-80" y="-10" width="160" height="5" fill="url(#scan-beam)" clip-path="url(#lens-clip)">
-          <animate attributeName="y" values="-30; 50; -30" dur="2s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="0; 1; 0" dur="2s" repeatCount="indefinite" />
-       </rect>
-       
-       <!-- Reflection Highlight -->
-       <ellipse cx="-20" cy="-5" rx="15" ry="8" fill="#fff" opacity="0.4" clip-path="url(#lens-clip)" />
+            </path>
+          </g>
+          <!-- Scan Line Sweep -->
+          <rect x="-80" y="-10" width="160" height="5" fill="url(#scan-beam)" clip-path="url(#lens-clip)">
+            <animate attributeName="y" values="-30; 50; -30" dur="4.03s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0; 1; 0" dur="4.03s" repeatCount="indefinite" />
+          </rect>
+          <!-- Reflection Highlight -->
+          <ellipse cx="-20" cy="-5" rx="15" ry="8" fill="#FFF8F2" opacity="0.4" clip-path="url(#lens-clip)" />
+          <ellipse cx="0" cy="20" rx="58" ry="30" fill="url(#inspection-lens-light)" opacity=".82" pointer-events="none">
+            <animate attributeName="opacity" values=".82;1;.82" dur="6.0s" repeatCount="indefinite" />
+          </ellipse>
+        </g>
+        <!-- Front Status Light -->
+        <circle cx="0" cy="63" r="4" fill="#FF0872">
+          <animate attributeName="opacity" values="0.84;0.36;0.84" dur="3.69s" repeatCount="indefinite" />
+        </circle>
+        <g transform="matrix(6.17546 0 0 6.17546 -216.702 -190.878)">
+          <path d="M12 32q6-5 15-6m-2 13q8 2 16-1m3-9 5 2m-13-3 3 1m-8 3h4" fill="none" stroke="#1A0C36" stroke-width="1.13" opacity=".66" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M12 32q6-5 15-6m-2 13q8 2 16-1m3-9 5 2m-13-3 3 1m-8 3h4" fill="none" stroke="#FFFD90" stroke-width=".47" opacity=".9" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="18" cy="33" r="1" fill="#2F3F76" opacity=".82" />
+          <circle cx="17.8" cy="32.76" r=".46" fill="#FFFD90" />
+          <circle cx="47" cy="35" r="1" fill="#2F3F76" opacity=".82" />
+          <circle cx="46.8" cy="34.76" r=".46" fill="#FFFD90" />
+        </g>
+      </g>
     </g>
-
-    <!-- Front Status Light -->
-    <circle cx="0" cy="90" r="4" fill="#f44336">
-       <animate attributeName="opacity" values="1; 0.2; 1" dur="1s" repeatCount="indefinite" />
-    </circle>
-
-  </g>
   </g>
 </svg>

@@ -2,14 +2,14 @@
     <defs>
         <!-- Celestial Gradient for the fuzzy body -->
         <linearGradient id="celestialGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#E0FFFF"/> <!-- Light Cyan -->
-          <stop offset="100%" stop-color="#00CED1"/> <!-- Dark Turquoise -->
+          <stop offset="0%" stop-color="#D9FFF1"/> <!-- Light Cyan -->
+          <stop offset="100%" stop-color="#00C68E"/> <!-- Dark Turquoise -->
         </linearGradient>
 
         <!-- Eye Iris Gradient (kept for restored details if needed, or simplifed) -->
         <radialGradient id="eyeGlow" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0%" stop-color="#00FFFF" stop-opacity="0.9"/>
-            <stop offset="100%" stop-color="#00008B" stop-opacity="0.8"/>
+            <stop offset="0%" stop-color="#D9FFF1" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#1A1C4E" stop-opacity="0.8"/>
         </radialGradient>
 
         <!-- Fuzzy Dissolve Filter -->
@@ -28,7 +28,7 @@
         <!-- Glow Loop for core details -->
         <filter id="celestialGlow" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/>
-            <feFlood flood-color="#00FFFF" result="color"/>
+            <feFlood flood-color="#DFFFFF" result="color"/>
             <feComposite in="color" in2="blur" operator="in" result="shadow"/>
             <feMerge>
                 <feMergeNode in="shadow"/>
@@ -46,13 +46,13 @@
             <!-- DIVINE PARTICLES FX LAYER -->
             <g opacity="0.6">
                  <!-- Left Hand Particles -->
-                 <circle r="1.5" fill="#E0FFFF" opacity="0">
+                 <circle r="1.5" fill="#ECD9FF" opacity="0">
                     <animateTransform attributeName="transform" type="translate" values="65 140; 60 120" dur="2.5s" repeatCount="indefinite" begin="0s"/>
                     <animate attributeName="opacity" values="0;0.6;0" dur="2.5s" repeatCount="indefinite" begin="0s"/>
                  </circle>
                  
                  <!-- Right Hand Particles -->
-                 <circle r="1.5" fill="#E0FFFF" opacity="0">
+                 <circle r="1.5" fill="#ECD9FF" opacity="0">
                     <animateTransform attributeName="transform" type="translate" values="115 140; 120 120" dur="2.8s" repeatCount="indefinite" begin="0.2s"/>
                     <animate attributeName="opacity" values="0;0.6;0" dur="2.8s" repeatCount="indefinite" begin="0.2s"/>
                  </circle>

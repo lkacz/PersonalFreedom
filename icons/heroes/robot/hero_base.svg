@@ -1,14 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
 <defs>
 <linearGradient id="robot_base_surface" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#a9c6c7"/>
-  <stop offset="50%" stop-color="#597988"/>
-  <stop offset="100%" stop-color="#283f49"/>
+  <stop offset="0%" stop-color="#A4FFFF"/>
+  <stop offset="50%" stop-color="#17B2C4"/>
+  <stop offset="100%" stop-color="#25476C"/>
 </linearGradient>
 <linearGradient id="robot_base_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
   <stop offset="0%" stop-color="#ffd5a1"/>
   <stop offset="50%" stop-color="#c78452"/>
   <stop offset="100%" stop-color="#283f49"/>
+</linearGradient>
+<linearGradient id="robot_base_inlayBody" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#FFB6CE"/>
+  <stop offset="50%" stop-color="#FF006E"/>
+  <stop offset="100%" stop-color="#452B58"/>
 </linearGradient>
 <linearGradient id="robot_base_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
   <stop offset="0%" stop-color="#597988"/>
@@ -32,6 +37,12 @@
   <stop offset="67%" stop-color="#374750"/>
   <stop offset="100%" stop-color="#192b36"/>
 </linearGradient>
+<linearGradient id="chassisGradientBody" x1="0%" y1="0%" x2="95%" y2="65%">
+  <stop offset="0%" stop-color="#8BDAD8"/>
+  <stop offset="33%" stop-color="#1789A3"/>
+  <stop offset="67%" stop-color="#294764"/>
+  <stop offset="100%" stop-color="#15283E"/>
+</linearGradient>
 <linearGradient id="limbGradient" x1="0%" y1="0%" x2="95%" y2="65%">
   <stop offset="0%" stop-color="#8ca7ac"/>
   <stop offset="50%" stop-color="#405963"/>
@@ -47,30 +58,30 @@
 <ellipse cx="89" cy="206" rx="51" ry="4.2" fill="#101d29" stroke="none" stroke-width="1"/>
 <g id="hero_body">
 <path d="M63 131 L78 137 72 163 66 173 62 192 48 193 51 171 55 161Z" fill="url(#robot_base_shadow)" stroke="#111e29" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M63 139 L71 141 66 159 56 166 57 155Z" fill="url(#chassisGradient)" stroke="#111e29" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M56 172 L61 175 57 192 51 192Z" fill="url(#robot_base_inlay)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="62" cy="166" rx="7" ry="7" fill="url(#chassisGradient)" stroke="#111e29" stroke-width="1.8"/>
+<path d="M63 139 L71 141 66 159 56 166 57 155Z" fill="url(#chassisGradientBody)" stroke="#111e29" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 172 L61 175 57 192 51 192Z" fill="url(#robot_base_inlayBody)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="62" cy="166" rx="7" ry="7" fill="url(#chassisGradientBody)" stroke="#111e29" stroke-width="1.8"/>
 <ellipse cx="62" cy="166" rx="3.8" ry="3.8" fill="#283f49" stroke="#a9c6c7" stroke-width="0.7"/>
 <ellipse cx="62" cy="166" rx="1.35" ry="1.35" fill="#111e29" stroke="none" stroke-width="1"/>
 <ellipse cx="61.8" cy="165.7" rx="0.8235" ry="0.8235" fill="#a9c6c7" stroke="none" stroke-width="1"/>
 <path d="M61.55 166.2l.9 -.4" fill="none" stroke="#283f49" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M49 186 L65 186 68 199 65 204 39 204 37 200 41 194Z" fill="url(#chassisGradient)" stroke="#111e29" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M49 186 L65 186 68 199 65 204 39 204 37 200 41 194Z" fill="url(#chassisGradientBody)" stroke="#111e29" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M39 201 L66 198 65 205 39 205Z" fill="#283f49" stroke="#111e29" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M44 199 l4 -6 m3 5 4 -6 m4 6 3 -5" fill="none" stroke="#a9c6c7" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(180 0) scale(-1 1)">
 <path d="M63 131 L78 137 72 163 66 173 62 192 48 193 51 171 55 161Z" fill="url(#robot_base_shadow)" stroke="#111e29" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M63 139 L71 141 66 159 56 166 57 155Z" fill="url(#chassisGradient)" stroke="#111e29" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M56 172 L61 175 57 192 51 192Z" fill="url(#robot_base_inlay)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="62" cy="166" rx="7" ry="7" fill="url(#chassisGradient)" stroke="#111e29" stroke-width="1.8"/>
+<path d="M63 139 L71 141 66 159 56 166 57 155Z" fill="url(#chassisGradientBody)" stroke="#111e29" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 172 L61 175 57 192 51 192Z" fill="url(#robot_base_inlayBody)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="62" cy="166" rx="7" ry="7" fill="url(#chassisGradientBody)" stroke="#111e29" stroke-width="1.8"/>
 <ellipse cx="62" cy="166" rx="3.8" ry="3.8" fill="#283f49" stroke="#a9c6c7" stroke-width="0.7"/>
 <ellipse cx="62" cy="166" rx="1.35" ry="1.35" fill="#111e29" stroke="none" stroke-width="1"/>
 <ellipse cx="61.8" cy="165.7" rx="0.8235" ry="0.8235" fill="#a9c6c7" stroke="none" stroke-width="1"/>
 <path d="M61.55 166.2l.9 -.4" fill="none" stroke="#283f49" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M49 186 L65 186 68 199 65 204 39 204 37 200 41 194Z" fill="url(#chassisGradient)" stroke="#111e29" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M49 186 L65 186 68 199 65 204 39 204 37 200 41 194Z" fill="url(#chassisGradientBody)" stroke="#111e29" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M39 201 L66 198 65 205 39 205Z" fill="#283f49" stroke="#111e29" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M44 199 l4 -6 m3 5 4 -6 m4 6 3 -5" fill="none" stroke="#a9c6c7" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<path d="M66 122 L112 122 121 132 112 149 98 151 89 144 77 149 62 139Z" fill="url(#chassisGradient)" stroke="#111e29" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M66 122 L112 122 121 132 112 149 98 151 89 144 77 149 62 139Z" fill="url(#chassisGradientBody)" stroke="#111e29" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M76 130 L104 130 106 137 95 143 84 141Z" fill="url(#robot_base_shadow)" stroke="#111e29" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M78 132 h18 m4 0 h4" fill="none" stroke="#c78452" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <ellipse cx="68" cy="134" rx="1.35" ry="1.35" fill="#111e29" stroke="none" stroke-width="1"/>
@@ -80,9 +91,9 @@
 <ellipse cx="111.8" cy="133.7" rx="0.8235" ry="0.8235" fill="#a9c6c7" stroke="none" stroke-width="1"/>
 <path d="M111.55 134.2l.9 -.4" fill="none" stroke="#283f49" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M53 68 Q41 72 40 95 L44 127 55 125 64 92 65 75Z" fill="url(#robot_base_shadow)" stroke="#111e29" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M44 80 L56 77 60 88 53 111 42 110Z" fill="url(#chassisGradient)" stroke="#111e29" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 80 L56 77 60 88 53 111 42 110Z" fill="url(#chassisGradientBody)" stroke="#111e29" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M45 87 l9 -5 m-9 10 8 -4" fill="none" stroke="#a9c6c7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M47 109 l6 2 -2 23 -6 -1Z" fill="url(#robot_base_inlay)" stroke="#111e29" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M47 109 l6 2 -2 23 -6 -1Z" fill="url(#robot_base_inlayBody)" stroke="#111e29" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <ellipse cx="49" cy="118" rx="6.2" ry="6.2" fill="url(#robot_base_surface)" stroke="#111e29" stroke-width="1.5"/>
 <ellipse cx="49" cy="118" rx="2.1" ry="2.1" fill="#111e29" stroke="none" stroke-width="1"/>
 <ellipse cx="48.8" cy="117.7" rx="1.281" ry="1.281" fill="#a9c6c7" stroke="none" stroke-width="1"/>
@@ -91,9 +102,9 @@
 <path d="M42 145 l5 5 m2 -9 3 6 m1 -8 3 5" fill="none" stroke="#a9c6c7" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(180 0) scale(-1 1)">
 <path d="M53 68 Q41 72 40 95 L44 127 55 125 64 92 65 75Z" fill="url(#robot_base_shadow)" stroke="#111e29" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M44 80 L56 77 60 88 53 111 42 110Z" fill="url(#chassisGradient)" stroke="#111e29" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 80 L56 77 60 88 53 111 42 110Z" fill="url(#chassisGradientBody)" stroke="#111e29" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M45 87 l9 -5 m-9 10 8 -4" fill="none" stroke="#a9c6c7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M47 109 l6 2 -2 23 -6 -1Z" fill="url(#robot_base_inlay)" stroke="#111e29" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M47 109 l6 2 -2 23 -6 -1Z" fill="url(#robot_base_inlayBody)" stroke="#111e29" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <ellipse cx="49" cy="118" rx="6.2" ry="6.2" fill="url(#robot_base_surface)" stroke="#111e29" stroke-width="1.5"/>
 <ellipse cx="49" cy="118" rx="2.1" ry="2.1" fill="#111e29" stroke="none" stroke-width="1"/>
 <ellipse cx="48.8" cy="117.7" rx="1.281" ry="1.281" fill="#a9c6c7" stroke="none" stroke-width="1"/>
@@ -101,25 +112,25 @@
 <path d="M40 131 L54 127 62 140 57 152 51 150 48 157 42 155 39 146Z" fill="url(#robot_base_shadow)" stroke="#111e29" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M42 145 l5 5 m2 -9 3 6 m1 -8 3 5" fill="none" stroke="#a9c6c7" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<path d="M62 64 L76 59 103 59 119 65 125 81 119 110 110 125 98 132 77 130 61 118 56 86Z" fill="url(#chassisGradient)" stroke="#111e29" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62 64 L76 59 103 59 119 65 125 81 119 110 110 125 98 132 77 130 61 118 56 86Z" fill="url(#chassisGradientBody)" stroke="#111e29" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M59 83 L77 88 78 114 87 129 63 116Z" fill="url(#robot_base_shadow)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M119 77 L108 84 104 117 94 130 110 125 120 107Z" fill="#283f49" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M61 72 L77 64 104 65 117 73 111 80 78 76 63 83Z" fill="url(#robot_base_inlay)" stroke="#111e29" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61 72 L77 64 104 65 117 73 111 80 78 76 63 83Z" fill="url(#robot_base_inlayBody)" stroke="#111e29" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M65 73 l14 -6 22 1" fill="none" stroke="#ffd5a1" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M41 65 L51 59 61 64 65 74 61 83 46 86 37 79Z" fill="url(#chassisGradient)" stroke="#111e29" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M39 72 L49 65 59 65 59 69 44 79 38 78Z" fill="url(#robot_base_inlay)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 65 L51 59 61 64 65 74 61 83 46 86 37 79Z" fill="url(#chassisGradientBody)" stroke="#111e29" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M39 72 L49 65 59 65 59 69 44 79 38 78Z" fill="url(#robot_base_inlayBody)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <ellipse cx="47" cy="78" rx="1.35" ry="1.35" fill="#111e29" stroke="none" stroke-width="1"/>
 <ellipse cx="46.8" cy="77.7" rx="0.8235" ry="0.8235" fill="#a9c6c7" stroke="none" stroke-width="1"/>
 <path d="M46.55 78.2l.9 -.4" fill="none" stroke="#283f49" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(180 0) scale(-1 1)">
-<path d="M41 65 L51 59 61 64 65 74 61 83 46 86 37 79Z" fill="url(#chassisGradient)" stroke="#111e29" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M39 72 L49 65 59 65 59 69 44 79 38 78Z" fill="url(#robot_base_inlay)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 65 L51 59 61 64 65 74 61 83 46 86 37 79Z" fill="url(#chassisGradientBody)" stroke="#111e29" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M39 72 L49 65 59 65 59 69 44 79 38 78Z" fill="url(#robot_base_inlayBody)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <ellipse cx="47" cy="78" rx="1.35" ry="1.35" fill="#111e29" stroke="none" stroke-width="1"/>
 <ellipse cx="46.8" cy="77.7" rx="0.8235" ry="0.8235" fill="#a9c6c7" stroke="none" stroke-width="1"/>
 <path d="M46.55 78.2l.9 -.4" fill="none" stroke="#283f49" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 <path d="M76 82 L95 80 107 93 104 110 93 120 78 115 69 100Z" fill="url(#robot_base_shadow)" stroke="#111e29" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="88" cy="100" rx="14" ry="14" fill="url(#chassisGradient)" stroke="#111e29" stroke-width="1.5"/>
+<ellipse cx="88" cy="100" rx="14" ry="14" fill="url(#chassisGradientBody)" stroke="#111e29" stroke-width="1.5"/>
 <ellipse cx="88" cy="100" rx="10.5" ry="10.5" fill="#1b4754" stroke="#a9c6c7" stroke-width="0.8"/>
 <ellipse cx="88" cy="100" rx="7.9" ry="7.9" fill="url(#coreGlow)" stroke="#112d36" stroke-width="1"/>
 <path d="M80 96 q3 -6 9 -5" fill="none" stroke="#ffd5a1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>

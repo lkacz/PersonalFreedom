@@ -1,122 +1,74 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- EXCEPTIONAL Archive Phoenix - Cyan ice phoenix -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Archive Phoenix (Exceptional)</title>
   <defs>
-    <linearGradient id="iceFeathers" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#00FFFF"/>
-      <stop offset="50%" style="stop-color:#00CCFF"/>
-      <stop offset="100%" style="stop-color:#0088FF"/>
+    <linearGradient id="scholar-008-archive-phoenix-exceptional-paper-plume" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#F8F8EB" />
+      <stop offset="0.5" stop-color="#BFDDDE" />
+      <stop offset="1" stop-color="#788BA5" />
     </linearGradient>
-    <linearGradient id="frostGlow" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" style="stop-color:#80FFFF"/>
-      <stop offset="100%" style="stop-color:#00CCFF"/>
+    <linearGradient id="scholar-008-archive-phoenix-exceptional-feather-facets" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#FAB0D5" />
+      <stop offset="0.5" stop-color="#EF2884" />
+      <stop offset="1" stop-color="#B81369" />
     </linearGradient>
-    <filter id="iceAura">
-      <feGaussianBlur stdDeviation="2.5" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <radialGradient id="scholar-008-archive-phoenix-exceptional-ember-reflected-on-tail">
+      <stop offset="0" stop-color="#FFFCD1" stop-opacity="0.79" />
+      <stop offset="0.34" stop-color="#FFFCD1" stop-opacity="0.47" />
+      <stop offset="0.68" stop-color="#49F2F7" stop-opacity="0.16" />
+      <stop offset="1" stop-color="#49F2F7" stop-opacity="0" />
+    </radialGradient>
   </defs>
-  
-  <!-- Ice aura -->
-  <ellipse cx="32" cy="32" rx="28" ry="26" fill="#00FFFF" opacity="0.12" filter="url(#iceAura)"/>
-  
-  <!-- Floating ice crystals - drifting and sparkling -->
-  <polygon points="8,20 10,16 12,20 10,18" fill="#80FFFF" opacity="0.5">
-    <animate attributeName="points" values="8,20 10,16 12,20 10,18;8,16 10,12 12,16 10,14;8,24 10,20 12,24 10,22;8,20 10,16 12,20 10,18" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.5;0.8;0.5;0.3;0.5" dur="4s" repeatCount="indefinite"/>
-  </polygon>
-  <polygon points="54,14 56,10 58,14 56,12" fill="#80FFFF" opacity="0.4">
-    <animate attributeName="points" values="54,14 56,10 58,14 56,12;54,10 56,6 58,10 56,8;54,18 56,14 58,18 56,16;54,14 56,10 58,14 56,12" dur="3.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.4;0.7;0.4;0.2;0.4" dur="3.5s" repeatCount="indefinite"/>
-  </polygon>
-  <polygon points="6,48 8,44 10,48 8,46" fill="#00CCFF" opacity="0.3">
-    <animate attributeName="points" values="6,48 8,44 10,48 8,46;6,44 8,40 10,44 8,42;6,52 8,48 10,52 8,50;6,48 8,44 10,48 8,46" dur="5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.3;0.5;0.3;0.1;0.3" dur="5s" repeatCount="indefinite"/>
-  </polygon>
-  
-  <!-- Open book (base) -->
-  <path d="M8 45 Q8 40, 32 40 Q56 40, 56 45 L56 52 Q56 55, 32 55 Q8 55, 8 52 Z" 
-        fill="#E0F0FF"/>
-  <path d="M8 45 Q32 38, 56 45" stroke="#00CCFF" stroke-width="0.5" fill="none"/>
-  
-  <!-- Book pages with frost -->
-  <line x1="32" y1="40" x2="32" y2="54" stroke="#0088FF" stroke-width="1"/>
-  <path d="M12 48 Q22 46, 30 48" stroke="#80FFFF" stroke-width="0.3" fill="none"/>
-  <path d="M34 48 Q42 46, 52 48" stroke="#80FFFF" stroke-width="0.3" fill="none"/>
-  
-  <!-- Phoenix body (ice colored) -->
-  <ellipse cx="32" cy="30" rx="12" ry="10" fill="url(#iceFeathers)"/>
-  
-  <!-- Phoenix head -->
-  <circle cx="32" cy="16" r="7" fill="url(#iceFeathers)"/>
-  
-  <!-- Ice crown/crest -->
-  <polygon points="32,6 28,12 30,10 32,8 34,10 36,12" fill="#80FFFF"/>
-  <polygon points="29,8 27,4 29,10" fill="#00FFFF"/>
-  <polygon points="35,8 37,4 35,10" fill="#00FFFF"/>
-  
-  <!-- Phoenix eyes (glowing ice blue) with saccadic movement -->
-  <circle cx="28" cy="15" r="2" fill="#FFFFFF"/>
-  <circle cx="36" cy="15" r="2" fill="#FFFFFF"/>
-  <circle cx="28" cy="15" r="1" fill="#0088FF">
-    <animate attributeName="cx" values="28;28;29;28;27;28;28" dur="4s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="15;15;14;15;15;16;15" dur="5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="36" cy="15" r="1" fill="#0088FF">
-    <animate attributeName="cx" values="36;36;37;36;35;36;36" dur="4s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="15;15;14;15;15;16;15" dur="5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <!-- Left eye blink -->
-  <circle cx="28" cy="15" r="0" fill="#80D0FF">
-    <animate attributeName="r" values="0;2;0" keyTimes="0;0.98;1" dur="4.6s" begin="1.8s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <!-- Right eye blink -->
-  <circle cx="36" cy="15" r="0" fill="#80D0FF">
-    <animate attributeName="r" values="0;2;0" keyTimes="0;0.98;1" dur="4.6s" begin="1.8s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Beak -->
-  <polygon points="32,18 30,22 32,24 34,22" fill="#C0E0FF"/>
-  
-  <!-- Ice wings (spread) -->
-  <path d="M20 30 Q8 22, 4 10 Q10 18, 16 24 Q8 20, 2 16 Q12 22, 18 28" 
-        fill="url(#frostGlow)" filter="url(#iceAura)"/>
-  <path d="M44 30 Q56 22, 60 10 Q54 18, 48 24 Q56 20, 62 16 Q52 22, 46 28" 
-        fill="url(#frostGlow)" filter="url(#iceAura)"/>
-  
-  <!-- Tail feathers (ice crystals) -->
-  <path d="M32 40 L28 36 L24 42 L28 38 L32 44 L36 38 L40 42 L36 36 Z" 
-        fill="#00CCFF"/>
-  
-  <!-- Frost breath - pulsing with icy power -->
-  <ellipse cx="32" cy="28" rx="4" ry="2" fill="#80FFFF" opacity="0.5">
-    <animate attributeName="rx" values="4;5;4;3.5;4" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.5;0.7;0.5;0.3;0.5" dur="2s" repeatCount="indefinite"/>
-  </ellipse>
-  <circle cx="36" cy="30" r="1.5" fill="#80FFFF" opacity="0.3">
-    <animate attributeName="r" values="1.5;2;1.5;1;1.5" dur="2.2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.3;0.5;0.3;0.1;0.3" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="28" cy="30" r="1.5" fill="#80FFFF" opacity="0.3">
-    <animate attributeName="r" values="1.5;2;1.5;1;1.5" dur="1.8s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.3;0.5;0.3;0.1;0.3" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Ice sparkles - twinkling coldly -->
-  <circle cx="12" cy="8" r="1.2" fill="white" opacity="0.9">
-    <animate attributeName="opacity" values="0.9;0.4;0.9;1;0.9" dur="1.5s" repeatCount="indefinite"/>
-    <animate attributeName="r" values="1.2;1.6;1.2;1;1.2" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="52" cy="6" r="1" fill="white" opacity="0.8">
-    <animate attributeName="opacity" values="0.8;1;0.8;0.4;0.8" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="4" cy="30" r="0.8" fill="#80FFFF" opacity="0.7">
-    <animate attributeName="opacity" values="0.7;1;0.7;0.4;0.7" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="60" cy="28" r="1" fill="#80FFFF" opacity="0.6">
-    <animate attributeName="opacity" values="0.6;0.9;0.6;0.3;0.6" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
+  <g transform="translate(2.56 2.56) scale(.92)">
+    <g>
+      <animateTransform attributeName="transform" values="0 0;.48 -1.32;0 0;-.36 .37;0 0" dur="7.2s" repeatCount="indefinite" type="translate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+      <!-- The far wing sits behind the body. Wingtip curls remain attached at the wrist. -->
+      <g>
+        <animateTransform attributeName="transform" values="0 36 32;-8 36 32;2.5 36 32;0 36 32" dur="5.5s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        <g>
+          <animateTransform attributeName="transform" values="0 50 21;-4.1 50 21;3.6 50 21;0 50 21" dur="5.5s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+          <path d="M45 24Q51 17 58 16q-.3 3.7-5 6l5-1q-1.7 3.9-5.2 5l3 .5q-1.8 3.2-7 3.8l-5-3.1Z" fill="url(#scholar-008-archive-phoenix-exceptional-feather-facets)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        </g>
+        <path d="M34 33Q39 26 45 23q3-1.2 5.7-.8 1.6 3.3-.7 7.1-5.2 4.3-12.1 6.1Z" fill="url(#scholar-008-archive-phoenix-exceptional-paper-plume)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M38 31q6-1.5 10-5.5m2.5-.3 4.8-3m-4.6 6 3-1.7" fill="none" opacity="0.87" stroke="#FFFEBC" stroke-width="0.64" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+      <g>
+        <animateTransform attributeName="transform" values="0 28 37;4.5 28 37;-4 28 37;0 28 37" dur="5.9s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        <path d="M27 36Q21 38 14 44 8 51 6 50q.8 4 5.8 2.9 6.8-2.6 14.8-8.6-4.7 5.2-8.4 9.3-2.2 2.3-4.4 2.4 1.9 2.2 6.5 1.3 6.9-2 11.6-13.2Z" fill="url(#scholar-008-archive-phoenix-exceptional-feather-facets)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M27.5 37.2Q22.6 44.4 21.7 50q-1 6.1-3 8.9 4.7 1 8.9-3.8 2.9-3.5 5.9-13.6Z" fill="url(#scholar-008-archive-phoenix-exceptional-paper-plume)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M13.3 50l6-3.8m-.5 3.6 4.3-4.2m.1 6.8 3.4-5.4m-4.4 6.4 2.4-1.7m-2.2 3.5 2-1.9" fill="none" opacity="0.79" stroke="#12DFE8" stroke-width="0.57" stroke-linejoin="round" stroke-linecap="round" />
+        <ellipse cx="19" cy="49" rx="6.4" ry="6.4" fill="url(#scholar-008-archive-phoenix-exceptional-ember-reflected-on-tail)" opacity="0.51">
+          <animate attributeName="opacity" values="0.51;0.408;0.5814;0.51" dur="5.3s" repeatCount="indefinite" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        </ellipse>
+      </g>
+      <path d="M21 37Q23 31 31 29q3.6-2.6 4-6.3.2-5.7 5.3-9.2 5.6-3.1 10.2-.8 3.8 2.4 2.1 6.9l-3.6 4-3.9 2.3q.7 6.5-3.1 11.7-4.7 6.4-13.2 6.9-6.3-.3-9-3.7Z" fill="url(#scholar-008-archive-phoenix-exceptional-paper-plume)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M31 29.5q5-3.2 5.4-7.5 1-5.4 5.4-8.1-1.4 5.1-.8 9.2.1 5.6-5.4 9.4Z" fill="url(#scholar-008-archive-phoenix-exceptional-feather-facets)" />
+      <path d="M37 24l2.9-2m-5.2 5 3.7-2.3m-3.5 4.6 2.9-1.1" fill="none" opacity="0.79" stroke="#12DFE8" stroke-width="0.69" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M33 42q5.6-1.4 8.5-4.8m-8.4 6.7-1 1.4 2.5 1.1m3.3-3.8-.3 1.5 2.1.5" fill="none" opacity="0.88" stroke="#12DFE8" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+      <g>
+        <animateTransform attributeName="transform" values="0 34 34;9.3 34 34;-4.1 34 34;0 34 34" dur="5.5s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        <g>
+          <animateTransform attributeName="transform" values="0 17 29;5.6 17 29;-4.5 17 29;0 17 29" dur="5.5s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+          <path d="M24 28Q18 20 7 20q2.3 4.8 8.2 7.8-5.6-.8-8.1-2.1 1.8 4.4 9.4 7.5L9 32q1.9 4.8 9.2 7.4l-3.1-.2q4 3 8.9 2.3l4.8-6.1Z" fill="url(#scholar-008-archive-phoenix-exceptional-feather-facets)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+          <path d="M9 22.7q3.5 3.2 8.5 5.3m-8.3-.1 9.9 5.9m-8.1.6 9.6 4m-5.4-8.8 3 .4" fill="none" opacity="0.86" stroke="#FFFEBC" stroke-width="0.64" stroke-linejoin="round" stroke-linecap="round" />
+        </g>
+        <path d="M18 27q1.4-2.3 5.1-2.1 6.6 1.2 12.1 7.8l-2.3 5.5q-5.1 4.5-11.3.9l-.2-4.3-2.7-2.2Z" fill="url(#scholar-008-archive-phoenix-exceptional-paper-plume)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M20.2 27.1q6.3 1 11.6 5.6m-10-2.2 1.6 4.7m.7-2.4 2.1 3.7m.5-1.9 3 3m-4-6.7 2.8 .8" fill="none" opacity="0.91" stroke="#12DFE8" stroke-width="0.67" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+      <!-- The flexible neck supports the paper crest and bill. -->
+      <g>
+        <animateTransform attributeName="transform" values="0 44 15;-3.8 44 15;2.5 44 15;0 44 15" dur="6.8s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        <path d="M42 15q-.5-3-4-6.3 4.5-.8 7 2.7l-.7-5.4q4.7 2 5.7 7.3l-3.5 2.6Z" fill="url(#scholar-008-archive-phoenix-exceptional-feather-facets)" stroke="#17C7D9" stroke-width="0.78" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M41 10.6l2.7 2.2m2-4.8 1.8 4.9" fill="none" opacity="1" stroke="#FFFEBC" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+      <path d="M49.7 16.8q2.5-.7 5.2 1.7L58 21l-6 .1-1.7-1.8Z" fill="#FFFD92" stroke="#17C7D9" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+      <ellipse cx="47.7" cy="16.3" rx="2.13" ry="2.0700000000000003" fill="#30264F" />
+      <ellipse cx="47.7" cy="16.3" rx="1.58" ry="1.53" fill="#23FBFA" />
+      <ellipse cx="47.970000000000006" cy="16.42" rx="0.8690000000000001" ry="1.0404" fill="#252654" />
+      <ellipse cx="47.32" cy="15.65" rx="0.42660000000000003" ry="0.35190000000000005" fill="#FFFDC9" />
+      <ellipse cx="47.7" cy="16.34" rx="1.73" ry="0" fill="#FC1F7C">
+        <animate attributeName="ry" values="0;0;1.73;0;0" keyTimes="0;.88;.9;.93;1" dur="6.1s" repeatCount="indefinite" />
+      </ellipse>
+      <path d="M43 14.2q2.1-1.5 4.1-1.2m2.7 7.9-2.2 1.1" fill="none" opacity="0.89" stroke="#FFFEBC" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  </g>
 </svg>

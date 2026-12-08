@@ -2,18 +2,18 @@
   <defs>
     <!-- Deepest Night Gradient -->
     <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#020617" />
+      <stop offset="0%" stop-color="#101224" />
       <stop offset="30%" stop-color="#0f172a" />
-      <stop offset="60%" stop-color="#1e1b4b" />
+      <stop offset="60%" stop-color="#240046" />
       <stop offset="90%" stop-color="#2e1065" />
       <stop offset="100%" stop-color="#4f46e5" />
     </linearGradient>
 
     <!-- Hologram Gradient (FIXED: Was missing) -->
     <linearGradient id="holoGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0" />
-      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.3" />
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
+      <stop offset="0%" stop-color="#05FFFD" stop-opacity="0" />
+      <stop offset="50%" stop-color="#05FFFD" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#05FFFD" stop-opacity="0" />
     </linearGradient>
 
     <!-- Chrome/Metal Gradient for Furniture -->
@@ -37,7 +37,7 @@
   </defs>
 
   <!-- BACKGROUND: The Void -->
-  <rect width="180" height="220" fill="#020617"/>
+  <rect width="180" height="220" fill="#101224"/>
 
   <!-- SKY: The Atmosphere (Background) -->
   <rect x="0" y="0" width="180" height="150" fill="url(#nightSky)"/>
@@ -65,11 +65,11 @@
       <!-- CITYSCAPE: Layer 2 (Dense Urban Mid-ground) -->
       <g transform="translate(0, 60)">
           <!-- Left Cluster -->
-          <rect x="10" y="50" width="30" height="100" fill="#1e1b4b"/>
+          <rect x="10" y="50" width="30" height="100" fill="#240046"/>
           <!-- Grid Windows (Manual) -->
-          <path d="M12 52 H38 M12 56 H38 M12 60 H38 M12 64 H38" stroke="#fbbf24" stroke-width="1" opacity="0.3"/> 
+          <path d="M12 52 H38 M12 56 H38 M12 60 H38 M12 64 H38" stroke="#FFF06B" stroke-width="1" opacity="0.3"/>
           
-          <rect x="12" y="45" width="26" height="5" fill="#1e1b4b"/> <!-- Roof -->
+          <rect x="12" y="45" width="26" height="5" fill="#240046"/> <!-- Roof -->
           <rect x="15" y="40" width="2" height="5" fill="#ef4444"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>
 
           <!-- Center Pinnacle -->
@@ -78,8 +78,8 @@
           <rect x="85" y="45" width="10" height="105" fill="#000" opacity="0.3"/> 
 
           <!-- Right Tower -->
-          <rect x="140" y="60" width="25" height="90" fill="#312e81"/>
-          <rect x="145" y="65" width="15" height="85" fill="#fbbf24" opacity="0.1"/> <!-- Strip light -->
+          <rect x="140" y="60" width="25" height="90" fill="#4A277B"/>
+          <rect x="145" y="65" width="15" height="85" fill="#FFF06B" opacity="0.1"/> <!-- Strip light -->
       </g>
 
       <!-- Moving Traffic (Highway Stream) -->
@@ -110,7 +110,7 @@
   <!-- Floor (Marble with Veins & Reflection) -->
   <rect x="0" y="150" width="180" height="70" fill="#0f172a"/>
   <!-- Simplified Floor Reflection -->
-  <path d="M20 150 L10 200 H170 L160 150 Z" fill="#312e81" opacity="0.2"/>
+  <path d="M20 150 L10 200 H170 L160 150 Z" fill="#4A277B" opacity="0.2"/>
   
   <!-- Architectural Columns -->
   <g>
@@ -129,11 +129,11 @@
   <!-- HOLOGRAM SYSTEM: "The Global Market" -->
   <g transform="translate(130, 60)">
       <!-- Base Emitter -->
-      <ellipse cx="0" cy="30" rx="10" ry="3" fill="#1e293b" stroke="#22d3ee" stroke-width="0.5"/>
+      <ellipse cx="0" cy="30" rx="10" ry="3" fill="#1e293b" stroke="#05FFFD" stroke-width="0.5"/>
       <!-- Cone Beam -->
       <path d="M-10 30 L-20 -10 H20 L10 30 Z" fill="url(#holoGrad)" opacity="0.4"/>
       <!-- Rotating Rings (No additive, just simple rotate) -->
-      <g stroke="#22d3ee" stroke-width="0.5" fill="none">
+      <g stroke="#05FFFD" stroke-width="0.5" fill="none">
           <ellipse cx="0" cy="10" rx="15" ry="5">
               <animateTransform attributeName="transform" type="rotate" from="0 0 10" to="360 0 10" dur="8s" repeatCount="indefinite"/>
           </ellipse>

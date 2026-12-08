@@ -1,157 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Zoo Worker 006: River Otter Archivist (Normal) -->
-  <!-- Concept: An otter floating on its back, using its belly as a desk.
-       It holds a waterproof clipboard and is diligently auditing the zoo's timeline.
-       Theme: Cute, Corporate, Aquatic. -->
-  
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>River Otter Archivist</title>
+  <desc>A river otter with a tapering muscular tail, rounded ears and a short whiskered muzzle. Its webbed feet support the body while forepaws hold the archive.</desc>
   <defs>
-    <!-- Otter Fur (Slick Wet Brown) -->
-    <linearGradient id="otterWet" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#8D6E63"/>
-      <stop offset="50%" stop-color="#6D4C41"/>
-      <stop offset="100%" stop-color="#4E342E"/>
-    </linearGradient>
-
-    <!-- Belly Fur (Cream/Tan) -->
-    <radialGradient id="bellyFur" cx="50%" cy="50%" r="50%">
-      <stop offset="60%" stop-color="#D7CCC8"/>
-      <stop offset="100%" stop-color="#A1887F"/>
-    </radialGradient>
-
-    <!-- Water Ripples -->
-    <radialGradient id="waterPool" cx="50%" cy="50%" r="50%">
-      <stop offset="70%" stop-color="#81D4FA"/> <!-- Light Blue -->
-      <stop offset="100%" stop-color="#0288D1"/> <!-- Deep Blue -->
-    </radialGradient>
-
-    <!-- Clipboard Plastic -->
-    <linearGradient id="clipboard" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#424242"/>
-      <stop offset="100%" stop-color="#212121"/>
-    </linearGradient>
-
-    <!-- Wet Specular Highlight -->
-    <filter id="wetShine">
-      <feSpecularLighting surfaceScale="2" specularConstant="1" specularExponent="20" lighting-color="#FFF">
-        <fePointLight x="100" y="-100" z="200"/>
-      </feSpecularLighting>
-      <feBlend in="SourceGraphic" in2="SourceGraphic" mode="screen"/>
-    </filter>
+    <linearGradient id="coat" x1=".12" x2=".77" y1="0" y2="1"><stop stop-color="#F03479"/><stop offset=".44" stop-color="#B92663"/><stop offset="1" stop-color="#702A57"/></linearGradient>
+    <linearGradient id="belly" x1=".12" x2=".52" y1="0" y2="1"><stop stop-color="#B9F0CD"/><stop offset="1" stop-color="#589E81"/></linearGradient>
+    <linearGradient id="trim" x1=".10" x2=".90" y1="0" y2="1"><stop stop-color="#09F6A3"/><stop offset=".45" stop-color="#09F6A3"/><stop offset="1" stop-color="#1F9971"/></linearGradient>
   </defs>
-
-  <g transform="translate(256, 256)">
-
-    <!-- Water Background (Pool) -->
-    <circle cx="0" cy="0" r="200" fill="url(#waterPool)" opacity="0.3"/>
-    
-    <!-- Animated Ripples -->
-    <circle cx="0" cy="0" r="180" fill="none" stroke="#E1F5FE" stroke-width="2" opacity="0.5">
-        <animate attributeName="r" values="180; 200; 180" dur="4s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.5; 0; 0.5" dur="4s" repeatCount="indefinite"/>
-    </circle>
-    
-    <!-- Main Otter Group (Floating Bob Animation) -->
-    <g filter="url(#wetShine)">
-        <animateTransform attributeName="transform" type="translate" values="0,-5; 0,5; 0,-5" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95; 0.45 0.05 0.55 0.95"/>
-
-        <!-- Tail (Curled up behind/below) -->
-        <path d="M-60,100 Q-80,140 0,160 Q80,140 60,100" fill="url(#otterWet)"/>
-
-        <!-- Body (Floating on back) -->
-
-        <!-- Main Torso -->
-        <ellipse cx="0" cy="20" rx="70" ry="100" fill="url(#otterWet)"/>
-        <!-- Belly Patch -->
-        <ellipse cx="0" cy="20" rx="50" ry="80" fill="url(#bellyFur)"/>
-        
-        <!-- Feet (Paws sticking up) -->
-        <ellipse cx="-50" cy="110" rx="20" ry="15" fill="#6D4C41"/>
-        <ellipse cx="50" cy="110" rx="20" ry="15" fill="#6D4C41"/>
-        <!-- Toe Beans -->
-        <circle cx="-50" cy="110" r="8" fill="#3E2723" opacity="0.6"/>
-        <circle cx="50" cy="110" r="8" fill="#3E2723" opacity="0.6"/>
-
-        <!-- Head -->
-        <g transform="translate(0, -90)">
-            <!-- Head Shape -->
-            <ellipse cx="0" cy="0" rx="60" ry="50" fill="url(#otterWet)"/>
-            <!-- Muzzle Area -->
-            <ellipse cx="0" cy="15" rx="35" ry="25" fill="#D7CCC8"/>
-            <!-- Nose -->
-            <path d="M-10,10 Q0,20 10,10 Q0,5 -10,10" fill="#212121"/>
-            <!-- Mouth -->
-            <path d="M-10,25 Q0,30 10,25" stroke="#212121" stroke-width="2" fill="none"/>
-            <!-- Whiskers -->
-            <g stroke="#FFF" stroke-width="1" opacity="0.6">
-                <line x1="-20" y1="20" x2="-50" y2="15"/>
-                <line x1="-20" y1="25" x2="-50" y2="25"/>
-                <line x1="20" y1="20" x2="50" y2="15"/>
-                <line x1="20" y1="25" x2="50" y2="25"/>
-            </g>
-            <!-- Ears -->
-            <circle cx="-55" cy="-10" r="10" fill="#6D4C41"/>
-            <circle cx="55" cy="-10" r="10" fill="#6D4C41"/>
-            <!-- Eyes (Animated: Saccadic Look + Rapid Blink) -->
-            <g transform="translate(0, -10)">
-                <g>
-                    <!-- Saccadic Eye Movement Layer -->
-                    <circle cx="-25" cy="0" r="5" fill="#000"/>
-                    <circle cx="25" cy="0" r="5" fill="#000"/>
-                    <animateTransform attributeName="transform" type="translate"
-                        values="0,0; 3,0; -3,0; 0,-2; 0,0; 2,2; -2,-1; 0,0"
-                        dur="4s"
-                        repeatCount="indefinite"
-                        calcMode="discrete"
-                    />
-                </g>
-                <!-- Rapid Blink Layer -->
-                <animateTransform attributeName="transform" type="scale"
-                    values="1 1; 1 0.1; 1 1; 1 1; 1 0.1; 1 1; 1 0.1; 1 1"
-                    keyTimes="0; 0.03; 0.06; 0.5; 0.53; 0.56; 0.59; 1"
-                    dur="3s"
-                    repeatCount="indefinite"
-                />
-            </g>
-            <!-- Pencil behind ear -->
-            <rect x="50" y="-30" width="40" height="6" fill="#FFC107" transform="rotate(-30 50 -30)"/>
-            <path d="M84,-50 L90,-53 L86,-46 Z" fill="#EF9A9A" transform="rotate(-30 50 -30)"/> <!-- Eraser -->
-        </g>
-
-        <!-- Arms & Clipboard Interaction -->
-        <!-- Right Arm (Holding Pen) -->
-        <path d="M40,-20 Q70,0 60,30" stroke="#6D4C41" stroke-width="20" stroke-linecap="round" fill="none"/>
-        
-        <!-- Left Arm (Holding Board) -->
-        <path d="M-40,-20 Q-70,0 -60,30" stroke="#6D4C41" stroke-width="20" stroke-linecap="round" fill="none"/>
-
-        <!-- The Clipboard (Resting on Belly) -->
-        <g transform="translate(0, 40)">
-            <!-- Board -->
-            <rect x="-40" y="-50" width="80" height="100" rx="5" fill="url(#clipboard)" stroke="#CFD8DC" stroke-width="2"/>
-            <!-- Clip -->
-            <rect x="-30" y="-60" width="60" height="15" rx="2" fill="#90A4AE"/>
-            <!-- Paper -->
-            <rect x="-35" y="-45" width="70" height="90" fill="#FFF"/>
-            <!-- Text Lines -->
-            <line x1="-25" y1="-30" x2="25" y2="-30" stroke="#B0BEC5" stroke-width="2"/>
-            <line x1="-25" y1="-10" x2="25" y2="-10" stroke="#B0BEC5" stroke-width="2"/>
-            <line x1="-25" y1="10" x2="25" y2="10" stroke="#B0BEC5" stroke-width="2"/>
-            
-            <!-- Checkmark Animation -->
-            <path d="M-30,-30 L-25,-25 L-20,-35" fill="none" stroke="#4CAF50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0">
-                <animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="0.5s" repeatCount="indefinite"/>
-            </path>
-            <path d="M-30,-10 L-25,-5 L-20,-15" fill="none" stroke="#4CAF50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0">
-                <animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="1.5s" repeatCount="indefinite"/>
-            </path>
-        </g>
-        
-        <!-- Pen in Hand (Tapping Animation) -->
-        <g transform="translate(60, 30)">
-            <animateTransform attributeName="transform" type="rotate" values="0 0 0; -10 0 0; 0 0 0" dur="0.5s" repeatCount="indefinite"/>
-            <rect x="-2" y="-30" width="4" height="40" fill="#2196F3"/> <!-- Pen -->
-        </g>
-    </g>
-
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="0 23 44;9 23 44;-4.5 23 44;0 23 44" dur="7.4s" keyTimes="0;.29;.68;1" repeatCount="indefinite"/>
+    <path d="M24 40q-6 0-9 5-4 6-11 7-.6 2.6 2.7 3 8 .1 15-6.4l5.6-4.9Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M21 44q-5.2 5.9-12.6 8m.1 1.4-2.2.1" fill="none" stroke="#B9F0CD" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+  </g>
+  <path d="M24.3 38q-5 2.1-6.3 7l2.6 4.1q-3.1 1.8-3.2 4.1 2.9 1.8 7.7-.5l3.5-6.8Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34.8 37.6q-2.2 6.4.4 10.9 2.5 4.2 8.4 4.3l3.6 1.8 4.1-1.9-1.6-2.4-6.6-4.4-2.2-7.5Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 50l2.2 2m.1-1.6 2.6 1.7m-29.5-.3 1.7.5m-.3-1.8 1.9.5" fill="none" stroke="#5A3E67" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 40.5q-1.7-5.5.5-13.6 1.8-6.3 8.4-8.6 7.4-2.3 11 4.3l2.2 12.9 2 7.9-4.5 6.6-12.1 1.2-6.8-5.5Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25.2 35q-.7-6.6 3.9-10.7 4.1-1.6 7.3 3.1l4.2 11.7 1.1 4.2-4.1 4.1-7.5.4-4.5-5.1Z" fill="url(#belly)"/>
+  <path d="M23.5 32.2q.4-4.2 2.7-6.3m-2.8 9.3-.3 3m16.1-4.4 1.1 4.6" fill="none" stroke="#B9F0CD" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+  <path d="M26 36l13.8-4.4 3.7 13-13.1 4.3Z" fill="url(#trim)" stroke="#180C33" stroke-width="0.83" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29.1 36.2l8.6-2.7 2.8 10.7-8.1 2.5Z" fill="#B9F0CD" stroke="#180C33" stroke-width="0.52" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30.7 37.8l5.8-1.7m-4.8 4.4 5.5-1.6m-4.9 3.8 4-1.1" fill="none" stroke="#625579" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23 31.6q2.9.6 3.4 4l+1.6 2.4 4-.8 1.8 1.6-2.4 2.9-5.1.6-3.5-4.2Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40.5 29.4q3.4 3.5 3.2 7.6l-3 2.9-2.6.1-1.8-2.3 1.2-2 2-1.7Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27.8 40.1l1.9-.9m-1.3 2.1 2.2-.9m8.2-3.4 1.6-.8m-.1 2 1.6-1.1" fill="none" stroke="#5A3E67" stroke-width="0.62" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="0 33 27;5.0 33 27;-2.5 33 27;0 33 27" dur="7.7s" keyTimes="0;.29;.68;1" repeatCount="indefinite"/>
+    <ellipse cx="24.4" cy="17.4" rx="3.3" ry="3.6" fill="url(#coat)" stroke="#180C33" stroke-width="0.79"/>
+    <ellipse cx="42.4" cy="16.6" rx="3" ry="3.6" fill="url(#coat)" stroke="#180C33" stroke-width="0.79"/>
+    <ellipse cx="24.0" cy="17.4" rx="1.38" ry="1.53" fill="#FB1979"/>
+    <ellipse cx="42.6" cy="16.4" rx="1.25" ry="1.46" fill="#FB1979"/>
+    <path d="M24 17q2.5-6.8 9.4-7.3 7.7-.6 10.1 5.1 2.2 4.8-.6 9.6-3.4 4.9-10.7 4.6-6.3-.2-8.9-5.2Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M25.1 23.4q1.1-3.3 4.8-4.1l3 1.1 3.4-1.3q4.5.2 5.9 3.7-1.3 3.2-4.1 4.6l-4.2-.6-5.3.3Z" fill="url(#belly)"/>
+    <ellipse cx="29.3" cy="17.8" rx="1.52" ry="1.3" fill="#FE3E8E" stroke="#180C33" stroke-width="0.55"/>
+    <ellipse cx="29.580000000000002" cy="17.8" rx="0.58" ry="0.58" fill="#433132"/>
+    <ellipse cx="29.0" cy="17.42" rx="0.34" ry="0.34" fill="#ADFEDD"/>
+    <ellipse cx="38.1" cy="17.2" rx="1.52" ry="1.3" fill="#FE3E8E" stroke="#180C33" stroke-width="0.55"/>
+    <ellipse cx="38.38" cy="17.2" rx="0.58" ry="0.58" fill="#433132"/>
+    <ellipse cx="37.800000000000004" cy="16.82" rx="0.34" ry="0.34" fill="#ADFEDD"/>
+    <path d="M31.1 21.3q2.2-1.6 4.8 0l-.4 1.8-2.2 1.0-2.4-1.6Z" fill="#433132"/>
+    <path d="M33.4 23.9l.1 1.2m-2 .4 2-.4 2 .3" fill="none" stroke="#5A3E67" stroke-width="0.71" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="28.3" cy="22.7" rx="0.46" ry="0.46" fill="#5A3E67"/>
+    <ellipse cx="27.3" cy="23.5" rx="0.36" ry="0.36" fill="#5A3E67"/>
+    <ellipse cx="38.5" cy="22.3" rx="0.46" ry="0.46" fill="#5A3E67"/>
+    <ellipse cx="39.8" cy="23.2" rx="0.4" ry="0.4" fill="#5A3E67"/>
+    <path d="M27.6 23.7l-5.4-1.1m5 2.4-5.3 .8m16.8-2.1 5.7-1.8m-5.4 3.2 5.4 .6" fill="none" stroke="#B9F0CD" stroke-width="0.49" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M28.5 13.3q2.5-2.1 6-2.2" fill="none" stroke="#B9F0CD" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
   </g>
 </svg>

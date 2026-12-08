@@ -1,106 +1,44 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- War Horse "Thunder" - Redesigned: Organic, Muscular, Heavy Armor -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>War Horse Thunder</title>
+  <desc>A battle steed in red barding with bent equine hocks, reins and four pronounced hooves.</desc>
   <defs>
-    <!-- Rich Coat Gradient -->
-    <linearGradient id="coatGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4E342E"/> <!-- Dark Brown Top -->
-      <stop offset="100%" style="stop-color:#3E2723"/> <!-- Darker Bottom -->
-    </linearGradient>
-    
-    <!-- Steel Armor Gradient -->
-    <linearGradient id="armorGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#B0BEC5"/>
-      <stop offset="50%" style="stop-color:#78909C"/>
-      <stop offset="100%" style="stop-color:#546E7A"/>
-    </linearGradient>
-
-    <!-- Cloth Gradient -->
-    <linearGradient id="clothGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#D32F2F"/> <!-- Red -->
-      <stop offset="100%" style="stop-color:#8E0000"/> <!-- Dark Red -->
-    </linearGradient>
-
-    <filter id="shadowGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="black" flood-opacity="0.3"/>
-    </filter>
+    <linearGradient id="coat" x1=".12" x2=".77" y1="0" y2="1"><stop stop-color="#F1387C"/><stop offset=".44" stop-color="#8C2B59"/><stop offset="1" stop-color="#5F234F"/></linearGradient>
+    <linearGradient id="belly" x1=".12" x2=".52" y1="0" y2="1"><stop stop-color="#ADEDC6"/><stop offset="1" stop-color="#517169"/></linearGradient>
+    <linearGradient id="trim" x1=".10" x2=".90" y1="0" y2="1"><stop stop-color="#FF768C"/><stop offset=".45" stop-color="#FF006E"/><stop offset="1" stop-color="#893D63"/></linearGradient>
   </defs>
-
-  <!-- Ground Shadow -->
-  <ellipse cx="32" cy="58" rx="20" ry="3" fill="#1A1A1A" opacity="0.4"/>
-
-  <!-- Back Legs (Far Side - Darker) -->
-  <g transform="translate(4,0)">
-    <!-- Rear Right -->
-    <path d="M10 36 L12 48 L10 58 L14 60 L18 48 L16 36" fill="#3E2723"/> 
-    <rect x="10" y="58" width="4" height="2" fill="#1A1A1A"/>
-    <!-- Front Right -->
-    <path d="M38 36 L40 50 L42 58 L46 60 L44 48 L44 36" fill="#3E2723"/>
-    <rect x="42" y="58" width="4" height="2" fill="#1A1A1A"/>
-  </g>
-
-  <!-- Tail - Flowing -->
-  <path d="M10 26 Q4 28, 4 38 Q4 48, 8 50 Q10 40, 14 36" fill="#212121"/>
-
-  <!-- Main Body - Muscular shapes, not just an ellipse -->
   <g>
-    <!-- Animation Group for "Breathing" -->
-    <animateTransform attributeName="transform" type="translate" values="0,0;0,1;0,0" dur="4s" repeatCount="indefinite"/>
-
-    <!-- Hindquarters & Barrel -->
-    <path d="M10 28 Q10 18, 20 18 L36 18 Q46 18, 50 28 Q52 38, 44 46 L20 46 Q10 42, 10 28 Z" fill="url(#coatGradient)"/>
-
-    <!-- Neck - Thick and strong -->
-    <path d="M38 20 Q44 10, 50 8 L54 12 Q58 24, 48 28" fill="url(#coatGradient)"/>
-
-    <!-- Barding (Armor Blanket) -->
-    <path d="M16 20 L40 20 L42 36 Q30 40, 16 36 L16 20 Z" fill="url(#clothGradient)" stroke="#8E0000" stroke-width="0.5"/>
-    <!-- Armor Plate on flank -->
-    <circle cx="28" cy="28" r="5" fill="url(#armorGradient)" stroke="#546E7A" stroke-width="1" filter="url(#shadowGlow)"/>
-
-    <!-- Saddle edge -->
-    <path d="M32 18 Q36 22, 40 18" fill="none" stroke="#3E2723" stroke-width="2"/>
-
-    <!-- Front Legs (Near Side - Lighter/Texture) -->
-    <!-- Rear Left -->
-    <g transform="translate(0,0)">
-      <path d="M14 44 L16 52 L16 60 L22 62 L22 52 Q24 46, 20 40" fill="url(#coatGradient)"/>
-      <rect x="16" y="60" width="6" height="3" fill="#1A1A1A"/> <!-- Hoof -->
-      <path d="M16 52 L22 52" stroke="#3E2723" stroke-width="0.5" opacity="0.5"/> <!-- Hock joint hint -->
-    </g>
-
-    <!-- Front Left -->
-    <g transform="translate(0,0)">
-      <path d="M40 40 Q38 48, 42 54 L44 60 L50 62 L50 54 Q52 48, 46 38" fill="url(#coatGradient)"/>
-      <rect x="44" y="60" width="6" height="3" fill="#1A1A1A"/> <!-- Hoof -->
-      <path d="M42 54 L50 54" stroke="#3E2723" stroke-width="0.5" opacity="0.5"/> <!-- Knee joint hint -->
-    </g>
-
-    <!-- Head Group -->
-    <g transform="rotate(15, 52, 12)">
-       <!-- Mane -->
-       <path d="M44 4 Q42 10, 44 20" stroke="#1A1A1A" stroke-width="4" fill="none" stroke-linecap="round"/>
-       
-       <!-- Head shape -->
-       <path d="M48 2 L60 4 L58 14 L48 12 Z" fill="url(#coatGradient)"/>
-       
-       <!-- Ears -->
-       <path d="M49 2 L50 -2 L53 3 Z" fill="#3E2723"/>
-
-       <!-- Chanfron (Head Armor) -->
-       <path d="M50 3 L60 5 L58 10 L50 9 Z" fill="url(#armorGradient)" opacity="0.95"/>
-       
-       <!-- Eye (visible through armor slit) -->
-       <circle cx="56" cy="8" r="1.2" fill="#1A1A1A"/> 
-       <circle cx="56" cy="8" r="0.4" fill="#FFFFFF"/>
-       
-       <!-- Reins -->
-       <path d="M58 8 Q56 18, 46 22" stroke="#4E342E" stroke-width="1.5" fill="none"/>
-    </g>
-
-    <!-- Criniere (Neck Armor Plates) -->
-    <path d="M42 16 Q46 12, 50 10 L52 14 Q48 18, 44 22 Z" fill="url(#armorGradient)"/>
-    
- </g>
-
+    <animateTransform attributeName="transform" type="rotate" values="0 14 32;8 14 32;-4 14 32;0 14 32" dur="7.3s" keyTimes="0;.29;.68;1" repeatCount="indefinite"/>
+    <path d="M17 31Q10 30 9 36q-1 8-5 13 6 1 8-6 2-6 6-7Z" fill="#254B4F" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 32q-4 1-4 6t-5 9" fill="none" stroke="#F6086C" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+  </g>
+  <path d="M19 33q-2 6 0 11l-4.1 4.7.7 3.9h3.5l-.8-3.7 5.2-5.0-1.6-8.8Z" fill="#51355E" stroke="#180C33" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 32l2 9-1 6 2 7h3l-.2-7 .6-5-2-11Z" fill="#51355E" stroke="#180C33" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15.6 51.8l3.5-.2 1.2 1.9h-4.1Zm22.8-.3 3.2-.5 1.6 2.4h-4.1Z" fill="#523D31" stroke="#180C33" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 31q3-5 11-4 6 2 12 0l6-9 4 2-5 15q-2 6-7 6l-12-1q-6 1-9-3-2-3 0-6Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 34q5 5 10 5 8 1 14-4-1 6-6 7l-12-.7q-6 0-7-4Z" fill="url(#belly)" opacity=".47"/>
+  <path d="M16 33q1 7 6 10l-2 5 1 6.7h4l-.7-6.2 2-5.5q0-5-3-7Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37 33q-1 4 2 9l-2 5 .4 9.2h4l-.8-8.8 2.6-5.4 1.1-9.5Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 54h4l1.5 2.2h-5.2Zm16.4 1.3 4.1-.1 1 2.5h-5.1Z" fill="#523D31" stroke="#180C33" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 42l-2 6 .8 5m16-12 1.1 3.2-1.6 3.8 .5 6" fill="none" stroke="#ADEDC6" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+  <path d="M24 27q6 2 12 .2l2 7-6 3.5-9-1.5-2-7Z" fill="url(#trim)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 28l-1 7 9 1 4-2" fill="none" stroke="#ADEDC6" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 27q3-3 7-2 3 0 4 2l-1 3-10 .3Z" fill="#254B4F" stroke="#180C33" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 27q4-1.6 7 0" fill="none" stroke="#ADEDC6" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M33 31l-2 10h-2l.6-10Z" fill="#254B4F" stroke="#180C33" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 41h4v3h-4Z" fill="#ADEDC6" stroke="#180C33" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="0 42 27;4.2 42 27;-2.1 42 27;0 42 27" dur="7.8s" keyTimes="0;.29;.68;1" repeatCount="indefinite"/>
+    <path d="M38 27q4-12 9-15l3 6q-5 3-6 10l-4 7-4-3Z" fill="#254B4F" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M40 30q2-9 5-12l3-3 3 2 4 1.6 4 4-.5 3-3 1-6-3q-2 5-5 11-3 3-7 .5Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M47 16l2.4-6 1.9 6.7 2 1.6-4 1Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M55 22l4 1.6-.6 2.3-2.7 .6-3-2Z" fill="#51355E" stroke="#180C33" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M49 17.4q3-.2 5 2.6l1.9 2.1-1 1.3-2.7-1.2-2-3-1.5-.5Z" fill="url(#trim)" stroke="#180C33" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="50.7" cy="20.3" rx="1.52" ry="1.3" fill="#FF559C" stroke="#180C33" stroke-width="0.55"/>
+    <ellipse cx="50.980000000000004" cy="20.3" rx="0.58" ry="0.58" fill="#433132"/>
+    <ellipse cx="50.400000000000006" cy="19.92" rx="0.34" ry="0.34" fill="#ADFEDD"/>
+    <ellipse cx="57.7" cy="23.7" rx="0.45" ry="0.45" fill="#433132"/>
+    <path d="M53 24l-3 2-3-3m8.6 1.9 2 .3" fill="none" stroke="#1A0C37" stroke-width="0.73" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M43 32q5-6 5-10m1.3-4.2 2.3 1.5" fill="none" stroke="#ADEDC6" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+    <path d="M43 20q1.5-4 4.8-6.6M40 28l2-4" fill="none" stroke="#F6086C" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+  </g>
 </svg>

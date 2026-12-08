@@ -1,119 +1,91 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Battle Dragon Crimson - Full-grown adult dragon, massive and magnificent -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Battle Dragon Crimson</title>
   <defs>
-    <linearGradient id="crimsonBody" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#B71C1C"/>
-      <stop offset="100%" style="stop-color:#7F0000"/>
-    </linearGradient>
-    <linearGradient id="crimsonBelly" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#FF8A80"/>
-      <stop offset="100%" style="stop-color:#FF5252"/>
-    </linearGradient>
-    <linearGradient id="crimsonWing" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#D32F2F"/>
-      <stop offset="100%" style="stop-color:#B71C1C"/>
-    </linearGradient>
-    <radialGradient id="dragonGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#FF5722" stop-opacity="0.6"/>
-      <stop offset="100%" style="stop-color:#FF5722" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD54F"/>
-      <stop offset="100%" style="stop-color:#FF8F00"/>
-    </linearGradient>
+    <linearGradient id="body" x1="13%" y1="0%" x2="78%" y2="100%"><stop offset="0%" stop-color="#FA3E7E"/><stop offset="50%" stop-color="#D41C5F"/><stop offset="100%" stop-color="#7B2454"/></linearGradient>
+    <linearGradient id="bodyShade" x1="13%" y1="0%" x2="78%" y2="100%"><stop offset="0%" stop-color="#EF1E69"/><stop offset="100%" stop-color="#732555"/></linearGradient>
+    <linearGradient id="edgeLight" x1="13%" y1="0%" x2="78%" y2="100%"><stop offset="0%" stop-color="#6DFBC7"/><stop offset="100%" stop-color="#27F7AE"/></linearGradient>
+    <linearGradient id="wingWeb" x1="13%" y1="0%" x2="78%" y2="100%"><stop offset="0%" stop-color="#FDF130"/><stop offset="50%" stop-color="#E3D010"/><stop offset="100%" stop-color="#7A5B2E"/></linearGradient>
+    <linearGradient id="wingFar" x1="13%" y1="0%" x2="78%" y2="100%"><stop offset="0%" stop-color="#F8ED14"/><stop offset="50%" stop-color="#AD9323"/><stop offset="100%" stop-color="#70552F"/></linearGradient>
+    <linearGradient id="wingPanel" x1="13%" y1="0%" x2="78%" y2="100%"><stop offset="0%" stop-color="#BFA41C"/><stop offset="100%" stop-color="#644931"/></linearGradient>
+    <linearGradient id="wingBone" x1="13%" y1="0%" x2="78%" y2="100%"><stop offset="0%" stop-color="#44F9B8"/><stop offset="100%" stop-color="#17B17D"/></linearGradient>
+    <linearGradient id="belly" x1="13%" y1="0%" x2="78%" y2="100%"><stop offset="0%" stop-color="#97E7B7"/><stop offset="50%" stop-color="#76D6A2"/><stop offset="100%" stop-color="#557F73"/></linearGradient>
+    <linearGradient id="horn" x1="13%" y1="0%" x2="78%" y2="100%"><stop offset="0%" stop-color="#9DFDD8"/><stop offset="100%" stop-color="#02EE9C"/></linearGradient>
+    <linearGradient id="eyeLight" x1="13%" y1="0%" x2="78%" y2="100%"><stop offset="0%" stop-color="#84FFFE"/><stop offset="100%" stop-color="#10FFFD"/></linearGradient>
   </defs>
-  
-  <!-- Massive wing (spread majestically) - Shifted to attach to body properly -->
-  <path d="M34 36 
-           Q25 16, 20 8 
-           Q10 4, 2 12
-           Q6 24, 12 32
-           Q20 36, 26 38
-           Q30 40, 34 36 Z" 
-        fill="url(#crimsonWing)" stroke="#7F0000" stroke-width="0.5"/>
-  
-  <!-- Tail (powerful, curling) -->
-  <path d="M52 44 Q58 48, 60 44 Q62 38, 58 36 Q62 32, 58 28" 
-        stroke="url(#crimsonBody)" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <!-- Tail spade -->
-  <path d="M56 26 L54 22 L58 28 L62 22 L60 26" fill="#B71C1C"/>
-  
-  <!-- Back leg -->
-  <ellipse cx="44" cy="48" rx="5" ry="7" fill="#7F0000"/>
-  <path d="M40 52 L38 58 M44 52 L44 59 M48 52 L50 58" stroke="#7F0000" stroke-width="3" stroke-linecap="round"/>
-  <!-- Claws -->
-  <path d="M38 58 L36 61 M44 59 L44 62 M50 58 L52 61" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
-  
-  <!-- Body (massive, muscular) -->
-  <ellipse cx="34" cy="40" rx="16" ry="12" fill="url(#crimsonBody)"/>
-  
-  <!-- Belly plates -->
-  <ellipse cx="34" cy="44" rx="10" ry="8" fill="url(#crimsonBelly)"/>
-  <path d="M26 42 L28 46 L26 50 M32 40 L34 46 L32 52 M40 42 L38 46 L40 50" 
-        stroke="#FF8A80" stroke-width="0.5" fill="none"/>
-  
-  <!-- Front leg -->
-  <ellipse cx="24" cy="48" rx="5" ry="7" fill="url(#crimsonBody)"/>
-  <path d="M20 52 L18 58 M24 52 L24 59 M28 52 L30 58" stroke="#7F0000" stroke-width="3" stroke-linecap="round"/>
-  <path d="M18 58 L16 61 M24 59 L24 62 M30 58 L32 61" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
-  
-  <!-- Neck (powerful, long) -->
-  <path d="M20 36 Q14 28, 18 20 Q20 14, 24 16" fill="url(#crimsonBody)"/>
-  
-  <!-- Neck spines -->
-  <path d="M16 18 L12 14 L18 20 M18 24 L14 22 L20 26 M20 30 L16 30 L22 32" fill="#D32F2F"/>
-  
-  <!-- Head (noble, fierce) -->
-  <ellipse cx="20" cy="16" rx="9" ry="8" fill="url(#crimsonBody)"/>
-  
-  <!-- Horns (magnificent, crown-like) -->
-  <path d="M12 12 L6 4 L10 10" fill="#7F0000"/>
-  <path d="M16 10 L12 2 L18 8" fill="#7F0000"/>
-  <path d="M22 8 L24 0 L24 8" fill="#7F0000"/>
-  <path d="M26 10 L30 4 L26 10" fill="#7F0000"/>
-  
-  <!-- Golden accents on horns -->
-  <path d="M6 4 L8 6" stroke="url(#goldAccent)" stroke-width="1"/>
-  <path d="M12 2 L14 5" stroke="url(#goldAccent)" stroke-width="1"/>
-  <path d="M24 0 L24 4" stroke="url(#goldAccent)" stroke-width="1"/>
-  
-  <!-- Eyes (ancient wisdom, fierce loyalty) with saccadic movement -->
-  <ellipse cx="16" cy="14" rx="3" ry="2.5" fill="#FFF8E1"/>
-  <ellipse cx="16" cy="14" rx="2" ry="2" fill="#FF6F00"/>
-  <ellipse cx="16" cy="14" rx="1" ry="1.5" fill="#1A1A1A">
-    <animate attributeName="cx" values="16;16;16.5;16;15.5;16;16" dur="4s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="14;14;13.5;14;14;14.5;14" dur="5s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  <!-- Eye blink -->
-  <ellipse cx="16" cy="14" rx="3" ry="0" fill="#7F0000">
-    <animate attributeName="ry" values="0;2.5;0" keyTimes="0;0.98;1" dur="6.8s" begin="1.3s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  <circle cx="16.5" cy="13.5" r="0.5" fill="white"/>
-  
-  <!-- Fierce but noble brow ridge -->
-  <path d="M12 11 L18 12" stroke="#7F0000" stroke-width="2" stroke-linecap="round"/>
-  
-  <!-- Snout -->
-  <ellipse cx="12" cy="18" rx="5" ry="4" fill="#B71C1C"/>
-  <circle cx="9" cy="16" r="1" fill="#7F0000"/>
-  <circle cx="9" cy="19" r="1" fill="#7F0000"/>
-  
-  <!-- Slight fire glow from nostrils - pulsing -->
-  <circle cx="8" cy="17" r="2" fill="url(#dragonGlow)">
-    <animate attributeName="r" values="2;3;2;2.5;2" dur="0.8s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;0.7;1;0.8;1" dur="0.8s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Teeth hint -->
-  <path d="M10 20 L8 22 L12 20 L10 22 L14 20" fill="#FAFAFA"/>
-  
-  <!-- Back spines -->
-  <path d="M26 28 L24 22 L28 28 M32 28 L32 24 L34 28 M38 30 L40 26 L40 30" fill="#D32F2F"/>
-  
-  <!-- Right wing (folded behind) - adjusted -->
-  <path d="M40 36 Q46 26, 52 20 Q58 18, 56 28 Q50 36, 40 36" fill="url(#crimsonWing)" opacity="0.7"/>
-  
-  <!-- Ground shadow -->
-  <ellipse cx="34" cy="62" rx="20" ry="2" fill="#1A1A1A" opacity="0.4"/>
+  <ellipse cx="34" cy="54" rx="17.2" ry="2.4" fill="#160C31" opacity="0.25"/>
+  <g opacity="1">
+      <animateTransform attributeName="transform" type="rotate" values="0 43 36;5 43 36;-4 43 36;0 43 36" dur="6s" repeatCount="indefinite"/>
+      <path d="M41 34C49 30 56 33 58.5 39.4C60.8 46.7 54.5 51.3 49.8 51Q45.8 50.8 45.4 46.6Q47.4 47.8 49.7 47.6C53.8 47.1 55 42.8 52.3 39.8Q49.6 37.9 43 40.1Z" fill="url(#body)" stroke="#170C33" stroke-width="1.18" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M45 35Q53 31.7 57.4 38.5Q61 46 53 50L50 51Q57 46 53 40Q51 38 45 38Z" fill="url(#bodyShade)" opacity="0.66"/>
+      <path d="M46 34.6q7.8-.9 11 5.8m-11 7q2 2 6 1.3" fill="none" stroke="url(#edgeLight)" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round" opacity="0.77"/>
+      <path d="M49.7 49.8q-5.3 2-8.3-2.6l4.8.3-1.2-2.6 4.4 1.2Z" fill="url(#horn)" stroke="#170C33" stroke-width="0.82" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  <g opacity="1">
+      <animateTransform attributeName="transform" type="rotate" values="0 30 33;-3.7 30 33;2.1 30 33;0 30 33" dur="5.3s" repeatCount="indefinite"/>
+      <path d="M30 33C27 25 23 17 18 14Q12 10 5 10Q11 5.2 19 8.6Q25 11.4 28 17.4Q29 13.3 32 11.4Q31 19.2 35.6 23.8Q34 29.5 30 33Z" fill="url(#wingFar)" stroke="#180C34" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19 8.6Q24 14 24 20.7L28.7 25.3 30 33Q26 23 18 14Q12 10 5 10Z" fill="url(#wingPanel)" opacity="0.48"/>
+      <path d="M28 17.4l1.8-1.6 2.2-4.4q-1 7.8 3.6 12.4L30 33Z" fill="url(#wingPanel)" opacity="0.48"/>
+      <path d="M20.2 15.2Q15 10 5 10" fill="none" stroke="#190C36" stroke-width="0.66" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+      <path d="M20.2 15.2Q25.3 12.8 28 17.4" fill="none" stroke="#190C36" stroke-width="0.66" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+      <path d="M20.2 15.2Q27 18.1 35.6 23.8" fill="none" stroke="#190C36" stroke-width="0.66" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+      <path d="M30 33Q27 21.3 20.2 15.2L17.6 11.5" fill="none" stroke="url(#wingBone)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.94"/>
+      <path d="M5.8 9.9Q12.7 5.9 19.8 9.3" fill="none" stroke="url(#edgeLight)" stroke-width="0.52" stroke-linecap="round" stroke-linejoin="round" opacity="0.61"/>
+    </g>
+  <path d="M21 33q-3 .2-6 4l-3.7 6.1L9 43.8l1.5 2.2 4.2-.3 4.7-5.4 3.8-.7Z" fill="url(#bodyShade)" stroke="#170C33" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11 43.6Q8.9 43.6 8.2 46L10.9 45.5Z" fill="url(#horn)" stroke="#170C33" stroke-width="0.52" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41 35q4-1.1 6.4 1.2l2.4 5.3-2.2 4-5.1 1.1-.7-2 4.1-1.8-2.5-2.2Z" fill="url(#bodyShade)" stroke="#170C33" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 23Q24 23 27.1 27.5Q34 25.6 40.5 27Q49 29.8 48.1 37Q47.6 42.9 41.1 43.3Q33.8 44.6 27.2 41.7Q21.7 40 19.2 36Q16.6 32 19 23Z" fill="url(#body)" stroke="#170C33" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 32Q28 39 36.6 38.6Q44.8 39.1 47.7 33.8Q47.2 42.7 41.1 43.3Q29.4 45.3 22 38.8Z" fill="url(#bodyShade)" opacity="0.9"/>
+  <path d="M20.1 28.1Q19.4 35.2 25.4 38.1Q28.8 40.2 33.2 39.2Q29.1 37.2 27.1 34Q23.8 30.6 23.8 25.9Z" fill="url(#belly)" stroke="#170C33" stroke-width="0.76" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22.6 32.1l3.2-.9m-1.7 3.9 3.5-.9m-1.5 2.7 3.5-.8" fill="none" stroke="url(#edgeLight)" stroke-width="0.57" stroke-linecap="round" stroke-linejoin="round" opacity="0.77"/>
+  <g opacity="1">
+      <animateTransform attributeName="transform" type="rotate" values="0 30.4 33.2;3.7 30.4 33.2;-2.1 30.4 33.2;0 30.4 33.2" dur="5.3s" repeatCount="indefinite"/>
+      <path d="M29 34C29 27 32 21 38 16C44 10 51 7 59 7.3Q55 13 57.4 20.8Q50 17.3 48.3 30.8Q43.5 26.4 40.1 37.9Q36.9 33.6 31 35.6Z" fill="url(#wingWeb)" stroke="#180C34" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M38 16Q49 11 59 7.3Q55 13 57.4 20.8Q45 13.9 38 16Z" fill="url(#wingPanel)" opacity="0.66"/>
+      <path d="M38 16Q47 20 48.3 30.8Q42 26 40.1 37.9Q37.6 26.7 38 16Z" fill="url(#wingPanel)" opacity="0.66"/>
+      <path d="M38 16Q33 22 33.4 32.7L31 35.6 29 34Q30 24 38 16Z" fill="url(#wingPanel)" opacity="0.66"/>
+      <path d="M38 16Q49 14 57.4 20.8" fill="none" stroke="#190C36" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+      <path d="M38 16Q45 20.3 48.3 30.8" fill="none" stroke="#190C36" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+      <path d="M38 16Q38 27 40.1 37.9" fill="none" stroke="#190C36" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+      <path d="M30.6 33Q31.8 24 38 16Q47 8.5 59 7.3" fill="none" stroke="url(#wingBone)" stroke-width="2.26" stroke-linecap="round" stroke-linejoin="round" opacity="0.94"/>
+      <path d="M31 30Q33 23 38 16Q47 9.2 58.2 7.7" fill="none" stroke="url(#edgeLight)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.89"/>
+    </g>
+  <path d="M36.2 40.6Q39.6 35.4 43.8 37.4Q47.4 39.3 45.6 43L42.8 47.9 38.5 50 35.8 49.4 35.5 47.7 40.7 44.9 39 42.1Z" fill="url(#body)" stroke="#170C33" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38.8 41.2q.7-2.9 3.7-3.1m.8 6.7-1.7 1.7" fill="none" stroke="url(#edgeLight)" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" opacity="0.77"/>
+  <path d="M38.3 48.3Q35.1 47.8 34.3 49.1l2.5 1Z" fill="url(#horn)" stroke="#170C33" stroke-width="0.52" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37.7 49.2q-2.8-.2-3.7 1.4l2.8.3Z" fill="url(#horn)" stroke="#170C33" stroke-width="0.52" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22.7 35.8Q25.3 34.7 27.1 37.3l-2.7 6.2-5.5 2.8-1.6-.6.7-1.8 3.5-2.1Z" fill="url(#body)" stroke="#170C33" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23.3 36.7q1.5-.4 2.6.6m-4.1 4.4-2.3 1.6" fill="none" stroke="url(#edgeLight)" stroke-width="0.59" stroke-linecap="round" stroke-linejoin="round" opacity="0.77"/>
+  <path d="M19.2 44.4q-3.1.1-4 2.1l2.8-.5Z" fill="url(#horn)" stroke="#170C33" stroke-width="0.52" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18.8 45.5q-2.6 1-2.7 2.4l2.6-1.2Z" fill="url(#horn)" stroke="#170C33" stroke-width="0.52" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14.4 22.1Q16.2 13.1 11.6 9.4Q18 10.9 20.6 15.8Q21.5 17.9 20.7 22.1Z" fill="url(#horn)" stroke="#170C33" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18.8 21Q24.3 14.6 24.9 9.1Q28.2 15.8 25.8 21.3L22.5 24Z" fill="url(#horn)" stroke="#170C33" stroke-width="0.94" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7 27.4l2.6-3.4 5.6-.8q.4-3.7 4.4-5.5 4.2-.6 7.1 2.2l3.1 4.3-2.4 5.5-4.7.8-4.1 4-6.7-.5-2.8-1.7.5-1.9-3.2-.8Z" fill="url(#body)" stroke="#170C33" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9.6 27.2q5.3-.4 11.2-3.4Q23 23 27 23l1.8 1.9-2 4-4.1.8-4.1 4.8-6.7-.5-2.8-1.7.5-1.9-3.2-.8Z" fill="url(#bodyShade)" opacity="0.62"/>
+  <path d="M9 29q4.1 1.5 7.2.7l5.5-3.2-1.4 4.8-2.6 1.9-5.1-.2-3.7-1.5Z" fill="url(#belly)" stroke="#170C33" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8.2 29.6q4.2 1.7 7.6.7l4.6-2.1" fill="none" stroke="#170C33" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M15.5 29.6l1.7-.6-.6 1.8Z" fill="url(#horn)" stroke="#170C33" stroke-width="0.52" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8.2 26.8q3.7-2 7.5-1.9l1.8-2.3m.6-2.3q2.5-2.6 5.2-.7m-1.3-3.4 2-3.4" fill="none" stroke="url(#edgeLight)" stroke-width="0.71" stroke-linecap="round" stroke-linejoin="round" opacity="0.77"/>
+  <g opacity="1" transform="translate(21.3 23.1) rotate(-13)">
+      <g opacity="1" transform="translate(0 0)">
+      <g opacity="1">
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .1;1 1;1 1" keyTimes="0;.64;.67;.70;1" dur="6.7s" repeatCount="indefinite"/>
+      <g opacity="1" transform="translate(0 0)">
+      <path d="M-3.1 .1q2.2-2 5.85-1.42Q1.5 .4.24 1.32q-1.93.7-3.34-1.22Z" fill="#554030" stroke="#170C33" stroke-width="0.54" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-2.6.1Q-.6-1.17 1.96-.99Q.8.72-.88.9Q-1.86.8-2.6.1Z" fill="url(#eyeLight)"/>
+      <ellipse cx="-0.65" cy="0.03" rx="0.35" ry="0.92" fill="#3C2B33" opacity="1"/>
+      <circle cx="-1.22" cy="-0.39" r="0.36" fill="#D0FDE8" opacity="1"/>
+    </g>
+    </g>
+    </g>
+    </g>
+  <circle cx="11.9" cy="27" r="0.56" fill="#3E2B32" opacity="1"/>
+  <path d="M27.20 40.50q.85-.84 1.77-.17M29.20 41.06q.85-.84 1.77-.17M24.50 30.30q.85-.84 1.77-.17M26.00 31.80q.85-.84 1.77-.17M9.80 28.60q.85-.84 1.77-.17M11.34 28.60q.85-.84 1.77-.17M41.20 40.20q.85-.84 1.77-.17M42.66 40.20q.85-.84 1.77-.17" fill="none" stroke="url(#edgeLight)" stroke-width="0.49" stroke-linecap="round" stroke-linejoin="round" opacity="0.66"/>
+  <path d="M26 27q1.5-2.8 3.1-4.6-.2 2.6 1.6 3.7l-4.5 1.6Z" fill="url(#horn)" stroke="#170C33" stroke-width="0.58" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21.8 28.1l3 2.5 1.2 2.8-3.3 2.8-2.2-3.1Z" fill="url(#bodyShade)" stroke="#170C33" stroke-width="0.69" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 33.2l3.2 2.2 1.5 2.2-3 2.1-3.2-3.4Z" fill="url(#bodyShade)" stroke="#170C33" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 37.5l4.3 1.4 1.7 2.8-3.6 1.2-3.1-2.2Z" fill="url(#bodyShade)" stroke="#170C33" stroke-width="0.69" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21.7 29.2l2.5 2m.4 3.1 2 1.7m1.3 2.8 2.7.7" fill="none" stroke="url(#edgeLight)" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" opacity="0.91"/>
+  <path d="M36.7 39.9q3.5-2.2 6.2.1l.7 1.5-2.9 1.5-3.2-1Z" fill="url(#bodyShade)" stroke="#170C33" stroke-width="0.61" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37.7 40.4q2.2-1.2 4.5.1" fill="none" stroke="url(#edgeLight)" stroke-width="0.54" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
 </svg>

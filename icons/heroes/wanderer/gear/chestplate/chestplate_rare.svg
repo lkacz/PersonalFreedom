@@ -2,74 +2,74 @@
 <title>Rare dreamweaver chestplate</title>
 <defs>
 <linearGradient id="dVest2Weave" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#84a0d8"/>
-      <stop offset="45%" stop-color="#3c4f7d"/>
-      <stop offset="100%" stop-color="#2a385c"/>
+      <stop offset="0%" stop-color="#FFC6E4"/>
+      <stop offset="45%" stop-color="#C10377"/>
+      <stop offset="100%" stop-color="#531068"/>
     </linearGradient>
     <linearGradient id="dVest2Deep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3c4f7d"/>
-      <stop offset="100%" stop-color="#1c2742"/>
+      <stop offset="0%" stop-color="#F1A213"/>
+      <stop offset="100%" stop-color="#521748"/>
     </linearGradient>
 <linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#a6d9e3"/>
-<stop offset="31%" stop-color="#4a89ab"/>
-<stop offset="54%" stop-color="#364b80"/>
-<stop offset="88%" stop-color="#4a89ab"/>
-<stop offset="100%" stop-color="#182940"/>
+<stop offset="0%" stop-color="#FFC6E4"/>
+<stop offset="31%" stop-color="#FF197D"/>
+<stop offset="54%" stop-color="#D70078"/>
+<stop offset="88%" stop-color="#FF197D"/>
+<stop offset="100%" stop-color="#531068"/>
 </linearGradient>
 <linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#e5fbef"/>
-<stop offset="31%" stop-color="#a6d9e3"/>
-<stop offset="54%" stop-color="#4a89ab"/>
-<stop offset="88%" stop-color="#e5fbef"/>
-<stop offset="100%" stop-color="#364b80"/>
+<stop offset="0%" stop-color="#FFD8EF"/>
+<stop offset="31%" stop-color="#FF67AE"/>
+<stop offset="54%" stop-color="#DE0076"/>
+<stop offset="88%" stop-color="#FFD8EF"/>
+<stop offset="100%" stop-color="#A90674"/>
 </linearGradient>
 <linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#a6d9e3"/>
-<stop offset="17%" stop-color="#4a89ab"/>
-<stop offset="47%" stop-color="#364b80"/>
-<stop offset="84%" stop-color="#182940"/>
-<stop offset="100%" stop-color="#364b80"/>
+<stop offset="0%" stop-color="#FFC6E4"/>
+<stop offset="17%" stop-color="#FF197D"/>
+<stop offset="47%" stop-color="#D70078"/>
+<stop offset="84%" stop-color="#531068"/>
+<stop offset="100%" stop-color="#D70078"/>
 </linearGradient>
 <linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#fff0bd"/>
-<stop offset="24%" stop-color="#f3d9ac"/>
-<stop offset="57%" stop-color="#7c6146"/>
-<stop offset="75%" stop-color="#f3d9ac"/>
-<stop offset="100%" stop-color="#7c6146"/>
+<stop offset="0%" stop-color="#FFF7A0"/>
+<stop offset="24%" stop-color="#FFF94A"/>
+<stop offset="57%" stop-color="#B54532"/>
+<stop offset="75%" stop-color="#FFF94A"/>
+<stop offset="100%" stop-color="#B54532"/>
 </linearGradient>
 <linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#ffffff"/>
-<stop offset="26%" stop-color="#62caff"/>
-<stop offset="68%" stop-color="#4a89ab"/>
-<stop offset="100%" stop-color="#182940"/>
+<stop offset="0%" stop-color="#DFFFFF"/>
+<stop offset="26%" stop-color="#52FFFE"/>
+<stop offset="68%" stop-color="#0083D1"/>
+<stop offset="100%" stop-color="#22105A"/>
 </linearGradient>
 </defs>
 <g id="chestplate_rare">
-<path d="M79 71l7-5 7 6 8-7 11 6 3 12-6 28-4 12 6 32 -10 -4 -8 12 -9 -9 -16 7 -6-4 7-32 1-10-2-26Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.5"/>
-<path d="M75 97l10 8 4 14-9 35 -11 4 8-40Z" fill="#4a89ab"/>
-<path d="M96 109l9-10-4 18 2 41 -7 9-4-9Z" fill="#364b80"/>
-<path d="M79 71l7-5 9 10 8-11 5 4-8 13-9 13-9-6-4-9Z" fill="url(#brass)" stroke="#191d2c" stroke-width="1.2"/>
+<path d="M79 71l7-5 7 6 8-7 11 6 3 12-6 28-4 12 6 32 -10 -4 -8 12 -9 -9 -16 7 -6-4 7-32 1-10-2-26Z" fill="url(#fabric)" stroke="#2C0356" stroke-width="1.5"/>
+<path d="M75 97l10 8 4 14-9 35 -11 4 8-40Z" fill="#01CDEB"/>
+<path d="M96 109l9-10-4 18 2 41 -7 9-4-9Z" fill="#E00075"/>
+<path d="M79 71l7-5 9 10 8-11 5 4-8 13-9 13-9-6-4-9Z" fill="url(#brass)" stroke="#2C0356" stroke-width="1.2"/>
 <path d="M78 72l6-3 10 9 10-10 2 2-14 20Z" fill="url(#edgeMetal)"/>
-<path d="M71 112l12 5 24-11 1 5-24 13-13-5Z" fill="url(#brass)" stroke="#191d2c" stroke-width="1"/>
-<path d="M87 116l16-7-8 11-3 22-5 5 2-22-9 5Z" fill="url(#forged)" stroke="#191d2c" stroke-width="0.9"/>
+<path d="M71 112l12 5 24-11 1 5-24 13-13-5Z" fill="url(#brass)" stroke="#2C0356" stroke-width="1"/>
+<path d="M87 116l16-7-8 11-3 22-5 5 2-22-9 5Z" fill="url(#forged)" stroke="#2C0356" stroke-width="0.9"/>
 <path d="M0 -3.3A3.3 3.3 0 1 0 2.97 1.65 Q-2.31 0.66 0 -3.3Z" fill="#e5fbef" transform="translate(87 86)"/>
-<path d="M71 154l10-4 4 6 7 3m8-3 4-4 4 1" fill="none" stroke="#f3d9ac" stroke-width="1"/>
+<path d="M71 154l10-4 4 6 7 3m8-3 4-4 4 1" fill="none" stroke="#FFF86F" stroke-width="1"/>
 <g >
-<path d="M73 150 77 143 81 146 83 139" fill="none" stroke="#a6d9e3" stroke-width="0.75"/>
+<path d="M73 150 77 143 81 146 83 139" fill="none" stroke="#3AFFFD" stroke-width="0.75"/>
 <ellipse cx="73" cy="150" rx="1.4" ry="1.4" fill="#e5fbef"/>
 <ellipse cx="77" cy="143" rx="1" ry="1" fill="#e5fbef"/>
 <ellipse cx="81" cy="146" rx="1.4" ry="1.4" fill="#e5fbef"/>
 <ellipse cx="83" cy="139" rx="1" ry="1" fill="#e5fbef"/>
 </g>
-<path d="M109 70l8 3 3 11-5-3-3 5-4-9Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1"/>
-<path d="M85 122l1 7-5 25 -4 5 4-30Z" fill="#364b80"/>
-<path d="M88 125q-1 13-4 18m10-15 1 10" fill="none" stroke="#4a89ab" stroke-width="0.95"/>
+<path d="M109 70l8 3 3 11-5-3-3 5-4-9Z" fill="url(#forged)" stroke="#2C0356" stroke-width="1"/>
+<path d="M85 122l1 7-5 25 -4 5 4-30Z" fill="#E00075"/>
+<path d="M88 125q-1 13-4 18m10-15 1 10" fill="none" stroke="#01CDEB" stroke-width="0.95"/>
 <g >
-<path d="M76 105 78 102 80 106" fill="none" stroke="#a6d9e3" stroke-width="0.75"/>
-<ellipse cx="76" cy="105" rx="1.4" ry="1.4" fill="#f3d9ac"/>
-<ellipse cx="78" cy="102" rx="1" ry="1" fill="#f3d9ac"/>
-<ellipse cx="80" cy="106" rx="1.4" ry="1.4" fill="#f3d9ac"/>
+<path d="M76 105 78 102 80 106" fill="none" stroke="#3AFFFD" stroke-width="0.75"/>
+<ellipse cx="76" cy="105" rx="1.4" ry="1.4" fill="#FFF86F"/>
+<ellipse cx="78" cy="102" rx="1" ry="1" fill="#FFF86F"/>
+<ellipse cx="80" cy="106" rx="1.4" ry="1.4" fill="#FFF86F"/>
 </g>
 <g opacity=".85">
 <g >

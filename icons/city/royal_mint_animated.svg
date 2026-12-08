@@ -1,338 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Royal Mint with coin shimmer - High Quality 128x128 Animated Version -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Royal Mint, level 1</title>
   <defs>
-    <linearGradient id="mintWall" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#37474F"/>
-      <stop offset="30%" style="stop-color:#455A64"/>
-      <stop offset="70%" style="stop-color:#455A64"/>
-      <stop offset="100%" style="stop-color:#263238"/>
-    </linearGradient>
-    <linearGradient id="mintRoof" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#78909C"/>
-      <stop offset="50%" style="stop-color:#546E7A"/>
-      <stop offset="100%" style="stop-color:#37474F"/>
-    </linearGradient>
-    <linearGradient id="goldPillar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#FFC107"/>
-      <stop offset="30%" style="stop-color:#FFD54F"/>
-      <stop offset="70%" style="stop-color:#FFD54F"/>
-      <stop offset="100%" style="stop-color:#FF8F00"/>
-    </linearGradient>
-    <linearGradient id="goldCoinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFEB3B"/>
-      <stop offset="30%" style="stop-color:#FFC107"/>
-      <stop offset="70%" style="stop-color:#FFB300"/>
-      <stop offset="100%" style="stop-color:#FF8F00"/>
-    </linearGradient>
-    <linearGradient id="silverCoinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FAFAFA"/>
-      <stop offset="30%" style="stop-color:#E0E0E0"/>
-      <stop offset="70%" style="stop-color:#BDBDBD"/>
-      <stop offset="100%" style="stop-color:#9E9E9E"/>
-    </linearGradient>
-    <linearGradient id="bronzeCoinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFAB91"/>
-      <stop offset="30%" style="stop-color:#FF8A65"/>
-      <stop offset="70%" style="stop-color:#FF7043"/>
-      <stop offset="100%" style="stop-color:#E64A19"/>
-    </linearGradient>
-    <linearGradient id="platinumCoinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#E5E5E5"/>
-      <stop offset="30%" style="stop-color:#C0C0C0"/>
-      <stop offset="70%" style="stop-color:#A8A8A8"/>
-      <stop offset="100%" style="stop-color:#808080"/>
-    </linearGradient>
-    <linearGradient id="goldShimmer" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD700">
-        <animate attributeName="offset" values="0;0.5;0" dur="2s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="50%" style="stop-color:#FFF8DC">
-        <animate attributeName="offset" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="100%" style="stop-color:#FFD700"/>
-    </linearGradient>
-    <linearGradient id="silverShimmer" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#C0C0C0">
-        <animate attributeName="offset" values="0;0.5;0" dur="2.5s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="50%" style="stop-color:#FFFFFF">
-        <animate attributeName="offset" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="100%" style="stop-color:#C0C0C0"/>
-    </linearGradient>
-    <radialGradient id="coinShine" cx="30%" cy="30%" r="70%">
-      <stop offset="0%" style="stop-color:#FFFFFF" stop-opacity="0.6"/>
-      <stop offset="100%" style="stop-color:#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="treasureGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#FFD54F" stop-opacity="0.7"/>
-      <stop offset="100%" style="stop-color:#FFD54F" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="silverGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#E0E0E0" stop-opacity="0.5"/>
-      <stop offset="100%" style="stop-color:#E0E0E0" stop-opacity="0"/>
-    </radialGradient>
-    <!-- Animated pulse glow -->
-    <radialGradient id="pulseGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#FFD700" stop-opacity="0.8"/>
-      <stop offset="100%" style="stop-color:#FFD700" stop-opacity="0"/>
-    </radialGradient>
-    <!-- Window glass gradient -->
-    <linearGradient id="windowGlass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#1565C0"/>
-      <stop offset="50%" style="stop-color:#0D47A1"/>
-      <stop offset="100%" style="stop-color:#0D47A1"/>
-    </linearGradient>
-      <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4da6ff"/>
-      <stop offset="100%" style="stop-color:#87ceeb"/>
-    </linearGradient>
-    <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#7cb342"/>
-      <stop offset="100%" style="stop-color:#558b2f"/>
-    </linearGradient>
+    <linearGradient id="royal-mint-animated-sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#45426B"/> <stop offset="50%" stop-color="#738AA7"/> <stop offset="100%" stop-color="#B4D3D0"/></linearGradient>
+    <linearGradient id="royal-mint-animated-ground" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#8398A4"/> <stop offset="50%" stop-color="#5A767F"/> <stop offset="100%" stop-color="#343E5D"/></linearGradient>
+    <radialGradient id="royal-mint-animated-light" gradientUnits="userSpaceOnUse" cx="21" cy="21" r="52"><stop stop-color="#C4ECEB" stop-opacity=".45"/><stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/></radialGradient>
+    <linearGradient id="royal-mint-animated-flagstone" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="50%" stop-color="#9E82C9"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="royal-mint-animated-treasury-stone" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF3D2"/> <stop offset="100%" stop-color="#725786"/></linearGradient>
+    <linearGradient id="royal-mint-animated-treasury-copper" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFD6"/> <stop offset="50%" stop-color="#FFFB00"/> <stop offset="100%" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="finish-royal-mint-animated-lemon" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFFFD6"/><stop offset=".34" stop-color="#FFFB00"/><stop offset=".68" stop-color="#EEA328"/><stop offset="1" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="finish-royal-mint-animated-pink" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFD0E4"/><stop offset=".34" stop-color="#FF006E"/><stop offset=".68" stop-color="#AA176B"/><stop offset="1" stop-color="#742854"/></linearGradient>
+    <linearGradient id="finish-royal-mint-animated-violet" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BA91FF"/><stop offset=".34" stop-color="#754ACD"/><stop offset=".68" stop-color="#403178"/><stop offset="1" stop-color="#240046"/></linearGradient>
   </defs>
-  <!-- Background: Blue sky -->
-  <rect width="128" height="128" fill="url(#sky)"/>
-  
-  <!-- Distant hills -->
-  <path d="M-10,78 Q30,65 64,72 Q98,79 138,68 L138,88 L-10,88 Z" fill="#8bc34a" opacity="0.6"/>
-  
-  <!-- Main ground - green grass -->
-  <path d="M-10,128 L-10,88 Q30,82 64,85 Q98,88 138,82 L138,128 Z" fill="url(#grass)"/>
-
-  
-  <!-- Ground shadow with pulse -->
-  <ellipse cx="64" cy="124" rx="58" ry="6" fill="rgba(0,0,0,0.2)">
-    <animate attributeName="rx" values="58;62;58" dur="3s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Main building -->
-  <rect x="12" y="48" width="104" height="72" fill="url(#mintWall)"/>
-  <polygon points="12,48 12,120 4,116 4,52" fill="#263238"/>
-  
-  <!-- Grand triangular pediment -->
-  <polygon points="8,48 120,48 64,16" fill="url(#mintRoof)"/>
-  <polygon points="8,48 64,16 12,48" fill="#37474F"/>
-  
-  <!-- Pediment inner detail -->
-  <polygon points="20,48 108,48 64,22" fill="none" stroke="#607D8B" stroke-width="1"/>
-  
-  <!-- Pediment decoration - animated coin symbol -->
-  <circle cx="64" cy="32" r="10" fill="url(#goldShimmer)" stroke="#FF8F00" stroke-width="1">
-    <animate attributeName="r" values="10;11;10" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="64" cy="32" r="7" fill="none" stroke="#FFD54F" stroke-width="1"/>
-  <text x="64" y="36" text-anchor="middle" font-size="10" fill="#FF6F00" font-weight="bold">$</text>
-  <circle cx="64" cy="32" r="10" fill="url(#coinShine)"/>
-  
-  <!-- Decorative frieze with pattern -->
-  <rect x="12" y="44" width="104" height="8" fill="#607D8B"/>
-  <rect x="12" y="44" width="104" height="2" fill="#78909C"/>
-  <!-- Animated frieze coins -->
-  <circle cx="24" cy="48" r="3" fill="#FFD54F">
-    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="40" cy="48" r="3" fill="#FFD54F">
-    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite" begin="0.3s"/>
-  </circle>
-  <circle cx="56" cy="48" r="3" fill="#FFD54F">
-    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite" begin="0.6s"/>
-  </circle>
-  <circle cx="72" cy="48" r="3" fill="#FFD54F">
-    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite" begin="0.9s"/>
-  </circle>
-  <circle cx="88" cy="48" r="3" fill="#FFD54F">
-    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite" begin="1.2s"/>
-  </circle>
-  <circle cx="104" cy="48" r="3" fill="#FFD54F">
-    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite" begin="1.5s"/>
-  </circle>
-  
-  <!-- Gold pillars (6 pillars) -->
-  <rect x="16" y="52" width="10" height="56" fill="url(#goldPillar)"/>
-  <rect x="16" y="52" width="10" height="4" fill="#FFD54F"/>
-  <rect x="16" y="104" width="10" height="4" fill="#FFD54F"/>
-  <ellipse cx="21" cy="52" rx="6" ry="3" fill="#FFE082"/>
-  
-  <rect x="32" y="52" width="10" height="56" fill="url(#goldPillar)"/>
-  <rect x="32" y="52" width="10" height="4" fill="#FFD54F"/>
-  <rect x="32" y="104" width="10" height="4" fill="#FFD54F"/>
-  <ellipse cx="37" cy="52" rx="6" ry="3" fill="#FFE082"/>
-  
-  <rect x="48" y="52" width="10" height="56" fill="url(#goldPillar)"/>
-  <rect x="48" y="52" width="10" height="4" fill="#FFD54F"/>
-  <rect x="48" y="104" width="10" height="4" fill="#FFD54F"/>
-  <ellipse cx="53" cy="52" rx="6" ry="3" fill="#FFE082"/>
-  
-  <rect x="70" y="52" width="10" height="56" fill="url(#goldPillar)"/>
-  <rect x="70" y="52" width="10" height="4" fill="#FFD54F"/>
-  <rect x="70" y="104" width="10" height="4" fill="#FFD54F"/>
-  <ellipse cx="75" cy="52" rx="6" ry="3" fill="#FFE082"/>
-  
-  <rect x="86" y="52" width="10" height="56" fill="url(#goldPillar)"/>
-  <rect x="86" y="52" width="10" height="4" fill="#FFD54F"/>
-  <rect x="86" y="104" width="10" height="4" fill="#FFD54F"/>
-  <ellipse cx="91" cy="52" rx="6" ry="3" fill="#FFE082"/>
-  
-  <rect x="102" y="52" width="10" height="56" fill="url(#goldPillar)"/>
-  <rect x="102" y="52" width="10" height="4" fill="#FFD54F"/>
-  <rect x="102" y="104" width="10" height="4" fill="#FFD54F"/>
-  <ellipse cx="107" cy="52" rx="6" ry="3" fill="#FFE082"/>
-  
-  <!-- Vault door (enhanced) -->
-  <rect x="56" y="72" width="16" height="36" fill="#212121"/>
-  <rect x="56" y="72" width="16" height="36" fill="none" stroke="#424242" stroke-width="2"/>
-  <rect x="54" y="70" width="20" height="40" fill="none" stroke="#546E7A" stroke-width="2"/>
-  <!-- Animated vault dial -->
-  <circle cx="64" cy="90" r="6" fill="#424242" stroke="#616161" stroke-width="1"/>
-  <circle cx="64" cy="90" r="4" fill="#383838"/>
-  <line x1="64" y1="84" x2="64" y2="96" stroke="#757575" stroke-width="1">
-    <animateTransform attributeName="transform" type="rotate" from="0 64 90" to="360 64 90" dur="8s" repeatCount="indefinite"/>
-  </line>
-  <line x1="58" y1="90" x2="70" y2="90" stroke="#757575" stroke-width="1">
-    <animateTransform attributeName="transform" type="rotate" from="0 64 90" to="360 64 90" dur="8s" repeatCount="indefinite"/>
-  </line>
-  <circle cx="68" cy="90" r="3" fill="#757575"/>
-  <circle cx="68" cy="90" r="1.5" fill="#424242"/>
-  
-  <!-- Foundation steps -->
-  <rect x="8" y="108" width="112" height="6" fill="#607D8B"/>
-  <rect x="4" y="114" width="120" height="6" fill="#546E7A"/>
-  <rect x="0" y="120" width="128" height="8" fill="#455A64"/>
-  
-  <!-- Animated treasure glow - Left -->
-  <circle cx="28" cy="96" r="16" fill="url(#treasureGlow)">
-    <animate attributeName="r" values="16;20;16" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Animated treasure glow - Center -->
-  <circle cx="64" cy="100" r="14" fill="url(#pulseGlow)">
-    <animate attributeName="r" values="14;18;14" dur="2.5s" repeatCount="indefinite" begin="0.5s"/>
-    <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2.5s" repeatCount="indefinite" begin="0.5s"/>
-  </circle>
-  
-  <!-- Animated treasure glow - Right -->
-  <circle cx="100" cy="96" r="16" fill="url(#silverGlow)">
-    <animate attributeName="r" values="16;20;16" dur="2s" repeatCount="indefinite" begin="1s"/>
-    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite" begin="1s"/>
-  </circle>
-  
-  <!-- Coin piles - Left (gold) -->
-  <circle cx="28" cy="100" r="6" fill="url(#goldCoinGrad)"/>
-  <ellipse cx="28" cy="96" rx="6" ry="2" fill="#FFD54F"/>
-  <circle cx="24" cy="96" r="5" fill="url(#goldCoinGrad)"/>
-  <circle cx="32" cy="98" r="4" fill="url(#goldCoinGrad)"/>
-  <circle cx="28" cy="92" r="4" fill="url(#goldCoinGrad)"/>
-  <circle cx="22" cy="100" r="3" fill="url(#goldCoinGrad)"/>
-  <circle cx="34" cy="102" r="3" fill="url(#bronzeCoinGrad)"/>
-  <circle cx="26" cy="88" r="3" fill="url(#goldCoinGrad)"/>
-  <circle cx="30" cy="86" r="2.5" fill="url(#goldCoinGrad)"/>
-  
-  <!-- Coin piles - Center (mixed) -->
-  <circle cx="64" cy="104" r="5" fill="url(#platinumCoinGrad)"/>
-  <circle cx="60" cy="102" r="4" fill="url(#goldCoinGrad)"/>
-  <circle cx="68" cy="102" r="4" fill="url(#goldCoinGrad)"/>
-  <circle cx="64" cy="100" r="3.5" fill="url(#goldCoinGrad)"/>
-  <circle cx="62" cy="98" r="3" fill="url(#silverCoinGrad)"/>
-  <circle cx="66" cy="99" r="2.5" fill="url(#bronzeCoinGrad)"/>
-  
-  <!-- Coin piles - Right (silver) -->
-  <circle cx="100" cy="100" r="6" fill="url(#silverCoinGrad)"/>
-  <ellipse cx="100" cy="96" rx="6" ry="2" fill="#E0E0E0"/>
-  <circle cx="96" cy="96" r="5" fill="url(#silverCoinGrad)"/>
-  <circle cx="104" cy="98" r="4" fill="url(#goldCoinGrad)"/>
-  <circle cx="100" cy="92" r="4" fill="url(#silverCoinGrad)"/>
-  <circle cx="94" cy="100" r="3" fill="url(#silverCoinGrad)"/>
-  <circle cx="106" cy="102" r="3" fill="url(#bronzeCoinGrad)"/>
-  <circle cx="98" cy="88" r="3" fill="url(#platinumCoinGrad)"/>
-  <circle cx="102" cy="86" r="2.5" fill="url(#silverCoinGrad)"/>
-  
-  <!-- Animated falling coins (more coins, varied sizes) -->
-  <g fill="url(#goldShimmer)">
-    <circle cx="28" cy="40" r="4">
-      <animate attributeName="cy" values="40;112" dur="1.5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0" dur="1.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="100" cy="36" r="4">
-      <animate attributeName="cy" values="36;112" dur="1.8s" repeatCount="indefinite" begin="0.5s"/>
-      <animate attributeName="opacity" values="1;0" dur="1.8s" repeatCount="indefinite" begin="0.5s"/>
-    </circle>
-    <circle cx="16" cy="32" r="3">
-      <animate attributeName="cy" values="32;112" dur="2s" repeatCount="indefinite" begin="1s"/>
-      <animate attributeName="opacity" values="1;0" dur="2s" repeatCount="indefinite" begin="1s"/>
-    </circle>
-    <circle cx="112" cy="28" r="3">
-      <animate attributeName="cy" values="28;112" dur="2.2s" repeatCount="indefinite" begin="0.3s"/>
-      <animate attributeName="opacity" values="1;0" dur="2.2s" repeatCount="indefinite" begin="0.3s"/>
-    </circle>
-    <circle cx="40" cy="24" r="2.5">
-      <animate attributeName="cy" values="24;112" dur="2.4s" repeatCount="indefinite" begin="0.7s"/>
-      <animate attributeName="opacity" values="1;0" dur="2.4s" repeatCount="indefinite" begin="0.7s"/>
-    </circle>
-    <circle cx="88" cy="20" r="2.5">
-      <animate attributeName="cy" values="20;112" dur="2.6s" repeatCount="indefinite" begin="1.2s"/>
-      <animate attributeName="opacity" values="1;0" dur="2.6s" repeatCount="indefinite" begin="1.2s"/>
-    </circle>
-  </g>
-  
-  <!-- Silver falling coins -->
-  <g fill="url(#silverShimmer)">
-    <circle cx="52" cy="30" r="3">
-      <animate attributeName="cy" values="30;112" dur="2.1s" repeatCount="indefinite" begin="0.4s"/>
-      <animate attributeName="opacity" values="1;0" dur="2.1s" repeatCount="indefinite" begin="0.4s"/>
-    </circle>
-    <circle cx="76" cy="26" r="2.5">
-      <animate attributeName="cy" values="26;112" dur="1.9s" repeatCount="indefinite" begin="0.9s"/>
-      <animate attributeName="opacity" values="1;0" dur="1.9s" repeatCount="indefinite" begin="0.9s"/>
-    </circle>
-  </g>
-  
-  <!-- Sparkle effects (enhanced, more sparkles) -->
-  <polygon points="40,64 42,68 46,68 43,71 44,76 40,73 36,76 37,71 34,68 38,68" fill="#FFEB3B">
-    <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/>
-  </polygon>
-  <polygon points="88,60 89,63 92,63 90,65 91,68 88,66 85,68 86,65 84,63 87,63" fill="#FFEB3B">
-    <animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite" begin="0.5s"/>
-  </polygon>
-  <polygon points="24,72 25,74 27,74 26,75.5 26.5,78 24,76 21.5,78 22,75.5 21,74 23,74" fill="#FFF59D">
-    <animate attributeName="opacity" values="0;1;0" dur="1.6s" repeatCount="indefinite" begin="0.3s"/>
-  </polygon>
-  <polygon points="104,76 105,78 107,78 106,79.5 106.5,82 104,80 101.5,82 102,79.5 101,78 103,78" fill="#FFF59D">
-    <animate attributeName="opacity" values="0;1;0" dur="1.4s" repeatCount="indefinite" begin="0.8s"/>
-  </polygon>
-  <polygon points="48,80 49,82 51,82 50,83.5 50.5,86 48,84 45.5,86 46,83.5 45,82 47,82" fill="#FFFFFF">
-    <animate attributeName="opacity" values="0;0.7;0" dur="2s" repeatCount="indefinite" begin="1.1s"/>
-  </polygon>
-  <polygon points="80,82 81,84 83,84 82,85.5 82.5,88 80,86 77.5,88 78,85.5 77,84 79,84" fill="#FFFFFF">
-    <animate attributeName="opacity" values="0;0.7;0" dur="1.7s" repeatCount="indefinite" begin="0.6s"/>
-  </polygon>
-  <!-- Extra corner sparkles -->
-  <polygon points="18,56 19,58 21,58 20,59 20.5,61 18,59.5 15.5,61 16,59 15,58 17,58" fill="#FFEB3B">
-    <animate attributeName="opacity" values="0;1;0" dur="2.2s" repeatCount="indefinite" begin="1.3s"/>
-  </polygon>
-  <polygon points="110,56 111,58 113,58 112,59 112.5,61 110,59.5 107.5,61 108,59 107,58 109,58" fill="#FFEB3B">
-    <animate attributeName="opacity" values="0;1;0" dur="2.0s" repeatCount="indefinite" begin="0.2s"/>
-  </polygon>
-  
-  <!-- Crown emblem on frieze (animated glow) -->
-  <polygon points="60,46 64,42 68,46 66,46 66,44 64,46 62,44 62,46" fill="#FFD54F">
-    <animate attributeName="fill" values="#FFD54F;#FFEB3B;#FFD54F" dur="3s" repeatCount="indefinite"/>
-  </polygon>
-  
-  <!-- Decorative window arches with shimmer -->
-  <path d="M30,60 Q34,54 38,60 L38,68 L30,68 Z" fill="url(#windowGlass)" stroke="#FFD54F" stroke-width="1">
-    <animate attributeName="opacity" values="0.8;1;0.8" dur="4s" repeatCount="indefinite"/>
-  </path>
-  <path d="M90,60 Q94,54 98,60 L98,68 L90,68 Z" fill="url(#windowGlass)" stroke="#FFD54F" stroke-width="1">
-    <animate attributeName="opacity" values="0.8;1;0.8" dur="4s" repeatCount="indefinite" begin="2s"/>
-  </path>
-  
-  <!-- Animated banner on top -->
-  <line x1="64" y1="16" x2="64" y2="6" stroke="#8B4513" stroke-width="2"/>
-  <polygon points="64,6 78,10 64,14" fill="#C62828">
-    <animate attributeName="points" values="64,6 78,10 64,14;64,6 80,11 64,14;64,6 78,10 64,14" dur="3s" repeatCount="indefinite"/>
-  </polygon>
-  <text x="70" y="11" font-size="4" fill="#FFD54F" font-weight="bold">M</text>
+  <!-- Misted hills and the stone approach -->
+  <rect x="0" y="0" width="128" height="128" fill="url(#royal-mint-animated-sky)"/>
+  <rect x="0" y="0" width="128" height="128" fill="url(#royal-mint-animated-light)"/>
+  <path d="M1 43 C18 45 29 44 43 41 C48 40 56 41 59 42 C39 46 16 48 1 46Z" fill="#D1EBEE" opacity=".47"/>
+  <path d="M74 24Q101 29 126 23M88 27Q100 30 117 28" fill="none" stroke="#D3ECED" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" opacity=".44"/>
+  <path d="M0 71 Q13 55 27 61 T55 65 Q75 43 96 53 T128 58V94H0Z" fill="#8DA7B5"/>
+  <path d="M0 68Q22 63 36 70 T66 68 Q80 64 92 70 T128 58V95H0Z" fill="#6B8C9C" opacity=".95"/>
+  <path d="M0 76Q23 70 40 77 Q61 81 79 74 T128 73V95H0Z" fill="#557482"/>
+  <path d="M0 83Q28 76 48 83 T85 80Q102 75 128 79V128H0Z" fill="url(#royal-mint-animated-ground)"/>
+  <path d="M1 95Q25 86 44 91T86 86Q101 81 127 84M0 108Q30 99 57 103T128 94" fill="none" stroke="#BCD2CC" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+  <path d="M0 120Q28 111 53 114T103 108Q111 106 128 107V128H0Z" fill="#3D506C" opacity=".53"/>
+  <ellipse cx="67" cy="109" rx="52" ry="12" fill="#231739" opacity=".20"/>
+  <path d="M17 107L25 100 99 93 118 101 114 109 88 117 39 116Z" fill="#465371" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M17 105L25 98 99 91 118 99 114 106 88 114 39 113Z" fill="url(#royal-mint-animated-flagstone)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 104L26 99 99 92 115 99M40 112L87 113 114 105" fill="none" stroke="#BDC6DB" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>
+  <path d="M34 104L45 111M46 102L58 112M63 101L73 111M76 99L89 110M94 97L104 106M28 105L78 103 110 98M39 110L96 105" fill="none" stroke="#647292" stroke-width="0.62" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <ellipse cx="12.48" cy="99" rx="4.8" ry="1.12" fill="#231739" opacity=".24"/>
+  <path d="M12 99l-0.32 -10.88" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 79.8q-5.76 7.92 -5.44 12.96q3.68 4.64 11.44 0.32q-0.64 -4.8 -6 -13.28Z" fill="#38566A" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 80.92q-1.44 7.2 -4.56 11.36q3.84 -0.32 6 -3.2Z" fill="#6C969F"/>
+  <path d="M8.96 89.96l2.72 -2.96" fill="none" stroke="#A9B6BF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <ellipse cx="115.48" cy="93" rx="4.8" ry="1.12" fill="#231739" opacity=".24"/>
+  <path d="M115 93l-0.32 -10.88" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M115 73.8q-5.76 7.92 -5.44 12.96q3.68 4.64 11.44 0.32q-0.64 -4.8 -6 -13.28Z" fill="#38566A" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M115 74.92q-1.44 7.2 -4.56 11.36q3.84 -0.32 6 -3.2Z" fill="#6C969F"/>
+  <path d="M111.96 83.96l2.72 -2.96" fill="none" stroke="#A9B6BF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <!-- Copper treasury and a strongroom beneath the hammered coin seal -->
+  <polygon points="84,64 104,53 104,89 84,100" fill="url(#finish-royal-mint-animated-violet)" stroke="#231739" stroke-width="1.02" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="31" y="64" width="53" height="36" fill="url(#royal-mint-animated-treasury-stone)" stroke="#231739" stroke-width="1.04" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M31.9 73H83.3m.9 0l20 -11" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M31.9 82.72H83.3m.9 0l20 -11" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M31.9 91.72H83.3m.9 0l20 -11" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M33 65v35M82 66v34" fill="none" stroke="#fcdfaa" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M29 64l20-11h57l-20 11Z" fill="url(#royal-mint-animated-treasury-copper)" stroke="#231739" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M29 61l20-11h57l-20 11v4H29Z" fill="url(#finish-royal-mint-animated-pink)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M29 61l20-11h57l-20 11Z" fill="url(#royal-mint-animated-treasury-copper)" stroke="#231739" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 61l20-10h54M30 63h54l20-11M32 98h52l20-11" fill="none" stroke="#FFFED9" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M35 94v-9a3 3 0 0 1 6 0v9Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M36.26 92.4v-7.4a1.74 1.74 0 0 1 3.48 0v7.4Z" fill="#b6bc9d" opacity=".78"/>
+  <path d="M38 83v11M35 88.96h6" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M34 94h8" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M75 94v-9a3 3 0 0 1 6 0v9Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M76.26 92.4v-7.4a1.74 1.74 0 0 1 3.48 0v7.4Z" fill="#b6bc9d" opacity=".78"/>
+  <path d="M78 83v11M75 88.96h6" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M74 94h8" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M91 71l5-3v11l-5 3Z" fill="#36444d" stroke="#FFE3F2" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M38 70H78L82 75 78 79H38Z" fill="url(#finish-royal-mint-animated-pink)" stroke="#231739" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M40 83l17.5-8 17.5 8v17H40Z" fill="#baa387" stroke="#231739" stroke-width="0.87" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M37 84l20.5-10L78 84Z" fill="url(#finish-royal-mint-animated-lemon)" stroke="#231739" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M39 84h37M43 85v14m29-14v14" fill="none" stroke="#ffdc9a" stroke-width="1.87" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.5 100V89a6 6 0 0 1 12 0v11Z" fill="#34434a" stroke="#F2A533" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M57.5 86v12m-4-6h8m-7 5h6" fill="none" stroke="#FF99C0" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 100h17l4 4v4h-25v-4Z" fill="#899084" stroke="#231739" stroke-width="0.78" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 100h17l4 4h-25Z" fill="#dcc6a0" stroke="#231739" stroke-width="0.57" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M45 106h25" fill="none" stroke="#dfcba7" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="57.5" cy="70" rx="6.2" ry="6.2" fill="#916344" stroke="#231739" stroke-width="0.84" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="57.5" cy="69" rx="5" ry="5" fill="url(#finish-royal-mint-animated-lemon)" stroke="#f4d392" stroke-width="0.84" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M55.5 67.5l.8 1.5 1.2-2 1.2 2 .8-1.5-.5 3.4h-3Z" fill="#765e4c"/>
+  <path d="M93 74q5 1 10-1v15l-5-3-5 4Z" fill="url(#finish-royal-mint-animated-pink)" stroke="#231739" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"><animate attributeName="d" values="M93 74q5 1 10-1v15l-5-3-5 4Z;M93 74q4-1 10-1v15l-4-4-6 5Z;M93 74q5 1 10-1v15l-5-3-5 4Z" dur="5.6s" repeatCount="indefinite"/></path>
+  <path d="M98 78l2 3-2 3-2-3Z" fill="#FFFB00" opacity=".92"/>
+  <path d="M92 74h12" fill="none" stroke="#FFFB00" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="61.3,64.29 61.7623,65.8377 63.31,66.3 61.7623,66.7623 61.3,68.31 60.8377,66.7623 59.29,66.3 60.8377,65.8377" fill="#ffe7a2" opacity=".76"><animate attributeName="opacity" values=".76;.24;.95;.76" dur="5.4s" repeatCount="indefinite"/></polygon>
+  <!-- Foreground grasses and small glints on the approach -->
+  <path d="M7 111q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M7 109l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 117q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 115l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 119q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 117l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 124q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 122l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 120q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 118l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 113q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 111l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 104q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 102l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 117l5 1-3 1-5-1Zm73 1l4-1 3 1-5 2Zm18-21 4-1 2 1-3 1Z" fill="#98AABC" stroke="#51687A" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M9 115h.6m11 7h.6m83-3h.7m18-8h.6" fill="none" stroke="#efd6a5" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".78"/>
 </svg>

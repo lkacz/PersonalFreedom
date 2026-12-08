@@ -1,81 +1,35 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Thief 005: Spray Can Silencer (Exceptional) - Void Mute Canister -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Spray Can Silencer – exceptional</title>
   <defs>
-    <!-- Stealth Metal Gradient -->
-    <linearGradient id="stealthMetal" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#263238"/>
-      <stop offset="50%" stop-color="#37474F"/>
-      <stop offset="100%" stop-color="#212121"/>
-    </linearGradient>
-
-    <!-- Glowing Vent Gradient -->
-    <linearGradient id="ventGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00B0FF"/>
-      <stop offset="50%" stop-color="#80D8FF"/>
-      <stop offset="100%" stop-color="#00B0FF"/>
-    </linearGradient>
-
-    <filter id="neonBlur">
-      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="body" x1="0%" y1="0%" x2="84%" y2="100%"><stop stop-color="#FBD4E7"/><stop offset=".46" stop-color="#E8227F"/><stop offset="1" stop-color="#74295E"/></linearGradient>
+    <linearGradient id="accent" x1="0%" y1="8%" x2="76%" y2="100%"><stop stop-color="#FFFD73"/><stop offset=".5" stop-color="#D3C510"/><stop offset="1" stop-color="#75592C"/></linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#FAE4E0"/><stop offset=".62" stop-color="#FAE4E0"/><stop offset="1" stop-color="#A34783"/></linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#FFFCD6" stop-opacity=".85"/><stop offset=".45" stop-color="#FFFB09" stop-opacity=".48"/><stop offset="1" stop-color="#886A2A" stop-opacity=".84"/></linearGradient>
   </defs>
-
-  <!-- Background Space -->
-  <rect x="0" y="0" width="512" height="512" fill="#1A1A1A" rx="32" opacity="0"/> 
-
-  <g transform="translate(256, 256)">
-    
-    <!-- Hover -->
-    <animateTransform attributeName="transform" type="translate" values="256,256; 256,250; 256,256" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 .55 1; 0.45 0 .55 1"/>
-
-    <g transform="rotate(-15)">
-        
-        <!-- The Can Body (Stealth) -->
-        <rect x="-100" y="-60" width="240" height="120" rx="15" fill="url(#stealthMetal)" stroke="#1A1A1A" stroke-width="2"/>
-
-        <!-- High Tech Vents -->
-        <g opacity="0.8">
-            <rect x="-60" y="-40" width="160" height="10" rx="5" fill="black"/>
-            <rect x="-60" y="-38" width="160" height="6" rx="3" fill="url(#ventGlow)" filter="url(#neonBlur)">
-                <animate attributeName="opacity" values="0.4; 1; 0.4" dur="2s" repeatCount="indefinite"/>
-            </rect>
-
-            <rect x="-60" y="30" width="160" height="10" rx="5" fill="black"/>
-             <rect x="-60" y="32" width="160" height="6" rx="3" fill="url(#ventGlow)" filter="url(#neonBlur)">
-                <animate attributeName="opacity" values="0.4; 1; 0.4" dur="2s" repeatCount="indefinite" begin="1s"/>
-            </rect>
-        </g>
-        
-        <!-- Label: Digital -->
-        <text x="20" y="10" font-family="monospace" font-weight="bold" font-size="30" fill="#00B0FF" text-anchor="middle" filter="url(#neonBlur)">
-            //MUTE
-            <animate attributeName="opacity" values="1; 0.5; 1" dur="1.5s" repeatCount="indefinite"/>
-        </text>
-
-        <!-- Back End Mount (Tech) -->
-        <path d="M-100,-60 V60 H-120 V-60 Z" fill="#212121"/>
-        <rect x="-115" y="-50" width="10" height="100" fill="#455A64"/>
-
-        <!-- Front End (Intake) -->
-        <path d="M140,-50 V50 L150,40 V-40 Z" fill="#212121"/>
-        
-        <!-- Sound Absorption Animation (Reverse Smoke) -->
-        <g transform="translate(180, 0)">
-            <!-- Sound Waves Moving In -->
-            <path d="M50,-30 Q30,0 50,30" fill="none" stroke="#00B0FF" stroke-width="2" opacity="0">
-                <animate attributeName="d" values="M50,-30 Q30,0 50,30; M-20,-10 Q-30,0 -20,10" dur="1s" repeatCount="indefinite"/>
-                <animate attributeName="opacity" values="0; 1; 0" dur="1s" repeatCount="indefinite"/>
-            </path>
-             <path d="M70,-40 Q40,0 70,40" fill="none" stroke="#00B0FF" stroke-width="2" opacity="0">
-                <animate attributeName="d" values="M70,-40 Q40,0 70,40; M0,-20 Q-10,0 0,20" dur="1s" repeatCount="indefinite" begin="0.3s"/>
-                <animate attributeName="opacity" values="0; 1; 0" dur="1s" repeatCount="indefinite" begin="0.3s"/>
-            </path>
-        </g>
-
+  <ellipse cx="31" cy="56" rx="18" ry="2.3" fill="#170C32" opacity="0.27"/>
+  <g opacity="1" transform="translate(0 3) rotate(25 32 32)">
+      <path d="M23 18h18v33q0 6-9 6t-9-6Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 28h16v16q-7 4-16 0Z" fill="url(#accent)"/>
+      <path d="M22 18q3-6 10-6t10 6q-8 4-20 0Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 8h12v8q-5 3-12 0Z" fill="url(#accent)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="28" y="9" width="7" height="3" rx="1.25" fill="#472D5B" stroke="#180C34" stroke-width="0.6"/>
+      <path d="M24 21q7 2 15 0m-14 3v23m1 4q4 4 11 1" fill="none" stroke="url(#shine)" stroke-width="1.16" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+      <path d="M27 33q4-3 8-1 2 2-1 4l-3 1 2 3-5-1 1-4-3-1Z" fill="#264E50" opacity="0.89"/>
+      <path d="M27 41h8m-8 9 2 1m5 1h3" fill="none" stroke="url(#shine)" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+      <g opacity="1">
+      <animateTransform attributeName="transform" type="translate" values="0 0;-2 1;0 0" dur="4.7s" repeatCount="indefinite"/>
+      <g opacity="1">
+      <animate attributeName="opacity" values="1;0.28;1" dur="4.7s" repeatCount="indefinite"/>
+      <g opacity="1">
+      <path d="M20 9l-3-2m2 6-6 1m4-3-6-1" fill="none" stroke="url(#shine)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+      <circle cx="10" cy="9" r="0.7" fill="url(#accent)" opacity="0.78"/>
     </g>
-  </g>
+    </g>
+    </g>
+      <path d="M27 27V24m4 3v-4m4 4v-3" fill="none" stroke="#FFFD6E" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.93"/>
+      <g opacity="1">
+      <animate attributeName="opacity" values="1;0.32;1" dur="4.8s" repeatCount="indefinite"/>
+      <path d="M34.3 30q1.36 -0.34 1.7 -1.7q0.34 1.36 1.7 1.7q-1.36 0.34 -1.7 1.7q-0.34 -1.36 -1.7 -1.7Z" fill="url(#shine)"/>
+    </g>
+    </g>
 </svg>

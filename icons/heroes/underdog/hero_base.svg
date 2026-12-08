@@ -26,10 +26,10 @@
       .bone-hint { fill: none; stroke: #a09080; stroke-width: 0.35; stroke-dasharray: 2,2; vector-effect: non-scaling-stroke; }
     </style>
 <linearGradient id="garment" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#77a3a2"/>
-<stop offset="32%" stop-color="#496f78"/>
-<stop offset="74%" stop-color="#343746"/>
-<stop offset="100%" stop-color="#252938"/>
+<stop offset="0%" stop-color="#99C0AD"/>
+<stop offset="32%" stop-color="#668F82"/>
+<stop offset="74%" stop-color="#3A4B57"/>
+<stop offset="100%" stop-color="#273641"/>
 </linearGradient>
 <linearGradient id="trousers" x1="0%" y1="0%" x2="85%" y2="100%">
 <stop offset="0%" stop-color="#67737a"/>
@@ -42,9 +42,9 @@
 <stop offset="100%" stop-color="#888890"/>
 </linearGradient>
 <linearGradient id="scarf" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#ffd489"/>
-<stop offset="22%" stop-color="#e48a53"/>
-<stop offset="100%" stop-color="#a55545"/>
+<stop offset="0%" stop-color="#FFDC79"/>
+<stop offset="22%" stop-color="#EE825D"/>
+<stop offset="100%" stop-color="#9E4A5C"/>
 </linearGradient>
 </defs>
 <ellipse cx="88" cy="202" rx="31" ry="3" fill="#141a29"/><g id="hero_body">

@@ -2,62 +2,62 @@
 <title>Common street champion amulet</title>
 <defs>
 <linearGradient id="c_frame" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#b8c1cb"/>
-      <stop offset="100%" stop-color="#8593a1"/>
+      <stop offset="0%" stop-color="#6CFAC8"/>
+      <stop offset="100%" stop-color="#142C52"/>
     </linearGradient>
     <linearGradient id="c_panel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f3f7fb"/>
-      <stop offset="100%" stop-color="#dce4ec"/>
+      <stop offset="0%" stop-color="#6CFAC8"/>
+      <stop offset="100%" stop-color="#142C52"/>
     </linearGradient>
     <linearGradient id="c_clip" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#95a0ac"/>
-      <stop offset="100%" stop-color="#606a75"/>
+      <stop offset="0%" stop-color="#6CFAC8"/>
+      <stop offset="100%" stop-color="#142C52"/>
     </linearGradient>
 <linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#bdc8c6"/>
-<stop offset="31%" stop-color="#76869a"/>
-<stop offset="54%" stop-color="#35465b"/>
-<stop offset="88%" stop-color="#76869a"/>
-<stop offset="100%" stop-color="#1c2633"/>
+<stop offset="0%" stop-color="#6CFAC8"/>
+<stop offset="31%" stop-color="#00DF9B"/>
+<stop offset="54%" stop-color="#008F6F"/>
+<stop offset="88%" stop-color="#00DF9B"/>
+<stop offset="100%" stop-color="#142C52"/>
 </linearGradient>
 <linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#eff1d9"/>
-<stop offset="31%" stop-color="#bdc8c6"/>
-<stop offset="54%" stop-color="#76869a"/>
-<stop offset="88%" stop-color="#eff1d9"/>
-<stop offset="100%" stop-color="#35465b"/>
+<stop offset="0%" stop-color="#8BFBD4"/>
+<stop offset="31%" stop-color="#00E99E"/>
+<stop offset="54%" stop-color="#00BD88"/>
+<stop offset="88%" stop-color="#8BFBD4"/>
+<stop offset="100%" stop-color="#007864"/>
 </linearGradient>
 <linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#bdc8c6"/>
-<stop offset="17%" stop-color="#76869a"/>
-<stop offset="47%" stop-color="#35465b"/>
-<stop offset="84%" stop-color="#1c2633"/>
-<stop offset="100%" stop-color="#35465b"/>
+<stop offset="0%" stop-color="#6CFAC8"/>
+<stop offset="17%" stop-color="#00DF9B"/>
+<stop offset="47%" stop-color="#008F6F"/>
+<stop offset="84%" stop-color="#142C52"/>
+<stop offset="100%" stop-color="#008F6F"/>
 </linearGradient>
 <linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#fff0bd"/>
-<stop offset="24%" stop-color="#d5a77c"/>
-<stop offset="57%" stop-color="#603d33"/>
-<stop offset="75%" stop-color="#d5a77c"/>
-<stop offset="100%" stop-color="#603d33"/>
+<stop offset="0%" stop-color="#FFF86B"/>
+<stop offset="24%" stop-color="#FFE217"/>
+<stop offset="57%" stop-color="#A73D39"/>
+<stop offset="75%" stop-color="#FFE217"/>
+<stop offset="100%" stop-color="#A73D39"/>
 </linearGradient>
 <linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#ffffff"/>
-<stop offset="26%" stop-color="#aa7458"/>
-<stop offset="68%" stop-color="#76869a"/>
-<stop offset="100%" stop-color="#1c2633"/>
+<stop offset="0%" stop-color="#FFBDDF"/>
+<stop offset="26%" stop-color="#D00079"/>
+<stop offset="68%" stop-color="#C50278"/>
+<stop offset="100%" stop-color="#31044F"/>
 </linearGradient>
 </defs>
 <g id="amulet_common">
-<path d="M80 68l2-.9 9 27-1.6 3Zm11 25 11-26 2 .3L92 98Z" fill="#35465b" stroke="#191d2c" stroke-width="0.6"/>
-<path d="M81 69l9 25m13-27-11 26" fill="none" stroke="#dd9968" stroke-width="0.8"/>
-<ellipse cx="91" cy="96" rx="1.5" ry="2" fill="none" stroke="#bdc8c6" stroke-width="0.9"/>
+<path d="M80 68l2-.9 9 27-1.6 3Zm11 25 11-26 2 .3L92 98Z" fill="#009170" stroke="#2C0356" stroke-width="0.6"/>
+<path d="M81 69l9 25m13-27-11 26" fill="none" stroke="#FFF505" stroke-width="0.8"/>
+<ellipse cx="91" cy="96" rx="1.5" ry="2" fill="none" stroke="#00E69D" stroke-width="0.9"/>
 <g transform="translate(91 103) rotate(-7) scale(1 1)">
-<path d="M-4-6l8-.3 1.2 1.2.3 10-1 1.3-8.5.4-1.1-1.3-.1-9.6Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.95"/>
-<path d="M-3-4h6v2h-6Z" fill="#35465b"/>
-<ellipse cx="-1.6" cy="0.6" rx="1.1" ry="1.1" fill="#76869a"/>
-<path d="M-3 3q.7-2.7 2.7-1.4L.2 3Z" fill="#35465b"/>
-<path d="M1.3.2l2 .1m-2 1.6 2-.1m-5.7 3h5.7" fill="none" stroke="#1c2633" stroke-width="0.55"/>
+<path d="M-4-6l8-.3 1.2 1.2.3 10-1 1.3-8.5.4-1.1-1.3-.1-9.6Z" fill="url(#edgeMetal)" stroke="#2C0356" stroke-width="0.95"/>
+<path d="M-3-4h6v2h-6Z" fill="#009170"/>
+<ellipse cx="-1.6" cy="0.6" rx="1.1" ry="1.1" fill="#00C68E"/>
+<path d="M-3 3q.7-2.7 2.7-1.4L.2 3Z" fill="#009170"/>
+<path d="M1.3.2l2 .1m-2 1.6 2-.1m-5.7 3h5.7" fill="none" stroke="#2D0357" stroke-width="0.55"/>
 </g>
 </g>
 </svg>

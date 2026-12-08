@@ -1,86 +1,95 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- EXCEPTIONAL Brass Compass - Rose gold enchanted compass variant -->
   <defs>
     <linearGradient id="roseGoldBody" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#F4C2C2"/>
-      <stop offset="50%" style="stop-color:#E8A090"/>
-      <stop offset="100%" style="stop-color:#CD7F7F"/>
+      <stop offset="0%" style="stop-color:#FFFD90" />
+      <stop offset="50%" style="stop-color:#FFFC40" />
+      <stop offset="100%" style="stop-color:#FFFC1E" />
     </linearGradient>
     <linearGradient id="roseShine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#FFF0F0;stop-opacity:0"/>
-      <stop offset="50%" style="stop-color:#FFF0F0;stop-opacity:0.5"/>
-      <stop offset="100%" style="stop-color:#FFF0F0;stop-opacity:0"/>
+      <stop offset="0%" style="stop-color:#D7F0F1;stop-opacity:0" />
+      <stop offset="50%" style="stop-color:#D7F0F1;stop-opacity:0.5" />
+      <stop offset="100%" style="stop-color:#D7F0F1;stop-opacity:0" />
     </linearGradient>
     <filter id="roseGlow">
-      <feGaussianBlur stdDeviation="2" result="glow"/>
+      <feGaussianBlur stdDeviation="2" result="glow" />
       <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
+    <linearGradient id="painted-material-1" x1="4%" y1="0%" x2="94%" y2="100%">
+      <stop offset="0" stop-color="#D6FCF6" />
+      <stop offset="0.46" stop-color="#E0FCF6" />
+      <stop offset="1" stop-color="#38F2F1" />
+    </linearGradient>
   </defs>
-  
-  <!-- Rose gold aura -->
-  <ellipse cx="32" cy="32" rx="28" ry="28" fill="#F4C2C2" opacity="0.15" filter="url(#roseGlow)"/>
-  
-  <!-- Shadow -->
-  <ellipse cx="34" cy="58" rx="14" ry="3" fill="#00000022"/>
-  
-  <!-- Compass body (rose gold) -->
-  <circle cx="32" cy="32" r="24" fill="url(#roseGoldBody)" stroke="#CD7F7F" stroke-width="2" filter="url(#roseGlow)"/>
-  
-  <!-- Inner face -->
-  <circle cx="32" cy="32" r="20" fill="#FFF8F8"/>
-  
-  <!-- Decorative ring -->
-  <circle cx="32" cy="32" r="18" fill="none" stroke="#E8A090" stroke-width="0.5"/>
-  
-  <!-- Direction markers -->
-  <text x="30" y="16" fill="#CD7F7F" font-size="6" font-weight="bold">N</text>
-  <text x="30" y="54" fill="#CD7F7F" font-size="6" font-weight="bold">S</text>
-  <text x="14" y="34" fill="#CD7F7F" font-size="6" font-weight="bold">W</text>
-  <text x="48" y="34" fill="#CD7F7F" font-size="6" font-weight="bold">E</text>
-  
-  <!-- Tick marks -->
-  <line x1="32" y1="12" x2="32" y2="16" stroke="#E8A090" stroke-width="1"/>
-  <line x1="32" y1="48" x2="32" y2="52" stroke="#E8A090" stroke-width="1"/>
-  <line x1="12" y1="32" x2="16" y2="32" stroke="#E8A090" stroke-width="1"/>
-  <line x1="48" y1="32" x2="52" y2="32" stroke="#E8A090" stroke-width="1"/>
-  
-  <!-- Compass needle (rose gold with ruby tip) -->
-  <polygon points="32,16 29,32 32,36 35,32" fill="#DC143C" filter="url(#roseGlow)"/>
-  <polygon points="32,48 29,32 32,28 35,32" fill="#E8A090"/>
-  
-  <!-- Center pin -->
-  <circle cx="32" cy="32" r="4" fill="url(#roseGoldBody)" stroke="#CD7F7F" stroke-width="1"/>
-  <circle cx="32" cy="32" r="2" fill="#DC143C" filter="url(#roseGlow)"/>
-  
-  <!-- Glass dome highlight -->
-  <ellipse cx="26" cy="24" rx="8" ry="6" fill="url(#roseShine)"/>
-  
-  <!-- Lid hinge -->
-  <rect x="6" y="30" width="4" height="4" rx="1" fill="#CD7F7F"/>
-  
-  <!-- Floating particles - drifting with rose gold shimmer -->
-  <circle cx="10" cy="14" r="1.5" fill="#F4C2C2" opacity="0.5">
-    <animate attributeName="cy" values="14;10;14;18;14" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.5;0.8;0.5;0.3;0.5" dur="4s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="54" cy="12" r="1" fill="#E8A090" opacity="0.4">
-    <animate attributeName="cy" values="12;8;12;16;12" dur="3.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.4;0.7;0.4;0.2;0.4" dur="3.5s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Sparkles - twinkling with rose gold radiance -->
-  <circle cx="38" cy="14" r="1.5" fill="white" opacity="0.9">
-    <animate attributeName="opacity" values="0.9;0.5;0.9;1;0.9" dur="1.5s" repeatCount="indefinite"/>
-    <animate attributeName="r" values="1.5;2;1.5;1.3;1.5" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="48" cy="24" r="1" fill="white" opacity="0.8">
-    <animate attributeName="opacity" values="0.8;1;0.8;0.5;0.8" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="16" cy="42" r="1.2" fill="#FFF0F0" opacity="0.7">
-    <animate attributeName="opacity" values="0.7;1;0.7;0.4;0.7" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
+  <g transform="translate(32 32) scale(0.901) translate(-32 -32)">
+    <!-- EXCEPTIONAL Brass Compass - Rose gold enchanted compass variant -->
+    <!-- Rose gold aura -->
+    <ellipse cx="32" cy="32" rx="28" ry="28" fill="#FFFD90" opacity="0" filter="url(#roseGlow)" />
+    <!-- Shadow -->
+    <ellipse cx="34" cy="58" rx="14" ry="3" fill="#00000022" />
+    <!-- Compass body (rose gold) -->
+    <circle cx="32" cy="32" r="24" fill="url(#roseGoldBody)" stroke="#FFFC1E" stroke-width="2" />
+    <!-- Inner face -->
+    <circle cx="32" cy="32" r="20" fill="url(#painted-material-1)" stroke="#1A0C36" stroke-width="0.56" stroke-opacity=".77" stroke-linejoin="round" />
+    <!-- Decorative ring -->
+    <circle cx="32" cy="32" r="18" fill="none" stroke="#FFFC40" stroke-width="0.5" />
+    <!-- Direction markers -->
+    <text x="30" y="16" fill="#21FFFC" font-size="6" font-weight="bold">N</text>
+    <text x="30" y="54" fill="#21FFFC" font-size="6" font-weight="bold">S</text>
+    <text x="14" y="34" fill="#21FFFC" font-size="6" font-weight="bold">W</text>
+    <text x="48" y="34" fill="#21FFFC" font-size="6" font-weight="bold">E</text>
+    <!-- Tick marks -->
+    <line x1="32" y1="12" x2="32" y2="16" stroke="#FFFC40" stroke-width="1" />
+    <line x1="32" y1="48" x2="32" y2="52" stroke="#FFFC40" stroke-width="1" />
+    <line x1="12" y1="32" x2="16" y2="32" stroke="#FFFC40" stroke-width="1" />
+    <line x1="48" y1="32" x2="52" y2="32" stroke="#FFFC40" stroke-width="1" />
+    <!-- Compass needle (rose gold with ruby tip) -->
+    <g>
+      <animateTransform attributeName="transform" values="0 32 32;16 32 32;-9 32 32;3 32 32;0 32 32" dur="6.4s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .58 1;.38 0 .58 1;.38 0 .58 1;.38 0 .58 1" />
+      <polygon points="32,16 29,32 32,36 35,32" fill="#1AB5CD" filter="url(#roseGlow)" />
+      <polygon points="32,48 29,32 32,28 35,32" fill="#FFFC40" />
+    </g>
+    <!-- Center pin -->
+    <circle cx="32" cy="32" r="4" fill="url(#roseGoldBody)" stroke="#FFFC1E" stroke-width="1" />
+    <circle cx="32" cy="32" r="2" fill="#1AB5CD" filter="url(#roseGlow)" />
+    <!-- Glass dome highlight -->
+    <ellipse cx="26" cy="24" rx="8" ry="6" fill="url(#roseShine)" stroke="#1A0C36" stroke-width="0.56" stroke-opacity=".77" stroke-linejoin="round" />
+    <!-- Lid hinge -->
+    <rect x="6" y="30" width="4" height="4" rx="1" fill="#FFFC1E" />
+    <!-- Floating particles - drifting with rose gold shimmer -->
+    <circle cx="10" cy="14" r="1.5" fill="#FFFD90" opacity="0.5">
+      <animate attributeName="cy" values="14;10;14;18;14" dur="4s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.507;0.699;0.507;0.379;0.507" dur="4s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="54" cy="12" r="1" fill="#42FFFC" opacity="0.4">
+      <animate attributeName="cy" values="12;8;12;16;12" dur="3.5s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.4;0.7;0.4;0.2;0.4" dur="3.5s" repeatCount="indefinite" />
+    </circle>
+    <!-- Sparkles - twinkling with rose gold radiance -->
+    <circle cx="38" cy="14" r="1.5" fill="white" opacity="0.9">
+      <animate attributeName="opacity" values="0.878;0.622;0.878;0.942;0.878" dur="4.20s" repeatCount="indefinite" />
+      <animate attributeName="r" values="1.5;2;1.5;1.3;1.5" dur="4.20s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="48" cy="24" r="1" fill="white" opacity="0.8">
+      <animate attributeName="opacity" values="0.793;0.921;0.793;0.601;0.793" dur="4.40s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="16" cy="42" r="1.2" fill="#FFFBDD" opacity="0.7">
+      <animate attributeName="opacity" values="0.7;0.892;0.7;0.508;0.7" dur="4.32s" repeatCount="indefinite" />
+    </circle>
+    <path d="M12 30q1-12 12-16m15 1 5 3m6 22q-5 10-15 12" fill="none" stroke="#FFFEC0" stroke-width="0.88" stroke-linecap="round" stroke-linejoin="round" opacity="0.69" />
+    <path d="M49.70 32.00L48.50 32.00" fill="none" stroke="#2C76A5" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M47.33 40.85L46.29 40.25" fill="none" stroke="#2C76A5" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M40.85 47.33L40.25 46.29" fill="none" stroke="#2C76A5" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M32.00 49.70L32.00 48.50" fill="none" stroke="#2C76A5" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M23.15 47.33L23.75 46.29" fill="none" stroke="#2C76A5" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M16.67 40.85L17.71 40.25" fill="none" stroke="#2C76A5" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M14.30 32.00L15.50 32.00" fill="none" stroke="#2C76A5" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M16.67 23.15L17.71 23.75" fill="none" stroke="#2C76A5" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M23.15 16.67L23.75 17.71" fill="none" stroke="#2C76A5" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M32.00 14.30L32.00 15.50" fill="none" stroke="#2C76A5" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M40.85 16.67L40.25 17.71" fill="none" stroke="#2C76A5" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M47.33 23.15L46.29 23.75" fill="none" stroke="#2C76A5" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+  </g>
 </svg>

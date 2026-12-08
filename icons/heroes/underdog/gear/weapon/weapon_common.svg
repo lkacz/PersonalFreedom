@@ -2,59 +2,59 @@
 <title>Common street champion weapon</title>
 <defs>
 <linearGradient id="c_mug" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#c9d0d8"/>
-      <stop offset="100%" stop-color="#8b97a4"/>
+      <stop offset="0%" stop-color="#6CFAC8"/>
+      <stop offset="100%" stop-color="#142C52"/>
     </linearGradient>
     <linearGradient id="c_coffee" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#6a4d3d"/>
-      <stop offset="100%" stop-color="#3d2a20"/>
+      <stop offset="0%" stop-color="#6CFAC8"/>
+      <stop offset="100%" stop-color="#142C52"/>
     </linearGradient>
 <linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#bdc8c6"/>
-<stop offset="31%" stop-color="#76869a"/>
-<stop offset="54%" stop-color="#35465b"/>
-<stop offset="88%" stop-color="#76869a"/>
-<stop offset="100%" stop-color="#1c2633"/>
+<stop offset="0%" stop-color="#6CFAC8"/>
+<stop offset="31%" stop-color="#00DF9B"/>
+<stop offset="54%" stop-color="#008F6F"/>
+<stop offset="88%" stop-color="#00DF9B"/>
+<stop offset="100%" stop-color="#142C52"/>
 </linearGradient>
 <linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#eff1d9"/>
-<stop offset="31%" stop-color="#bdc8c6"/>
-<stop offset="54%" stop-color="#76869a"/>
-<stop offset="88%" stop-color="#eff1d9"/>
-<stop offset="100%" stop-color="#35465b"/>
+<stop offset="0%" stop-color="#8BFBD4"/>
+<stop offset="31%" stop-color="#00E99E"/>
+<stop offset="54%" stop-color="#00BD88"/>
+<stop offset="88%" stop-color="#8BFBD4"/>
+<stop offset="100%" stop-color="#007864"/>
 </linearGradient>
 <linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#bdc8c6"/>
-<stop offset="17%" stop-color="#76869a"/>
-<stop offset="47%" stop-color="#35465b"/>
-<stop offset="84%" stop-color="#1c2633"/>
-<stop offset="100%" stop-color="#35465b"/>
+<stop offset="0%" stop-color="#6CFAC8"/>
+<stop offset="17%" stop-color="#00DF9B"/>
+<stop offset="47%" stop-color="#008F6F"/>
+<stop offset="84%" stop-color="#142C52"/>
+<stop offset="100%" stop-color="#008F6F"/>
 </linearGradient>
 <linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#fff0bd"/>
-<stop offset="24%" stop-color="#d5a77c"/>
-<stop offset="57%" stop-color="#603d33"/>
-<stop offset="75%" stop-color="#d5a77c"/>
-<stop offset="100%" stop-color="#603d33"/>
+<stop offset="0%" stop-color="#FFF86B"/>
+<stop offset="24%" stop-color="#FFE217"/>
+<stop offset="57%" stop-color="#A73D39"/>
+<stop offset="75%" stop-color="#FFE217"/>
+<stop offset="100%" stop-color="#A73D39"/>
 </linearGradient>
 <linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#ffffff"/>
-<stop offset="26%" stop-color="#aa7458"/>
-<stop offset="68%" stop-color="#76869a"/>
-<stop offset="100%" stop-color="#1c2633"/>
+<stop offset="0%" stop-color="#FFBDDF"/>
+<stop offset="26%" stop-color="#D00079"/>
+<stop offset="68%" stop-color="#C50278"/>
+<stop offset="100%" stop-color="#31044F"/>
 </linearGradient>
 </defs>
 <g id="weapon_common">
 <g transform="translate(125 132) rotate(-11) scale(1 1)">
-<path d="M-4.5 -13q.2-2 2-2l6-.3 2 1.4 .3 19-1.6 2.4-7 .7-2-1.8Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1.2"/>
-<path d="M-3 -12.5l7-.3v10.5l-7 .6Z" fill="#1c2633" stroke="#191d2c" stroke-width="0.75"/>
-<path d="M-2 -11.4l5-.3v5.5l-5 2Z" fill="#aa7458"/>
-<path d="M-2 -3l4-.2" fill="none" stroke="#bdc8c6" stroke-width="0.7"/>
-<ellipse cx="0.5" cy="3.5" rx="1.05" ry="1.05" fill="#d5a77c"/>
+<path d="M-4.5 -13q.2-2 2-2l6-.3 2 1.4 .3 19-1.6 2.4-7 .7-2-1.8Z" fill="url(#forged)" stroke="#2C0356" stroke-width="1.2"/>
+<path d="M-3 -12.5l7-.3v10.5l-7 .6Z" fill="#2D0357" stroke="#2C0356" stroke-width="0.75"/>
+<path d="M-2 -11.4l5-.3v5.5l-5 2Z" fill="#F9006F"/>
+<path d="M-2 -3l4-.2" fill="none" stroke="#00E69D" stroke-width="0.7"/>
+<ellipse cx="0.5" cy="3.5" rx="1.05" ry="1.05" fill="#FFEF0A"/>
 </g>
 <g transform="translate(125 132) rotate(-11) scale(1 1)">
-<path d="M-4 -13.6l-.5-5 1-1 1.3 5Z" fill="#1c2633" stroke="#191d2c" stroke-width="0.7"/>
-<path d="M-2-1h1.3m1.8-.2h1.3m-4.2 1.6h1.3m1.7-.2h1.3" fill="none" stroke="#bdc8c6" stroke-width="0.7"/>
+<path d="M-4 -13.6l-.5-5 1-1 1.3 5Z" fill="#2D0357" stroke="#2C0356" stroke-width="0.7"/>
+<path d="M-2-1h1.3m1.8-.2h1.3m-4.2 1.6h1.3m1.7-.2h1.3" fill="none" stroke="#00E69D" stroke-width="0.7"/>
 </g>
 </g>
 </svg>

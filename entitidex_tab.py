@@ -18,7 +18,6 @@ from collections import OrderedDict
 _logger = logging.getLogger(__name__)
 
 from PySide6 import QtCore, QtGui, QtWidgets
-from PySide6.QtSvgWidgets import QSvgWidget
 from PySide6.QtSvg import QSvgRenderer
 
 # Try to import QWebEngineView for animated SVG support
@@ -41,6 +40,12 @@ from entitidex import (
     play_celebration_sound,
     preload_celebration_sounds,
 )
+from entitidex.artwork import (
+    load_entity_pixmap,
+    render_svg_pixmap,
+    resolve_entity_svg_path as _resolve_entity_svg_path,
+    static_svg_portrait,
+)
 from entitidex.entity_perks import (
     calculate_active_perks,
     ENTITY_PERKS,
@@ -51,6 +56,7 @@ from entitidex.entity_perks import (
 )
 from styled_dialog import add_tab_help_button, styled_info, styled_warning, styled_question
 from app_utils import get_app_dir
+from app_theme import current_theme
 
 
 # Rarity colors
@@ -64,20 +70,6 @@ RARITY_COLORS = {
     "legendary": "#FF9800",
     "celestial": "#00E5FF",
 }
-
-# Rarity background colors (matching preview_entities.py)
-RARITY_BG = {
-    "common": "#2D2D2D",
-    "uncommon": "#1B3D1B",
-    "rare": "#1B2D3D",
-    "epic": "#2D1B3D",
-    "legendary": "#3D2D1B",
-    "celestial": "#123545",
-}
-
-# Path to entity SVGs (use helper for PyInstaller compatibility)
-ENTITY_ICONS_PATH = get_app_dir() / "icons" / "entities"
-EXCEPTIONAL_ICONS_PATH = ENTITY_ICONS_PATH / "exceptional"
 
 # =============================================================================
 # EXCEPTIONAL/SHINY ENTITY COLORS
@@ -180,59 +172,6 @@ EXCEPTIONAL_ENTITY_COLORS = {
 }
 
 
-def _resolve_entity_svg_path(entity: Entity, is_exceptional: bool = False) -> Optional[str]:
-    """
-    Resolve the SVG path for an entity using multiple strategies.
-    
-    SVG files are named: {id}_{name_snake_case}.svg
-    e.g., warrior_003_battle_falcon_swift.svg
-    
-    Exceptional variants are in icons/entities/exceptional/ with _exceptional suffix.
-    e.g., warrior_003_battle_falcon_swift_exceptional.svg
-    
-    Args:
-        entity: The Entity to find SVG for
-        is_exceptional: If True, look for exceptional variant first
-    
-    Returns:
-        Path to SVG file or None if not found
-    """
-    name_snake = entity.name.lower().replace(" ", "_").replace("-", "_").replace("'", "")
-    
-    # If exceptional, try to find the exceptional variant first
-    if is_exceptional and EXCEPTIONAL_ICONS_PATH.exists():
-        # Strategy 1: Try filename pattern {id}_{name_snake_case}_exceptional.svg
-        exceptional_path = EXCEPTIONAL_ICONS_PATH / f"{entity.id}_{name_snake}_exceptional.svg"
-        if exceptional_path.exists():
-            return str(exceptional_path)
-        
-        # Strategy 2: Search for file starting with entity id in exceptional folder
-        for svg_file in EXCEPTIONAL_ICONS_PATH.glob(f"{entity.id}*_exceptional.svg"):
-            return str(svg_file)
-    
-    # Fall back to regular SVG resolution
-    # Strategy 1: Try entity's icon_path if provided
-    if entity.icon_path and os.path.exists(entity.icon_path):
-        return entity.icon_path
-    
-    # Strategy 2: Try filename pattern {id}_{name_snake_case}.svg
-    pattern_path = ENTITY_ICONS_PATH / f"{entity.id}_{name_snake}.svg"
-    if pattern_path.exists():
-        return str(pattern_path)
-    
-    # Strategy 3: Search for file starting with entity id
-    if ENTITY_ICONS_PATH.exists():
-        for svg_file in ENTITY_ICONS_PATH.glob(f"{entity.id}*.svg"):
-            return str(svg_file)
-    
-    # Strategy 4: Fall back to simple {id}.svg (legacy support)
-    simple_path = ENTITY_ICONS_PATH / f"{entity.id}.svg"
-    if simple_path.exists():
-        return str(simple_path)
-    
-    return None
-
-
 # =============================================================================
 # SVG RENDERING CACHE (Industry Standard: LRU Pattern with Size Limits)
 # Prevents redundant file I/O and SVG parsing for repeated entity loads
@@ -319,177 +258,93 @@ def _get_cached_renderer(svg_path: str) -> Optional[QSvgRenderer]:
         if not renderer.isValid():
             _logger.warning("Invalid SVG file: %s", svg_path)
             return None
+        if hasattr(renderer, "setAnimationEnabled"):
+            renderer.setAnimationEnabled(False)
         _lru_cache_set(_svg_renderer_cache, svg_path, renderer)
     return renderer
 
 
-def _get_cached_silhouette(svg_path: str, size: tuple[int, int] = (128, 128)) -> Optional[QtGui.QPixmap]:
-    """Get a cached silhouette pixmap for the given SVG.
-    
-    Industry best practice: Pre-render expensive pixel operations once
-    and cache the result, instead of processing on every paintEvent.
-    Uses LRU eviction to bound memory usage.
-    
-    OPTIMIZATION: Uses QPainter composition modes instead of per-pixel Python
-    loops for ~100x faster silhouette generation (industry standard).
-    
-    Args:
-        svg_path: Path to the SVG file
-        size: Target size as (width, height). Must be positive integers.
-    """
-    # Industry standard: Validate input parameters
-    if size[0] <= 0 or size[1] <= 0:
-        _logger.warning("Invalid silhouette size: %s", size)
+def _get_cached_silhouette(
+    svg_path: str, size: tuple[int, int] = (128, 128), *,
+    device_pixel_ratio: float = 1.0, color: Optional[QtGui.QColor] = None,
+) -> Optional[QtGui.QPixmap]:
+    if min(size) <= 0:
         return None
-        
-    cache_key = f"{svg_path}_{size[0]}x{size[1]}"
-    
+
+    tint = color if color is not None else QtGui.QColor(30, 30, 40, 200)
+    cache_key = f"{svg_path}_{size[0]}x{size[1]}_{device_pixel_ratio}_{tint.rgba()}"
     cached = _lru_cache_get(_silhouette_pixmap_cache, cache_key)
     if cached is not None:
         return cached
-    
+
     renderer = _get_cached_renderer(svg_path)
     if renderer is None:
         return None
-    
-    # Industry standard: Account for HiDPI displays
-    # Get device pixel ratio from primary screen (fallback to 1.0)
-    # Handle cases where QApplication or primaryScreen() may be None
-    dpr = 1.0
-    try:
-        app = QtWidgets.QApplication.instance()
-        if app is not None:
-            screen = app.primaryScreen()
-            if screen is not None:
-                dpr = screen.devicePixelRatio()
-    except Exception:
-        pass  # Keep default dpr=1.0
-    
-    # Create pixmap at device resolution for crisp HiDPI rendering
-    actual_size = (int(size[0] * dpr), int(size[1] * dpr))
-    
-    # Step 1: Render SVG to alpha mask
-    pixmap = QtGui.QPixmap(actual_size[0], actual_size[1])
-    if pixmap.isNull():
-        _logger.warning("Failed to create pixmap for silhouette: %s", svg_path)
-        return None
-    pixmap.setDevicePixelRatio(dpr)
-    pixmap.fill(QtCore.Qt.transparent)
-    
-    # Industry standard: Use try/finally to ensure QPainter.end() is always called
-    svg_painter = QtGui.QPainter(pixmap)
-    try:
-        if not svg_painter.isActive():
-            _logger.warning("Failed to begin QPainter for SVG rendering: %s", svg_path)
-            return None
-        svg_painter.setRenderHint(QtGui.QPainter.Antialiasing)
-        svg_painter.setRenderHint(QtGui.QPainter.SmoothPixmapTransform)
-        renderer.render(svg_painter)
-    finally:
-        svg_painter.end()
-    
-    # Step 2: Create silhouette using QPainter composition (FAST - industry standard)
-    # Instead of O(n²) Python loop, use native Qt composition modes
-    silhouette = QtGui.QPixmap(actual_size[0], actual_size[1])
-    if silhouette.isNull():
-        _logger.warning("Failed to create silhouette pixmap: %s", svg_path)
-        return None
-    silhouette.setDevicePixelRatio(dpr)
-    silhouette.fill(QtCore.Qt.transparent)
-    
+    mask = render_svg_pixmap(renderer, size, device_pixel_ratio)
+    silhouette = QtGui.QPixmap(mask.size())
+    silhouette.setDevicePixelRatio(device_pixel_ratio)
+    silhouette.fill(tint)
     painter = QtGui.QPainter(silhouette)
     try:
-        if not painter.isActive():
-            _logger.warning("Failed to begin QPainter for silhouette: %s", svg_path)
-            return None
-        painter.setRenderHint(QtGui.QPainter.Antialiasing)
-        
-        # Draw silhouette color as base (dark blue-black)
-        painter.setCompositionMode(QtGui.QPainter.CompositionMode_Source)
-        painter.fillRect(silhouette.rect(), QtGui.QColor(30, 30, 40, 200))
-        
-        # Use DestinationIn to mask with the SVG's alpha channel
+        # Keep the SVG's negative space and antialiased edges.
         painter.setCompositionMode(QtGui.QPainter.CompositionMode_DestinationIn)
-        painter.drawPixmap(0, 0, pixmap)
+        painter.drawPixmap(0, 0, mask)
     finally:
         painter.end()
-    
-    # Cache the final silhouette pixmap
     _lru_cache_set(_silhouette_pixmap_cache, cache_key, silhouette)
-    
     return silhouette
 
 
 class SilhouetteSvgWidget(QtWidgets.QWidget):
-    """
-    Custom widget that displays an SVG as a silhouette (black shape).
-    Used for uncollected entities to show mysterious appearance.
-    Size: 128x128 to match preview cards.
-    
-    OPTIMIZATION: Uses cached pre-rendered silhouette pixmaps instead of
-    processing pixels on every paintEvent. This is industry standard for
-    static image transformations in Qt applications.
-    """
-    # Industry standard: __slots__ reduces memory footprint for many instances
-    __slots__ = ('svg_path', '_cached_pixmap')
-    
+    """Show an encountered entity's outline, preserving the transparent parts."""
+
     def __init__(self, svg_path: str, parent=None):
         super().__init__(parent)
         self.svg_path = svg_path
-        # Pre-fetch the cached silhouette (lazy creation on first access)
-        self._cached_pixmap = _get_cached_silhouette(svg_path, (128, 128))
         self.setFixedSize(128, 128)
-        
+
     def paintEvent(self, event):
-        """Optimized paint: just blit the pre-rendered cached pixmap.
-        
-        Note: Antialiasing hint not needed for pixmap blitting (no vector ops).
-        SmoothPixmapTransform ensures quality on HiDPI displays.
-        """
-        if self._cached_pixmap is None:
-            return  # Industry standard: graceful handling of missing resources
-        
-        # Industry standard: Use try/finally to ensure QPainter.end() is always called
+        tint = self.palette().color(QtGui.QPalette.WindowText)
+        tint.setAlpha(103)
+        silhouette = _get_cached_silhouette(
+            self.svg_path, device_pixel_ratio=self.devicePixelRatioF(), color=tint,
+        )
+        if silhouette is None:
+            return
         painter = QtGui.QPainter(self)
         try:
-            if not painter.isActive():
-                return
-            painter.setRenderHint(QtGui.QPainter.SmoothPixmapTransform)  # HiDPI support
-            painter.drawPixmap(0, 0, self._cached_pixmap)
+            painter.drawPixmap(0, 0, silhouette)
         finally:
             painter.end()
 
 
 class AnimatedSvgWidget(QtWidgets.QWidget):
     """
-    Widget that displays SVG with full animation support using QWebEngineView.
-    Used for exceptional entities to show their embedded SMIL animations
-    (e.g., wagging tails, electricity effects, rotating elements).
-    
-    Falls back to QSvgWidget if WebEngine is not available.
-    
-    OPTIMIZATION: Uses cached SVG content to avoid redundant file I/O
-    when the same entity appears in multiple contexts.
+    Show the full SVG animation and glow effects in an entity portrait.
+
+    Load WebEngine content only while visible, with a native Qt fallback.
     """
     # Industry standard: __slots__ reduces memory footprint for many instances
-    __slots__ = ('svg_path', 'web_view', 'svg_widget', '_loaded')
+    __slots__ = ('svg_path', 'web_view', 'svg_widget', '_loaded', '_placeholder')
     
-    def __init__(self, svg_path: str, parent=None):
+    def __init__(self, svg_path: Optional[str], parent=None, *, size: int = 128, placeholder: str = "✨"):
         super().__init__(parent)
         self.svg_path = svg_path
         self.web_view: Optional[QWebEngineView] = None
-        self.svg_widget: Optional[QSvgWidget] = None
+        self.svg_widget: Optional[QtWidgets.QWidget] = None
+        self._placeholder = placeholder
         self._loaded = False  # Track if HTML has been loaded
-        self.setFixedSize(128, 128)
+        self.setFixedSize(size, size)
 
         layout = QtWidgets.QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
 
-        if HAS_WEBENGINE:
+        if HAS_WEBENGINE and svg_path:
             # Use WebEngine for full SVG animation support
             self.web_view = QWebEngineView(self)
-            self.web_view.setFixedSize(128, 128)
+            self.web_view.loadFinished.connect(self._on_svg_load_finished)
+            self.web_view.setFocusPolicy(QtCore.Qt.FocusPolicy.NoFocus)
 
             # Configure for transparent background
             self.web_view.page().setBackgroundColor(QtCore.Qt.transparent)
@@ -507,17 +362,34 @@ class AnimatedSvgWidget(QtWidgets.QWidget):
 
             layout.addWidget(self.web_view)
         else:
-            # Fallback to static QSvgWidget
-            self.svg_widget = QSvgWidget(svg_path, self)
-            self.svg_widget.setFixedSize(128, 128)
-            self.svg_widget.setStyleSheet("background: transparent;")
-            layout.addWidget(self.svg_widget)
+            self._show_native_art()
+
+    def _on_svg_load_finished(self, ok: bool) -> None:
+        if not ok:
+            self._show_native_art()
+
+    def _show_native_art(self) -> None:
+        if self.svg_widget is not None:
+            return
+        if self.web_view is not None:
+            web_view, self.web_view = self.web_view, None
+            web_view.hide()
+            self.layout().removeWidget(web_view)
+            web_view.deleteLater()
+        self.svg_widget = static_svg_portrait(self.svg_path, self.width(), self, self._placeholder)
+        self.layout().addWidget(self.svg_widget)
 
     def showEvent(self, event):
-        """Load SVG when widget becomes visible for the first time."""
+        """Load or resume the SVG when its portrait becomes visible."""
         super().showEvent(event)
-        # Defer load one tick to ensure geometry/visibility is fully settled
-        QtCore.QTimer.singleShot(0, self.ensure_loaded)
+        if self._loaded:
+            self.restart_animations()
+        else:
+            QtCore.QTimer.singleShot(0, self.ensure_loaded)
+
+    def hideEvent(self, event):
+        self.stop_animations()
+        super().hideEvent(event)
 
     def ensure_loaded(self):
         """Load HTML exactly once, only when widget is actually visible."""
@@ -525,13 +397,13 @@ class AnimatedSvgWidget(QtWidgets.QWidget):
             return
         # Guard against show->hide races: singleShot(0) can run after the widget
         # becomes hidden, and hidden loads may start in Chromium throttled state.
-        if not self.isVisible():
+        if not self.isVisible() or self.window().isMinimized():
             return
         self._loaded = True
         self._load_svg()
     
     @staticmethod
-    def _get_cached_svg_content(svg_path: str) -> str:
+    def _get_cached_svg_content(svg_path: str) -> Optional[str]:
         """Get cached SVG file content to avoid redundant file I/O.
         
         Industry best practice: Cache file content for frequently accessed
@@ -544,31 +416,34 @@ class AnimatedSvgWidget(QtWidgets.QWidget):
         try:
             with open(svg_path, 'r', encoding='utf-8') as f:
                 content = f.read()
-        except Exception:
+        except (OSError, UnicodeError):
             _logger.exception("Error loading SVG %s", svg_path)
-            content = '<svg></svg>'
+            return None
         
         _lru_cache_set(_svg_content_cache, svg_path, content)
         return content
     
     def _load_svg(self):
         """Load the SVG file into WebEngine with proper styling."""
-        if not self.web_view:
+        if not self.web_view or not self.svg_path:
             return  # Industry standard: null safety
             
         # Use cached SVG content (industry standard: avoid redundant I/O)
         svg_content = self._get_cached_svg_content(self.svg_path)
+        if not svg_content:
+            self._show_native_art()
+            return
         
         # Wrap SVG in HTML with transparent background and scaled display
-        # SVGs are 64x64 viewBox, scale to 128x128 display
         html = f'''<!DOCTYPE html>
 <html>
 <head>
+<meta charset="utf-8">
 <style>
     * {{ margin: 0; padding: 0; box-sizing: border-box; }}
     html, body {{ 
-        width: 128px; 
-        height: 128px; 
+        width: 100%;
+        height: 100%;
         overflow: hidden;
         background: transparent;
         display: flex;
@@ -576,8 +451,8 @@ class AnimatedSvgWidget(QtWidgets.QWidget):
         justify-content: center;
     }}
     svg {{
-        width: 128px;
-        height: 128px;
+        width: 100%;
+        height: 100%;
         display: block;
     }}
 </style>
@@ -599,7 +474,7 @@ class AnimatedSvgWidget(QtWidgets.QWidget):
         animationPlayState. This avoids beginElement/endElement which would
         reset animation timelines to t=0.
         """
-        if self.web_view and HAS_WEBENGINE:
+        if self.web_view and HAS_WEBENGINE and self._loaded:
             # Pause SMIL via page visibility (Chromium pauses SMIL when hidden)
             page = self.web_view.page()
             page.setVisible(False)
@@ -618,7 +493,7 @@ class AnimatedSvgWidget(QtWidgets.QWidget):
         Restores page visibility (Chromium auto-resumes SMIL when visible)
         and clears CSS animation pause state.
         """
-        if self.web_view and HAS_WEBENGINE:
+        if self.web_view and HAS_WEBENGINE and self._loaded and self.isVisible() and not self.window().isMinimized():
             page = self.web_view.page()
             # Resume SMIL via page visibility
             try:
@@ -776,12 +651,6 @@ class EntityCard(QtWidgets.QFrame):
         if not self.is_exceptional:
             return
         
-        # Use rarity background
-        rarity = self.entity.rarity.lower()
-        bg_base = RARITY_BG.get(rarity, "#2D2D2D")
-        gradient_start = "#0D0D0D"
-        gradient_end = bg_base
-        
         # Get predefined shiny color for this entity
         shiny_color = EXCEPTIONAL_ENTITY_COLORS.get(self.entity.id, (255, 215, 0))  # Default gold
         
@@ -795,21 +664,7 @@ class EntityCard(QtWidgets.QFrame):
         g = min(255, int(g_base + (255 - g_base) * (1 - brightness_factor) * 0.5))
         b = min(255, int(b_base + (255 - b_base) * (1 - brightness_factor) * 0.5))
         
-        border_color = f"#{r:02X}{g:02X}{b:02X}"
-        
-        # Fixed border width (no bouncing)
-        self.setStyleSheet(f"""
-            EntityCard {{
-                background: qradialgradient(
-                    cx: 0.5, cy: 0.5, radius: 0.8,
-                    fx: 0.5, fy: 0.5,
-                    stop: 0 {gradient_start},
-                    stop: 1 {gradient_end}
-                );
-                border: 2px solid {border_color};
-                border-radius: 12px;
-            }}
-        """)
+        self._set_card_style(f"#{r:02X}{g:02X}{b:02X}")
         
         # Animate sparkle positions around the card
         self._update_sparkle_positions()
@@ -929,92 +784,36 @@ class EntityCard(QtWidgets.QFrame):
             particle.show()
             self._halo_particles.append(particle)
         
+    def _set_card_style(self, border_color: str) -> None:
+        center = "palette(base)" if self.is_collected else "palette(window)"
+        self.setStyleSheet(f"""
+            EntityCard {{
+                background: qradialgradient(cx: 0.5, cy: 0.5, radius: 0.8,
+                    stop: 0 {center}, stop: 1 palette(alternate-base));
+                border: 2px solid {border_color};
+                border-radius: 12px;
+            }}
+            EntityCard:hover {{
+                border-color: palette(highlight);
+            }}
+        """)
+
     def _build_ui(self):
         rarity = self.entity.rarity.lower()
-        rarity_color = RARITY_COLORS.get(rarity, "#9E9E9E")
-        bg_base = RARITY_BG.get(rarity, "#2D2D2D")
-        gradient_start = "#0D0D0D"  # Very dark center
-        gradient_end = bg_base  # Rarity-tinted outer
-        
-        # Exceptional entities get golden outline with rarity background
         if self.is_exceptional and self.is_collected:
-            # Get predefined shiny color for border
-            shiny_color = EXCEPTIONAL_ENTITY_COLORS.get(self.entity.id, (255, 215, 0))
-            shiny_hex = f"#{shiny_color[0]:02X}{shiny_color[1]:02X}{shiny_color[2]:02X}"
-            self.setStyleSheet(f"""
-                EntityCard {{
-                    background: qradialgradient(
-                        cx: 0.5, cy: 0.5, radius: 0.8,
-                        fx: 0.5, fy: 0.5,
-                        stop: 0 {gradient_start},
-                        stop: 1 {gradient_end}
-                    );
-                    border: 2px solid {shiny_hex};
-                    border-radius: 12px;
-                }}
-            """)
+            r, g, b = EXCEPTIONAL_ENTITY_COLORS.get(self.entity.id, (255, 215, 0))
+            border_color = f"#{r:02X}{g:02X}{b:02X}"
         elif self.is_collected:
-            # Card styling based on collection status - gradient background with rarity border
-            self.setStyleSheet(f"""
-                EntityCard {{
-                    background: qradialgradient(
-                        cx: 0.5, cy: 0.5, radius: 0.8,
-                        fx: 0.5, fy: 0.5,
-                        stop: 0 {gradient_start},
-                        stop: 1 {gradient_end}
-                    );
-                    border: 2px solid {rarity_color};
-                    border-radius: 12px;
-                }}
-                EntityCard:hover {{
-                    border: 2px solid #8b8bb8;
-                    background: qradialgradient(
-                        cx: 0.5, cy: 0.5, radius: 0.8,
-                        fx: 0.5, fy: 0.5,
-                        stop: 0 #151515,
-                        stop: 1 {gradient_end}
-                    );
-                }}
-            """)
+            border_color = RARITY_COLORS.get(rarity, "#9E9E9E")
+        elif self.is_exceptional:
+            border_color = "palette(link-visited)"
         else:
-            # Darker, mysterious look for uncollected
-            gradient_start = "#080808"
-            gradient_end = "#1A1A1A"
-            # Give exceptional uncollected slots a subtle golden border hint
-            if self.is_exceptional:
-                border_color = "#3A3A20"  # Dim gold hint
-            else:
-                border_color = "#2A2A2A"
-            self.setStyleSheet(f"""
-                EntityCard {{
-                    background: qradialgradient(
-                        cx: 0.5, cy: 0.5, radius: 0.8,
-                        fx: 0.5, fy: 0.5,
-                        stop: 0 {gradient_start},
-                        stop: 1 {gradient_end}
-                    );
-                    border: 2px solid {border_color};
-                    border-radius: 12px;
-                }}
-                EntityCard:hover {{
-                    border: 2px solid {"#5A5A30" if self.is_exceptional else "#444444"};
-                    background: qradialgradient(
-                        cx: 0.5, cy: 0.5, radius: 0.8,
-                        fx: 0.5, fy: 0.5,
-                        stop: 0 #101010,
-                        stop: 1 #222222
-                    );
-                }}
-            """)
+            border_color = "palette(mid)"
+        self._set_card_style(border_color)
         
         layout = QtWidgets.QVBoxLayout(self)
         layout.setSpacing(6)
         layout.setContentsMargins(10, 10, 10, 10)
-        
-        # Entity icon - resolve SVG path properly
-        # Use exceptional SVG if entity is collected and exceptional
-        use_exceptional = self.is_collected and self.is_exceptional
-        svg_path = _resolve_entity_svg_path(self.entity, is_exceptional=use_exceptional)
         
         # Center the SVG (matching preview_entities.py layout)
         svg_container = QtWidgets.QWidget()
@@ -1022,38 +821,18 @@ class EntityCard(QtWidgets.QFrame):
         svg_layout.addStretch()
         svg_layout.setContentsMargins(0, 0, 0, 0)
         
-        if svg_path and os.path.exists(svg_path):
-            if self.is_collected:
-                if HAS_WEBENGINE:
-                    # Use AnimatedSvgWidget for all collected entities (supports SMIL animations)
-                    # This enables wagging tails, electricity effects, rotating elements, etc.
-                    # Industry standard: Pass parent for proper Qt object ownership/cleanup
-                    icon_widget = AnimatedSvgWidget(svg_path, svg_container)
-                else:
-                    # Fallback to QSvgWidget if WebEngine not available
-                    # Industry standard: Pass parent for proper Qt object ownership/cleanup
-                    icon_widget = QSvgWidget(svg_path, svg_container)
-                    icon_widget.setFixedSize(128, 128)
-                    icon_widget.setStyleSheet("background: transparent;")
-                # Store reference for animation
-                self._icon_widget = icon_widget
-            elif self.is_encountered:
-                # Silhouette for encountered but not caught - user knows the shape
-                # Industry standard: Pass parent for proper Qt object ownership/cleanup
+        if self.is_collected:
+            svg_path = _resolve_entity_svg_path(self.entity, is_exceptional=self.is_exceptional)
+            icon_widget = AnimatedSvgWidget(svg_path, svg_container)
+            self._icon_widget = icon_widget
+        elif self.is_encountered:
+            svg_path = _resolve_entity_svg_path(self.entity)
+            if svg_path and _get_cached_renderer(svg_path) is not None:
                 icon_widget = SilhouetteSvgWidget(svg_path, svg_container)
-                icon_widget.setFixedSize(128, 128)
             else:
-                # Question mark for never-encountered - complete mystery
-                icon_widget = QtWidgets.QLabel("❓")
-                icon_widget.setAlignment(QtCore.Qt.AlignCenter)
-                icon_widget.setFixedSize(128, 128)
-                icon_widget.setStyleSheet("font-size: 64px; color: #555555; background: transparent;")
+                icon_widget = static_svg_portrait(None, 128, svg_container, "❓")
         else:
-            # X placeholder if SVG file missing or failed to load
-            icon_widget = QtWidgets.QLabel("❌")
-            icon_widget.setAlignment(QtCore.Qt.AlignCenter)
-            icon_widget.setFixedSize(128, 128)
-            icon_widget.setStyleSheet("font-size: 64px; color: #AA3333; background: transparent;")
+            icon_widget = static_svg_portrait(None, 128, svg_container, "❓")
         
         svg_layout.addWidget(icon_widget)
         svg_layout.addStretch()
@@ -1066,18 +845,15 @@ class EntityCard(QtWidgets.QFrame):
                 name_text = self.entity.exceptional_name
             else:
                 name_text = self.entity.name
-            name_color = rarity_color
-        elif self.is_encountered:
-            name_text = "???"
-            name_color = "#555555"
+            name_color = "palette(window-text)"
         else:
             name_text = "???"
-            name_color = "#333333"
+            name_color = "palette(placeholder-text)"
         
         # Add star prefix for exceptional slot
         if self.is_exceptional and not self.is_collected:
             name_text = f"⭐ {name_text}"
-            name_color = "#4A4A2A"  # Dim gold hint
+            name_color = "palette(link-visited)"
         
         name_label = QtWidgets.QLabel(name_text)
         name_label.setAlignment(QtCore.Qt.AlignCenter)
@@ -1090,10 +866,10 @@ class EntityCard(QtWidgets.QFrame):
         # Power display - matching preview_entities.py style
         if self.is_collected:
             power_text = f"⚔️ Power: {self.entity.power}"
-            power_color = "#FFFFFF"
+            power_color = "palette(window-text)"
         else:
             power_text = "⚔️ ???"
-            power_color = "#333333"
+            power_color = "palette(placeholder-text)"
         
         power_label = QtWidgets.QLabel(power_text)
         power_label.setAlignment(QtCore.Qt.AlignCenter)
@@ -1108,15 +884,15 @@ class EntityCard(QtWidgets.QFrame):
                 rarity_text = f"⭐ {rarity.upper()}"
             else:
                 rarity_text = rarity.upper()
-            rarity_label_color = rarity_color
+            rarity_label_color = "palette(link-visited)" if self.is_exceptional else "palette(window-text)"
         else:
             # Show star hint for exceptional slot
             if self.is_exceptional:
                 rarity_text = "⭐ ???"
-                rarity_label_color = "#4A4A2A"  # Dim gold hint
+                rarity_label_color = "palette(link-visited)"
             else:
                 rarity_text = "???"
-                rarity_label_color = "#333333"
+                rarity_label_color = "palette(placeholder-text)"
         
         rarity_label = QtWidgets.QLabel(rarity_text)
         rarity_label.setAlignment(QtCore.Qt.AlignCenter)
@@ -1139,7 +915,7 @@ class EntityCard(QtWidgets.QFrame):
                 perk_label = QtWidgets.QLabel(perk_brief)
                 perk_label.setAlignment(QtCore.Qt.AlignCenter)
                 perk_label.setFont(QtGui.QFont("Segoe UI", 8))
-                perk_label.setStyleSheet("color: #7FDBFF; background: transparent;")  # Cyan for perks
+                perk_label.setStyleSheet("color: palette(link); background: transparent;")
                 perk_label.setToolTip(get_perk_description(self.entity.id, self.is_exceptional))
                 layout.addWidget(perk_label)
         
@@ -1221,7 +997,6 @@ class EntityCard(QtWidgets.QFrame):
             variant = "⭐ EXCEPTIONAL" if self.is_exceptional else ""
             name = self.entity.exceptional_name if self.is_exceptional and self.entity.exceptional_name else self.entity.name
             rarity = self.entity.rarity.upper()
-            rarity_color = RARITY_COLORS.get(self.entity.rarity.lower(), "#9E9E9E")
             # Use exceptional lore if available for exceptional entities
             if self.is_exceptional and self.entity.exceptional_lore:
                 lore = self.entity.exceptional_lore
@@ -1246,40 +1021,40 @@ class EntityCard(QtWidgets.QFrame):
             if perks:
                 perk_desc = get_perk_description(self.entity.id, self.is_exceptional)
                 perk_explain = get_perk_explanation(self.entity.id)
-                perk_html = f'''<br><hr style="border-color: #444;">
-<span style="color: #7FDBFF;">✨ PERK: {perk_desc}</span><br>
-<span style="color: #888; font-size: 11px;">ℹ️ {perk_explain}</span>'''
+                perk_html = f'''<br><hr>
+<b>✨ PERK: {perk_desc}</b><br>
+<span style="font-size: 11px;">ℹ️ {perk_explain}</span>'''
             
             tooltip = f'''
 <div style="padding: 8px; max-width: 320px;">
-<b style="color: {rarity_color}; font-size: 14px;">{variant} {name}</b><br>
-<span style="color: {rarity_color};">⚔️ Power: {self.entity.power} | {rarity}</span>
-<hr style="border-color: #444;">
-<span style="color: #CCC;">{lore_wrapped}</span>{perk_html}
+<b style="font-size: 14px;">{variant} {name}</b><br>
+<span>⚔️ Power: {self.entity.power} | {rarity}</span>
+<hr>
+{lore_wrapped}{perk_html}
 </div>
 '''.strip()
         elif self.is_encountered:
             tooltip = '''
 <div style="padding: 8px;">
-<b style="color: #666;">??? Unknown Entity</b><br>
-<span style="color: #888;">You've seen this entity before!</span><br>
-<span style="color: #666;">Complete focus sessions to bond with it.</span>
+<b>??? Unknown Entity</b><br>
+You've seen this entity before!<br>
+Complete focus sessions to bond with it.
 </div>
 '''.strip()
         else:
             if self.is_exceptional:
                 tooltip = '''
 <div style="padding: 8px;">
-<b style="color: #FFD700;">⭐ ??? Exceptional Unknown</b><br>
-<span style="color: #888;">A rare exceptional variant awaits...</span><br>
-<span style="color: #666;">Complete focus sessions to discover it!</span>
+<b>⭐ ??? Exceptional Unknown</b><br>
+A rare exceptional variant awaits...<br>
+Complete focus sessions to discover it!
 </div>
 '''.strip()
             else:
                 tooltip = '''
 <div style="padding: 8px;">
-<b style="color: #555;">??? Unknown Entity</b><br>
-<span style="color: #666;">Complete focus sessions to encounter new companions!</span>
+<b>??? Unknown Entity</b><br>
+Complete focus sessions to encounter new companions!
 </div>
 '''.strip()
         
@@ -1414,7 +1189,7 @@ class CelebrationCard(QtWidgets.QFrame):
         title_label.setAlignment(QtCore.Qt.AlignCenter)
         title_label.setFont(QtGui.QFont("Segoe UI", 16, QtGui.QFont.Bold))
         title_label.setStyleSheet("""
-            color: #FFD700;
+            color: palette(link-visited);
             background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
                 stop:0 rgba(255,215,0,30), stop:0.5 rgba(255,255,255,50), stop:1 rgba(255,215,0,30));
             border-radius: 8px;
@@ -1430,19 +1205,11 @@ class CelebrationCard(QtWidgets.QFrame):
         
         # Load celebration SVG
         svg_path = CELEBRATION_ICONS_PATH / self.celebration.svg_filename
-        if svg_path.exists() and HAS_WEBENGINE:
-            svg_widget = AnimatedSvgWidget(str(svg_path), svg_container)
-            svg_widget.setFixedSize(150, 150)
+        if svg_path.is_file():
+            svg_widget = AnimatedSvgWidget(str(svg_path), svg_container, size=150, placeholder="🏆")
             self._svg_widget = svg_widget  # Track for animation lifecycle
-        elif svg_path.exists():
-            svg_widget = QSvgWidget(str(svg_path), svg_container)
-            svg_widget.setFixedSize(150, 150)
         else:
-            # Placeholder emoji for missing SVG
-            svg_widget = QtWidgets.QLabel("🏆")
-            svg_widget.setAlignment(QtCore.Qt.AlignCenter)
-            svg_widget.setFixedSize(150, 150)
-            svg_widget.setStyleSheet("font-size: 80px; background: transparent;")
+            svg_widget = static_svg_portrait(None, 150, svg_container, "🏆")
         
         svg_layout.addWidget(svg_widget)
         svg_layout.addStretch()
@@ -1460,7 +1227,7 @@ class CelebrationCard(QtWidgets.QFrame):
         subtitle = QtWidgets.QLabel(self.celebration.subtitle)
         subtitle.setAlignment(QtCore.Qt.AlignCenter)
         subtitle.setFont(QtGui.QFont("Segoe UI", 10))
-        subtitle.setStyleSheet("color: #AAAAAA; background: transparent;")
+        subtitle.setStyleSheet("color: palette(placeholder-text); background: transparent;")
         layout.addWidget(subtitle)
         
         # Description
@@ -1468,14 +1235,14 @@ class CelebrationCard(QtWidgets.QFrame):
         desc_label.setAlignment(QtCore.Qt.AlignCenter)
         desc_label.setWordWrap(True)
         desc_label.setFont(QtGui.QFont("Segoe UI", 9))
-        desc_label.setStyleSheet("color: #888888; background: transparent; font-style: italic;")
+        desc_label.setStyleSheet("color: palette(placeholder-text); background: transparent; font-style: italic;")
         layout.addWidget(desc_label)
         
         # Click hint
         click_hint = QtWidgets.QLabel("🔊 Click for celebration fanfare!")
         click_hint.setAlignment(QtCore.Qt.AlignCenter)
         click_hint.setFont(QtGui.QFont("Segoe UI", 8))
-        click_hint.setStyleSheet("color: #666666; background: transparent;")
+        click_hint.setStyleSheet("color: palette(placeholder-text); background: transparent;")
         layout.addWidget(click_hint)
         
         # Add floating particles
@@ -1605,9 +1372,9 @@ class CelebrationCard(QtWidgets.QFrame):
                 background: qradialgradient(
                     cx: 0.5, cy: 0.5, radius: 0.9,
                     fx: 0.5, fy: 0.5,
-                    stop: 0 #1A1A2E,
-                    stop: 0.7 #0D0D1A,
-                    stop: 1 #050510
+                    stop: 0 palette(window),
+                    stop: 0.7 palette(base),
+                    stop: 1 palette(window)
                 );
                 border: 3px solid {border_color};
                 border-radius: 16px;
@@ -1725,26 +1492,26 @@ class CelebrationCard(QtWidgets.QFrame):
             }
             QFrame#dialogFrame {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #1A1A2E, stop:1 #0D0D1A);
-                border: 2px solid #FFD700;
+                    stop:0 palette(window), stop:1 palette(base));
+                border: 2px solid palette(link-visited);
                 border-radius: 16px;
             }
             QLabel {
-                color: #E0E0E0;
+                color: palette(window-text);
                 background: transparent;
             }
             QPushButton {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #4A4A6A, stop:1 #2A2A4A);
-                color: #FFD700;
-                border: 1px solid #FFD700;
+                    stop:0 palette(button), stop:1 palette(base));
+                color: palette(link-visited);
+                border: 1px solid palette(link-visited);
                 border-radius: 8px;
                 padding: 8px 20px;
                 font-weight: bold;
             }
             QPushButton:hover {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #5A5A7A, stop:1 #3A3A5A);
+                    stop:0 palette(alternate-base), stop:1 palette(base));
             }
         """)
         
@@ -1766,7 +1533,7 @@ class CelebrationCard(QtWidgets.QFrame):
         header_label = QtWidgets.QLabel(header_text)
         header_label.setAlignment(QtCore.Qt.AlignCenter)
         header_label.setFont(QtGui.QFont("Segoe UI", 14, QtGui.QFont.Bold))
-        header_label.setStyleSheet("color: #FFD700; padding-bottom: 5px;")
+        header_label.setStyleSheet("color: palette(link-visited); padding-bottom: 5px;")
         layout.addWidget(header_label)
         
         # Quote text with word wrap
@@ -1774,7 +1541,7 @@ class CelebrationCard(QtWidgets.QFrame):
         quote_label.setWordWrap(True)
         quote_label.setAlignment(QtCore.Qt.AlignCenter)
         quote_label.setFont(QtGui.QFont("Segoe UI", 12))
-        quote_label.setStyleSheet("color: #FFFFFF; padding: 10px;")
+        quote_label.setStyleSheet("color: palette(window-text); padding: 10px;")
         layout.addWidget(quote_label)
         
         # Show coins if awarded
@@ -1782,7 +1549,7 @@ class CelebrationCard(QtWidgets.QFrame):
             coins_label = QtWidgets.QLabel(f"🪙 +{coins_awarded} coins!")
             coins_label.setAlignment(QtCore.Qt.AlignCenter)
             coins_label.setFont(QtGui.QFont("Segoe UI", 14, QtGui.QFont.Bold))
-            coins_label.setStyleSheet("color: #FFD700;")
+            coins_label.setStyleSheet("color: palette(link-visited);")
             layout.addWidget(coins_label)
         
         # OK button
@@ -1800,7 +1567,7 @@ class CelebrationCard(QtWidgets.QFrame):
         mute_checkbox.setChecked(not voice_enabled)
         mute_checkbox.setStyleSheet("""
             QCheckBox {
-                color: #888888;
+                color: palette(placeholder-text);
                 font-size: 10px;
                 padding-top: 10px;
             }
@@ -1809,13 +1576,13 @@ class CelebrationCard(QtWidgets.QFrame):
                 height: 14px;
             }
             QCheckBox::indicator:unchecked {
-                border: 1px solid #666;
-                background: #2A2A4A;
+                border: 1px solid palette(mid);
+                background: palette(base);
                 border-radius: 3px;
             }
             QCheckBox::indicator:checked {
-                border: 1px solid #FFD700;
-                background: #4A4A6A;
+                border: 1px solid palette(link-visited);
+                background: palette(button);
                 border-radius: 3px;
             }
         """)
@@ -2124,7 +1891,7 @@ class EntitidexTab(QtWidgets.QWidget):
         self._placeholder_layout = QtWidgets.QVBoxLayout(self)
         self._placeholder_label = QtWidgets.QLabel("📖 Loading Entitidex...")
         self._placeholder_label.setAlignment(QtCore.Qt.AlignCenter)
-        self._placeholder_label.setStyleSheet("color: #666; font-size: 16px;")
+        self._placeholder_label.setStyleSheet("color: palette(placeholder-text); font-size: 16px;")
         self._placeholder_layout.addWidget(self._placeholder_label)
 
     def _is_ui_built(self) -> bool:
@@ -2159,10 +1926,6 @@ class EntitidexTab(QtWidgets.QWidget):
         self.theme_tab_widget.setTabToolTip(
             tab_index,
             f"{base_label}: {total_collected}/{total_slots} ({progress_percent}%) - {status_text}",
-        )
-        self.theme_tab_widget.tabBar().setTabTextColor(
-            tab_index,
-            QtGui.QColor("#FFD54F") if is_complete else QtGui.QColor("#FFFFFF"),
         )
     
     def preload(self) -> None:
@@ -2380,7 +2143,7 @@ class EntitidexTab(QtWidgets.QWidget):
             QLabel {
                 font-size: 24px;
                 font-weight: bold;
-                color: #c4b5fd;
+                color: palette(link);
             }
         """)
         header_layout.addWidget(title)
@@ -2390,17 +2153,17 @@ class EntitidexTab(QtWidgets.QWidget):
         self.perks_button.setCursor(QtCore.Qt.PointingHandCursor)
         self.perks_button.setStyleSheet("""
             QPushButton {
-                background-color: #4B0082;
-                color: #E6E6FA;
-                border: 1px solid #9370DB;
+                background-color: palette(button);
+                color: palette(window-text);
+                border: 1px solid palette(mid);
                 padding: 4px 10px;
                 border-radius: 4px;
                 font-weight: bold;
                 font-size: 12px;
             }
             QPushButton:hover {
-                background-color: #6A5ACD;
-                border-color: #ffffff;
+                background-color: palette(alternate-base);
+                border-color: palette(highlight);
             }
         """)
         self.perks_button.clicked.connect(self._show_perks_summary)
@@ -2416,17 +2179,17 @@ class EntitidexTab(QtWidgets.QWidget):
         )
         self.saved_button.setStyleSheet("""
             QPushButton {
-                background-color: #2e5d2e;
-                color: #E6E6FA;
-                border: 1px solid #4CAF50;
+                background-color: palette(button);
+                color: palette(window-text);
+                border: 1px solid palette(mid);
                 padding: 4px 10px;
                 border-radius: 4px;
                 font-weight: bold;
                 font-size: 12px;
             }
             QPushButton:hover {
-                background-color: #3e7d3e;
-                border-color: #ffffff;
+                background-color: palette(alternate-base);
+                border-color: palette(highlight);
             }
         """)
         self.saved_button.clicked.connect(self._show_saved_encounters)
@@ -2436,7 +2199,7 @@ class EntitidexTab(QtWidgets.QWidget):
         
         # Overall progress label
         self.total_progress_label = QtWidgets.QLabel()
-        self.total_progress_label.setStyleSheet("color: #AAAAAA; font-size: 12px;")
+        self.total_progress_label.setStyleSheet("color: palette(placeholder-text); font-size: 12px;")
         header_layout.addWidget(self.total_progress_label)
         
         layout.addLayout(header_layout)
@@ -2447,12 +2210,12 @@ class EntitidexTab(QtWidgets.QWidget):
         self.theme_tab_widget = QtWidgets.QTabWidget()
         self.theme_tab_widget.setStyleSheet("""
             QTabWidget::pane {
-                border: 1px solid #444444;
-                background-color: #1A1A1A;
+                border: 1px solid palette(mid);
+                background-color: palette(window);
             }
             QTabBar::tab {
-                background-color: #2D2D2D;
-                color: #FFFFFF;
+                background-color: palette(button);
+                color: palette(window-text);
                 padding: 10px 20px;
                 margin-right: 2px;
                 border-top-left-radius: 4px;
@@ -2461,10 +2224,10 @@ class EntitidexTab(QtWidgets.QWidget):
                 font-size: 12px;
             }
             QTabBar::tab:selected {
-                background-color: #444444;
+                background-color: palette(mid);
             }
             QTabBar::tab:hover {
-                background-color: #3A3A3A;
+                background-color: palette(alternate-base);
             }
         """)
         self.theme_tab_widget.setUsesScrollButtons(True)
@@ -2498,9 +2261,10 @@ class EntitidexTab(QtWidgets.QWidget):
         
         # Progress bar for this theme
         progress_frame = QtWidgets.QFrame()
+        progress_frame.setObjectName("entityProgressPanel")
         progress_frame.setStyleSheet("""
-            QFrame {
-                background: #1E1E1E;
+            QFrame#entityProgressPanel {
+                background: palette(base);
                 border-radius: 8px;
                 padding: 10px;
             }
@@ -2510,7 +2274,7 @@ class EntitidexTab(QtWidgets.QWidget):
         progress_label = QtWidgets.QLabel(
             f"Collection Progress - {THEME_BASE_LABELS.get(theme_key, _humanize_theme_key(theme_key))}"
         )
-        progress_label.setStyleSheet("color: #AAAAAA; font-size: 12px;")
+        progress_label.setStyleSheet("color: palette(placeholder-text); font-size: 12px;")
         progress_label.setObjectName(f"progress_label_{theme_key}")
         progress_layout.addWidget(progress_label)
         
@@ -2520,15 +2284,14 @@ class EntitidexTab(QtWidgets.QWidget):
         progress_bar.setObjectName(f"progress_bar_{theme_key}")
         progress_bar.setStyleSheet("""
             QProgressBar {
-                background: #333333;
+                background: palette(base);
                 border-radius: 5px;
                 text-align: center;
-                color: white;
+                color: palette(text);
                 font-weight: bold;
             }
             QProgressBar::chunk {
-                background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                    stop:0 #4CAF50, stop:1 #8BC34A);
+                background: palette(highlight);
                 border-radius: 5px;
             }
         """)
@@ -2536,7 +2299,7 @@ class EntitidexTab(QtWidgets.QWidget):
         
         stats_label = QtWidgets.QLabel()
         stats_label.setAlignment(QtCore.Qt.AlignCenter)
-        stats_label.setStyleSheet("color: #888888; font-size: 11px;")
+        stats_label.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
         stats_label.setObjectName(f"stats_label_{theme_key}")
         progress_layout.addWidget(stats_label)
         
@@ -2552,12 +2315,12 @@ class EntitidexTab(QtWidgets.QWidget):
                 background: transparent;
             }
             QScrollBar:vertical {
-                background: #1E1E1E;
+                background: palette(base);
                 width: 10px;
                 border-radius: 5px;
             }
             QScrollBar::handle:vertical {
-                background: #444444;
+                background: palette(mid);
                 border-radius: 5px;
                 min-height: 20px;
             }
@@ -2752,7 +2515,7 @@ class EntitidexTab(QtWidgets.QWidget):
                 # Add separator line below celebration
                 separator = QtWidgets.QFrame()
                 separator.setFrameShape(QtWidgets.QFrame.HLine)
-                separator.setStyleSheet("background-color: #444444; margin: 10px 50px;")
+                separator.setStyleSheet("background-color: palette(mid); margin: 10px 50px;")
                 separator.setFixedHeight(2)
                 cards_layout.addWidget(separator, current_row, 0, 1, 1, QtCore.Qt.AlignCenter)
                 current_row += 1
@@ -2907,31 +2670,31 @@ class EntitidexTab(QtWidgets.QWidget):
         dialog.setMinimumSize(520, 400)
         dialog.setMaximumSize(700, 600)
         dialog.setStyleSheet("""
-            QDialog { background-color: #1a1a2e; }
-            QLabel { color: #E6E6FA; }
+            QDialog { background-color: palette(window); }
+            QLabel { color: palette(window-text); }
             QTableWidget {
-                background-color: #16213e;
-                color: #E6E6FA;
-                gridline-color: #0f3460;
-                border: 1px solid #0f3460;
+                background-color: palette(base);
+                color: palette(window-text);
+                gridline-color: palette(button);
+                border: 1px solid palette(button);
                 border-radius: 4px;
             }
             QTableWidget::item { padding: 4px; }
             QHeaderView::section {
-                background-color: #0f3460;
-                color: #E6E6FA;
+                background-color: palette(button);
+                color: palette(window-text);
                 padding: 6px;
                 border: none;
                 font-weight: bold;
             }
             QPushButton {
-                background-color: #0f3460;
-                color: #E6E6FA;
-                border: 1px solid #4CAF50;
+                background-color: palette(button);
+                color: palette(window-text);
+                border: 1px solid palette(mid);
                 padding: 8px 20px;
                 border-radius: 4px;
             }
-            QPushButton:hover { background-color: #1a4a7a; }
+            QPushButton:hover { background-color: palette(alternate-base); }
         """)
         
         layout = QtWidgets.QVBoxLayout(dialog)
@@ -2994,7 +2757,7 @@ class EntitidexTab(QtWidgets.QWidget):
         table.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectRows)
         table.setAlternatingRowColors(True)
         table.setStyleSheet(table.styleSheet() + """
-            QTableWidget { alternate-background-color: #1a2744; }
+            QTableWidget { alternate-background-color: palette(alternate-base); }
         """)
         
         # Sort perks and populate table
@@ -3048,13 +2811,13 @@ class EntitidexTab(QtWidgets.QWidget):
             bonus_text = f"+{val}{suffix}"
             bonus_item = QtWidgets.QTableWidgetItem(bonus_text)
             bonus_item.setTextAlignment(QtCore.Qt.AlignCenter)
-            bonus_item.setForeground(QtGui.QColor("#4CAF50"))
+            bonus_item.setForeground(QtGui.QColor(current_theme().success))
             table.setItem(row, 1, bonus_item)
             
             # Effect description cell
             effect_text = PERK_DESCRIPTIONS.get(perk_type, "Entity perk bonus")
             effect_item = QtWidgets.QTableWidgetItem(effect_text)
-            effect_item.setForeground(QtGui.QColor("#aaaaaa"))
+            effect_item.setForeground(QtGui.QColor(current_theme().muted))
             table.setItem(row, 2, effect_item)
             
             # Contributors cell
@@ -3078,7 +2841,7 @@ class EntitidexTab(QtWidgets.QWidget):
             
             contrib_item = QtWidgets.QTableWidgetItem(display_text)
             contrib_item.setToolTip(f"Contributors:\n{full_text}")
-            contrib_item.setForeground(QtGui.QColor("#87CEEB"))
+            contrib_item.setForeground(QtGui.QColor(current_theme().info))
             table.setItem(row, 3, contrib_item)
             
             row += 1
@@ -3087,7 +2850,7 @@ class EntitidexTab(QtWidgets.QWidget):
         layout.addWidget(table)
         
         # Footer hint
-        hint = QtWidgets.QLabel("<i style='color: #888;'>💡 Hover over cells for more details. Collect more entities to stack bonuses!</i>")
+        hint = QtWidgets.QLabel("<i>💡 Hover over cells for more details. Collect more entities to stack bonuses!</i>")
         hint.setAlignment(QtCore.Qt.AlignCenter)
         layout.addWidget(hint)
         
@@ -3130,8 +2893,8 @@ class EntitidexTab(QtWidgets.QWidget):
         dialog.setMinimumWidth(450)
         dialog.setMinimumHeight(400)
         dialog.setStyleSheet("""
-            QDialog { background: #1a1a2e; }
-            QLabel { color: #eee; }
+            QDialog { background: palette(window); }
+            QLabel { color: palette(window-text); }
             QScrollArea { border: none; background: transparent; }
         """)
         
@@ -3141,13 +2904,13 @@ class EntitidexTab(QtWidgets.QWidget):
         
         # Header
         header = QtWidgets.QLabel(f"<b>📦 Saved Encounters ({len(saved_list)})</b>")
-        header.setStyleSheet("font-size: 16px; color: #c4b5fd;")
+        header.setStyleSheet("font-size: 16px; color: palette(link);")
         layout.addWidget(header)
         
         info = QtWidgets.QLabel(
             "<i>Click 'Open' to attempt bonding with a saved encounter.</i>"
         )
-        info.setStyleSheet("color: #888; font-size: 11px;")
+        info.setStyleSheet("color: palette(placeholder-text);  font-size: 11px;")
         layout.addWidget(info)
         
         # Scroll area for encounters
@@ -3173,14 +2936,14 @@ class EntitidexTab(QtWidgets.QWidget):
         close_btn = QtWidgets.QPushButton("Close")
         close_btn.setStyleSheet("""
             QPushButton {
-                background: #444;
-                color: white;
+                background: palette(button);
+                color: palette(button-text);
                 border: none;
                 border-radius: 6px;
                 padding: 8px 20px;
                 font-size: 12px;
             }
-            QPushButton:hover { background: #555; }
+            QPushButton:hover { background: palette(alternate-base); }
         """)
         close_btn.clicked.connect(dialog.accept)
         layout.addWidget(close_btn, alignment=QtCore.Qt.AlignCenter)
@@ -3204,13 +2967,13 @@ class EntitidexTab(QtWidgets.QWidget):
         card = QtWidgets.QFrame()
         rarity_color = RARITY_COLORS.get(entity.rarity.lower(), "#888")
         if is_exceptional:
-            border_color = "#FFD700"
+            border_color = "palette(link-visited)"
         else:
             border_color = rarity_color
         
         card.setStyleSheet(f"""
             QFrame {{
-                background: #252540;
+                background: palette(base);
                 border: 2px solid {border_color};
                 border-radius: 8px;
                 padding: 8px;
@@ -3223,13 +2986,12 @@ class EntitidexTab(QtWidgets.QWidget):
         
         # Entity icon (small)
         icon_label = QtWidgets.QLabel()
-        # Use robust resolution that handles snake_case filenames
-        icon_path = _resolve_entity_svg_path(entity, is_exceptional)
-        if icon_path and os.path.exists(icon_path):
-            pixmap = QtGui.QPixmap(icon_path)
-            if not pixmap.isNull():
-                scaled = pixmap.scaled(50, 50, QtCore.Qt.KeepAspectRatio, QtCore.Qt.SmoothTransformation)
-                icon_label.setPixmap(scaled)
+        icon_label.setAlignment(QtCore.Qt.AlignCenter)
+        pixmap = load_entity_pixmap(entity, is_exceptional, 50, self.devicePixelRatioF())
+        if pixmap is not None:
+            icon_label.setPixmap(pixmap)
+        else:
+            icon_label.setText("✨")
         icon_label.setFixedSize(50, 50)
         card_layout.addWidget(icon_label)
         
@@ -3241,7 +3003,7 @@ class EntitidexTab(QtWidgets.QWidget):
         display_name = item["display_name"]
         variant_label = item["variant_label"]
         name_label = QtWidgets.QLabel(f"<b>{variant_label}</b> {display_name}")
-        name_label.setStyleSheet(f"color: {border_color}; font-size: 12px;")
+        name_label.setStyleSheet("color: palette(window-text); font-size: 12px;")
         info_layout.addWidget(name_label)
         
         # Check for story mismatch
@@ -3252,8 +3014,9 @@ class EntitidexTab(QtWidgets.QWidget):
         # Show story info if there's a mismatch
         if is_story_mismatch:
             story_warning = QtWidgets.QLabel(
-                f"<span style='color: #FF9800;'>⚠️ Originally saved by: <b>{saved_story_name}</b> hero</span>"
+                f"⚠️ Originally saved by: <b>{saved_story_name}</b> hero"
             )
+            story_warning.setProperty("themeRole", "warning")
             story_warning.setStyleSheet("font-size: 10px;")
             story_warning.setToolTip(
                 f"This encounter was saved while playing as {saved_story_name}.\n\n"
@@ -3296,7 +3059,7 @@ class EntitidexTab(QtWidgets.QWidget):
                 if has_risky:
                     risky_rate = perk_providers.get("risky_success_percent", "60%")
                     options.append(f"🎲 <b>{risky_provider_name}</b> → {potential_pct}%{story_calc_note} (free, {risky_rate} success)")
-                recalc_info = f"<br><span style='color: #4CAF50;'>💡 +{improvement}% possible: {' | '.join(options)}</span>"
+                recalc_info = f"<br><span style='color: {current_theme().success};'>💡 +{improvement}% possible: {' | '.join(options)}</span>"
             else:
                 # Show locked hint using dynamically discovered recalculate providers
                 provider_names = []
@@ -3316,15 +3079,15 @@ class EntitidexTab(QtWidgets.QWidget):
                     preview = "any entity with recalculation perks"
 
                 recalc_info = (
-                    f"<br><span style='color: #888;'>🔒 +{improvement}% possible{story_calc_note} – collect recalculate perks from: "
+                    f"<br><span>🔒 +{improvement}% possible{story_calc_note} – collect recalculate perks from: "
                     f"{preview}</span>"
                 )
         elif potential_pct == chance_pct and (has_paid or has_risky):
             # Same probability - no benefit to recalculate
-            recalc_info = f"<br><span style='color: #666;'>✓ Already optimal for {saved_story_name if is_story_mismatch else 'current'} power</span>"
+            recalc_info = f"<br><span>✓ Already optimal for {saved_story_name if is_story_mismatch else 'current'} power</span>"
             
         details = QtWidgets.QLabel(f"⭐ {entity.rarity.capitalize()} | 🎲 {chance_pct}% chance{recalc_info}")
-        details.setStyleSheet("color: #aaa; font-size: 11px;")
+        details.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
         details.setOpenExternalLinks(False)  # Allow rich text
         info_layout.addWidget(details)
         
@@ -3340,15 +3103,15 @@ class EntitidexTab(QtWidgets.QWidget):
         open_btn.setToolTip("Attempt to bond with this entity now using saved probability!")
         open_btn.setStyleSheet("""
             QPushButton {
-                background: #4CAF50;
-                color: white;
+                background: palette(highlight);
+                color: palette(highlighted-text);
                 border: none;
                 border-radius: 6px;
                 padding: 6px 12px;
                 font-size: 12px;
                 font-weight: bold;
             }
-            QPushButton:hover { background: #66BB6A; }
+            QPushButton:hover { background: palette(highlight); }
         """)
         
         # Capture index for closure
@@ -3373,14 +3136,14 @@ class EntitidexTab(QtWidgets.QWidget):
             )
             recalc_btn.setStyleSheet(f"""
                 QPushButton {{
-                    background: #252540;
-                    color: #FFD700;
-                    border: 1px solid #FFD700;
+                    background: palette(base);
+                    color: palette(link-visited);
+                    border: 1px solid palette(link-visited);
                     border-radius: 6px;
                     padding: 4px 10px;
                     font-size: 11px;
                 }}
-                QPushButton:hover {{ background: #2a2a45; }}
+                QPushButton:hover {{ background: palette(alternate-base); }}
             """)
             
             def on_recalc():
@@ -3393,7 +3156,7 @@ class EntitidexTab(QtWidgets.QWidget):
                 
                 if is_story_mismatch and saved_story_name:
                     recalc_msg += (
-                        f"⚠️ <span style='color: #FFA500;'><b>Story Mismatch!</b></span><br>"
+                        f"⚠️ <span style='color: {current_theme().warning};'><b>Story Mismatch!</b></span><br>"
                         f"This entity was encountered as <b>{saved_story_name}</b>.<br>"
                         f"The recalculated probability is based on that hero's power.<br><br>"
                     )
@@ -3426,14 +3189,14 @@ class EntitidexTab(QtWidgets.QWidget):
             )
             risky_btn.setStyleSheet(f"""
                 QPushButton {{
-                    background: #252540;
-                    color: #9C27B0;
-                    border: 1px solid #9C27B0;
+                    background: palette(base);
+                    color: palette(link);
+                    border: 1px solid palette(link);
                     border-radius: 6px;
                     padding: 4px 10px;
                     font-size: 11px;
                 }}
-                QPushButton:hover {{ background: #2a2a45; }}
+                QPushButton:hover {{ background: palette(alternate-base); }}
             """)
             
             def on_risky_recalc():
@@ -3448,7 +3211,7 @@ class EntitidexTab(QtWidgets.QWidget):
                 
                 if is_story_mismatch and saved_story_name:
                     risky_msg += (
-                        f"<br>⚠️ <span style='color: #FFA500;'><b>Story Mismatch!</b></span><br>"
+                        f"<br>⚠️ <span style='color: {current_theme().warning};'><b>Story Mismatch!</b></span><br>"
                         f"This entity was encountered as <b>{saved_story_name}</b>.<br>"
                         f"The recalculated probability is based on that hero's power.<br><br>"
                     )

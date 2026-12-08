@@ -1,150 +1,164 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Observatory Level 3 - Deep Space Network Hub -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Observatory, level 3</title>
   <defs>
-    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4da6ff"/>
-      <stop offset="100%" style="stop-color:#87ceeb"/>
-    </linearGradient>
-    <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#7cb342"/>
-      <stop offset="100%" style="stop-color:#558b2f"/>
-    </linearGradient>
-    <linearGradient id="futureDome" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" style="stop-color:#00838F"/>
-      <stop offset="50%" style="stop-color:#00ACC1"/>
-      <stop offset="100%" style="stop-color:#00E5FF"/>
-    </linearGradient>
-    <linearGradient id="portalRing" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#E040FB"/>
-      <stop offset="50%" style="stop-color:#7C4DFF"/>
-      <stop offset="100%" style="stop-color:#00E5FF"/>
-    </linearGradient>
-    <radialGradient id="wormhole" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#00E5FF"/>
-      <stop offset="40%" style="stop-color:#7C4DFF"/>
-      <stop offset="80%" style="stop-color:#E040FB"/>
-      <stop offset="100%" style="stop-color:#0D0D2B"/>
-    </radialGradient>
-    <radialGradient id="quantum" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#FFFFFF"/>
-      <stop offset="40%" style="stop-color:#00E5FF"/>
-      <stop offset="100%" style="stop-color:#006064"/>
-    </radialGradient>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="2" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="starGlow">
-      <feGaussianBlur stdDeviation="1"/>
-    </filter>
+    <linearGradient id="observatory-l3-sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#240046"/> <stop offset="50%" stop-color="#476F91"/> <stop offset="100%" stop-color="#AAD5CD"/></linearGradient>
+    <linearGradient id="observatory-l3-ground" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#8398A4"/> <stop offset="50%" stop-color="#5A767F"/> <stop offset="100%" stop-color="#343E5D"/></linearGradient>
+    <linearGradient id="observatory-l3-flagstone" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="50%" stop-color="#9E82C9"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="observatory-l3-instrument-wing-front" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#DAF3DB"/> <stop offset="100%" stop-color="#505479"/></linearGradient>
+    <linearGradient id="observatory-l3-instrument-wing-roof" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFD0E4"/> <stop offset="50%" stop-color="#FF006E"/> <stop offset="100%" stop-color="#742854"/></linearGradient>
+    <linearGradient id="observatory-l3-dome-bridge-front" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#DAF3DB"/> <stop offset="100%" stop-color="#505479"/></linearGradient>
+    <linearGradient id="observatory-l3-dome-bridge-roof" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFD0E4"/> <stop offset="50%" stop-color="#FF006E"/> <stop offset="100%" stop-color="#742854"/></linearGradient>
+    <linearGradient id="observatory-l3-meridian-tower-wall" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#DAF3DB"/> <stop offset="100%" stop-color="#505479"/></linearGradient>
+    <linearGradient id="observatory-l3-sandstone-shell" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#DAF3DB"/> <stop offset="50%" stop-color="#94C6D0"/> <stop offset="100%" stop-color="#505479"/></linearGradient>
+    <linearGradient id="observatory-l3-cupola-enamel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#B2FFFF"/> <stop offset="50%" stop-color="#05FFFD"/> <stop offset="100%" stop-color="#19638C"/></linearGradient>
+    <linearGradient id="finish-observatory-l3-cyan" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#B2FFFF"/><stop offset=".34" stop-color="#05FFFD"/><stop offset=".68" stop-color="#168CBC"/><stop offset="1" stop-color="#19638C"/></linearGradient>
+    <linearGradient id="finish-observatory-l3-lemon" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFFFD6"/><stop offset=".34" stop-color="#FFFB00"/><stop offset=".68" stop-color="#EEA328"/><stop offset="1" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="finish-observatory-l3-pink" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFD0E4"/><stop offset=".34" stop-color="#FF006E"/><stop offset=".68" stop-color="#AA176B"/><stop offset="1" stop-color="#742854"/></linearGradient>
+    <linearGradient id="finish-observatory-l3-violet" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BA91FF"/><stop offset=".34" stop-color="#754ACD"/><stop offset=".68" stop-color="#403178"/><stop offset="1" stop-color="#240046"/></linearGradient>
   </defs>
-  
-  <!-- Background: Blue sky -->
-  <rect width="128" height="128" fill="url(#sky)"/>
-  
-  <!-- Subtle cloud wisps -->
-  <g fill="white" opacity="0.25">
-    <ellipse cx="30" cy="25" rx="20" ry="6"/>
-    <ellipse cx="100" cy="35" rx="18" ry="5"/>
-  </g>
-  
-  <!-- Distant hills -->
-  <path d="M-10,78 Q30,65 64,72 Q98,79 138,68 L138,88 L-10,88 Z" fill="#8bc34a" opacity="0.6"/>
-  
-  <!-- Main ground -->
-  <path d="M-10,128 L-10,88 Q30,82 64,85 Q98,88 138,82 L138,128 Z" fill="url(#grass)"/>
-  
-  <!-- Futuristic landing pad -->
-  <ellipse cx="64" cy="102" rx="50" ry="14" fill="#263855" opacity="0.9"/>
-  <ellipse cx="64" cy="100" rx="46" ry="12" fill="#1A2744"/>
-  
-  <!-- Energy ring on pad -->
-  <ellipse cx="64" cy="100" rx="40" ry="10" fill="none" stroke="url(#portalRing)" stroke-width="2" opacity="0.5"/>
-  
-  <!-- Main structure - angular futuristic design -->
-  <polygon points="64,25 92,55 92,95 36,95 36,55" fill="#1A2744"/>
-  <polygon points="64,28 88,55 88,92 40,92 40,55" fill="#263855"/>
-  
-  <!-- Holographic viewport windows -->
-  <rect x="44" y="60" width="14" height="18" fill="#00838F" opacity="0.8"/>
-  <rect x="45" y="61" width="12" height="16" fill="#00E5FF" opacity="0.3"/>
-  <rect x="70" y="60" width="14" height="18" fill="#00838F" opacity="0.8"/>
-  <rect x="71" y="61" width="12" height="16" fill="#00E5FF" opacity="0.3"/>
-  
-  <!-- Central wormhole detection array -->
-  <ellipse cx="64" cy="45" rx="20" ry="10" fill="url(#futureDome)" opacity="0.9"/>
-  <ellipse cx="64" cy="43" rx="16" ry="8" fill="url(#wormhole)"/>
-  
-  <!-- Orbital ring 1 -->
-  <ellipse cx="64" cy="45" rx="26" ry="6" fill="none" stroke="url(#portalRing)" stroke-width="2" opacity="0.7"/>
-  
-  <!-- Orbital ring 2 - tilted -->
-  <ellipse cx="64" cy="45" rx="30" ry="4" fill="none" stroke="#E040FB" stroke-width="1.5" opacity="0.5" transform="rotate(15, 64, 45)"/>
-  
-  <!-- Orbital ring 3 - tilted opposite -->
-  <ellipse cx="64" cy="45" rx="34" ry="3" fill="none" stroke="#00E5FF" stroke-width="1" opacity="0.4" transform="rotate(-15, 64, 45)"/>
-  
-  <!-- Quantum sensor nodes on rings -->
-  <circle cx="38" cy="45" r="3" fill="#E040FB" filter="url(#glow)"/>
-  <circle cx="90" cy="45" r="3" fill="#00E5FF" filter="url(#glow)"/>
-  <circle cx="64" cy="39" r="2" fill="#FFFFFF" filter="url(#glow)"/>
-  
-  <!-- Central holographic star map projector -->
-  <rect x="56" y="65" width="16" height="26" fill="#0D0D2B"/>
-  <ellipse cx="64" cy="70" rx="6" ry="4" fill="url(#quantum)"/>
-  
-  <!-- Holographic star map projection above -->
-  <g filter="url(#glow)" opacity="0.7">
-    <circle cx="58" cy="32" r="1.5" fill="#00E5FF"/>
-    <circle cx="68" cy="28" r="1" fill="#E040FB"/>
-    <circle cx="72" cy="35" r="1.2" fill="#7C4DFF"/>
-    <circle cx="54" cy="38" r="0.8" fill="#FFFFFF"/>
-    <line x1="58" y1="32" x2="68" y2="28" stroke="#00E5FF" stroke-width="0.5" opacity="0.5"/>
-    <line x1="68" y1="28" x2="72" y2="35" stroke="#7C4DFF" stroke-width="0.5" opacity="0.5"/>
-    <line x1="58" y1="32" x2="54" y2="38" stroke="#E040FB" stroke-width="0.5" opacity="0.5"/>
-  </g>
-  
-  <!-- Side quantum sensors -->
-  <g transform="translate(14, 55)">
-    <polygon points="10,0 20,15 0,15" fill="#263855"/>
-    <circle cx="10" cy="10" r="4" fill="#00838F"/>
-    <circle cx="10" cy="10" r="2" fill="#00E5FF" filter="url(#glow)"/>
-  </g>
-  <g transform="translate(94, 55)">
-    <polygon points="10,0 20,15 0,15" fill="#263855"/>
-    <circle cx="10" cy="10" r="4" fill="#00838F"/>
-    <circle cx="10" cy="10" r="2" fill="#E040FB" filter="url(#glow)"/>
-  </g>
-  
-  <!-- Energy beam to space -->
-  <line x1="64" y1="25" x2="64" y2="0" stroke="#00E5FF" stroke-width="2" opacity="0.4"/>
-  <line x1="64" y1="25" x2="64" y2="0" stroke="#FFFFFF" stroke-width="1" opacity="0.3"/>
-  
-  <!-- Data streams from side sensors -->
-  <path d="M24,65 Q34,50 54,38" stroke="#E040FB" stroke-width="1" fill="none" opacity="0.4"/>
-  <path d="M104,65 Q94,50 74,38" stroke="#00E5FF" stroke-width="1" fill="none" opacity="0.4"/>
-  
-  <!-- Floating drone probes -->
-  <g transform="translate(20, 75)">
-    <ellipse cx="0" cy="0" rx="4" ry="2" fill="#455A64"/>
-    <circle cx="0" cy="0" r="1.5" fill="#00E5FF" filter="url(#glow)"/>
-  </g>
-  <g transform="translate(108, 70)">
-    <ellipse cx="0" cy="0" rx="4" ry="2" fill="#455A64"/>
-    <circle cx="0" cy="0" r="1.5" fill="#E040FB" filter="url(#glow)"/>
-  </g>
-  
-  <!-- Status indicators on building -->
-  <circle cx="46" cy="85" r="2" fill="#00E5FF"/>
-  <circle cx="52" cy="85" r="2" fill="#4CAF50"/>
-  <circle cx="76" cy="85" r="2" fill="#E040FB"/>
-  <circle cx="82" cy="85" r="2" fill="#4CAF50"/>
-  
-  <!-- Energy conduits on ground -->
-  <line x1="22" y1="106" x2="40" y2="95" stroke="#00E5FF" stroke-width="1.5" opacity="0.5"/>
-  <line x1="106" y1="106" x2="88" y2="95" stroke="#E040FB" stroke-width="1.5" opacity="0.5"/>
+  <!-- Misted hills and the stone approach -->
+  <rect x="0" y="0" width="128" height="128" fill="url(#observatory-l3-sky)"/>
+  <ellipse cx="25" cy="30" rx="10.6" ry="10.6" fill="#F7FFD4" opacity=".31"/>
+  <path d="M31 22a9 9 0 1 0 0 15a8.8 8.8 0 0 1 0-15Z" fill="#D6FFFF" opacity=".83"/>
+  <path d="M1 43 C18 45 29 44 43 41 C48 40 56 41 59 42 C39 46 16 48 1 46Z" fill="#D1EBEE" opacity=".47"/>
+  <path d="M74 24Q101 29 126 23M88 27Q100 30 117 28" fill="none" stroke="#D3ECED" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" opacity=".44"/>
+  <path d="M0 71 Q13 55 27 61 T55 65 Q75 43 96 53 T128 58V94H0Z" fill="#8DA7B5"/>
+  <path d="M0 68Q22 63 36 70 T66 68 Q80 64 92 70 T128 58V95H0Z" fill="#6B8C9C" opacity=".95"/>
+  <path d="M0 76Q23 70 40 77 Q61 81 79 74 T128 73V95H0Z" fill="#557482"/>
+  <path d="M0 83Q28 76 48 83 T85 80Q102 75 128 79V128H0Z" fill="url(#observatory-l3-ground)"/>
+  <path d="M1 95Q25 86 44 91T86 86Q101 81 127 84M0 108Q30 99 57 103T128 94" fill="none" stroke="#BCD2CC" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+  <path d="M0 120Q28 111 53 114T103 108Q111 106 128 107V128H0Z" fill="#3D506C" opacity=".53"/>
+  <ellipse cx="67" cy="109" rx="52" ry="12" fill="#231739" opacity=".20"/>
+  <path d="M17 107L25 100 99 93 118 101 114 109 88 117 39 116Z" fill="#465371" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M17 105L25 98 99 91 118 99 114 106 88 114 39 113Z" fill="url(#observatory-l3-flagstone)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 104L26 99 99 92 115 99M40 112L87 113 114 105" fill="none" stroke="#BDC6DB" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>
+  <path d="M34 104L45 111M46 102L58 112M63 101L73 111M76 99L89 110M94 97L104 106M28 105L78 103 110 98M39 110L96 105" fill="none" stroke="#647292" stroke-width="0.62" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <ellipse cx="15.48" cy="97" rx="4.8" ry="1.12" fill="#231739" opacity=".24"/>
+  <path d="M15 97l-0.32 -10.88" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M15 77.8q-5.76 7.92 -5.44 12.96q3.68 4.64 11.44 0.32q-0.64 -4.8 -6 -13.28Z" fill="#38566A" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M15 78.92q-1.44 7.2 -4.56 11.36q3.84 -0.32 6 -3.2Z" fill="#6C969F"/>
+  <path d="M11.96 87.96l2.72 -2.96" fill="none" stroke="#A9B6BF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <ellipse cx="112.48" cy="95" rx="4.8" ry="1.12" fill="#231739" opacity=".24"/>
+  <path d="M112 95l-0.32 -10.88" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M112 75.8q-5.76 7.92 -5.44 12.96q3.68 4.64 11.44 0.32q-0.64 -4.8 -6 -13.28Z" fill="#38566A" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M112 76.92q-1.44 7.2 -4.56 11.36q3.84 -0.32 6 -3.2Z" fill="#6C969F"/>
+  <path d="M108.96 85.96l2.72 -2.96" fill="none" stroke="#A9B6BF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <polygon points="102,73 114,66.4 114,88.4 102,95" fill="#57698E" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="74" y="73" width="28" height="22" fill="url(#observatory-l3-instrument-wing-front)" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M74.9 78.5H101.3m.9 0l12 -6.6" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M74.9 84.44H101.3m.9 0l12 -6.6" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M74.9 89.94H101.3m.9 0l12 -6.6" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M76 74v21M100 75v20" fill="none" stroke="#B8FBEA" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M74 92h28l12 -6.6" fill="none" stroke="#534e55" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" opacity=".84"/>
+  <path d="M75 94h27l12 -6.6" fill="none" stroke="#B8FBEA" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+  <path d="M80.6333 91v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#B8FBEA" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M81.7673 89.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#00F5A0" opacity=".78"/>
+  <path d="M83.3333 80v11M80.6333 85.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M79.6333 91h7.4" fill="none" stroke="#B8FBEA" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M89.9667 91v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#B8FBEA" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M91.1007 89.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#00F5A0" opacity=".78"/>
+  <path d="M92.6667 80v11M89.9667 85.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M88.9667 91h7.4" fill="none" stroke="#B8FBEA" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M106 75.8l3-1.65v8l-3 1.65Z" fill="#39434f" stroke="#D8E9FC" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M107 76.8l1.2-.66v4l-1.2 .66Z" fill="#00F5A0"/>
+  <polygon points="71,73 88,62 102,55.4 117,66.4 105,73" fill="url(#observatory-l3-instrument-wing-roof)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="71,73 88,62 105,73" fill="url(#finish-observatory-l3-pink)" stroke="#231739" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M72 72L88 62l14 -6.6" fill="none" stroke="#B8FBEA" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round" opacity=".86"/>
+  <path d="M78 71.8L88 66l10 5.8" fill="none" stroke="#FFD0E4" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93.1 65.3l14 -6.6" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M97.86 68.38l14 -6.6" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M101.6 70.8l14 -6.6" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <polygon points="45,83 58,75.85 58,96.85 45,104" fill="#57698E" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="18" y="83" width="27" height="21" fill="url(#observatory-l3-dome-bridge-front)" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M18.9 88.25H44.3m.9 0l13 -7.15" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M18.9 93.92H44.3m.9 0l13 -7.15" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M18.9 99.17H44.3m.9 0l13 -7.15" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M20 84v20M43 85v19" fill="none" stroke="#B8FBEA" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M18 101h27l13 -7.15" fill="none" stroke="#534e55" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" opacity=".84"/>
+  <path d="M19 103h26l13 -7.15" fill="none" stroke="#B8FBEA" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+  <path d="M24.3 101v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#B8FBEA" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M25.434 99.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#00F5A0" opacity=".78"/>
+  <path d="M27 90v11M24.3 95.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23.3 101h7.4" fill="none" stroke="#B8FBEA" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M33.3 101v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#B8FBEA" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M34.434 99.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#00F5A0" opacity=".78"/>
+  <path d="M36 90v11M33.3 95.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M32.3 101h7.4" fill="none" stroke="#B8FBEA" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 85.8l3-1.65v8l-3 1.65Z" fill="#39434f" stroke="#D8E9FC" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 86.8l1.2-.66v4l-1.2 .66Z" fill="#00F5A0"/>
+  <polygon points="15,83 31.5,70 46.5,62.85 61,75.85 48,83" fill="url(#observatory-l3-dome-bridge-roof)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="15,83 31.5,70 48,83" fill="url(#finish-observatory-l3-pink)" stroke="#231739" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M16 82L31.5 70l15 -7.15" fill="none" stroke="#B8FBEA" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round" opacity=".86"/>
+  <path d="M22 81.8L31.5 74l9.5 7.8" fill="none" stroke="#FFD0E4" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M36.45 73.9l15 -7.15" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M41.07 77.54l15 -7.15" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M44.7 80.4l15 -7.15" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <ellipse cx="31.5" cy="77" rx="3.2" ry="3.2" fill="url(#finish-observatory-l3-violet)" stroke="#B8FBEA" stroke-width="0.77" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M29.5 77h4" fill="none" stroke="#FFD0E4" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="103,52 112,47.05 112,92.05 103,97" fill="#57698E" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="88" y="52" width="15" height="45" fill="url(#observatory-l3-meridian-tower-wall)" stroke="#231739" stroke-width="1.03" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M88.9 63.25H102.3m.9 0l9 -4.95" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M88.9 75.4H102.3m.9 0l9 -4.95" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M88.9 86.65H102.3m.9 0l9 -4.95" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M90 53v44M101 54v43" fill="none" stroke="#B8FBEA" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M88 56h15l9 -4.95" fill="none" stroke="#D8E9FC" stroke-width="1.26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M88 93h15l9 -4.95" fill="none" stroke="#D8E9FC" stroke-width="1.26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M92.65 92v-9.15a2.85 2.85 0 0 1 5.7 0v9.15Z" fill="#253a47" stroke="#B8FBEA" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93.847 90.4v-7.55a1.653 1.653 0 0 1 3.306 0v7.55Z" fill="#00F5A0" opacity=".78"/>
+  <path d="M95.5 81v11M92.65 86.96h5.7" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M91.65 92h7.7" fill="none" stroke="#B8FBEA" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M92.65 68v-6.15a2.85 2.85 0 0 1 5.7 0v6.15Z" fill="#253a47" stroke="#B8FBEA" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93.847 66.4v-4.55a1.653 1.653 0 0 1 3.306 0v4.55Z" fill="#f2cb8c" opacity=".78"/>
+  <path d="M95.5 60v8M92.65 64.22h5.7" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M91.65 68h7.7" fill="none" stroke="#B8FBEA" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M87 52v-6h4v3h4v-3h4v3h4v-3h1v6Z" fill="url(#finish-observatory-l3-pink)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M103 52v-6l9 -4.95v6Z" fill="url(#finish-observatory-l3-pink)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M87 51h16l9 -4.95" fill="none" stroke="#B8FBEA" stroke-width="0.73" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 42v-11m-5 7h10m-9-5 8 9m-8 0 8-9" fill="none" stroke="#d1bb91" stroke-width="0.76" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="93" cy="37" rx="6" ry="6" fill="none" stroke="#dfc88d" stroke-width="0.79" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Rotating copper ribs and the opening for the brass refractor -->
+  <path d="M35 54Q60.5 43 105 49V97Q60.5 110 35 96Z" fill="url(#observatory-l3-sandstone-shell)" stroke="#231739" stroke-width="1.18" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M35 63Q60.5 70 105 59M35 94Q60.5 106 105 95" fill="none" stroke="#B8FBEA" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" opacity=".72"/>
+  <path d="M105 49V97Q88 101 65.5 102Q95 83 88 57Z" fill="url(#finish-observatory-l3-violet)" opacity=".48"/>
+  <path d="M44 93v-9.5a3.5 3.5 0 0 1 7 0v9.5Z" fill="#253a47" stroke="#B8FBEA" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M45.47 91.4v-7.9a2.03 2.03 0 0 1 4.06 0v7.9Z" fill="url(#finish-observatory-l3-cyan)" opacity=".78"/>
+  <path d="M47.5 81v12M44 87.54h7" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M43 93h9" fill="none" stroke="#B8FBEA" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M82 92v-9.5a3.5 3.5 0 0 1 7 0v9.5Z" fill="#253a47" stroke="#B8FBEA" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M83.47 90.4v-7.9a2.03 2.03 0 0 1 4.06 0v7.9Z" fill="url(#finish-observatory-l3-cyan)" opacity=".78"/>
+  <path d="M85.5 80v12M82 86.54h7" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M81 92h9" fill="none" stroke="#B8FBEA" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M55.5 101V88a5 6 0 0 1 10 0v13Z" fill="#26394e" stroke="#B8FBEA" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M54.5 102h12l4 4v4h-20v-4Z" fill="#899084" stroke="#231739" stroke-width="0.78" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M54.5 102h12l4 4h-20Z" fill="#dcc6a0" stroke="#231739" stroke-width="0.57" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50.5 108h20" fill="none" stroke="#dfcba7" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M34 54Q38 28 60.5 24Q96 24 105 49Q60.5 64 34 54Z" fill="url(#observatory-l3-cupola-enamel)" stroke="#231739" stroke-width="1.13" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M36 53Q43 30 60.5 25M49 57Q52 31 64.5 25M91 54Q90 37 71.5 27" fill="none" stroke="#dbe2d6" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" opacity=".68"/>
+  <path d="M34 54Q60.5 64 105 49l1.5 4Q60.5 69 34 59Z" fill="url(#finish-observatory-l3-cyan)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M63.5 26Q74.5 26 81.5 31L82.5 55Q74.5 58 67.5 56Z" fill="#231B46" stroke="#A5FFFA" stroke-width="0.84" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M69.5 48l1-10 5-2 2 7Z" fill="#766999" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M63.5 41l28 -15.12 4 7-28 15.12Z" fill="url(#finish-observatory-l3-lemon)" stroke="#231739" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M62.5 41l28 -15.12" fill="none" stroke="#B8FBEA" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="93.5" cy="28.88" rx="3.2" ry="4.1" fill="url(#finish-observatory-l3-violet)" stroke="#FFFFD6" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-26 93.5 28.88)"/>
+  <path d="M92.5 27.88l1.6-.7" fill="none" stroke="#DDFFFF" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="100,16.6 100.552,18.448 102.4,19 100.552,19.552 100,21.4 99.448,19.552 97.6,19 99.448,18.448" fill="url(#finish-observatory-l3-lemon)" opacity=".76"/>
+  <polygon points="112,24.35 112.379,25.6205 113.65,26 112.379,26.3795 112,27.65 111.621,26.3795 110.35,26 111.621,25.6205" fill="#e1edca" opacity=".76"/>
+  <polygon points="70,16.65 70.3105,17.6895 71.35,18 70.3105,18.3105 70,19.35 69.6895,18.3105 68.65,18 69.6895,17.6895" fill="#dde7d2" opacity=".76"/>
+  <!-- Foreground grasses and small glints on the approach -->
+  <path d="M7 111q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M7 109l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 117q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 115l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 119q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 117l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 124q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 122l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 120q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 118l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 113q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 111l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 104q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 102l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 117l5 1-3 1-5-1Zm73 1l4-1 3 1-5 2Zm18-21 4-1 2 1-3 1Z" fill="#98AABC" stroke="#51687A" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M9 115h.6m11 7h.6m83-3h.7m18-8h.6" fill="none" stroke="#efd6a5" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".78"/>
 </svg>

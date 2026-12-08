@@ -46,10 +46,17 @@ class _DummyDeferredLoader:
         self.web_view = object()
         self._loaded = False
         self._visible = True
+        self._minimized = False
         self.load_calls = 0
 
     def isVisible(self) -> bool:
         return self._visible
+
+    def window(self):
+        return self
+
+    def isMinimized(self) -> bool:
+        return self._minimized
 
     def _load_svg(self) -> None:
         self.load_calls += 1
@@ -156,6 +163,52 @@ class _DummyRestoreTab:
         self.restore_calls += 1
 
 
+def test_city_static_art_preserves_plot_variety_and_renders_at_native_density(qtbot, tmp_path, monkeypatch):
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128">'
+           '<path fill="{}" d="M1 1L127 127H1Z"/></svg>')
+    (tmp_path / "_empty_base.svg").write_text(svg.format("#ee5500"), encoding="utf-8")
+    (tmp_path / "_empty_meadow.svg").write_text(svg.format("#55bb44"), encoding="utf-8")
+    monkeypatch.setattr(city_tab, "CITY_ICONS_PATH", tmp_path)
+    monkeypatch.setattr(city_tab, "HAS_WEBENGINE", False)
+
+    first = city_tab.CityCell(0, 0)
+    other = city_tab.CityCell(0, 1)
+    qtbot.addWidget(first)
+    qtbot.addWidget(other)
+    assert first.icon_label.pixmap().toImage().pixelColor(16, 110).red() == 238
+    assert other.icon_label.pixmap().toImage().pixelColor(16, 110).green() == 187
+
+    pixmap = city_tab._get_svg_pixmap(tmp_path / "_empty_base.svg", 48, device_pixel_ratio=2)
+    assert pixmap.width() == 96
+    assert pixmap.deviceIndependentSize().width() == 48
+    assert 0 < pixmap.toImage().pixelColor(40, 40).alpha() < 255
+
+
+def test_city_construction_progress_leaves_all_art_visible(qtbot, monkeypatch):
+    monkeypatch.setattr(city_tab, "HAS_WEBENGINE", False)
+    cell = city_tab.CityCell(0, 0)
+    qtbot.addWidget(cell)
+    cell.set_cell_state(
+        {"building_id": "forge", "status": city_tab.CellStatus.BUILDING.value, "level": 3},
+        city_tab.CITY_BUILDINGS["forge"],
+    )
+    cell.show()
+    assert cell.progress_bar.isVisible()
+    assert not cell.progress_bar.geometry().intersects(cell.icon_label.geometry())
+    assert cell.rect().contains(cell.progress_bar.geometry())
+
+
+def test_city_building_art_prefers_static_requested_level_to_older_animation(tmp_path, monkeypatch):
+    monkeypatch.setattr(city_tab, "CITY_ICONS_PATH", tmp_path)
+    old_animated = tmp_path / "forge_animated.svg"
+    requested_static = tmp_path / "forge_l2.svg"
+    old_animated.touch()
+    requested_static.touch()
+
+    assert city_tab._get_building_svg_path("forge", 2) == requested_static
+    assert city_tab._get_building_svg_path("forge", 1) == old_animated
+
+
 def test_city_pause_resume_uses_nested_cell_shape_and_skips_hidden_cells(monkeypatch):
     """City lifecycle loops must iterate row->cell and not wake hidden cells."""
     visible_page = _DummyPage()
@@ -238,9 +291,114 @@ def test_entitidex_animated_widget_ensure_loaded_requires_visibility() -> None:
     assert dummy.load_calls == 0
 
     dummy._visible = True
+    dummy._minimized = True
+    entitidex_tab.AnimatedSvgWidget.ensure_loaded(dummy)
+    assert dummy.load_calls == 0
+
+    dummy._minimized = False
     entitidex_tab.AnimatedSvgWidget.ensure_loaded(dummy)
     assert dummy._loaded is True
     assert dummy.load_calls == 1
+
+
+def test_entity_views_use_stable_ids_and_show_the_exceptional_art(qtbot, tmp_path, monkeypatch):
+    from PySide6.QtSvgWidgets import QSvgWidget
+
+    from entitidex import artwork
+    from entitidex.entity import Entity
+    from entity_drop_dialog import EntityEncounterDialog as DropDialog
+    from entity_encounter_dialog import EntityEncounterDialog as LegacyDialog
+
+    monkeypatch.setattr(entitidex_tab, "HAS_WEBENGINE", False)
+    monkeypatch.setattr(artwork, "ENTITY_ICONS_PATH", tmp_path)
+    exceptional_dir = tmp_path / "exceptional"
+    exceptional_dir.mkdir()
+    normal = tmp_path / "warrior_003_previous_name.svg"
+    exceptional = exceptional_dir / "warrior_003_previous_name_exceptional.svg"
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64">'
+           '<circle cx="32" cy="32" r="20" fill="{}"/></svg>')
+    normal.write_text(svg.format("#ee5500"), encoding="utf-8")
+    exceptional.write_text(svg.format("#55bb44"), encoding="utf-8")
+    (tmp_path / "warrior_0030_unrelated.svg").write_bytes(normal.read_bytes())
+    entity = Entity("warrior_003", "Renamed", 10, "common", "Lore", "warrior")
+    assert artwork.resolve_entity_svg_path(entity) == str(normal)
+    assert artwork.resolve_entity_svg_path(entity, True) == str(exceptional)
+
+    for dialog in (DropDialog(entity, 0.5, is_exceptional=True), LegacyDialog(entity, 0.5, 10, is_exceptional=True)):
+        qtbot.addWidget(dialog)
+        assert dialog.findChild(entitidex_tab.AnimatedSvgWidget) is not None
+        portrait = dialog.findChild(QSvgWidget)
+        assert portrait is not None
+        image = portrait.grab().toImage()
+        center = image.pixelColor(image.width() // 2, image.height() // 2)
+        assert center.green() == 187
+        assert center.red() == 85
+
+    exceptional.unlink()
+    assert artwork.resolve_entity_svg_path(entity, True) == str(normal)
+    normal.unlink()
+    assert artwork.resolve_entity_svg_path(entity) is None
+
+
+def test_exceptional_reward_uses_full_size_animated_portrait(qapp, monkeypatch):
+    from PySide6.QtWidgets import QDialog
+
+    from entitidex import get_entity_by_id
+    from entity_drop_dialog import _show_exceptional_celebration
+
+    monkeypatch.setattr(entitidex_tab, "HAS_WEBENGINE", False)
+    shown = []
+
+    def inspect_dialog(dialog):
+        portrait = dialog.findChild(entitidex_tab.AnimatedSvgWidget)
+        assert portrait is not None
+        shown.append((portrait.width(), portrait.svg_path))
+        return QDialog.Accepted
+
+    monkeypatch.setattr(QDialog, "exec", inspect_dialog)
+    _show_exceptional_celebration(get_entity_by_id("robot_001"), {}, None)
+    assert len(shown) == 1
+    assert shown[0][0] == 150
+    assert shown[0][1].endswith("robot_001_rusted_bolt_scout_exceptional.svg")
+
+
+def test_entity_silhouette_cache_preserves_aspect_transparency_and_pixel_density(qtbot, tmp_path):
+    svg_path = tmp_path / "portrait.svg"
+    svg_path.write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50" viewBox="0 0 100 50">'
+        '<rect width="100" height="50" fill="#abc"/></svg>',
+        encoding="utf-8",
+    )
+
+    small = entitidex_tab._get_cached_silhouette(str(svg_path), (100, 100))
+    high_dpi = entitidex_tab._get_cached_silhouette(str(svg_path), (100, 100), device_pixel_ratio=2)
+    assert small is not None and high_dpi is not None
+    assert high_dpi.width() == 200 and high_dpi.deviceIndependentSize().width() == 100
+    image = high_dpi.toImage()
+    assert image.pixelColor(100, 20).alpha() == 0
+    assert image.pixelColor(100, 100).alpha() == 200
+    assert image.pixelColor(100, 180).alpha() == 0
+
+
+def test_entitidex_native_portrait_fills_celebration_card_and_handles_bad_svg(qtbot, tmp_path, monkeypatch):
+    from PySide6.QtWidgets import QLabel
+
+    monkeypatch.setattr(entitidex_tab, "HAS_WEBENGINE", False)
+    svg_path = tmp_path / "celebration.svg"
+    svg_path.write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64">'
+        '<rect width="64" height="64" fill="#abc"/></svg>',
+        encoding="utf-8",
+    )
+    celebration = entitidex_tab.AnimatedSvgWidget(str(svg_path), size=150)
+    qtbot.addWidget(celebration)
+    assert celebration.svg_widget.size() == celebration.size()
+
+    svg_path.write_text("invalid image", encoding="utf-8")
+    broken = entitidex_tab.AnimatedSvgWidget(str(svg_path), size=150, placeholder="🏆")
+    qtbot.addWidget(broken)
+    assert isinstance(broken.svg_widget, QLabel)
+    assert broken.svg_widget.text() == "🏆"
 
 
 def test_city_animated_widget_ensure_loaded_requires_visibility() -> None:

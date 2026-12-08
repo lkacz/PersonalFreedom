@@ -2,20 +2,20 @@
   <defs>
     <!-- Deep Midnight Blue Gradient -->
     <radialGradient id="deepFactory" cx="0.5" cy="0.4" r="0.8">
-      <stop offset="0%" stop-color="#1e3a8a" /> <!-- Blue 900 -->
-      <stop offset="100%" stop-color="#020617" /> <!-- Slate 950 / Black -->
+      <stop offset="0%" stop-color="#452367" /> <!-- Blue 900 -->
+      <stop offset="100%" stop-color="#101224" /> <!-- Slate 950 / Black -->
     </radialGradient>
 
     <!-- Laser Gradient -->
     <linearGradient id="laserBeam" x1="0" y1="0" x2="0" y2="1">
-       <stop offset="0%" stop-color="#f472b6" stop-opacity="0"/>
-       <stop offset="50%" stop-color="#f472b6" stop-opacity="0.8"/>
-       <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+       <stop offset="0%" stop-color="#FF006E" stop-opacity="0"/>
+       <stop offset="50%" stop-color="#FF006E" stop-opacity="0.8"/>
+       <stop offset="100%" stop-color="#FF006E" stop-opacity="0"/>
     </linearGradient>
 
     <!-- Hologrid Pattern -->
     <pattern id="hologrid" width="20" height="20" patternUnits="userSpaceOnUse">
-       <rect width="20" height="20" fill="none" stroke="#22d3ee" stroke-width="0.5" opacity="0.15"/>
+       <rect width="20" height="20" fill="none" stroke="#05FFFD" stroke-width="0.5" opacity="0.15"/>
     </pattern>
 
     <!-- Glow Filter -->
@@ -39,15 +39,15 @@
   <!-- BLURRED BACKGROUND ELEMENTS -->
   <g filter="url(#labBlur)" opacity="0.7">
       <!-- Perspective Floor Grid (Dark Blue Lines) -->
-      <path d="M0 150 L60 100 H120 L180 150 V220 H0 Z" fill="#0f172a" opacity="0.6"/>
+      <path d="M0 150 L60 100 H120 L180 150 V220 H0 Z" fill="#201531" opacity="0.6"/>
       <path d="M0 220 L70 100 M180 220 L110 100 M90 100 V220" stroke="#1d4ed8" stroke-width="0.5" opacity="0.4"/>
     
       <!-- Background: Massive Servers (Darkest Blue) -->
-      <rect x="20" y="20" width="30" height="150" fill="#0f172a"/>
-      <rect x="130" y="20" width="30" height="150" fill="#0f172a"/>
+      <rect x="20" y="20" width="30" height="150" fill="#201531"/>
+      <rect x="130" y="20" width="30" height="150" fill="#201531"/>
     
       <!-- Server Lights -->
-      <g fill="#4ade80">
+      <g fill="#00F5A0">
          <animate attributeName="opacity" values="1;0.5;1" dur="0.5s" repeatCount="indefinite"/>
          <circle cx="25" cy="30" r="1"/> <circle cx="35" cy="30" r="1"/>
          <circle cx="25" cy="40" r="1"/> <circle cx="35" cy="40" r="1"/>
@@ -78,11 +78,11 @@
 
   <!-- HOLOGRAPHIC BLUEPRINT -->
   <g transform="translate(90, 80)">
-     <path d="M-30 0 H30 V-40 H-30 Z" fill="url(#hologrid)" stroke="#22d3ee" stroke-width="0.5" opacity="0.6">
+     <path d="M-30 0 H30 V-40 H-30 Z" fill="url(#hologrid)" stroke="#05FFFD" stroke-width="0.5" opacity="0.6">
         <animate attributeName="opacity" values="0.4;0.7;0.4" dur="3s" repeatCount="indefinite"/>
      </path>
      <!-- Rotating Wireframe Cube -->
-     <g stroke="#22d3ee" stroke-width="1" fill="none">
+     <g stroke="#05FFFD" stroke-width="1" fill="none">
         <g>
             <animateTransform attributeName="transform" type="rotate" from="0 0 -20" to="360 0 -20" dur="8s" repeatCount="indefinite"/>
             <rect x="-10" y="-30" width="20" height="20"/>
@@ -108,9 +108,9 @@
       <path d="M10 0 L-40 -40" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
       <!-- Wrapped in G for filter/transform safety -->
       <g filter="url(#glow)">
-          <circle cx="-40" cy="-40" r="5" fill="#f472b6"/>
+          <circle cx="-40" cy="-40" r="5" fill="#FF006E"/>
           <!-- The Laser Beam -->
-          <line x1="-40" y1="-40" x2="-80" y2="-10" stroke="#f472b6" stroke-width="2">
+          <line x1="-40" y1="-40" x2="-80" y2="-10" stroke="#FF006E" stroke-width="2">
              <animate attributeName="opacity" values="1;0;1;1" dur="0.5s" repeatCount="indefinite"/>
           </line>
       </g>

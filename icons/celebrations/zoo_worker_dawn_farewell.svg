@@ -3,17 +3,17 @@
   <defs>
     <clipPath id="frame"><rect x="4" y="4" width="142" height="138" rx="18"/></clipPath>
     <linearGradient id="sky" x2="0.28" y2="1">
-      <stop stop-color="#414777"/><stop offset=".73" stop-color="#e98765"/><stop offset="1" stop-color="#29344d"/>
+      <stop stop-color="#46385F"/><stop offset=".73" stop-color="#ED8864"/><stop offset="1" stop-color="#252640"/>
     </linearGradient>
-    <radialGradient id="haze"><stop stop-color="#ffd591" stop-opacity=".85"/><stop offset="1" stop-color="#e98765" stop-opacity="0"/></radialGradient>
-    <linearGradient id="light" x2=".28" y2="1"><stop stop-color="#fff5df"/><stop offset=".46" stop-color="#ffd591"/><stop offset="1" stop-color="#e98765"/></linearGradient>
-    <linearGradient id="cast" x2=".74" y2="1"><stop stop-color="#ffd591"/><stop offset=".30" stop-color="#559985"/><stop offset="1" stop-color="#152438"/></linearGradient>
+    <radialGradient id="haze"><stop stop-color="#FFE99A" stop-opacity=".85"/><stop offset="1" stop-color="#ED8864" stop-opacity="0"/></radialGradient>
+    <linearGradient id="light" x2=".28" y2="1"><stop stop-color="#FFF8EC"/><stop offset=".46" stop-color="#FFE99A"/><stop offset="1" stop-color="#ED8864"/></linearGradient>
+    <linearGradient id="cast" x2=".74" y2="1"><stop stop-color="#FFE99A"/><stop offset=".30" stop-color="#479E85"/><stop offset="1" stop-color="#172338"/></linearGradient>
   </defs>
   <g transform="translate(0 0) scale(3.41333333)">
     <g clip-path="url(#frame)">
       <rect x="4" y="4" width="142" height="138" rx="18" fill="url(#sky)"/>
       <ellipse cx="76" cy="61" rx="66" ry="56" fill="url(#haze)"/>
-      <path d="M27 21v5m-2.5-2.5h5m96 12v7m-3.5-3.5h7m-66-27v4m-2-2h4M19 49h.1m111 39h.1m5-62h.1m-47-10h.1" fill="none" stroke="#fff1d2" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+      <path d="M27 21v5m-2.5-2.5h5m96 12v7m-3.5-3.5h7m-66-27v4m-2-2h4M19 49h.1m111 39h.1m5-62h.1m-47-10h.1" fill="none" stroke="#B6F9BD" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
 
   <ellipse cx="83" cy="65" rx="29" ry="25" fill="url(#light)"/>
   <path d="M5 106Q27 79 48 92 62 106 82 96 116 73 145 100V140H5Z" fill="#425e68"/>
@@ -27,8 +27,8 @@
   <path d="M50 39q1 3 4 4q-3 1 -4 4q-1 -3 -4 -4q3 -1 4 -4Z" fill="url(#light)"/><path d="M112 56q1 3 4 4q-3 1 -4 4q-1 -3 -4 -4q3 -1 4 -4Z" fill="url(#light)"/><path d="M110 92q1 4 5 5q-4 1 -5 5q-1 -4 -5 -5q4 -1 5 -5Z" fill="url(#light)"/>
 
       <path d="M4 110v12q0 20 20 20h102q20 0 20-20v-12l-3 10q-8 14-18 14H25q-14 0-18-14Z" fill="#1c223c"/>
-      <rect x="4.7" y="4.7" width="140.6" height="136.6" rx="17.5" fill="none" stroke="#ffd591" stroke-width="1.4" opacity=".82"/>
-      <path d="M14 21q1-9 13-11h17m61 126h22q7-1 11-7" fill="none" stroke="#ffd591" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="4.7" y="4.7" width="140.6" height="136.6" rx="17.5" fill="none" stroke="#FFE99A" stroke-width="1.4" opacity=".82"/>
+      <path d="M14 21q1-9 13-11h17m61 126h22q7-1 11-7" fill="none" stroke="#FFE99A" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g opacity=".6">
       <animate attributeName="opacity" values=".4;.88;.4" dur="5s" repeatCount="indefinite"/>

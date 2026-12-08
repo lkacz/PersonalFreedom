@@ -81,6 +81,7 @@ if platform.system() == "Windows":
         pass
 
 from PySide6 import QtCore, QtGui, QtWidgets
+from app_theme import THEMES, current_theme, theme_controller
 from app_utils import get_app_dir
 from hero_svg_system import (
     evict_inactive_hero_svg_renderers,
@@ -124,6 +125,22 @@ from styled_dialog import (
     create_tab_help_button, add_help_button_to_header, add_tab_help_button
 )
 from emoji_tokens import MINI_STAT_EMOJI, SYMBOL_EMOJI, TAB_EMOJI, with_label
+
+
+def _set_theme_role(widget: QtWidgets.QWidget, role: str) -> None:
+    if widget.property("themeRole") == role:
+        return
+    widget.setProperty("themeRole", role)
+    style = widget.style()
+    style.unpolish(widget)
+    style.polish(widget)
+    widget.update()
+
+
+def _chart_grid_color() -> QtGui.QColor:
+    color = QtGui.QColor(current_theme().border)
+    color.setAlpha(110)
+    return color
 
 
 # ============================================================================
@@ -1828,25 +1845,13 @@ class FocusChartWidget(QtWidgets.QWidget):
     BAR_WIDTH: float = 0.7  # Fraction of available space
     LINE_WIDTH: int = 2
     
-    # Theme colors - focus themed (purples and blues)
+    # Data colors maintain their duration categories across app palettes.
     COLORS = {
-        "background": "#1a1a2e",
-        "border": "#5f27cd",
-        "grid": "#2a2a4a",
-        "text": "#888888",
-        "text_light": "#aaaaaa",
         "bar_legendary": "#ffd700",       # Gold - 4h+
         "bar_epic": "#ff9800",            # Orange - 3h+
         "bar_rare": "#9c27b0",            # Purple - 2h+
         "bar_uncommon": "#2196f3",        # Blue - 1h+
         "bar_common": "#4caf50",          # Green - <1h
-        "bar_zero": "#333355",            # Gray - no focus
-        "line_ma": "#a29bfe",             # Light purple for moving average
-        "goal_line": "#00b894",           # Green goal line
-        "streak_glow": "#FFD700",         # Gold for streaks
-        "session_dot": "#ffffff",         # White for session count dots
-        "gradient_top": (162, 155, 254, 150),    # Light purple
-        "gradient_bottom": (108, 92, 231, 40),   # Dark purple
     }
     
     # Daily focus goal (configurable)
@@ -2226,7 +2231,7 @@ class FocusChartWidget(QtWidgets.QWidget):
     def _get_bar_color(self, minutes: float) -> str:
         """Get bar color based on focus time (tiered like rewards)."""
         if minutes <= 0:
-            return self.COLORS["bar_zero"]
+            return current_theme().raised
         elif minutes >= 240:  # 4h+ = Legendary
             return self.COLORS["bar_legendary"]
         elif minutes >= 180:  # 3h+ = Epic
@@ -2317,10 +2322,11 @@ class FocusChartWidget(QtWidgets.QWidget):
     
     def _draw_background(self, painter: QtGui.QPainter) -> None:
         """Draw chart background."""
-        painter.fillRect(self.rect(), QtGui.QColor(self.COLORS["background"]))
+        theme = current_theme()
+        painter.fillRect(self.rect(), QtGui.QColor(theme.background))
         
         # Border
-        pen = QtGui.QPen(QtGui.QColor(self.COLORS["border"]), 1)
+        pen = QtGui.QPen(QtGui.QColor(theme.border), 1)
         painter.setPen(pen)
         painter.drawRect(self.rect().adjusted(0, 0, -1, -1))
     
@@ -2329,7 +2335,7 @@ class FocusChartWidget(QtWidgets.QWidget):
         font = painter.font()
         font.setPointSize(14)
         painter.setFont(font)
-        painter.setPen(QtGui.QColor(self.COLORS["text_light"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         
         text = "⏱️ No focus sessions yet\nStart a session to see your progress!"
         painter.drawText(self.rect(), QtCore.Qt.AlignmentFlag.AlignCenter, text)
@@ -2337,7 +2343,7 @@ class FocusChartWidget(QtWidgets.QWidget):
     def _draw_grid(self, painter: QtGui.QPainter, left: int, top: int, 
                    width: int, height: int) -> None:
         """Draw horizontal grid lines."""
-        pen = QtGui.QPen(QtGui.QColor(self.COLORS["grid"]), 1, QtCore.Qt.PenStyle.DashLine)
+        pen = QtGui.QPen(_chart_grid_color(), 1, QtCore.Qt.PenStyle.DashLine)
         painter.setPen(pen)
         
         for i in range(1, self.GRID_LINES):
@@ -2394,7 +2400,7 @@ class FocusChartWidget(QtWidgets.QWidget):
             
             # Session count dots (if multiple sessions)
             if sessions > 1 and bar_height > 20:
-                painter.setPen(QtGui.QColor(self.COLORS["session_dot"]))
+                painter.setPen(QtGui.QColor("#111827") if color.lightness() > 125 else QtGui.QColor("white"))
                 font = painter.font()
                 font.setPointSize(7)
                 painter.setFont(font)
@@ -2403,7 +2409,7 @@ class FocusChartWidget(QtWidgets.QWidget):
             
             # Goal met star
             if met_goal and bar_height > 15:
-                painter.setPen(QtGui.QColor(self.COLORS["streak_glow"]))
+                painter.setPen(QtGui.QColor(current_theme().reward))
                 font = painter.font()
                 font.setPointSize(8)
                 painter.setFont(font)
@@ -2453,7 +2459,7 @@ class FocusChartWidget(QtWidgets.QWidget):
             
             # Perfect week indicator (7 days active)
             if days_active == 7:
-                painter.setPen(QtGui.QColor(self.COLORS["streak_glow"]))
+                painter.setPen(QtGui.QColor(current_theme().reward))
                 font = painter.font()
                 font.setPointSize(9)
                 painter.setFont(font)
@@ -2473,12 +2479,13 @@ class FocusChartWidget(QtWidgets.QWidget):
         goal_y = top + height - (self._daily_goal_minutes / max_minutes) * height
         
         # Dashed line
-        pen = QtGui.QPen(QtGui.QColor(self.COLORS["goal_line"]), 2, QtCore.Qt.PenStyle.DashLine)
+        goal_color = QtGui.QColor(current_theme().success)
+        pen = QtGui.QPen(goal_color, 2, QtCore.Qt.PenStyle.DashLine)
         painter.setPen(pen)
         painter.drawLine(int(left), int(goal_y), int(left + width), int(goal_y))
         
         # Label
-        painter.setPen(QtGui.QColor(self.COLORS["goal_line"]))
+        painter.setPen(goal_color)
         font = painter.font()
         font.setPointSize(9)
         painter.setFont(font)
@@ -2530,7 +2537,7 @@ class FocusChartWidget(QtWidgets.QWidget):
                 path.lineTo(x, y)
         
         # Draw line
-        pen = QtGui.QPen(QtGui.QColor(self.COLORS["line_ma"]), self.LINE_WIDTH)
+        pen = QtGui.QPen(QtGui.QColor(current_theme().primary), self.LINE_WIDTH)
         painter.setPen(pen)
         painter.setBrush(QtCore.Qt.BrushStyle.NoBrush)
         painter.drawPath(path)
@@ -2538,7 +2545,7 @@ class FocusChartWidget(QtWidgets.QWidget):
     def _draw_axes(self, painter: QtGui.QPainter, left: int, top: int,
                    width: int, height: int, use_weekly: bool) -> None:
         """Draw axis labels."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         font = painter.font()
         font.setPointSize(9)
         painter.setFont(font)
@@ -2601,7 +2608,7 @@ class FocusChartWidget(QtWidgets.QWidget):
     
     def _draw_title(self, painter: QtGui.QPainter, rect: QtCore.QRect) -> None:
         """Draw chart title with trend indicator."""
-        painter.setPen(QtGui.QColor(self.COLORS["text_light"]))
+        painter.setPen(QtGui.QColor(current_theme().text))
         font = painter.font()
         font.setPointSize(12)
         font.setBold(True)
@@ -2631,12 +2638,13 @@ class FocusChartWidget(QtWidgets.QWidget):
         legend_y = rect.height() - 15
         legend_x = self.MARGIN_LEFT
         
+        theme = current_theme()
         legend_items = [
             (self.COLORS["bar_legendary"], "4h+"),
             (self.COLORS["bar_epic"], "3h"),
             (self.COLORS["bar_rare"], "2h"),
             (self.COLORS["bar_uncommon"], "1h"),
-            (self.COLORS["line_ma"], "7d Avg"),
+            (theme.primary, "7d Avg"),
         ]
         
         for color, label in legend_items:
@@ -2646,7 +2654,7 @@ class FocusChartWidget(QtWidgets.QWidget):
             painter.drawRect(legend_x, legend_y - 8, 10, 10)
             
             # Label
-            painter.setPen(QtGui.QColor(self.COLORS["text"]))
+            painter.setPen(QtGui.QColor(theme.muted))
             painter.drawText(legend_x + 14, legend_y + 2, label)
             
             legend_x += 55
@@ -2658,7 +2666,8 @@ class FocusChartWidget(QtWidgets.QWidget):
             return
         
         # Position in top right
-        painter.setPen(QtGui.QColor(self.COLORS["streak_glow"]))
+        glow = QtGui.QColor(current_theme().reward)
+        painter.setPen(glow)
         font = painter.font()
         font.setPointSize(10)
         font.setBold(True)
@@ -2668,7 +2677,8 @@ class FocusChartWidget(QtWidgets.QWidget):
         text_rect = QtCore.QRect(rect.width() - 120, 5, 110, 25)
         
         # Glow background
-        painter.setBrush(QtGui.QColor(255, 215, 0, 30))
+        glow.setAlpha(30)
+        painter.setBrush(glow)
         painter.drawRoundedRect(text_rect, 5, 5)
         
         painter.drawText(text_rect, QtCore.Qt.AlignmentFlag.AlignCenter, streak_text)
@@ -2748,12 +2758,13 @@ class FocusChartWidget(QtWidgets.QWidget):
         tooltip_rect = QtCore.QRect(tooltip_x, tooltip_y, text_width, text_height)
         
         # Background
-        painter.setBrush(QtGui.QColor(30, 30, 40, 230))
-        painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["border"]), 1))
+        theme = current_theme()
+        painter.setBrush(QtGui.QColor(theme.raised))
+        painter.setPen(QtGui.QPen(QtGui.QColor(theme.border), 1))
         painter.drawRoundedRect(tooltip_rect, 5, 5)
         
         # Text
-        painter.setPen(QtGui.QColor(255, 255, 255))
+        painter.setPen(QtGui.QColor(theme.text))
         painter.drawText(tooltip_rect.adjusted(8, 6, -8, -6), 
                         QtCore.Qt.AlignmentFlag.AlignLeft, tooltip_text)
     
@@ -2945,13 +2956,26 @@ class TimerTab(QtWidgets.QWidget):
         layout.setContentsMargins(16, 12, 16, 12)
         layout.setAlignment(QtCore.Qt.AlignTop)
 
+        def create_card() -> QtWidgets.QFrame:
+            card = QtWidgets.QFrame()
+            card.setObjectName("focusCard")
+            card.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Maximum)
+            card.setStyleSheet("""
+                QFrame#focusCard {
+                    background: palette(base);
+                    border: 1px solid palette(mid);
+                    border-radius: 10px;
+                }
+            """)
+            return card
+
         # === HERO SECTION: Timer Display + Action Button ===
-        hero_card = QtWidgets.QFrame()
+        hero_card = create_card()
         hero_card.setStyleSheet("""
-            QFrame {
+            QFrame#focusCard {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #2a2a3d, stop:1 #1a1a2e);
-                border: 1px solid #5f27cd;
+                    stop:0 palette(alternate-base), stop:1 palette(base));
+                border: 1px solid palette(highlight);
                 border-radius: 12px;
             }
         """)
@@ -2964,7 +2988,7 @@ class TimerTab(QtWidgets.QWidget):
         self.timer_label.setAlignment(QtCore.Qt.AlignCenter)
         self.timer_label.setStyleSheet("""
             font: 700 52px 'Consolas', 'Courier New', monospace;
-            color: #a29bfe;
+            color: palette(highlight);
             background: transparent;
             letter-spacing: 6px;
             padding: 8px 0;
@@ -2975,8 +2999,8 @@ class TimerTab(QtWidgets.QWidget):
         self.motivation_label = QtWidgets.QLabel("Ready to focus? Set your duration and press Start!")
         self.motivation_label.setAlignment(QtCore.Qt.AlignCenter)
         self.motivation_label.setWordWrap(True)
+        self.motivation_label.setProperty("themeRole", "muted")
         self.motivation_label.setStyleSheet("""
-            color: #888;
             font-size: 11px;
             font-style: italic;
             padding: 0 20px;
@@ -2993,11 +3017,10 @@ class TimerTab(QtWidgets.QWidget):
             QProgressBar {
                 border: none;
                 border-radius: 3px;
-                background: #333;
+                background: palette(alternate-base);
             }
             QProgressBar::chunk {
-                background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                    stop:0 #6c5ce7, stop:0.5 #a29bfe, stop:1 #6c5ce7);
+                background: palette(highlight);
                 border-radius: 3px;
             }
         """)
@@ -3007,7 +3030,8 @@ class TimerTab(QtWidgets.QWidget):
         # Session status label (shows during session)
         self.session_status = QtWidgets.QLabel("")
         self.session_status.setAlignment(QtCore.Qt.AlignCenter)
-        self.session_status.setStyleSheet("color: #888; font-size: 11px;")
+        self.session_status.setProperty("themeRole", "muted")
+        self.session_status.setStyleSheet("font-size: 11px;")
         self.session_status.setVisible(False)
         hero_layout.addWidget(self.session_status)
         
@@ -3016,56 +3040,45 @@ class TimerTab(QtWidgets.QWidget):
         action_row.setSpacing(12)
         
         # Dynamic Start/Stop button
-        self.action_btn = QtWidgets.QPushButton("▶  Start Focus Session")
+        self.action_btn = QtWidgets.QPushButton()
         self.action_btn.setMinimumHeight(52)
         self.action_btn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.action_btn.setStyleSheet("font-size: 16px; border-radius: 12px; padding: 14px 28px;")
         self._set_action_btn_start_style()
         action_row.addWidget(self.action_btn)
         
         hero_layout.addLayout(action_row)
-        hero_card.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Maximum)
         layout.addWidget(hero_card)
 
         # === QUICK STATS ROW ===
         stats_row = QtWidgets.QHBoxLayout()
         stats_row.setSpacing(10)
         
-        def create_mini_stat(icon: str, label: str, value: str, color: str, bg_color: str = "#2a2a2a") -> tuple:
+        def create_mini_stat(icon: str, label: str, value: str, role: str) -> tuple:
             """Create a compact stat widget (non-interactive)."""
-            frame = QtWidgets.QFrame()
-            frame.setAttribute(QtCore.Qt.WA_TransparentForMouseEvents, False)  # Keep mouse events but no visual feedback
+            frame = create_card()
             frame.setFocusPolicy(QtCore.Qt.NoFocus)
-            frame.setStyleSheet(f"""
-                QFrame {{
-                    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                        stop:0 #333, stop:1 {bg_color});
-                    border: 1px solid #3d3d3d;
-                    border-radius: 10px;
-                }}
-            """)
             stat_layout = QtWidgets.QVBoxLayout(frame)
             stat_layout.setContentsMargins(12, 10, 12, 10)
             stat_layout.setSpacing(4)
             
             header = QtWidgets.QLabel(f"{icon} {label}")
-            header.setStyleSheet("color: #999; font-size: 11px; font-weight: 500;")
+            header.setProperty("themeRole", "muted")
+            header.setStyleSheet("font-size: 11px; font-weight: 500;")
             header.setAlignment(QtCore.Qt.AlignCenter)
             stat_layout.addWidget(header)
             
             value_lbl = QtWidgets.QLabel(value)
-            value_lbl.setStyleSheet(f"color: {color}; font-size: 18px; font-weight: bold;")
+            value_lbl.setProperty("themeRole", role)
+            value_lbl.setStyleSheet("font-size: 18px; font-weight: bold;")
             value_lbl.setAlignment(QtCore.Qt.AlignCenter)
             stat_layout.addWidget(value_lbl)
             
             return frame, value_lbl
         
-        stat1, self.today_focus_lbl = create_mini_stat(MINI_STAT_EMOJI["today"], "Today", "0m", "#74b9ff", "#1a2a3a")
-        stat2, self.streak_display_lbl = create_mini_stat(MINI_STAT_EMOJI["streak"], "Streak", "0 days", "#ff9800", "#2a2010")
-        stat3, self.sessions_today_lbl = create_mini_stat(MINI_STAT_EMOJI["sessions"], "Sessions", "0", "#4caf50", "#1a2a1a")
-        
-        # Prevent stat cards from expanding vertically
-        for stat_frame in [stat1, stat2, stat3]:
-            stat_frame.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Maximum)
+        stat1, self.today_focus_lbl = create_mini_stat(MINI_STAT_EMOJI["today"], "Today", "0m", "info")
+        stat2, self.streak_display_lbl = create_mini_stat(MINI_STAT_EMOJI["streak"], "Streak", "0 days", "reward")
+        stat3, self.sessions_today_lbl = create_mini_stat(MINI_STAT_EMOJI["sessions"], "Sessions", "0", "success")
         
         stats_row.addWidget(stat1)
         stats_row.addWidget(stat2)
@@ -3073,15 +3086,7 @@ class TimerTab(QtWidgets.QWidget):
         layout.addLayout(stats_row)
 
         # === SETTINGS CARD ===
-        settings_card = QtWidgets.QFrame()
-        settings_card.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Maximum)
-        settings_card.setStyleSheet("""
-            QFrame {
-                background: #2a2a2a;
-                border: 1px solid #3d3d3d;
-                border-radius: 10px;
-            }
-        """)
+        settings_card = create_card()
         settings_layout = QtWidgets.QVBoxLayout(settings_card)
         settings_layout.setContentsMargins(14, 12, 14, 12)
         settings_layout.setSpacing(10)
@@ -3091,17 +3096,20 @@ class TimerTab(QtWidgets.QWidget):
         duration_section.setSpacing(12)
         
         duration_label = QtWidgets.QLabel("⏱ Duration")
-        duration_label.setStyleSheet("font-weight: 600; color: #74b9ff; font-size: 12px;")
+        duration_label.setStyleSheet("font-weight: 600; font-size: 12px;")
         duration_section.addWidget(duration_label)
         
         self.duration_display = QtWidgets.QLabel("25 min")
         self.duration_display.setStyleSheet("""
-            font-weight: bold; 
-            color: #fff; 
-            background: #5f27cd;
-            border-radius: 4px;
-            padding: 4px 10px;
-            font-size: 12px;
+            QLabel {
+                font-weight: bold;
+                color: palette(highlight);
+                background: palette(alternate-base);
+                border-radius: 4px;
+                padding: 4px 10px;
+                font-size: 12px;
+            }
+            QLabel:disabled { color: palette(light); }
         """)
         self.duration_display.setAlignment(QtCore.Qt.AlignCenter)
         self.duration_display.setMinimumWidth(70)
@@ -3119,25 +3127,21 @@ class TimerTab(QtWidgets.QWidget):
             QSlider::groove:horizontal {
                 border: none;
                 height: 10px;
-                background: #3a3a3a;
+                background: palette(alternate-base);
                 border-radius: 5px;
             }
             QSlider::handle:horizontal {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #a29bfe, stop:1 #6c5ce7);
-                border: 2px solid #5f27cd;
+                background: palette(highlight);
+                border: 2px solid palette(highlight);
                 width: 22px;
                 margin: -7px 0;
                 border-radius: 11px;
             }
             QSlider::handle:horizontal:hover {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #c8c4ff, stop:1 #a29bfe);
-                border: 2px solid #a29bfe;
+                border-color: palette(window-text);
             }
             QSlider::sub-page:horizontal {
-                background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                    stop:0 #5f27cd, stop:1 #6c5ce7);
+                background: palette(highlight);
                 border-radius: 5px;
             }
         """)
@@ -3149,41 +3153,31 @@ class TimerTab(QtWidgets.QWidget):
         preset_row.setSpacing(4)
         
         preset_label = QtWidgets.QLabel("⚡")
-        preset_label.setStyleSheet("color: #888; font-size: 12px;")
+        preset_label.setProperty("themeRole", "reward")
+        preset_label.setStyleSheet("font-size: 12px;")
         preset_row.addWidget(preset_label)
         
         # Tier-colored presets matching reward rarity
         presets = [
-            ("10m", 10, "#4caf50", "#388e3c"),    # Common green
-            ("30m", 30, "#4caf50", "#388e3c"),    # Common green  
-            ("1h", 60, "#2196f3", "#1976d2"),     # Uncommon blue
-            ("1.5h", 90, "#9c27b0", "#7b1fa2"),   # Rare purple
-            ("2h", 120, "#ff9800", "#f57c00"),    # Epic orange
-            ("3h", 180, "#ff5722", "#e64a19"),    # Epic+ deep orange
-            ("4h", 240, "#ffd700", "#ffc107"),    # Legendary gold
+            ("10m", 10, "#4caf50"),    # Common
+            ("30m", 30, "#4caf50"),
+            ("1h", 60, "#2196f3"),     # Uncommon
+            ("1.5h", 90, "#9c27b0"),   # Rare
+            ("2h", 120, "#ff9800"),   # Epic
+            ("3h", 180, "#ff5722"),
+            ("4h", 240, "#ffc107"),   # Legendary
         ]
-        for label, minutes, color, hover_color in presets:
+        for label, minutes, color in presets:
             btn = QtWidgets.QPushButton(label)
             btn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
             btn.setToolTip(f"{label} session - higher tier rewards!" if minutes >= 60 else f"{label} quick focus")
             btn.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Fixed)
             btn.setStyleSheet(f"""
                 QPushButton {{
-                    background: #3a3a3a;
-                    color: {color};
                     font-size: 11px;
                     font-weight: 700;
-                    border-radius: 6px;
-                    border: 2px solid #4a4a4a;
+                    border-bottom: 2px solid {color};
                     padding: 6px 4px;
-                }}
-                QPushButton:hover {{
-                    background: {color};
-                    border-color: {color};
-                    color: white;
-                }}
-                QPushButton:pressed {{
-                    background: {hover_color};
                 }}
             """)
             btn.clicked.connect(lambda _=False, m=minutes: self._set_preset(m))
@@ -3194,53 +3188,20 @@ class TimerTab(QtWidgets.QWidget):
         # Divider
         divider = QtWidgets.QFrame()
         divider.setFixedHeight(1)
-        divider.setStyleSheet("background: #3d3d3d;")
+        divider.setStyleSheet("background: palette(mid);")
         settings_layout.addWidget(divider)
 
         # Mode & Alert dropdowns row (side by side)
         dropdowns_row = QtWidgets.QHBoxLayout()
         dropdowns_row.setSpacing(16)
         
-        dropdown_style = """
-            QComboBox {
-                background: #2a2a2a;
-                color: #fff;
-                border: 1px solid #444;
-                border-radius: 6px;
-                padding: 6px 12px;
-                font-size: 12px;
-                min-width: 130px;
-            }
-            QComboBox:hover {
-                border: 1px solid #6c5ce7;
-            }
-            QComboBox::drop-down {
-                border: none;
-                width: 20px;
-            }
-            QComboBox::down-arrow {
-                image: none;
-                border-left: 4px solid transparent;
-                border-right: 4px solid transparent;
-                border-top: 6px solid #888;
-                margin-right: 8px;
-            }
-            QComboBox QAbstractItemView {
-                background: #2a2a2a;
-                color: #fff;
-                selection-background-color: #6c5ce7;
-                border: 1px solid #444;
-                border-radius: 4px;
-            }
-        """
-        
         # Mode dropdown
         mode_label = QtWidgets.QLabel("🎮 Mode")
-        mode_label.setStyleSheet("font-weight: 600; color: #74b9ff; font-size: 12px;")
+        mode_label.setStyleSheet("font-weight: 600; font-size: 12px;")
         dropdowns_row.addWidget(mode_label)
         
         self.mode_combo = QtWidgets.QComboBox()
-        self.mode_combo.setStyleSheet(dropdown_style)
+        self.mode_combo.setMinimumWidth(130)
         self.mode_combo.setFocusPolicy(QtCore.Qt.StrongFocus)  # Require click to focus
         self.mode_combo.wheelEvent = lambda e: e.ignore()  # Disable scroll wheel
         self._mode_values = []  # Store mode values for lookup
@@ -3260,11 +3221,11 @@ class TimerTab(QtWidgets.QWidget):
         
         # Alert dropdown
         notify_label = QtWidgets.QLabel("🔔 Alert")
-        notify_label.setStyleSheet("font-weight: 600; color: #00b894; font-size: 12px;")
+        notify_label.setStyleSheet("font-weight: 600; font-size: 12px;")
         dropdowns_row.addWidget(notify_label)
         
         self.notify_combo = QtWidgets.QComboBox()
-        self.notify_combo.setStyleSheet(dropdown_style.replace("#6c5ce7", "#00b894"))
+        self.notify_combo.setMinimumWidth(130)
         self.notify_combo.setFocusPolicy(QtCore.Qt.StrongFocus)  # Require click to focus
         self.notify_combo.wheelEvent = lambda e: e.ignore()  # Disable scroll wheel
         self._notify_values = []  # Store notify keys for lookup
@@ -3290,15 +3251,7 @@ class TimerTab(QtWidgets.QWidget):
         self.status_label.setVisible(False)
 
         # === REWARDS INFO (Collapsible) ===
-        rewards_card = QtWidgets.QFrame()
-        rewards_card.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Maximum)
-        rewards_card.setStyleSheet("""
-            QFrame {
-                background: #252525;
-                border: 1px solid #3d3d3d;
-                border-radius: 8px;
-            }
-        """)
+        rewards_card = create_card()
         rewards_layout = QtWidgets.QVBoxLayout(rewards_card)
         rewards_layout.setContentsMargins(12, 8, 12, 8)
         rewards_layout.setSpacing(6)
@@ -3306,24 +3259,15 @@ class TimerTab(QtWidgets.QWidget):
         # Rewards header with toggle
         rewards_header = QtWidgets.QHBoxLayout()
         rewards_title = QtWidgets.QLabel("🎁 Rewards Guide")
-        rewards_title.setStyleSheet("color: #ffeaa7; font-weight: 600; font-size: 11px;")
+        rewards_title.setProperty("themeRole", "reward")
+        rewards_title.setStyleSheet("font-weight: 600; font-size: 11px;")
         rewards_header.addWidget(rewards_title)
         rewards_header.addStretch()
         
         self.rewards_toggle_btn = QtWidgets.QPushButton("▼")
         self.rewards_toggle_btn.setFixedSize(24, 24)
         self.rewards_toggle_btn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.rewards_toggle_btn.setStyleSheet("""
-            QPushButton {
-                background: transparent;
-                color: #888;
-                border: none;
-                font-size: 10px;
-            }
-            QPushButton:hover {
-                color: #ffeaa7;
-            }
-        """)
+        self.rewards_toggle_btn.setStyleSheet("padding: 0; font-size: 10px;")
         self.rewards_toggle_btn.clicked.connect(self._toggle_rewards_info)
         rewards_header.addWidget(self.rewards_toggle_btn)
         rewards_layout.addLayout(rewards_header)
@@ -3335,26 +3279,29 @@ class TimerTab(QtWidgets.QWidget):
         rewards_content_layout.setSpacing(4)
         
         rewards_info = QtWidgets.QLabel(
-            "<span style='color:#b2bec3; font-size:10px;'>Complete focus sessions to earn gear. Longer = better rarity!</span>"
+            "Complete focus sessions to earn gear. Longer = better rarity!"
         )
+        rewards_info.setProperty("themeRole", "muted")
+        rewards_info.setStyleSheet("font-size: 10px;")
         rewards_content_layout.addWidget(rewards_info)
         
         rewards_table = QtWidgets.QLabel(
-            "<table style='font-size:10px; color:#777;'>"
-            "<tr style='color:#ffeaa7;'><th style='padding:2px 6px;'>Duration</th><th>Common</th><th>Uncommon</th><th>Rare</th><th>Epic</th><th>Legendary</th></tr>"
+            "<table>"
+            "<tr><th style='padding:2px 6px;'>Duration</th><th>Common</th><th>Uncommon</th><th>Rare</th><th>Epic</th><th>Legendary</th></tr>"
             "<tr><td>&lt;30m</td><td>50%</td><td>30%</td><td>15%</td><td>4%</td><td>1%</td></tr>"
-            "<tr><td>30m</td><td style='color:#4caf50;'>80%</td><td>15%</td><td>5%</td><td>-</td><td>-</td></tr>"
-            "<tr><td>1h</td><td>20%</td><td style='color:#4caf50;'>60%</td><td>15%</td><td>5%</td><td>-</td></tr>"
-            "<tr><td>2h</td><td>5%</td><td>15%</td><td style='color:#2196f3;'>60%</td><td>15%</td><td>5%</td></tr>"
-            "<tr><td>3h</td><td>-</td><td>5%</td><td>15%</td><td style='color:#9c27b0;'>60%</td><td>20%</td></tr>"
-            "<tr><td>4h+</td><td>-</td><td>-</td><td>5%</td><td>15%</td><td style='color:#ff9800;'>80%</td></tr>"
+            "<tr><td>30m</td><td><b>80%</b></td><td>15%</td><td>5%</td><td>-</td><td>-</td></tr>"
+            "<tr><td>1h</td><td>20%</td><td><b>60%</b></td><td>15%</td><td>5%</td><td>-</td></tr>"
+            "<tr><td>2h</td><td>5%</td><td>15%</td><td><b>60%</b></td><td>15%</td><td>5%</td></tr>"
+            "<tr><td>3h</td><td>-</td><td>5%</td><td>15%</td><td><b>60%</b></td><td>20%</td></tr>"
+            "<tr><td>4h+</td><td>-</td><td>-</td><td>5%</td><td>15%</td><td><b>80%</b></td></tr>"
             "</table>"
         )
-        rewards_table.setStyleSheet("background: transparent;")
+        rewards_table.setStyleSheet("font-size: 10px; background: transparent;")
         rewards_content_layout.addWidget(rewards_table)
         
-        rewards_bonus = QtWidgets.QLabel("<span style='color:#74b9ff;'>Streak:</span> +1 tier/7d | <span style='color:#fdcb6e;'>XP:</span> 25 + 2/min")
-        rewards_bonus.setStyleSheet("font-size: 10px; color: #666; background: transparent;")
+        rewards_bonus = QtWidgets.QLabel("<b>Streak:</b> +1 tier/7d | <b>XP:</b> 25 + 2/min")
+        rewards_bonus.setProperty("themeRole", "muted")
+        rewards_bonus.setStyleSheet("font-size: 10px; background: transparent;")
         rewards_content_layout.addWidget(rewards_bonus)
         
         self.rewards_content.setVisible(False)  # Collapsed by default
@@ -3362,15 +3309,7 @@ class TimerTab(QtWidgets.QWidget):
         layout.addWidget(rewards_card)
 
         # === FOCUS PROGRESS CHART ===
-        chart_card = QtWidgets.QFrame()
-        chart_card.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Maximum)
-        chart_card.setStyleSheet("""
-            QFrame {
-                background: #252525;
-                border: 1px solid #3d3d3d;
-                border-radius: 8px;
-            }
-        """)
+        chart_card = create_card()
         chart_layout = QtWidgets.QVBoxLayout(chart_card)
         chart_layout.setContentsMargins(12, 8, 12, 8)
         chart_layout.setSpacing(6)
@@ -3378,24 +3317,15 @@ class TimerTab(QtWidgets.QWidget):
         # Chart header with toggle
         chart_header = QtWidgets.QHBoxLayout()
         chart_title = QtWidgets.QLabel("📊 Focus History")
-        chart_title.setStyleSheet("color: #a29bfe; font-weight: 600; font-size: 11px;")
+        chart_title.setProperty("themeRole", "info")
+        chart_title.setStyleSheet("font-weight: 600; font-size: 11px;")
         chart_header.addWidget(chart_title)
         chart_header.addStretch()
         
         self.chart_toggle_btn = QtWidgets.QPushButton("▼")
         self.chart_toggle_btn.setFixedSize(24, 24)
         self.chart_toggle_btn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.chart_toggle_btn.setStyleSheet("""
-            QPushButton {
-                background: transparent;
-                color: #888;
-                border: none;
-                font-size: 10px;
-            }
-            QPushButton:hover {
-                color: #a29bfe;
-            }
-        """)
+        self.chart_toggle_btn.setStyleSheet("padding: 0; font-size: 10px;")
         self.chart_toggle_btn.clicked.connect(self._toggle_chart)
         chart_header.addWidget(self.chart_toggle_btn)
         chart_layout.addLayout(chart_header)
@@ -3425,22 +3355,7 @@ class TimerTab(QtWidgets.QWidget):
         self.log_past_btn = QtWidgets.QPushButton("📝 Log Past Session")
         self.log_past_btn.setToolTip("Forgot to start the timer? Log a focus session you already completed.")
         self.log_past_btn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.log_past_btn.setStyleSheet("""
-            QPushButton {
-                background: #333;
-                color: #aaa;
-                font-size: 11px;
-                font-weight: 500;
-                border-radius: 6px;
-                border: 1px solid #444;
-                padding: 8px 16px;
-            }
-            QPushButton:hover {
-                background: #3d3d3d;
-                color: #fff;
-                border-color: #555;
-            }
-        """)
+        self.log_past_btn.setStyleSheet("font-size: 11px; padding: 8px 16px;")
         self.log_past_btn.clicked.connect(self._show_log_past_session_dialog)
         bottom_row.addWidget(self.log_past_btn)
         
@@ -3623,28 +3538,10 @@ class TimerTab(QtWidgets.QWidget):
         self.blocker.save_config()
 
     def _set_action_btn_start_style(self) -> None:
-        """Set the action button to Start style (green, modern)."""
+        """Display the idle action and configuration controls."""
         self.action_btn.setText("▶  Start Focus Session")
         self.action_btn.setToolTip("Start a focus session using your selected enforcement mode.")
-        self.action_btn.setStyleSheet("""
-            QPushButton {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #00d2a0, stop:1 #00b894);
-                color: white;
-                font-size: 16px;
-                font-weight: bold;
-                border-radius: 12px;
-                border: none;
-                padding: 14px 28px;
-            }
-            QPushButton:hover {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #55efc4, stop:1 #00d2a0);
-            }
-            QPushButton:pressed {
-                background: #00a884;
-            }
-        """)
+        _set_theme_role(self.action_btn, "primary")
         # Hide progress elements when not running
         if hasattr(self, 'session_progress'):
             self.session_progress.setVisible(False)
@@ -3657,28 +3554,10 @@ class TimerTab(QtWidgets.QWidget):
             self._update_motivation_message()
 
     def _set_action_btn_stop_style(self) -> None:
-        """Set the action button to Stop style (red, modern)."""
+        """Display the active session action and progress."""
         self.action_btn.setText("⏹  Stop Session")
         self.action_btn.setToolTip("Click to stop the current session early.")
-        self.action_btn.setStyleSheet("""
-            QPushButton {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #ff6b6b, stop:1 #d63031);
-                color: white;
-                font-size: 16px;
-                font-weight: bold;
-                border-radius: 12px;
-                border: none;
-                padding: 14px 28px;
-            }
-            QPushButton:hover {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #ff8787, stop:1 #ff6b6b);
-            }
-            QPushButton:pressed {
-                background: #c0392b;
-            }
-        """)
+        _set_theme_role(self.action_btn, "danger")
         # Show progress elements when running
         if hasattr(self, 'session_progress'):
             self.session_progress.setVisible(True)
@@ -3702,12 +3581,7 @@ class TimerTab(QtWidgets.QWidget):
         
         # Duration display label
         if hasattr(self, 'duration_display'):
-            self.duration_display.setStyleSheet(
-                "background: #3d3d5c; color: #a29bfe; font-weight: bold; "
-                "border-radius: 6px; padding: 4px 12px;" if enabled else
-                "background: #2d2d3c; color: #666; font-weight: bold; "
-                "border-radius: 6px; padding: 4px 12px;"
-            )
+            self.duration_display.setEnabled(enabled)
         
         # Mode combo
         if hasattr(self, 'mode_combo'):
@@ -5937,14 +5811,7 @@ class IntegratedHealthChartWidget(QtWidgets.QWidget):
     
     # Theme colors
     COLORS = {
-        "background": "#1a1a2e",
-        "border": "#4a4a6a",
-        "grid": "#2a2a4a",
-        "text": "#888888",
-        "text_light": "#aaaaaa",
-        "goal_line": "#4ade80",
         "average_fill": (100, 200, 100, 30),
-        "health_score_bg": "#2a3a2a",
     }
     
     def __init__(self, parent: Optional[QtWidgets.QWidget] = None) -> None:
@@ -6425,10 +6292,10 @@ class IntegratedHealthChartWidget(QtWidgets.QWidget):
             height = rect.height()
             
             # Background
-            painter.fillRect(rect, QtGui.QColor(self.COLORS["background"]))
+            painter.fillRect(rect, QtGui.QColor(current_theme().background))
             
             # Border
-            painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["border"]), 1))
+            painter.setPen(QtGui.QPen(QtGui.QColor(current_theme().border), 1))
             painter.drawRect(rect.adjusted(0, 0, -1, -1))
             
             # Get sorted dates
@@ -6437,7 +6304,7 @@ class IntegratedHealthChartWidget(QtWidgets.QWidget):
             
             if not dates:
                 # No data message
-                painter.setPen(QtGui.QColor(self.COLORS["text_light"]))
+                painter.setPen(QtGui.QColor(current_theme().text))
                 painter.setFont(QtGui.QFont("Arial", 12))
                 painter.drawText(rect, QtCore.Qt.AlignCenter, "No health data available\nStart tracking to see your progress!")
                 return
@@ -6479,12 +6346,12 @@ class IntegratedHealthChartWidget(QtWidgets.QWidget):
             
             # Draw 100% goal line
             goal_y = chart_bottom - (100 - y_min) / (y_max - y_min) * chart_height
-            painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["goal_line"]), 1, QtCore.Qt.DashLine))
+            painter.setPen(QtGui.QPen(QtGui.QColor(current_theme().success), 1, QtCore.Qt.DashLine))
             painter.drawLine(int(chart_left), int(goal_y), int(chart_right), int(goal_y))
             
             # Goal line label
             painter.setFont(QtGui.QFont("Arial", 8))
-            painter.setPen(QtGui.QColor(self.COLORS["goal_line"]))
+            painter.setPen(QtGui.QColor(current_theme().success))
             painter.drawText(int(chart_right + 3), int(goal_y + 4), "Goal (100%)")
             
             # Calculate x_step with division safety
@@ -6587,7 +6454,7 @@ class IntegratedHealthChartWidget(QtWidgets.QWidget):
     
     def _draw_grid(self, painter, left, top, right, bottom, y_min, y_max) -> None:
         """Draw grid lines and Y-axis labels."""
-        painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["grid"]), 1))
+        painter.setPen(QtGui.QPen(_chart_grid_color(), 1))
         
         chart_height = bottom - top
         
@@ -6600,10 +6467,10 @@ class IntegratedHealthChartWidget(QtWidgets.QWidget):
             painter.drawLine(int(left), int(y), int(right), int(y))
             
             # Y-axis labels
-            painter.setPen(QtGui.QColor(self.COLORS["text"]))
+            painter.setPen(QtGui.QColor(current_theme().muted))
             painter.setFont(QtGui.QFont("Arial", 9))
             painter.drawText(int(left - 45), int(y + 4), f"{val}%")
-            painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["grid"]), 1))
+            painter.setPen(QtGui.QPen(_chart_grid_color(), 1))
             
         # Axis title
         painter.save()
@@ -6615,7 +6482,7 @@ class IntegratedHealthChartWidget(QtWidgets.QWidget):
     def _draw_x_axis(self, painter, dates, left, bottom, x_step) -> None:
         """Draw X-axis date labels."""
         painter.setFont(QtGui.QFont("Arial", 8))
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         
         # Show every Nth label to avoid crowding
         skip = max(1, len(dates) // 10)
@@ -6644,7 +6511,7 @@ class IntegratedHealthChartWidget(QtWidgets.QWidget):
         """Draw chart title and health score."""
         # Title
         painter.setFont(QtGui.QFont("Arial", 12, QtGui.QFont.Bold))
-        painter.setPen(QtGui.QColor("#a5b4fc"))
+        painter.setPen(QtGui.QColor(current_theme().primary))
         painter.drawText(self.MARGIN_LEFT, 25, "📊 Integrated Health Dashboard")
         
         # Health score badge
@@ -6692,7 +6559,7 @@ class IntegratedHealthChartWidget(QtWidgets.QWidget):
             painter.drawRect(int(legend_x), int(y), 12, 12)
             
             # Draw label with trend arrow
-            painter.setPen(color if is_visible else QtGui.QColor("#666666"))
+            painter.setPen(color if is_visible else QtGui.QColor(current_theme().muted))
             trend = self._cached_trends.get(metric, "stable") if self._cached_trends else "stable"
             trend_arrow = "↑" if trend == "up" else ("↓" if trend == "down" else "→")
             label = f"{config['icon']} {config['label']} {trend_arrow}"
@@ -6770,8 +6637,8 @@ class IntegratedHealthChartWidget(QtWidgets.QWidget):
             tooltip_y = max(5, min(self.height() - tooltip_height - 5, tooltip_y))  # Keep on screen
             
             # Draw tooltip background
-            painter.setBrush(QtGui.QColor(30, 30, 50, 240))
-            painter.setPen(QtGui.QPen(QtGui.QColor("#6366f1"), 1))
+            painter.setBrush(QtGui.QColor(current_theme().raised))
+            painter.setPen(QtGui.QPen(QtGui.QColor(current_theme().border), 1))
             painter.drawRoundedRect(
                 int(tooltip_x), int(tooltip_y),
                 int(max_width), int(tooltip_height),
@@ -6779,7 +6646,7 @@ class IntegratedHealthChartWidget(QtWidgets.QWidget):
             )
             
             # Draw tooltip text
-            painter.setPen(QtGui.QColor("#e5e7eb"))
+            painter.setPen(QtGui.QColor(current_theme().text))
             for i, line in enumerate(lines):
                 painter.drawText(
                     int(tooltip_x + 10),
@@ -6929,6 +6796,7 @@ class HourlyTimelineWidget(QtWidgets.QWidget):
         self.update()
     
     def paintEvent(self, event):
+        theme = current_theme()
         painter = QtGui.QPainter(self)
         painter.setRenderHint(QtGui.QPainter.Antialiasing)
         
@@ -6949,7 +6817,7 @@ class HourlyTimelineWidget(QtWidgets.QWidget):
             return
         
         # Background
-        painter.fillRect(rect, QtGui.QColor("#333333"))
+        painter.fillRect(rect, QtGui.QColor(theme.background))
         
         # Find max value for scaling
         max_val = max(self.hourly_data) if max(self.hourly_data) > 0 else 1
@@ -6975,18 +6843,18 @@ class HourlyTimelineWidget(QtWidgets.QWidget):
             elif intensity > 0:
                 color = QtGui.QColor("#5eead4")  # Light cyan
             else:
-                color = QtGui.QColor("#374151")  # Dark gray for zero
+                color = QtGui.QColor(theme.raised)  # Dark gray for zero
             
             # Draw bar
             bar_rect = QtCore.QRectF(x + 1, chart_bottom - bar_height, bar_width - 2, bar_height)
             painter.fillRect(bar_rect, color)
             
             # Draw subtle border
-            painter.setPen(QtGui.QPen(QtGui.QColor("#555"), 0.5))
+            painter.setPen(QtGui.QPen(QtGui.QColor(theme.border), 0.5))
             painter.drawRect(bar_rect)
         
         # Draw hour labels (every 3 hours)
-        painter.setPen(QtGui.QColor("#9ca3af"))
+        painter.setPen(QtGui.QColor(theme.muted))
         painter.setFont(QtGui.QFont("Arial", 8))
         for hour in range(0, 25, 3):
             x = chart_left + hour * bar_width
@@ -7001,13 +6869,13 @@ class HourlyTimelineWidget(QtWidgets.QWidget):
         painter.drawText(chart_left - 5, chart_bottom + 15, "00")
         
         # Draw Y-axis labels (max value)
-        painter.setPen(QtGui.QColor("#6b7280"))
+        painter.setPen(QtGui.QColor(theme.muted))
         if max_val > 0:
             painter.drawText(2, chart_top + 10, f"{int(max_val)}m")
         painter.drawText(2, chart_bottom, "0m")
         
         # Draw horizontal grid line at top
-        painter.setPen(QtGui.QPen(QtGui.QColor("#444"), 1, QtCore.Qt.DashLine))
+        painter.setPen(QtGui.QPen(QtGui.QColor(theme.border), 1, QtCore.Qt.DashLine))
         painter.drawLine(chart_left, chart_top, chart_right, chart_top)
 
 
@@ -7031,6 +6899,7 @@ class DayOfWeekPatternWidget(QtWidgets.QWidget):
         self.update()
     
     def paintEvent(self, event):
+        theme = current_theme()
         painter = QtGui.QPainter(self)
         painter.setRenderHint(QtGui.QPainter.Antialiasing)
         
@@ -7051,7 +6920,7 @@ class DayOfWeekPatternWidget(QtWidgets.QWidget):
             return
         
         # Background
-        painter.fillRect(rect, QtGui.QColor("#333333"))
+        painter.fillRect(rect, QtGui.QColor(theme.background))
         
         # Find max value for scaling (use upper CI bounds)
         max_val = max(d[2] for d in self.dow_data) if any(d[2] > 0 for d in self.dow_data) else 60
@@ -7090,7 +6959,7 @@ class DayOfWeekPatternWidget(QtWidgets.QWidget):
                 ci_bottom = int(chart_bottom - lower_height)
                 
                 # Vertical line
-                painter.setPen(QtGui.QPen(QtGui.QColor("#6b7280"), 2))
+                painter.setPen(QtGui.QPen(QtGui.QColor(theme.muted), 2))
                 painter.drawLine(ci_x, ci_top, ci_x, ci_bottom)
                 
                 # Horizontal caps
@@ -7106,14 +6975,14 @@ class DayOfWeekPatternWidget(QtWidgets.QWidget):
             
             # Draw value on top of bar
             if mean > 0:
-                painter.setPen(QtGui.QColor("#e5e7eb"))
+                painter.setPen(QtGui.QColor(theme.text))
                 painter.setFont(QtGui.QFont("Arial", 8, QtGui.QFont.Bold))
                 value_text = f"{int(mean)}m" if mean < 60 else f"{mean/60:.1f}h"
                 text_rect = QtCore.QRectF(bar_left - 5, chart_bottom - mean_height - 15, bar_inner_width + 10, 15)
                 painter.drawText(text_rect, QtCore.Qt.AlignCenter, value_text)
         
         # Draw day labels
-        painter.setPen(QtGui.QColor("#9ca3af"))
+        painter.setPen(QtGui.QColor(theme.muted))
         painter.setFont(QtGui.QFont("Arial", 9))
         for day_idx, day_name in enumerate(self.day_names):
             center_x = chart_left + day_idx * bar_width + bar_width / 2
@@ -7121,7 +6990,7 @@ class DayOfWeekPatternWidget(QtWidgets.QWidget):
             painter.drawText(text_rect, QtCore.Qt.AlignCenter, day_name)
         
         # Draw Y-axis labels
-        painter.setPen(QtGui.QColor("#6b7280"))
+        painter.setPen(QtGui.QColor(theme.muted))
         painter.setFont(QtGui.QFont("Arial", 8))
         if max_val >= 60:
             painter.drawText(2, chart_top + 10, f"{max_val/60:.1f}h")
@@ -7130,7 +6999,7 @@ class DayOfWeekPatternWidget(QtWidgets.QWidget):
         painter.drawText(2, chart_bottom, "0")
         
         # Draw horizontal grid lines
-        painter.setPen(QtGui.QPen(QtGui.QColor("#444"), 1, QtCore.Qt.DashLine))
+        painter.setPen(QtGui.QPen(QtGui.QColor(theme.border), 1, QtCore.Qt.DashLine))
         painter.drawLine(chart_left, chart_top, chart_right, chart_top)
         mid_y = chart_top + chart_height / 2
         painter.drawLine(chart_left, int(mid_y), chart_right, int(mid_y))
@@ -7167,7 +7036,7 @@ class StatsTab(QtWidgets.QWidget):
         title.setFont(QtGui.QFont("Arial", 16, QtGui.QFont.Bold))
         title.setStyleSheet("""
             QLabel {
-                color: #a5b4fc;
+                color: palette(highlight);
                 padding: 8px;
                 margin-bottom: 8px;
             }
@@ -7179,8 +7048,8 @@ class StatsTab(QtWidgets.QWidget):
         self.chad_tips_section = QtWidgets.QGroupBox()
         self.chad_tips_section.setStyleSheet("""
             QGroupBox {
-                background: #2a2a2a;
-                border: 1px solid #3d3d3d;
+                background: palette(base);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
                 padding: 16px;
                 margin-top: 8px;
@@ -7194,7 +7063,7 @@ class StatsTab(QtWidgets.QWidget):
         # Chad section title
         self.chad_section_title = QtWidgets.QLabel("🤖 AGI Assistant Productivity Tips")
         self.chad_section_title.setFont(QtGui.QFont("Arial", 12, QtGui.QFont.Bold))
-        self.chad_section_title.setStyleSheet("color: #a5b4fc; padding: 4px;")
+        self.chad_section_title.setStyleSheet("color: palette(highlight); padding: 4px;")
         chad_layout.addWidget(self.chad_section_title)
         
         # Entity card container (icon + name)
@@ -7207,8 +7076,8 @@ class StatsTab(QtWidgets.QWidget):
         self.chad_icon_label.setAlignment(QtCore.Qt.AlignCenter)
         self.chad_icon_label.setStyleSheet("""
             QLabel {
-                background: #333;
-                border: 1px solid #444;
+                background: palette(alternate-base);
+                border: 1px solid palette(mid);
                 border-radius: 6px;
             }
         """)
@@ -7217,11 +7086,11 @@ class StatsTab(QtWidgets.QWidget):
         # Entity name and tip number
         chad_info = QtWidgets.QVBoxLayout()
         self.chad_entity_name = QtWidgets.QLabel("AGI Assistant Chad")
-        self.chad_entity_name.setStyleSheet("color: #9ca3af; font-size: 10px;")
+        self.chad_entity_name.setStyleSheet("color: palette(placeholder-text); font-size: 10px;")
         chad_info.addWidget(self.chad_entity_name)
         
         self.chad_tip_number = QtWidgets.QLabel("Tip #1 of 100")
-        self.chad_tip_number.setStyleSheet("color: #9ca3af; font-size: 10px;")
+        self.chad_tip_number.setStyleSheet("color: palette(placeholder-text); font-size: 10px;")
         self.chad_tip_number.hide()  # Hidden - tip number not important
         chad_info.addWidget(self.chad_tip_number)
         
@@ -7234,11 +7103,11 @@ class StatsTab(QtWidgets.QWidget):
         self.chad_tip_text.setWordWrap(True)
         self.chad_tip_text.setStyleSheet("""
             QLabel {
-                background: #333;
-                border: 1px solid #444;
+                background: palette(alternate-base);
+                border: 1px solid palette(mid);
                 border-radius: 6px;
                 padding: 14px;
-                color: #f0f0f0;
+                color: palette(window-text);
                 font-size: 14px;
                 line-height: 1.5;
             }
@@ -7261,8 +7130,8 @@ class StatsTab(QtWidgets.QWidget):
                 background: #22c55e;
             }
             QPushButton:disabled {
-                background: #3d3d3d;
-                color: #888;
+                background: palette(base);
+                color: palette(placeholder-text);
             }
         """)
         self.chad_acknowledge_btn.clicked.connect(self._acknowledge_chad_tip)
@@ -7274,8 +7143,8 @@ class StatsTab(QtWidgets.QWidget):
         overview_group = QtWidgets.QGroupBox()
         overview_group.setStyleSheet("""
             QGroupBox {
-                background: #2a2a2a;
-                border: 1px solid #3d3d3d;
+                background: palette(base);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
                 padding: 16px;
                 margin-top: 8px;
@@ -7289,8 +7158,8 @@ class StatsTab(QtWidgets.QWidget):
             card = QtWidgets.QFrame()
             card.setStyleSheet(f"""
                 QFrame {{
-                    background: #333333;
-                    border: 1px solid #444444;
+                    background: palette(alternate-base);
+                    border: 1px solid palette(mid);
                     border-radius: 8px;
                     padding: 12px;
                 }}
@@ -7300,11 +7169,11 @@ class StatsTab(QtWidgets.QWidget):
             
             label = QtWidgets.QLabel(f"{icon} {label_text}")
             label.setFont(QtGui.QFont("Arial", 9))
-            label.setStyleSheet("color: #9ca3af; font-weight: 500;")
+            label.setStyleSheet("color: palette(placeholder-text); font-weight: 500;")
             card_layout.addWidget(label)
             
             value_widget.setFont(QtGui.QFont("Arial", 20, QtGui.QFont.Bold))
-            value_widget.setStyleSheet(f"color: #e5e7eb; padding: 4px;")
+            value_widget.setStyleSheet(f"color: palette(window-text); padding: 4px;")
             value_widget.setAlignment(QtCore.Qt.AlignCenter)
             card_layout.addWidget(value_widget)
             
@@ -7333,8 +7202,8 @@ class StatsTab(QtWidgets.QWidget):
         goals_group = QtWidgets.QGroupBox()
         goals_group.setStyleSheet("""
             QGroupBox {
-                background: #2a2a2a;
-                border: 1px solid #3d3d3d;
+                background: palette(base);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
                 padding: 16px;
                 margin-top: 8px;
@@ -7346,15 +7215,15 @@ class StatsTab(QtWidgets.QWidget):
         # Goals title
         goals_title = QtWidgets.QLabel("🎯 Focus Goals")
         goals_title.setFont(QtGui.QFont("Arial", 12, QtGui.QFont.Bold))
-        goals_title.setStyleSheet("color: #a5b4fc; padding: 4px;")
+        goals_title.setStyleSheet("color: palette(highlight); padding: 4px;")
         goals_layout.addWidget(goals_title)
 
         # Weekly goal - dark theme
         weekly_card = QtWidgets.QFrame()
         weekly_card.setStyleSheet("""
             QFrame {
-                background: #333333;
-                border: 1px solid #444444;
+                background: palette(alternate-base);
+                border: 1px solid palette(mid);
                 border-radius: 6px;
                 padding: 10px;
             }
@@ -7364,7 +7233,7 @@ class StatsTab(QtWidgets.QWidget):
         
         weekly_label = QtWidgets.QLabel("📅 Weekly Goal")
         weekly_label.setFont(QtGui.QFont("Arial", 10, QtGui.QFont.Bold))
-        weekly_label.setStyleSheet("color: #93c5fd;")
+        weekly_label.setStyleSheet("color: palette(link);")
         weekly_layout.addWidget(weekly_label)
         
         self.weekly_bar = QtWidgets.QProgressBar()
@@ -7372,12 +7241,12 @@ class StatsTab(QtWidgets.QWidget):
         self.weekly_bar.setTextVisible(True)
         self.weekly_bar.setStyleSheet("""
             QProgressBar {
-                border: 1px solid #4a4a4a;
+                border: 1px solid palette(mid);
                 border-radius: 4px;
                 text-align: center;
-                background: #2a2a2a;
+                background: palette(base);
                 height: 24px;
-                color: #e5e7eb;
+                color: palette(window-text);
             }
             QProgressBar::chunk {
                 background: #6366f1;
@@ -7388,19 +7257,19 @@ class StatsTab(QtWidgets.QWidget):
         
         weekly_controls = QtWidgets.QHBoxLayout()
         target_lbl = QtWidgets.QLabel("Target:")
-        target_lbl.setStyleSheet("color: #9ca3af;")
+        target_lbl.setStyleSheet("color: palette(placeholder-text);")
         weekly_controls.addWidget(target_lbl)
         self.weekly_target = NoScrollDoubleSpinBox()
         self.weekly_target.setRange(1, 200)
         self.weekly_target.setSuffix(" h")
         self.weekly_target.setStyleSheet("""
             QDoubleSpinBox {
-                border: 1px solid #4a4a4a;
+                border: 1px solid palette(mid);
                 border-radius: 4px;
                 padding: 4px;
                 min-width: 80px;
-                background: #2a2a2a;
-                color: #e5e7eb;
+                background: palette(base);
+                color: palette(window-text);
             }
         """)
         try:
@@ -7433,8 +7302,8 @@ class StatsTab(QtWidgets.QWidget):
         monthly_card = QtWidgets.QFrame()
         monthly_card.setStyleSheet("""
             QFrame {
-                background: #333333;
-                border: 1px solid #444444;
+                background: palette(alternate-base);
+                border: 1px solid palette(mid);
                 border-radius: 6px;
                 padding: 10px;
             }
@@ -7444,7 +7313,7 @@ class StatsTab(QtWidgets.QWidget):
         
         monthly_label = QtWidgets.QLabel("📆 Monthly Goal")
         monthly_label.setFont(QtGui.QFont("Arial", 10, QtGui.QFont.Bold))
-        monthly_label.setStyleSheet("color: #c4b5fd;")
+        monthly_label.setStyleSheet("color: palette(highlight);")
         monthly_layout.addWidget(monthly_label)
         
         self.monthly_bar = QtWidgets.QProgressBar()
@@ -7452,12 +7321,12 @@ class StatsTab(QtWidgets.QWidget):
         self.monthly_bar.setTextVisible(True)
         self.monthly_bar.setStyleSheet("""
             QProgressBar {
-                border: 1px solid #4a4a4a;
+                border: 1px solid palette(mid);
                 border-radius: 4px;
                 text-align: center;
-                background: #2a2a2a;
+                background: palette(base);
                 height: 24px;
-                color: #e5e7eb;
+                color: palette(window-text);
             }
             QProgressBar::chunk {
                 background: #8b5cf6;
@@ -7468,19 +7337,19 @@ class StatsTab(QtWidgets.QWidget):
         
         monthly_controls = QtWidgets.QHBoxLayout()
         target_lbl2 = QtWidgets.QLabel("Target:")
-        target_lbl2.setStyleSheet("color: #9ca3af;")
+        target_lbl2.setStyleSheet("color: palette(placeholder-text);")
         monthly_controls.addWidget(target_lbl2)
         self.monthly_target = NoScrollDoubleSpinBox()
         self.monthly_target.setRange(1, 1000)
         self.monthly_target.setSuffix(" h")
         self.monthly_target.setStyleSheet("""
             QDoubleSpinBox {
-                border: 1px solid #4a4a4a;
+                border: 1px solid palette(mid);
                 border-radius: 4px;
                 padding: 4px;
                 min-width: 80px;
-                background: #2a2a2a;
-                color: #e5e7eb;
+                background: palette(base);
+                color: palette(window-text);
             }
         """)
         try:
@@ -7515,8 +7384,8 @@ class StatsTab(QtWidgets.QWidget):
         week_group = QtWidgets.QGroupBox()
         week_group.setStyleSheet("""
             QGroupBox {
-                background: #2a2a2a;
-                border: 1px solid #3d3d3d;
+                background: palette(base);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
                 padding: 12px;
                 margin-top: 8px;
@@ -7527,7 +7396,7 @@ class StatsTab(QtWidgets.QWidget):
         
         week_title = QtWidgets.QLabel("📊 Weekly Focus Time")
         week_title.setFont(QtGui.QFont("Arial", 11, QtGui.QFont.Bold))
-        week_title.setStyleSheet("color: #a5b4fc; padding: 0px 0px 4px 0px;")
+        week_title.setStyleSheet("color: palette(highlight); padding: 0px 0px 4px 0px;")
         week_layout.addWidget(week_title)
         
         # Store weekly progress bars
@@ -7539,7 +7408,7 @@ class StatsTab(QtWidgets.QWidget):
             
             day_label = QtWidgets.QLabel(day)
             day_label.setFixedWidth(35)
-            day_label.setStyleSheet("color: #9ca3af; font-weight: 500;")
+            day_label.setStyleSheet("color: palette(placeholder-text); font-weight: 500;")
             day_layout.addWidget(day_label)
             
             progress = QtWidgets.QProgressBar()
@@ -7549,11 +7418,11 @@ class StatsTab(QtWidgets.QWidget):
             progress.setFixedHeight(18)
             progress.setStyleSheet("""
                 QProgressBar {
-                    border: 1px solid #444444;
+                    border: 1px solid palette(mid);
                     border-radius: 3px;
-                    background: #333333;
+                    background: palette(alternate-base);
                     text-align: center;
-                    color: #e5e7eb;
+                    color: palette(window-text);
                     font-size: 10px;
                 }
                 QProgressBar::chunk {
@@ -7569,10 +7438,10 @@ class StatsTab(QtWidgets.QWidget):
         # Total summary
         self.week_total_label = QtWidgets.QLabel("")
         self.week_total_label.setStyleSheet("""
-            color: #e5e7eb;
+            color: palette(window-text);
             font-weight: 500;
             padding: 6px 0px 0px 0px;
-            border-top: 1px solid #444444;
+            border-top: 1px solid palette(mid);
             margin-top: 4px;
         """)
         week_layout.addWidget(self.week_total_label)
@@ -7586,8 +7455,8 @@ class StatsTab(QtWidgets.QWidget):
         analytics_group = QtWidgets.QGroupBox()
         analytics_group.setStyleSheet("""
             QGroupBox {
-                background: #2a2a2a;
-                border: 1px solid #3d3d3d;
+                background: palette(base);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
                 padding: 12px;
                 margin-top: 8px;
@@ -7600,13 +7469,13 @@ class StatsTab(QtWidgets.QWidget):
         analytics_header = QtWidgets.QHBoxLayout()
         analytics_title = QtWidgets.QLabel("📈 Productivity Analytics")
         analytics_title.setFont(QtGui.QFont("Arial", 12, QtGui.QFont.Bold))
-        analytics_title.setStyleSheet("color: #a5b4fc; padding: 4px;")
+        analytics_title.setStyleSheet("color: palette(highlight); padding: 4px;")
         analytics_header.addWidget(analytics_title)
         analytics_header.addStretch()
         
         # Period selector
         period_label = QtWidgets.QLabel("Period:")
-        period_label.setStyleSheet("color: #9ca3af;")
+        period_label.setStyleSheet("color: palette(placeholder-text);")
         analytics_header.addWidget(period_label)
         
         self.analytics_period = NoScrollComboBox()
@@ -7618,9 +7487,9 @@ class StatsTab(QtWidgets.QWidget):
         self.analytics_period.setCurrentIndex(1)  # Default: 30 days
         self.analytics_period.setStyleSheet("""
             QComboBox {
-                background: #333;
-                color: #e5e7eb;
-                border: 1px solid #444;
+                background: palette(alternate-base);
+                color: palette(window-text);
+                border: 1px solid palette(mid);
                 border-radius: 4px;
                 padding: 4px 8px;
                 min-width: 120px;
@@ -7629,8 +7498,8 @@ class StatsTab(QtWidgets.QWidget):
                 border: none;
             }
             QComboBox QAbstractItemView {
-                background: #333;
-                color: #e5e7eb;
+                background: palette(alternate-base);
+                color: palette(window-text);
                 selection-background-color: #4f46e5;
             }
         """)
@@ -7642,8 +7511,8 @@ class StatsTab(QtWidgets.QWidget):
         timeline_card = QtWidgets.QFrame()
         timeline_card.setStyleSheet("""
             QFrame {
-                background: #333333;
-                border: 1px solid #444444;
+                background: palette(alternate-base);
+                border: 1px solid palette(mid);
                 border-radius: 6px;
                 padding: 10px;
             }
@@ -7653,11 +7522,11 @@ class StatsTab(QtWidgets.QWidget):
         
         timeline_title = QtWidgets.QLabel("🕐 24-Hour Focus Timeline")
         timeline_title.setFont(QtGui.QFont("Arial", 10, QtGui.QFont.Bold))
-        timeline_title.setStyleSheet("color: #93c5fd;")
+        timeline_title.setStyleSheet("color: palette(link);")
         timeline_layout.addWidget(timeline_title)
         
         timeline_subtitle = QtWidgets.QLabel("Average focus time by hour of day")
-        timeline_subtitle.setStyleSheet("color: #6b7280; font-size: 10px;")
+        timeline_subtitle.setStyleSheet("color: palette(placeholder-text); font-size: 10px;")
         timeline_layout.addWidget(timeline_subtitle)
         
         # Timeline canvas widget
@@ -7677,8 +7546,8 @@ class StatsTab(QtWidgets.QWidget):
         dow_card = QtWidgets.QFrame()
         dow_card.setStyleSheet("""
             QFrame {
-                background: #333333;
-                border: 1px solid #444444;
+                background: palette(alternate-base);
+                border: 1px solid palette(mid);
                 border-radius: 6px;
                 padding: 10px;
             }
@@ -7688,11 +7557,11 @@ class StatsTab(QtWidgets.QWidget):
         
         dow_title = QtWidgets.QLabel("📅 Weekly Productivity Patterns")
         dow_title.setFont(QtGui.QFont("Arial", 10, QtGui.QFont.Bold))
-        dow_title.setStyleSheet("color: #c4b5fd;")
+        dow_title.setStyleSheet("color: palette(highlight);")
         dow_layout.addWidget(dow_title)
         
         dow_subtitle = QtWidgets.QLabel("Average focus time per day of week (with 95% confidence intervals)")
-        dow_subtitle.setStyleSheet("color: #6b7280; font-size: 10px;")
+        dow_subtitle.setStyleSheet("color: palette(placeholder-text); font-size: 10px;")
         dow_layout.addWidget(dow_subtitle)
         
         # Day of week canvas
@@ -7716,8 +7585,8 @@ class StatsTab(QtWidgets.QWidget):
         stats_summary_card = QtWidgets.QFrame()
         stats_summary_card.setStyleSheet("""
             QFrame {
-                background: #333333;
-                border: 1px solid #444444;
+                background: palette(alternate-base);
+                border: 1px solid palette(mid);
                 border-radius: 6px;
                 padding: 10px;
             }
@@ -7726,7 +7595,7 @@ class StatsTab(QtWidgets.QWidget):
         
         stats_summary_title = QtWidgets.QLabel("📊 Statistical Summary")
         stats_summary_title.setFont(QtGui.QFont("Arial", 10, QtGui.QFont.Bold))
-        stats_summary_title.setStyleSheet("color: #fbbf24;")
+        stats_summary_title.setStyleSheet("color: palette(link-visited);")
         stats_summary_layout.addWidget(stats_summary_title)
         
         # Grid of statistics
@@ -7747,7 +7616,7 @@ class StatsTab(QtWidgets.QWidget):
             container_layout.addWidget(value_lbl)
             
             label = QtWidgets.QLabel(label_text)
-            label.setStyleSheet("color: #6b7280; font-size: 9px;")
+            label.setStyleSheet("color: palette(placeholder-text); font-size: 9px;")
             label.setAlignment(QtCore.Qt.AlignCenter)
             container_layout.addWidget(label)
             
@@ -7793,21 +7662,21 @@ class StatsTab(QtWidgets.QWidget):
         wow_layout.setSpacing(12)
         
         self.stat_wow_label = QtWidgets.QLabel("📈 Week-over-Week:")
-        self.stat_wow_label.setStyleSheet("color: #9ca3af; font-size: 10px;")
+        self.stat_wow_label.setStyleSheet("color: palette(placeholder-text); font-size: 10px;")
         wow_layout.addWidget(self.stat_wow_label)
         
         self.stat_wow_value = QtWidgets.QLabel("-")
         self.stat_wow_value.setFont(QtGui.QFont("Arial", 11, QtGui.QFont.Bold))
-        self.stat_wow_value.setStyleSheet("color: #22d3ee;")
+        self.stat_wow_value.setStyleSheet("color: palette(link);")
         wow_layout.addWidget(self.stat_wow_value)
         
         self.stat_vs_avg_label = QtWidgets.QLabel("   vs. Period Avg:")
-        self.stat_vs_avg_label.setStyleSheet("color: #9ca3af; font-size: 10px;")
+        self.stat_vs_avg_label.setStyleSheet("color: palette(placeholder-text); font-size: 10px;")
         wow_layout.addWidget(self.stat_vs_avg_label)
         
         self.stat_vs_avg_value = QtWidgets.QLabel("-")
         self.stat_vs_avg_value.setFont(QtGui.QFont("Arial", 11, QtGui.QFont.Bold))
-        self.stat_vs_avg_value.setStyleSheet("color: #a78bfa;")
+        self.stat_vs_avg_value.setStyleSheet("color: palette(highlight);")
         wow_layout.addWidget(self.stat_vs_avg_value)
         
         wow_layout.addStretch()
@@ -7825,8 +7694,8 @@ class StatsTab(QtWidgets.QWidget):
         health_dashboard_group = QtWidgets.QGroupBox()
         health_dashboard_group.setStyleSheet("""
             QGroupBox {
-                background: #2a2a2a;
-                border: 1px solid #3d3d3d;
+                background: palette(base);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
                 padding: 12px;
                 margin-top: 8px;
@@ -7840,14 +7709,14 @@ class StatsTab(QtWidgets.QWidget):
         
         health_title = QtWidgets.QLabel("🏥 Integrated Health Dashboard")
         health_title.setFont(QtGui.QFont("Arial", 12, QtGui.QFont.Bold))
-        health_title.setStyleSheet("color: #a5b4fc; padding: 4px;")
+        health_title.setStyleSheet("color: palette(highlight); padding: 4px;")
         health_header.addWidget(health_title)
         
         health_header.addStretch()
         
         # Date range selector
         range_label = QtWidgets.QLabel("Range:")
-        range_label.setStyleSheet("color: #9ca3af;")
+        range_label.setStyleSheet("color: palette(placeholder-text);")
         health_header.addWidget(range_label)
         
         self.health_range_combo = NoScrollComboBox()
@@ -7858,9 +7727,9 @@ class StatsTab(QtWidgets.QWidget):
         self.health_range_combo.setCurrentIndex(1)  # Default: 30 days
         self.health_range_combo.setStyleSheet("""
             QComboBox {
-                background: #333;
-                color: #e5e7eb;
-                border: 1px solid #444;
+                background: palette(alternate-base);
+                color: palette(window-text);
+                border: 1px solid palette(mid);
                 border-radius: 4px;
                 padding: 4px 8px;
                 min-width: 90px;
@@ -7869,8 +7738,8 @@ class StatsTab(QtWidgets.QWidget):
                 border: none;
             }
             QComboBox QAbstractItemView {
-                background: #333;
-                color: #e5e7eb;
+                background: palette(alternate-base);
+                color: palette(window-text);
                 selection-background-color: #4f46e5;
             }
         """)
@@ -7883,9 +7752,9 @@ class StatsTab(QtWidgets.QWidget):
         self.health_ma_btn.setCheckable(True)
         self.health_ma_btn.setStyleSheet("""
             QPushButton {
-                background: #333;
-                color: #9ca3af;
-                border: 1px solid #444;
+                background: palette(alternate-base);
+                color: palette(placeholder-text);
+                border: 1px solid palette(mid);
                 border-radius: 4px;
                 padding: 4px 8px;
             }
@@ -7894,7 +7763,7 @@ class StatsTab(QtWidgets.QWidget):
                 color: #fff;
             }
             QPushButton:hover {
-                background: #444;
+                background: palette(button);
             }
         """)
         self.health_ma_btn.clicked.connect(self._on_health_ma_toggle)
@@ -7906,14 +7775,14 @@ class StatsTab(QtWidgets.QWidget):
         health_reset_btn.setFixedWidth(30)
         health_reset_btn.setStyleSheet("""
             QPushButton {
-                background: #333;
-                color: #9ca3af;
-                border: 1px solid #444;
+                background: palette(alternate-base);
+                color: palette(placeholder-text);
+                border: 1px solid palette(mid);
                 border-radius: 4px;
                 padding: 4px;
             }
             QPushButton:hover {
-                background: #444;
+                background: palette(button);
             }
         """)
         health_reset_btn.clicked.connect(self._on_health_reset_view)
@@ -7926,7 +7795,7 @@ class StatsTab(QtWidgets.QWidget):
             "All metrics normalized to goal % (100% = daily goal met). "
             "Click legend items to toggle. Scroll to zoom, drag to pan."
         )
-        health_subtitle.setStyleSheet("color: #6b7280; font-size: 10px; padding: 0 4px;")
+        health_subtitle.setStyleSheet("color: palette(placeholder-text); font-size: 10px; padding: 0 4px;")
         health_subtitle.setWordWrap(True)
         health_dashboard_layout.addWidget(health_subtitle)
         
@@ -7940,7 +7809,7 @@ class StatsTab(QtWidgets.QWidget):
         metric_toggles_layout.setSpacing(6)
         
         toggle_label = QtWidgets.QLabel("Toggle metrics:")
-        toggle_label.setStyleSheet("color: #9ca3af; font-size: 10px;")
+        toggle_label.setStyleSheet("color: palette(placeholder-text); font-size: 10px;")
         metric_toggles_layout.addWidget(toggle_label)
         
         self.metric_toggle_btns = {}
@@ -7958,8 +7827,8 @@ class StatsTab(QtWidgets.QWidget):
                     font-size: 10px;
                 }}
                 QPushButton:!checked {{
-                    background: #333;
-                    color: #666;
+                    background: palette(alternate-base);
+                    color: palette(placeholder-text);
                 }}
                 QPushButton:hover {{
                     opacity: 0.8;
@@ -7979,8 +7848,8 @@ class StatsTab(QtWidgets.QWidget):
             bypass_group = QtWidgets.QGroupBox()
             bypass_group.setStyleSheet("""
                 QGroupBox {
-                    background: #2a2a2a;
-                    border: 1px solid #3d3d3d;
+                    background: palette(base);
+                    border: 1px solid palette(mid);
                     border-radius: 8px;
                     padding: 16px;
                     margin-top: 8px;
@@ -7998,7 +7867,7 @@ class StatsTab(QtWidgets.QWidget):
             session_card = QtWidgets.QFrame()
             session_card.setStyleSheet("""
                 QFrame {
-                    background: #3d2a2a;
+                    background: palette(alternate-base);
                     border: 1px solid #5c4444;
                     border-radius: 6px;
                     padding: 10px;
@@ -8012,7 +7881,7 @@ class StatsTab(QtWidgets.QWidget):
             session_layout.addWidget(self.bypass_session_label)
             
             self.bypass_session_sites = QtWidgets.QLabel("No sites accessed")
-            self.bypass_session_sites.setStyleSheet("color: #9ca3af; padding-left: 8px;")
+            self.bypass_session_sites.setStyleSheet("color: palette(placeholder-text); padding-left: 8px;")
             session_layout.addWidget(self.bypass_session_sites)
             bypass_layout.addWidget(session_card)
             
@@ -8020,8 +7889,8 @@ class StatsTab(QtWidgets.QWidget):
             overall_card = QtWidgets.QFrame()
             overall_card.setStyleSheet("""
                 QFrame {
-                    background: #333333;
-                    border: 1px solid #444444;
+                    background: palette(alternate-base);
+                    border: 1px solid palette(mid);
                     border-radius: 6px;
                     padding: 10px;
                 }
@@ -8030,15 +7899,15 @@ class StatsTab(QtWidgets.QWidget):
 
             self.bypass_total_label = QtWidgets.QLabel("Total attempts: 0")
             self.bypass_total_label.setFont(QtGui.QFont("Arial", 10, QtGui.QFont.Bold))
-            self.bypass_total_label.setStyleSheet("color: #e5e7eb;")
+            self.bypass_total_label.setStyleSheet("color: palette(window-text);")
             overall_layout.addWidget(self.bypass_total_label)
             
             self.bypass_top_sites = QtWidgets.QLabel("Top distractions: -")
-            self.bypass_top_sites.setStyleSheet("padding-left: 8px; color: #9ca3af;")
+            self.bypass_top_sites.setStyleSheet("padding-left: 8px; color: palette(placeholder-text);")
             overall_layout.addWidget(self.bypass_top_sites)
             
             self.bypass_peak_hours = QtWidgets.QLabel("Peak hours: -")
-            self.bypass_peak_hours.setStyleSheet("padding-left: 8px; color: #9ca3af;")
+            self.bypass_peak_hours.setStyleSheet("padding-left: 8px; color: palette(placeholder-text);")
             overall_layout.addWidget(self.bypass_peak_hours)
             bypass_layout.addWidget(overall_card)
 
@@ -8048,11 +7917,11 @@ class StatsTab(QtWidgets.QWidget):
             self.bypass_insights.setMaximumHeight(70)
             self.bypass_insights.setStyleSheet("""
                 QTextEdit {
-                    background: #3d3a2a;
-                    border: 1px solid #5c5944;
+                    background: palette(alternate-base);
+                    border: 1px solid palette(mid);
                     border-radius: 6px;
                     padding: 8px;
-                    color: #fbbf24;
+                    color: palette(link-visited);
                 }
             """)
             bypass_layout.addWidget(self.bypass_insights)
@@ -8080,7 +7949,7 @@ class StatsTab(QtWidgets.QWidget):
         reset_btn = QtWidgets.QPushButton("🔄 Reset All Statistics")
         reset_btn.setStyleSheet("""
             QPushButton {
-                background: #4b5563;
+                background: palette(button);
                 color: white;
                 border: none;
                 border-radius: 4px;
@@ -8089,7 +7958,7 @@ class StatsTab(QtWidgets.QWidget):
                 font-size: 11px;
             }
             QPushButton:hover {
-                background: #374151;
+                background: palette(base);
             }
         """)
         reset_btn.clicked.connect(self._reset_stats)
@@ -8505,13 +8374,13 @@ class StatsTab(QtWidgets.QWidget):
                     self.stat_trend.setStyleSheet("color: #f87171; font-weight: bold;")
                 else:
                     trend_text = "→ 0%"
-                    self.stat_trend.setStyleSheet("color: #94a3b8;")
+                    self.stat_trend.setStyleSheet("color: palette(placeholder-text);")
             else:
                 trend_text = "-"
-                self.stat_trend.setStyleSheet("color: #94a3b8;")
+                self.stat_trend.setStyleSheet("color: palette(placeholder-text);")
         else:
             trend_text = "-"
-            self.stat_trend.setStyleSheet("color: #94a3b8;")
+            self.stat_trend.setStyleSheet("color: palette(placeholder-text);")
         
         # â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         # UPDATE UI LABELS
@@ -8523,7 +8392,7 @@ class StatsTab(QtWidgets.QWidget):
         elif productivity_score >= 60:
             self.stat_productivity_score.setStyleSheet("color: #34d399;")
         elif productivity_score >= 40:
-            self.stat_productivity_score.setStyleSheet("color: #fbbf24;")
+            self.stat_productivity_score.setStyleSheet("color: palette(link-visited);")
         else:
             self.stat_productivity_score.setStyleSheet("color: #f87171;")
         self.stat_productivity_score.setText(f"{productivity_score}")
@@ -8551,7 +8420,7 @@ class StatsTab(QtWidgets.QWidget):
         elif deep_work_pct >= 25:
             self.stat_deep_work.setStyleSheet("color: #f472b6;")
         else:
-            self.stat_deep_work.setStyleSheet("color: #94a3b8;")
+            self.stat_deep_work.setStyleSheet("color: palette(placeholder-text);")
         self.stat_deep_work.setText(f"{deep_work_pct:.0f}%")
         
         # Average session length
@@ -8560,7 +8429,7 @@ class StatsTab(QtWidgets.QWidget):
         elif avg_session >= 25:
             self.stat_avg_session.setStyleSheet("color: #2dd4bf;")
         else:
-            self.stat_avg_session.setStyleSheet("color: #94a3b8;")
+            self.stat_avg_session.setStyleSheet("color: palette(placeholder-text);")
         self.stat_avg_session.setText(f"{avg_session:.0f}m")
         
         # Goal completion rate
@@ -8569,7 +8438,7 @@ class StatsTab(QtWidgets.QWidget):
         elif goal_rate >= 75:
             self.stat_goal_rate.setStyleSheet("color: #34d399;")
         elif goal_rate >= 50:
-            self.stat_goal_rate.setStyleSheet("color: #fbbf24;")
+            self.stat_goal_rate.setStyleSheet("color: palette(link-visited);")
         else:
             self.stat_goal_rate.setStyleSheet("color: #fb923c;")
         self.stat_goal_rate.setText(f"{goal_rate:.0f}%")
@@ -8601,7 +8470,7 @@ class StatsTab(QtWidgets.QWidget):
             self.stat_wow_value.setStyleSheet("color: #f87171; font-weight: bold;")
         else:
             self.stat_wow_value.setText("→ 0%")
-            self.stat_wow_value.setStyleSheet("color: #94a3b8;")
+            self.stat_wow_value.setStyleSheet("color: palette(placeholder-text);")
         
         # Vs period average
         if vs_avg_pct > 0:
@@ -8612,7 +8481,7 @@ class StatsTab(QtWidgets.QWidget):
             self.stat_vs_avg_value.setStyleSheet("color: #f87171; font-weight: bold;")
         else:
             self.stat_vs_avg_value.setText("→ 0%")
-            self.stat_vs_avg_value.setStyleSheet("color: #94a3b8;")
+            self.stat_vs_avg_value.setStyleSheet("color: palette(placeholder-text);")
 
     def _refresh_chad_tips(self) -> None:
         """Refresh the AGI Assistant Chad productivity tips section."""
@@ -8656,14 +8525,14 @@ class StatsTab(QtWidgets.QWidget):
         # Update section title based on variant
         if is_exceptional:
             self.chad_section_title.setText("\u2B50 AGI Assistant (Exceptional) Advanced Tips")
-            self.chad_section_title.setStyleSheet("color: #ffd700; padding: 4px;")
+            self.chad_section_title.setStyleSheet("color: palette(link-visited); padding: 4px;")
             self.chad_entity_name.setText("\u2B50 AGI Assistant Chad")
-            self.chad_entity_name.setStyleSheet("color: #ffd700; font-weight: bold; font-size: 12px;")
+            self.chad_entity_name.setStyleSheet("color: palette(link-visited); font-weight: bold; font-size: 12px;")
         else:
             self.chad_section_title.setText("🤖 AGI Assistant Productivity Tips")
-            self.chad_section_title.setStyleSheet("color: #a5b4fc; padding: 4px;")
+            self.chad_section_title.setStyleSheet("color: palette(highlight); padding: 4px;")
             self.chad_entity_name.setText("AGI Assistant Chad")
-            self.chad_entity_name.setStyleSheet("color: #e5e7eb; font-weight: bold; font-size: 12px;")
+            self.chad_entity_name.setStyleSheet("color: palette(window-text); font-weight: bold; font-size: 12px;")
         
         # Load entity icon
         try:
@@ -8685,7 +8554,7 @@ class StatsTab(QtWidgets.QWidget):
                         if is_exceptional:
                             self.chad_icon_label.setStyleSheet("""
                                 QLabel {
-                                    background: #333;
+                                    background: palette(alternate-base);
                                     border: 2px solid #ffd700;
                                     border-radius: 6px;
                                 }
@@ -8693,8 +8562,8 @@ class StatsTab(QtWidgets.QWidget):
                         else:
                             self.chad_icon_label.setStyleSheet("""
                                 QLabel {
-                                    background: #333;
-                                    border: 1px solid #444;
+                                    background: palette(alternate-base);
+                                    border: 1px solid palette(mid);
                                     border-radius: 6px;
                                 }
                             """)
@@ -8851,6 +8720,35 @@ class SettingsTab(QtWidgets.QWidget):
         user_layout.addWidget(switch_user_btn)
         inner.addWidget(user_group)
 
+        appearance_group = QtWidgets.QGroupBox("Appearance")
+        appearance_layout = QtWidgets.QFormLayout(appearance_group)
+        self._appearance = theme_controller()
+        self.theme_combo = NoScrollComboBox()
+        for theme in THEMES.values():
+            self.theme_combo.addItem(theme.name, theme.id)
+        appearance_layout.addRow("App palette:", self.theme_combo)
+        appearance_note = QtWidgets.QLabel("Applies to all profiles on this Windows account.")
+        appearance_note.setProperty("themeRole", "muted")
+        appearance_note.setWordWrap(True)
+        appearance_layout.addRow(appearance_note)
+        self._sync_theme_selection()
+        self.theme_combo.currentIndexChanged.connect(self._change_theme)
+        self._appearance.changed.connect(self._sync_theme_selection)
+        inner.addWidget(appearance_group)
+
+        if GAMIFICATION_AVAILABLE:
+            adventure_group = QtWidgets.QGroupBox("Adventure Progress")
+            adventure_layout = QtWidgets.QVBoxLayout(adventure_group)
+            adventure_description = QtWidgets.QLabel(
+                "Start a new adventure while keeping your health logs, focus history, goals, and settings."
+            )
+            adventure_description.setWordWrap(True)
+            adventure_layout.addWidget(adventure_description)
+            restart_adventure_btn = QtWidgets.QPushButton("Restart Adventure…")
+            restart_adventure_btn.clicked.connect(self._restart_adventure)
+            adventure_layout.addWidget(restart_adventure_btn, alignment=QtCore.Qt.AlignLeft)
+            inner.addWidget(adventure_group)
+
         # Audio Settings
         audio_group = QtWidgets.QGroupBox("🔊 Audio Settings")
         audio_layout = QtWidgets.QFormLayout(audio_group)
@@ -8909,7 +8807,10 @@ class SettingsTab(QtWidgets.QWidget):
             "<b>Pomodoro 🍅:</b> 25 min work / 5 min break cycles - for productivity"
         )
         mode_info.setWordWrap(True)
-        mode_info.setStyleSheet("padding: 10px; background-color: #2d2d30; color: #e0e0e0; border-radius: 5px; border: 1px solid #3e3e42;")
+        mode_info.setStyleSheet(
+            "padding: 10px; background-color: palette(alternate-base); "
+            "border-radius: 5px; border: 1px solid palette(mid);"
+        )
         mode_layout.addWidget(mode_info)
         inner.addWidget(mode_group)
 
@@ -9025,6 +8926,10 @@ class SettingsTab(QtWidgets.QWidget):
         
         # Current mode status with admin indicator
         self.enforce_status_label = QtWidgets.QLabel()
+        self.enforce_status_label.setStyleSheet(
+            "padding: 8px; background: palette(alternate-base); border-radius: 4px;"
+        )
+        self.enforce_status_label.setWordWrap(True)
         self._update_enforcement_status()
         enforce_layout.addWidget(self.enforce_status_label)
         
@@ -9054,7 +8959,8 @@ class SettingsTab(QtWidgets.QWidget):
             "   • Requires running the app as Administrator\n"
             "   • Best for serious focus sessions"
         )
-        full_desc.setStyleSheet("color: #9ca3af; margin-left: 20px;")
+        full_desc.setProperty("themeRole", "muted")
+        full_desc.setContentsMargins(20, 0, 0, 0)
         enforce_layout.addWidget(full_desc)
         
         enforce_layout.addWidget(self.enforce_light_radio)
@@ -9063,7 +8969,8 @@ class SettingsTab(QtWidgets.QWidget):
             "   • No admin privileges needed - minimal system impact\n"
             "   • Good for building awareness and habits"
         )
-        light_desc.setStyleSheet("color: #9ca3af; margin-left: 20px;")
+        light_desc.setProperty("themeRole", "muted")
+        light_desc.setContentsMargins(20, 0, 0, 0)
         enforce_layout.addWidget(light_desc)
         
         # Reset permission prompts button
@@ -9142,50 +9049,29 @@ class SettingsTab(QtWidgets.QWidget):
         # Show dev mode status hint if enabled
         if self.blocker.dev_mode_enabled:
             dev_hint = QtWidgets.QLabel("🛠️ Developer mode enabled")
-            dev_hint.setStyleSheet("color: #ff9800; font-style: italic;")
+            dev_hint.setProperty("themeRole", "warning")
+            dev_hint.setStyleSheet("font-style: italic;")
             about_layout.addWidget(dev_hint)
         
         inner.addWidget(about_group)
 
         # Factory Reset - DANGER ZONE
         reset_group = QtWidgets.QGroupBox("🚨 Danger Zone")
-        reset_group.setStyleSheet("""
-            QGroupBox {
-                border: 2px solid #e53935;
-                border-radius: 5px;
-                margin-top: 10px;
-                padding-top: 10px;
-            }
-            QGroupBox::title {
-                color: #e53935;
-            }
-        """)
         reset_layout = QtWidgets.QVBoxLayout(reset_group)
         reset_warning = QtWidgets.QLabel(
             "⚠️ <b>Factory Reset</b> permanently deletes this profile's data.\n"
             "• All statistics and history\n"
             "• Weight, sleep, activity, and water tracking data\n"
             "• Hero progress, XP, gear, and story decisions\n"
-            "• All settings and preferences\n\n"
+            "• Settings and preferences for this profile\n\n"
             "<b>This action cannot be undone!</b>"
         )
         reset_warning.setWordWrap(True)
-        reset_warning.setStyleSheet("color: #ff8a80; padding: 10px; background-color: #2a1a1a; border-radius: 5px;")
+        reset_warning.setProperty("themeRole", "danger")
+        reset_warning.setContentsMargins(10, 10, 10, 10)
         reset_layout.addWidget(reset_warning)
         reset_btn = QtWidgets.QPushButton("🗑️ Factory Reset")
-        reset_btn.setStyleSheet("""
-            QPushButton {
-                background-color: #c62828;
-                color: white;
-                border: none;
-                padding: 10px 20px;
-                border-radius: 5px;
-                font-weight: bold;
-            }
-            QPushButton:hover {
-                background-color: #e53935;
-            }
-        """)
+        reset_btn.setProperty("themeRole", "danger")
         reset_btn.clicked.connect(self._factory_reset)
         reset_layout.addWidget(reset_btn)
         inner.addWidget(reset_group)
@@ -9194,13 +9080,22 @@ class SettingsTab(QtWidgets.QWidget):
         scroll.setWidget(container)
         layout.addWidget(scroll)
 
+    def _sync_theme_selection(self) -> None:
+        with QtCore.QSignalBlocker(self.theme_combo):
+            self.theme_combo.setCurrentIndex(self.theme_combo.findData(self._appearance.current.id))
+
+    def _change_theme(self, _index: int) -> None:
+        if not self._appearance.select(self.theme_combo.currentData()):
+            self._sync_theme_selection()
+            show_error(self, "Appearance", "Could not save your app palette.")
+
     def _update_pwd_status(self) -> None:
         if self.blocker.password_hash:
             self.pwd_status.setText("🔐 Password is set")
-            self.pwd_status.setStyleSheet("color: green;")
+            _set_theme_role(self.pwd_status, "success")
         else:
             self.pwd_status.setText("No password set")
-            self.pwd_status.setStyleSheet("color: gray;")
+            _set_theme_role(self.pwd_status, "muted")
 
     def _on_sound_volume_changed(self, value: int) -> None:
         from entitidex.celebration_audio import CelebrationAudioManager
@@ -9405,6 +9300,66 @@ class SettingsTab(QtWidgets.QWidget):
     def _emergency_cleanup(self) -> None:
         self.window()._emergency_cleanup()
 
+    def _adventure_reset_allowed(self) -> bool:
+        if not self._profile_data_change_allowed():
+            return False
+        window = self.window()
+        if getattr(getattr(window, "eye_tab", None), "is_running", False):
+            show_warning(self, "Eye Routine Active", "Finish the current routine before restarting the adventure.")
+            return False
+        if getattr(getattr(window, "game_state", None), "_batch_depth", 0):
+            show_warning(self, "Game Operation in Progress", "Wait for the current game operation to finish.")
+            return False
+        return True
+
+    def _restart_adventure(self) -> None:
+        from html import escape
+
+        window = self.window()
+        blocker = self.blocker
+        game_state = getattr(window, "game_state", None)
+        if game_state is None:
+            show_warning(self, "Adventure Unavailable", "Game progress is unavailable for this profile.")
+            return
+        if not self._adventure_reset_allowed():
+            return
+
+        profile = escape(blocker.username or "Default")
+        if styled_question(
+            self, "Restart Adventure",
+            f"Restart the adventure for {profile}?\n\n"
+            "This resets all stories and heroes in this profile, including choices, unlocks, the adventure diary, "
+            "XP, items, currencies, challenges, Entitidex, and city progress.\n\n"
+            "Your health logs, focus history, goals, and settings will be kept.",
+            ["Cancel", "Restart Adventure"],
+        ) != "Restart Adventure":
+            return
+        if self.blocker is not blocker or window.game_state is not game_state:
+            show_warning(self, "Profile Changed", "The active profile changed. Open this option again to continue.")
+            return
+        if not self._adventure_reset_allowed():
+            return
+
+        try:
+            saved = game_state.reset_adventure()
+        except Exception:
+            logger.exception("Could not reset adventure progress")
+            saved = False
+        if not saved:
+            show_error(self, "Adventure Reset Failed", "Could not save the reset for this profile.")
+            return
+
+        try:
+            window._refresh_after_adventure_reset()
+            story_opened = window._activate_tab("story_tab")
+        except Exception:
+            logger.exception("Could not refresh the window after restarting the adventure")
+            story_opened = False
+        if not story_opened:
+            show_warning(window, "Adventure Restarted", "The reset was saved. Reopen the app to refresh the display.")
+            return
+        show_info(window, "Adventure Restarted", "Your new adventure is ready in the Story tab. Your logs are still available.")
+
     def _factory_reset(self) -> None:
         """Delete the current profile's data after multiple confirmations."""
         if not self._profile_data_change_allowed():
@@ -9494,21 +9449,19 @@ class SettingsTab(QtWidgets.QWidget):
         
         if current_mode == EnforcementMode.LIGHT:
             mode_text = "🔔 <b>Light Mode</b> selected — browser reminders during focus periods"
-            status_style = "color: #F59E0B; padding: 8px; background: rgba(245, 158, 11, 0.1); border-radius: 4px;"
+            role = "info"
+        elif is_admin:
+            mode_text = "🔒 <b>Full Mode</b> selected — hosts-file blocking during focus periods"
+            role = "success"
         else:
-            if is_admin:
-                mode_text = "🔒 <b>Full Mode</b> selected — hosts-file blocking during focus periods"
-                status_style = "color: #10B981; padding: 8px; background: rgba(16, 185, 129, 0.1); border-radius: 4px;"
-            else:
-                mode_text = (
-                    "🔒 <b>Full Mode</b> selected but <span style='color: #EF4444;'>NOT running as Admin</span><br>"
-                    "&nbsp;&nbsp;&nbsp;&nbsp;⚠️ Blocking will fail! Restart as Administrator or switch to Light Mode."
-                )
-                status_style = "color: #F59E0B; padding: 8px; background: rgba(239, 68, 68, 0.1); border-radius: 4px;"
-        
+            mode_text = (
+                "🔒 <b>Full Mode</b> selected but <b>NOT running as Admin</b><br>"
+                "&nbsp;&nbsp;&nbsp;&nbsp;⚠️ Blocking will fail! Restart as Administrator or switch to Light Mode."
+            )
+            role = "warning"
+
         self.enforce_status_label.setText(mode_text)
-        self.enforce_status_label.setStyleSheet(status_style)
-        self.enforce_status_label.setWordWrap(True)
+        _set_theme_role(self.enforce_status_label, role)
 
     def _check_admin_status(self) -> bool:
         """Check if running with admin privileges."""
@@ -9738,15 +9691,6 @@ class WeightChartWidget(QtWidgets.QWidget):
     
     # Theme colors
     COLORS = {
-        "background": "#1a1a2e",
-        "border": "#4a4a6a",
-        "grid": "#333355",
-        "text": "#888888",
-        "text_light": "#aaaaaa",
-        "trend_down": "#00ff88",
-        "trend_up": "#ff6464",
-        "trend_stable": "#ffff64",
-        "goal_line": "#00ff88",
         "line_primary": "#6496ff",
         "line_ma": "#ffaa00",
         "band_fill": (100, 150, 255, 40),
@@ -10397,10 +10341,10 @@ class WeightChartWidget(QtWidgets.QWidget):
             chart_rect = self._get_chart_rect()
             
             # Draw background
-            painter.fillRect(rect, QtGui.QColor(self.COLORS["background"]))
+            painter.fillRect(rect, QtGui.QColor(current_theme().background))
             
             # Draw border
-            painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["border"]), 1))
+            painter.setPen(QtGui.QPen(QtGui.QColor(current_theme().border), 1))
             painter.drawRect(chart_rect)
             
             # Check for minimum data
@@ -10445,7 +10389,7 @@ class WeightChartWidget(QtWidgets.QWidget):
     
     def _draw_empty_state(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect) -> None:
         """Draw placeholder when there's not enough data."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 12))
         painter.drawText(
             chart_rect, 
@@ -10461,13 +10405,13 @@ class WeightChartWidget(QtWidgets.QWidget):
         
         # Build trend text with direction and rate
         if direction == "down":
-            color = QtGui.QColor(self.COLORS["trend_down"])
+            color = QtGui.QColor(current_theme().success)
             trend_text = f"↓ Losing {abs(rate)*1000:.0f}g/week"
         elif direction == "up":
-            color = QtGui.QColor(self.COLORS["trend_up"])
+            color = QtGui.QColor(current_theme().danger)
             trend_text = f"↑ Gaining {abs(rate)*1000:.0f}g/week"
         else:
-            color = QtGui.QColor(self.COLORS["trend_stable"])
+            color = QtGui.QColor(current_theme().warning)
             trend_text = "→ Stable"
         
         # Add confidence indicator
@@ -10484,7 +10428,7 @@ class WeightChartWidget(QtWidgets.QWidget):
     def _draw_grid(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect,
                    min_weight: float, max_weight: float, weight_range: float) -> None:
         """Draw grid lines and weight labels."""
-        painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["grid"]), 1, QtCore.Qt.PenStyle.DashLine))
+        painter.setPen(QtGui.QPen(_chart_grid_color(), 1, QtCore.Qt.PenStyle.DashLine))
         
         for i in range(self.GRID_LINES + 1):
             y = chart_rect.top() + (chart_rect.height() * i / self.GRID_LINES)
@@ -10494,12 +10438,12 @@ class WeightChartWidget(QtWidgets.QWidget):
             weight_val = max_weight - (weight_range * i / self.GRID_LINES)
             display_weight = weight_val * 2.20462 if self._unit == "lbs" else weight_val
             
-            painter.setPen(QtGui.QColor(self.COLORS["text"]))
+            painter.setPen(QtGui.QColor(current_theme().muted))
             painter.setFont(QtGui.QFont("Segoe UI", 9))
             painter.drawText(5, int(y) + 4, f"{display_weight:.1f}")
             
             # Reset pen for next grid line
-            painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["grid"]), 1, QtCore.Qt.PenStyle.DashLine))
+            painter.setPen(QtGui.QPen(_chart_grid_color(), 1, QtCore.Qt.PenStyle.DashLine))
     
     def _draw_goal_line(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect,
                         max_weight: float, weight_range: float) -> None:
@@ -10514,11 +10458,11 @@ class WeightChartWidget(QtWidgets.QWidget):
         goal_y = self._weight_to_y(self._goal_weight, chart_rect, max_weight, weight_range)
         
         # Draw dashed goal line
-        painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["goal_line"]), 2, QtCore.Qt.PenStyle.DashLine))
+        painter.setPen(QtGui.QPen(QtGui.QColor(current_theme().success), 2, QtCore.Qt.PenStyle.DashLine))
         painter.drawLine(chart_rect.left(), int(goal_y), chart_rect.right(), int(goal_y))
         
         # Draw label
-        painter.setPen(QtGui.QColor(self.COLORS["goal_line"]))
+        painter.setPen(QtGui.QColor(current_theme().success))
         goal_display = self._goal_weight * 2.20462 if self._unit == "lbs" else self._goal_weight
         painter.drawText(chart_rect.right() - 70, int(goal_y) - 5, f"Goal: {goal_display:.1f}")
     
@@ -10577,7 +10521,7 @@ class WeightChartWidget(QtWidgets.QWidget):
             painter.drawEllipse(QtCore.QPointF(x, y), size, size)
         
         # Legend
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 8))
         painter.drawText(chart_rect.right() - 100, chart_rect.top() + 15, 
                         f"Weekly avg (n={len(self._weight_data)})")
@@ -10683,9 +10627,9 @@ class WeightChartWidget(QtWidgets.QWidget):
         if index > 0:
             prev_weight = all_points[index - 1]["weight"]
             if point["weight"] < prev_weight:
-                border_color = QtGui.QColor(self.COLORS["trend_down"])
+                border_color = QtGui.QColor(current_theme().success)
             elif point["weight"] > prev_weight:
-                border_color = QtGui.QColor(self.COLORS["trend_up"])
+                border_color = QtGui.QColor(current_theme().danger)
             else:
                 border_color = QtGui.QColor("#ffffff")
         else:
@@ -10693,7 +10637,7 @@ class WeightChartWidget(QtWidgets.QWidget):
         
         # Hollow point for large gaps
         if point["gap_before"] > 2:
-            painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["text"]), 1))
+            painter.setPen(QtGui.QPen(QtGui.QColor(current_theme().muted), 1))
             painter.setBrush(QtCore.Qt.BrushStyle.NoBrush)
         else:
             painter.setBrush(base_color)
@@ -10731,14 +10675,14 @@ class WeightChartWidget(QtWidgets.QWidget):
             else:
                 ctx_label = "No context"
             
-            painter.setPen(QtGui.QColor(self.COLORS["text_light"]))
+            painter.setPen(QtGui.QColor(current_theme().text))
             painter.drawText(int(legend_x) + 12, int(legend_y) + 4, ctx_label)
             legend_x += 70
     
     def _draw_date_labels(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect,
                           first_date: datetime, last_date: datetime, total_days: int) -> None:
         """Draw date labels along the X axis."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 8))
         
         # Determine label step based on date range
@@ -10768,7 +10712,7 @@ class WeightChartWidget(QtWidgets.QWidget):
     
     def _draw_zoom_indicator(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect) -> None:
         """Draw zoom level indicator."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 8))
         zoom_text = f"🔍 {self._zoom_level:.1f}x (double-click to reset)"
         painter.drawText(chart_rect.left(), chart_rect.bottom() + 40, zoom_text)
@@ -10816,7 +10760,7 @@ class WeightTab(QtWidgets.QWidget):
         # Header with insights button
         header_layout = QtWidgets.QHBoxLayout()
         header = QtWidgets.QLabel("⚖️ Weight Tracker")
-        header.setStyleSheet("font-size: 18px; font-weight: bold; color: #ffffff;")
+        header.setStyleSheet("font-size: 18px; font-weight: bold;")
         header_layout.addWidget(header)
         header_layout.addStretch()
         
@@ -11010,7 +10954,7 @@ class WeightTab(QtWidgets.QWidget):
         
         # Height hint label (shows locked status for adults)
         self.height_hint_label = QtWidgets.QLabel("")
-        self.height_hint_label.setStyleSheet("font-size: 10px; color: #888;")
+        self.height_hint_label.setStyleSheet("font-size: 10px; color: palette(placeholder-text);")
         height_row.addWidget(self.height_hint_label)
         
         height_row.addStretch()
@@ -11021,7 +10965,7 @@ class WeightTab(QtWidgets.QWidget):
         
         # Profile display label
         self.profile_display_label = QtWidgets.QLabel("")
-        self.profile_display_label.setStyleSheet("font-size: 11px; color: #aaa;")
+        self.profile_display_label.setStyleSheet("font-size: 11px; color: palette(placeholder-text);")
         profile_row.addWidget(self.profile_display_label)
         
         # Edit profile button
@@ -11036,18 +10980,8 @@ class WeightTab(QtWidgets.QWidget):
         
         # Log button
         log_btn = QtWidgets.QPushButton("📊 Log Weight")
-        log_btn.setStyleSheet("""
-            QPushButton {
-                background-color: #4a90d9;
-                color: white;
-                font-weight: bold;
-                padding: 8px 16px;
-                border-radius: 5px;
-            }
-            QPushButton:hover {
-                background-color: #5aa0e9;
-            }
-        """)
+        log_btn.setProperty("themeRole", "primary")
+        log_btn.setStyleSheet("padding: 8px 16px;")
         log_btn.clicked.connect(self._log_weight)
         input_layout.addRow("", log_btn)
         
@@ -11081,7 +11015,7 @@ class WeightTab(QtWidgets.QWidget):
         
         self.compare_label = QtWidgets.QLabel()
         self.compare_label.setWordWrap(True)
-        self.compare_label.setStyleSheet("font-size: 10px; color: #aaaaaa;")
+        self.compare_label.setStyleSheet("font-size: 10px; color: palette(placeholder-text);")
         compare_layout.addWidget(self.compare_label)
         
         right_panel.addWidget(compare_group)
@@ -11155,7 +11089,7 @@ class WeightTab(QtWidgets.QWidget):
             "<span style='color:#88cc88;'>⚖️ Maintain mode: ±100g=Rare, ±200g=Uncommon, ±500g=Common</span>"
         )
         rewards_info.setWordWrap(True)
-        rewards_info.setStyleSheet("color: #888888; font-size: 10px;")
+        rewards_info.setStyleSheet("color: palette(placeholder-text); font-size: 10px;")
         rewards_layout.addWidget(rewards_info)
         layout.addWidget(rewards_group)
         
@@ -12282,7 +12216,7 @@ class WeightTab(QtWidgets.QWidget):
             
             # Add a tip
             tip_lbl = QtWidgets.QLabel("💡 Collect more Rodent entities in Entitidex to boost Legendary chance when logging weight!")
-            tip_lbl.setStyleSheet("color: #888; font-style: italic; font-size: 10px; padding-top: 4px;")
+            tip_lbl.setStyleSheet("color: palette(placeholder-text); font-style: italic; font-size: 10px; padding-top: 4px;")
             self.weight_entity_section.add_widget(tip_lbl)
             
         except Exception as e:
@@ -12668,18 +12602,12 @@ class ActivityChartWidget(QtWidgets.QWidget):
     
     # Theme colors
     COLORS = {
-        "background": "#1a1a2e",
-        "border": "#4a4a6a",
-        "grid": "#333355",
-        "text": "#888888",
-        "text_light": "#aaaaaa",
         "line_primary": "#FF9800",      # Orange for activity
         "line_ma": "#4CAF50",            # Green for moving average
         "line_effective": "#9C27B0",     # Purple for effective mins
         "goal_achieved": (76, 175, 80, 50),     # Green with alpha
         "goal_near": (255, 193, 7, 30),         # Amber with alpha
         "goal_far": (244, 67, 54, 20),          # Red with alpha
-        "streak_glow": "#FF9800",
         "gradient_top": (255, 152, 0, 100),     # Orange
         "gradient_bottom": (255, 152, 0, 20),
     }
@@ -13335,10 +13263,10 @@ class ActivityChartWidget(QtWidgets.QWidget):
             chart_rect = self._get_chart_rect()
             
             # Background
-            painter.fillRect(rect, QtGui.QColor(self.COLORS["background"]))
+            painter.fillRect(rect, QtGui.QColor(current_theme().background))
             
             # Border
-            painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["border"]), 1))
+            painter.setPen(QtGui.QPen(QtGui.QColor(current_theme().border), 1))
             painter.drawRect(chart_rect)
             
             # Check minimum data
@@ -13385,7 +13313,7 @@ class ActivityChartWidget(QtWidgets.QWidget):
     
     def _draw_empty_state(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect) -> None:
         """Draw placeholder for insufficient data."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 12))
         painter.drawText(
             chart_rect,
@@ -13427,7 +13355,7 @@ class ActivityChartWidget(QtWidgets.QWidget):
         
         # Draw streak
         if streak > 0:
-            painter.setPen(QtGui.QColor(self.COLORS["streak_glow"]))
+            painter.setPen(QtGui.QColor(current_theme().reward))
             streak_text = f"🔥 {streak} day streak"
             painter.drawText(self.MARGIN_LEFT + 150, 18, streak_text)
         
@@ -13449,7 +13377,7 @@ class ActivityChartWidget(QtWidgets.QWidget):
     def _draw_grid(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect,
                    max_duration: float) -> None:
         """Draw grid lines and duration labels."""
-        painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["grid"]), 1, QtCore.Qt.PenStyle.DashLine))
+        painter.setPen(QtGui.QPen(_chart_grid_color(), 1, QtCore.Qt.PenStyle.DashLine))
         
         for i in range(self.GRID_LINES + 1):
             y = chart_rect.bottom() - (chart_rect.height() * i / self.GRID_LINES)
@@ -13458,11 +13386,11 @@ class ActivityChartWidget(QtWidgets.QWidget):
             # Duration label
             duration_val = max_duration * i / self.GRID_LINES
             
-            painter.setPen(QtGui.QColor(self.COLORS["text"]))
+            painter.setPen(QtGui.QColor(current_theme().muted))
             painter.setFont(QtGui.QFont("Segoe UI", 9))
             painter.drawText(5, int(y) + 4, f"{duration_val:.0f}m")
             
-            painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["grid"]), 1, QtCore.Qt.PenStyle.DashLine))
+            painter.setPen(QtGui.QPen(_chart_grid_color(), 1, QtCore.Qt.PenStyle.DashLine))
     
     def _draw_daily_bars(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect,
                          first_date: datetime, total_days: int,
@@ -13571,7 +13499,7 @@ class ActivityChartWidget(QtWidgets.QWidget):
                 painter.drawLine(int(x - bar_width / 2), int(y_goal), int(x + bar_width / 2), int(y_goal))
         
         # Legend
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 8))
         painter.drawText(chart_rect.left() + 5, chart_rect.top() + 15, f"Weekly totals (n={len(self._activity_data)} sessions)")
     
@@ -13603,7 +13531,7 @@ class ActivityChartWidget(QtWidgets.QWidget):
     def _draw_date_labels(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect,
                           first_date: datetime, last_date: datetime, total_days: int) -> None:
         """Draw date labels."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 8))
         
         if total_days <= 14:
@@ -13648,7 +13576,7 @@ class ActivityChartWidget(QtWidgets.QWidget):
             painter.setPen(QtCore.Qt.PenStyle.NoPen)
             painter.drawRect(int(legend_x), int(legend_y) - 4, 12, 8)
             
-            painter.setPen(QtGui.QColor(self.COLORS["text_light"]))
+            painter.setPen(QtGui.QColor(current_theme().text))
             label = activity_type.replace("_", " ").title()[:8]
             painter.drawText(int(legend_x) + 15, int(legend_y) + 4, label)
             
@@ -13656,7 +13584,7 @@ class ActivityChartWidget(QtWidgets.QWidget):
     
     def _draw_zoom_indicator(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect) -> None:
         """Draw zoom level indicator."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 8))
         zoom_text = f"🔍 {self._zoom_level:.1f}x (double-click to reset)"
         painter.drawText(chart_rect.right() - 160, chart_rect.bottom() + 45, zoom_text)
@@ -13701,7 +13629,7 @@ class ActivityTab(QtWidgets.QWidget):
         # Header
         header_layout = QtWidgets.QHBoxLayout()
         header = QtWidgets.QLabel("🏃 Activity Tracker")
-        header.setStyleSheet("font-size: 18px; font-weight: bold; color: #ffffff;")
+        header.setStyleSheet("font-size: 18px; font-weight: bold;")
         header_layout.addWidget(header)
         header_layout.addStretch()
         layout.addLayout(header_layout)
@@ -13776,17 +13704,8 @@ class ActivityTab(QtWidgets.QWidget):
         
         # Log button
         self.log_btn = QtWidgets.QPushButton("🏆 Log Activity")
-        self.log_btn.setStyleSheet("""
-            QPushButton {
-                background-color: #4caf50;
-                color: white;
-                font-size: 14px;
-                font-weight: bold;
-                padding: 10px;
-                border-radius: 5px;
-            }
-            QPushButton:hover { background-color: #66bb6a; }
-        """)
+        self.log_btn.setProperty("themeRole", "primary")
+        self.log_btn.setStyleSheet("font-size: 14px; padding: 10px;")
         self.log_btn.clicked.connect(self._log_activity)
         left_layout.addWidget(self.log_btn)
         
@@ -13881,7 +13800,7 @@ class ActivityTab(QtWidgets.QWidget):
             "<br><b>Streaks:</b> 3d=Uncommon, 7d=Rare, 14d=Epic, 30d=Legendary"
         )
         rewards_info.setWordWrap(True)
-        rewards_info.setStyleSheet("color: #888888; font-size: 10px;")
+        rewards_info.setStyleSheet("color: palette(placeholder-text); font-size: 10px;")
         rewards_layout.addWidget(rewards_info)
         layout.addWidget(rewards_group)
     
@@ -14592,7 +14511,7 @@ class ActivityTab(QtWidgets.QWidget):
             
             # Add a tip
             tip_lbl = QtWidgets.QLabel("💡 Collect more entities in Entitidex to boost XP gains!")
-            tip_lbl.setStyleSheet("color: #888; font-style: italic; font-size: 10px; padding-top: 4px;")
+            tip_lbl.setStyleSheet("color: palette(placeholder-text); font-style: italic; font-size: 10px; padding-top: 4px;")
             self.activity_entity_section.add_widget(tip_lbl)
             
         except Exception as e:
@@ -14644,11 +14563,6 @@ class SleepScheduleChartWidget(QtWidgets.QWidget):
     
     # Theme colors
     COLORS = {
-        "background": "#1a1a2e",
-        "border": "#4a4a6a",
-        "grid": "#333355",
-        "text": "#888888",
-        "text_light": "#aaaaaa",
         "sleep_block": "#9c27b0",        # Purple for sleep
         "healthy_band": (76, 175, 80, 40),    # Green with alpha
         "midnight_line": "#ff5722",
@@ -15070,10 +14984,10 @@ class SleepScheduleChartWidget(QtWidgets.QWidget):
             chart_rect = self._get_chart_rect()
             
             # Background
-            painter.fillRect(rect, QtGui.QColor(self.COLORS["background"]))
+            painter.fillRect(rect, QtGui.QColor(current_theme().background))
             
             # Border
-            painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["border"]), 1))
+            painter.setPen(QtGui.QPen(QtGui.QColor(current_theme().border), 1))
             painter.drawRect(chart_rect)
             
             # Check minimum data
@@ -15107,7 +15021,7 @@ class SleepScheduleChartWidget(QtWidgets.QWidget):
     
     def _draw_empty_state(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect) -> None:
         """Draw placeholder for insufficient data."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 12))
         painter.drawText(
             chart_rect,
@@ -15123,7 +15037,7 @@ class SleepScheduleChartWidget(QtWidgets.QWidget):
         
         # Time range info
         painter.setFont(QtGui.QFont("Segoe UI", 9))
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         start_str = self._mins_to_time_str(self._time_range_start)
         end_str = self._mins_to_time_str(self._time_range_end)
         range_text = f"Time range: {start_str} → {end_str}"
@@ -15167,12 +15081,12 @@ class SleepScheduleChartWidget(QtWidgets.QWidget):
             
             if chart_rect.top() <= y <= chart_rect.bottom():
                 # Grid line
-                painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["grid"]), 1, QtCore.Qt.PenStyle.DashLine))
+                painter.setPen(QtGui.QPen(_chart_grid_color(), 1, QtCore.Qt.PenStyle.DashLine))
                 painter.drawLine(chart_rect.left(), int(y), chart_rect.right(), int(y))
                 
                 # Time label
                 time_str = self._mins_to_time_str(actual_mins)
-                painter.setPen(QtGui.QColor(self.COLORS["text"]))
+                painter.setPen(QtGui.QColor(current_theme().muted))
                 painter.drawText(5, int(y) + 4, time_str)
             
             current_mins += step_mins
@@ -15346,7 +15260,7 @@ class SleepScheduleChartWidget(QtWidgets.QWidget):
     def _draw_date_labels(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect,
                           first_date: datetime, last_date: datetime, total_days: int) -> None:
         """Draw date labels along X-axis."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 8))
         
         # Determine label step
@@ -15381,7 +15295,7 @@ class SleepScheduleChartWidget(QtWidgets.QWidget):
         painter.setBrush(QtGui.QColor("#3f51b5"))
         painter.setPen(QtCore.Qt.PenStyle.NoPen)
         painter.drawEllipse(QtCore.QPointF(legend_x + 5, legend_y), 3, 3)
-        painter.setPen(QtGui.QColor(self.COLORS["text_light"]))
+        painter.setPen(QtGui.QColor(current_theme().text))
         painter.drawText(int(legend_x) + 12, int(legend_y) + 4, "Bedtime")
         
         legend_x += 60
@@ -15390,7 +15304,7 @@ class SleepScheduleChartWidget(QtWidgets.QWidget):
         painter.setBrush(QtGui.QColor("#ff9800"))
         painter.setPen(QtCore.Qt.PenStyle.NoPen)
         painter.drawEllipse(QtCore.QPointF(legend_x + 5, legend_y), 3, 3)
-        painter.setPen(QtGui.QColor(self.COLORS["text_light"]))
+        painter.setPen(QtGui.QColor(current_theme().text))
         painter.drawText(int(legend_x) + 12, int(legend_y) + 4, "Wake")
         
         # Score colors
@@ -15407,13 +15321,13 @@ class SleepScheduleChartWidget(QtWidgets.QWidget):
             painter.setPen(QtGui.QPen(QtGui.QColor("#ffffff"), 1))
             painter.drawRoundedRect(QtCore.QRectF(legend_x, legend_y - 4, 12, 8), 2, 2)
             
-            painter.setPen(QtGui.QColor(self.COLORS["text_light"]))
+            painter.setPen(QtGui.QColor(current_theme().text))
             painter.drawText(int(legend_x) + 15, int(legend_y) + 4, label)
             legend_x += 40
     
     def _draw_zoom_indicator(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect) -> None:
         """Draw zoom level indicator."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 8))
         zoom_text = f"🔍 {self._zoom_level:.1f}x"
         painter.drawText(chart_rect.right() - 50, chart_rect.top() + 15, zoom_text)
@@ -15475,11 +15389,6 @@ class SleepChartWidget(QtWidgets.QWidget):
     
     # Theme colors (consistent with WeightChartWidget)
     COLORS = {
-        "background": "#1a1a2e",
-        "border": "#4a4a6a",
-        "grid": "#333355",
-        "text": "#888888",
-        "text_light": "#aaaaaa",
         "line_primary": "#9c27b0",      # Purple for sleep
         "line_ma": "#ffaa00",           # Orange for moving average
         "line_bedtime": "#3f51b5",      # Indigo for bedtime
@@ -16108,10 +16017,10 @@ class SleepChartWidget(QtWidgets.QWidget):
             chart_rect = self._get_chart_rect()
             
             # Background
-            painter.fillRect(rect, QtGui.QColor(self.COLORS["background"]))
+            painter.fillRect(rect, QtGui.QColor(current_theme().background))
             
             # Border
-            painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["border"]), 1))
+            painter.setPen(QtGui.QPen(QtGui.QColor(current_theme().border), 1))
             painter.drawRect(chart_rect)
             
             # Check minimum data
@@ -16156,7 +16065,7 @@ class SleepChartWidget(QtWidgets.QWidget):
     
     def _draw_empty_state(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect) -> None:
         """Draw placeholder for insufficient data."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 12))
         painter.drawText(
             chart_rect,
@@ -16230,7 +16139,7 @@ class SleepChartWidget(QtWidgets.QWidget):
         painter.drawText(self.MARGIN_LEFT, 18, trend_text)
         
         # Draw average stats on right
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 9))
         
         # Color average based on healthy range
@@ -16250,7 +16159,7 @@ class SleepChartWidget(QtWidgets.QWidget):
     def _draw_grid(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect,
                    min_hours: float, max_hours: float, hours_range: float) -> None:
         """Draw grid lines and hour labels."""
-        painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["grid"]), 1, QtCore.Qt.PenStyle.DashLine))
+        painter.setPen(QtGui.QPen(_chart_grid_color(), 1, QtCore.Qt.PenStyle.DashLine))
         
         for i in range(self.GRID_LINES + 1):
             y = chart_rect.top() + (chart_rect.height() * i / self.GRID_LINES)
@@ -16259,11 +16168,11 @@ class SleepChartWidget(QtWidgets.QWidget):
             # Hour label
             hours_val = max_hours - (hours_range * i / self.GRID_LINES)
             
-            painter.setPen(QtGui.QColor(self.COLORS["text"]))
+            painter.setPen(QtGui.QColor(current_theme().muted))
             painter.setFont(QtGui.QFont("Segoe UI", 9))
             painter.drawText(5, int(y) + 4, f"{hours_val:.1f}h")
             
-            painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["grid"]), 1, QtCore.Qt.PenStyle.DashLine))
+            painter.setPen(QtGui.QPen(_chart_grid_color(), 1, QtCore.Qt.PenStyle.DashLine))
     
     def _draw_target_lines(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect,
                            max_hours: float, hours_range: float) -> None:
@@ -16350,7 +16259,7 @@ class SleepChartWidget(QtWidgets.QWidget):
             painter.drawEllipse(QtCore.QPointF(x, y), size, size)
         
         # Legend
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 8))
         painter.drawText(chart_rect.left() + 5, chart_rect.top() + 15, f"Weekly avg (n={len(self._sleep_data)})")
     
@@ -16479,7 +16388,7 @@ class SleepChartWidget(QtWidgets.QWidget):
     def _draw_date_labels(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect,
                           first_date: datetime, last_date: datetime, total_days: int) -> None:
         """Draw date labels."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 8))
         
         if total_days <= 14:
@@ -16528,7 +16437,7 @@ class SleepChartWidget(QtWidgets.QWidget):
             painter.setPen(QtGui.QPen(QtGui.QColor("#ffffff"), 1))
             painter.drawEllipse(QtCore.QPointF(legend_x + 5, legend_y), 4, 4)
             
-            painter.setPen(QtGui.QColor(self.COLORS["text_light"]))
+            painter.setPen(QtGui.QColor(current_theme().text))
             painter.drawText(int(legend_x) + 12, int(legend_y) + 4, label)
             legend_x += 45
         
@@ -16538,12 +16447,12 @@ class SleepChartWidget(QtWidgets.QWidget):
         painter.setPen(QtCore.Qt.PenStyle.NoPen)
         painter.drawEllipse(QtCore.QPointF(legend_x + 5, legend_y), 3, 3)
         
-        painter.setPen(QtGui.QColor(self.COLORS["text_light"]))
+        painter.setPen(QtGui.QColor(current_theme().text))
         painter.drawText(int(legend_x) + 12, int(legend_y) + 4, "Disruption")
     
     def _draw_zoom_indicator(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect) -> None:
         """Draw zoom level indicator."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 8))
         zoom_text = f"🔍 {self._zoom_level:.1f}x (double-click to reset)"
         painter.drawText(chart_rect.right() - 160, chart_rect.bottom() + 45, zoom_text)
@@ -16587,7 +16496,7 @@ class SleepTab(QtWidgets.QWidget):
         # Header
         header_layout = QtWidgets.QHBoxLayout()
         header = QtWidgets.QLabel("😴 Sleep Tracker")
-        header.setStyleSheet("font-size: 18px; font-weight: bold; color: #ffffff;")
+        header.setStyleSheet("font-size: 18px; font-weight: bold;")
         header_layout.addWidget(header)
         header_layout.addStretch()
         layout.addLayout(header_layout)
@@ -16598,7 +16507,7 @@ class SleepTab(QtWidgets.QWidget):
         
         # Profile display label
         self.sleep_profile_display = QtWidgets.QLabel("")
-        self.sleep_profile_display.setStyleSheet("color: #aaa; font-size: 11px;")
+        self.sleep_profile_display.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
         profile_row.addWidget(self.sleep_profile_display)
         
         # Sleep targets info
@@ -16646,7 +16555,7 @@ class SleepTab(QtWidgets.QWidget):
         self.bedtime_edit.timeChanged.connect(self._update_sleep_duration)
         bed_layout.addWidget(self.bedtime_edit)
         bed_hint = QtWidgets.QLabel("(wraps past midnight)")
-        bed_hint.setStyleSheet("color: #888; font-size: 11px;")
+        bed_hint.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
         bed_layout.addWidget(bed_hint)
         bed_layout.addStretch()
         left_layout.addLayout(bed_layout)
@@ -16721,12 +16630,12 @@ class SleepTab(QtWidgets.QWidget):
                 border-radius: 5px;
             }
             QPushButton:hover { background-color: #1976d2; }
-            QPushButton:disabled { background-color: #455a64; color: #888; }
+            QPushButton:disabled { background-color: #455a64; color: palette(placeholder-text); }
         """)
         self.sleep_now_btn.clicked.connect(self._go_to_sleep_now)
         sleep_now_layout.addWidget(self.sleep_now_btn)
         self.sleep_now_info = QtWidgets.QLabel()
-        self.sleep_now_info.setStyleSheet("color: #888; font-size: 11px;")
+        self.sleep_now_info.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
         self._update_sleep_now_preview()
         sleep_now_layout.addWidget(self.sleep_now_info)
         sleep_now_layout.addStretch()
@@ -16793,17 +16702,8 @@ class SleepTab(QtWidgets.QWidget):
         
         # Log button
         self.log_btn = QtWidgets.QPushButton("🌙 Log Sleep")
-        self.log_btn.setStyleSheet("""
-            QPushButton {
-                background-color: #673ab7;
-                color: white;
-                font-size: 14px;
-                font-weight: bold;
-                padding: 10px;
-                border-radius: 5px;
-            }
-            QPushButton:hover { background-color: #7c4dff; }
-        """)
+        self.log_btn.setProperty("themeRole", "primary")
+        self.log_btn.setStyleSheet("font-size: 14px; padding: 10px;")
         self.log_btn.clicked.connect(self._log_sleep)
         left_layout.addWidget(self.log_btn)
         
@@ -16931,13 +16831,13 @@ class SleepTab(QtWidgets.QWidget):
         # Stats display
         self.stats_label = QtWidgets.QLabel()
         self.stats_label.setWordWrap(True)
-        self.stats_label.setStyleSheet("background-color: #1e1e2e; padding: 8px; border-radius: 5px; font-size: 10px;")
+        self.stats_label.setStyleSheet("background-color: palette(base); padding: 8px; border-radius: 5px; font-size: 10px;")
         stats_rec_layout.addWidget(self.stats_label, 1)
         
         # Recommendations display
         self.recommendations_label = QtWidgets.QLabel()
         self.recommendations_label.setWordWrap(True)
-        self.recommendations_label.setStyleSheet("background-color: #1e1e2e; padding: 8px; border-radius: 5px; font-size: 10px;")
+        self.recommendations_label.setStyleSheet("background-color: palette(base); padding: 8px; border-radius: 5px; font-size: 10px;")
         stats_rec_layout.addWidget(self.recommendations_label, 1)
         
         stats_layout.addLayout(stats_rec_layout)
@@ -17015,7 +16915,7 @@ class SleepTab(QtWidgets.QWidget):
             "<br><b>Streaks:</b> 3n=Uncommon, 7n=Rare, 14n=Epic, 30n=Legendary (consecutive nights with 7+ hrs)"
         )
         rewards_info.setWordWrap(True)
-        rewards_info.setStyleSheet("color: #888888; font-size: 10px;")
+        rewards_info.setStyleSheet("color: palette(placeholder-text); font-size: 10px;")
         rewards_layout.addWidget(rewards_info)
         layout.addWidget(rewards_group)
         
@@ -18380,20 +18280,12 @@ class CollapsibleSection(QtWidgets.QWidget):
         self._update_header(title)
         self.toggle_btn.setStyleSheet("""
             QPushButton {
-                background: rgba(255,255,255,0.05);
-                border: none;
-                border-radius: 4px;
                 padding: 6px 10px;
                 text-align: left;
                 font-weight: bold;
-                color: #ccc;
+                color: palette(placeholder-text);
             }
-            QPushButton:hover {
-                background: rgba(255,255,255,0.1);
-            }
-            QPushButton:checked {
-                color: #fff;
-            }
+            QPushButton:checked { color: palette(window-text); }
         """)
         self.main_layout.addWidget(self.toggle_btn)
         
@@ -24159,18 +24051,11 @@ class HydrationChartWidget(QtWidgets.QWidget):
     
     # Theme colors
     COLORS = {
-        "background": "#1a1a2e",
-        "border": "#4a4a6a",
-        "grid": "#333355",
-        "text": "#888888",
-        "text_light": "#aaaaaa",
         "bar_base": "#4fc3f7",           # Light blue
         "bar_goal_met": "#4CAF50",        # Green when goal met
         "bar_partial": "#29B6F6",         # Medium blue
         "bar_low": "#0288d1",             # Dark blue
         "line_ma": "#FF9800",             # Orange for moving average
-        "goal_line": "#4CAF50",           # Green goal line
-        "streak_glow": "#FFD700",         # Gold for streaks
         "gradient_top": (79, 195, 247, 150),     # Light blue
         "gradient_bottom": (2, 136, 209, 40),    # Dark blue
     }
@@ -24791,10 +24676,10 @@ class HydrationChartWidget(QtWidgets.QWidget):
             chart_rect = self._get_chart_rect()
             
             # Background
-            painter.fillRect(rect, QtGui.QColor(self.COLORS["background"]))
+            painter.fillRect(rect, QtGui.QColor(current_theme().background))
             
             # Border
-            painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["border"]), 1))
+            painter.setPen(QtGui.QPen(QtGui.QColor(current_theme().border), 1))
             painter.drawRect(chart_rect)
             
             # Check minimum data
@@ -24842,7 +24727,7 @@ class HydrationChartWidget(QtWidgets.QWidget):
     
     def _draw_empty_state(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect) -> None:
         """Draw placeholder for insufficient data."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 12))
         painter.drawText(
             chart_rect,
@@ -24885,7 +24770,7 @@ class HydrationChartWidget(QtWidgets.QWidget):
         
         # Draw streak
         if streak > 0:
-            painter.setPen(QtGui.QColor(self.COLORS["streak_glow"]))
+            painter.setPen(QtGui.QColor(current_theme().reward))
             streak_text = f"🔥 {streak} day streak"
             painter.drawText(self.MARGIN_LEFT + 130, 18, streak_text)
         
@@ -24905,7 +24790,7 @@ class HydrationChartWidget(QtWidgets.QWidget):
     def _draw_grid(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect,
                    max_glasses: float) -> None:
         """Draw grid lines and glasses labels."""
-        painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["grid"]), 1, QtCore.Qt.PenStyle.DashLine))
+        painter.setPen(QtGui.QPen(_chart_grid_color(), 1, QtCore.Qt.PenStyle.DashLine))
         
         # Draw integer glass lines
         for glasses in range(int(max_glasses) + 1):
@@ -24914,11 +24799,11 @@ class HydrationChartWidget(QtWidgets.QWidget):
                 painter.drawLine(chart_rect.left(), int(y), chart_rect.right(), int(y))
                 
                 # Glass label
-                painter.setPen(QtGui.QColor(self.COLORS["text"]))
+                painter.setPen(QtGui.QColor(current_theme().muted))
                 painter.setFont(QtGui.QFont("Segoe UI", 9))
                 painter.drawText(5, int(y) + 4, f"{glasses}")
                 
-                painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["grid"]), 1, QtCore.Qt.PenStyle.DashLine))
+                painter.setPen(QtGui.QPen(_chart_grid_color(), 1, QtCore.Qt.PenStyle.DashLine))
     
     def _draw_goal_line(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect,
                         max_glasses: float) -> None:
@@ -24926,11 +24811,11 @@ class HydrationChartWidget(QtWidgets.QWidget):
         goal_y = self._glasses_to_y(self._daily_goal, chart_rect, max_glasses)
         
         if chart_rect.top() < goal_y < chart_rect.bottom():
-            painter.setPen(QtGui.QPen(QtGui.QColor(self.COLORS["goal_line"]), 2, QtCore.Qt.PenStyle.DotLine))
+            painter.setPen(QtGui.QPen(QtGui.QColor(current_theme().success), 2, QtCore.Qt.PenStyle.DotLine))
             painter.drawLine(chart_rect.left(), int(goal_y), chart_rect.right(), int(goal_y))
             
             # Goal label
-            painter.setPen(QtGui.QColor(self.COLORS["goal_line"]))
+            painter.setPen(QtGui.QColor(current_theme().success))
             painter.setFont(QtGui.QFont("Segoe UI", 8))
             painter.drawText(chart_rect.right() - 50, int(goal_y) - 5, f"Goal: {self._daily_goal}")
     
@@ -24992,7 +24877,7 @@ class HydrationChartWidget(QtWidgets.QWidget):
             # Goal met indicator (small star above bar)
             if goal_met:
                 painter.setPen(QtCore.Qt.PenStyle.NoPen)
-                painter.setBrush(QtGui.QColor(self.COLORS["streak_glow"]))
+                painter.setBrush(QtGui.QColor(current_theme().reward))
                 painter.drawEllipse(QtCore.QPointF(x, y - 8), 4, 4)
     
     def _draw_weekly_bars(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect,
@@ -25039,12 +24924,12 @@ class HydrationChartWidget(QtWidgets.QWidget):
             
             # Goal days indicator
             if bin_data["goal_days"] > 0:
-                painter.setPen(QtGui.QColor(self.COLORS["streak_glow"]))
+                painter.setPen(QtGui.QColor(current_theme().reward))
                 painter.setFont(QtGui.QFont("Segoe UI", 7))
                 painter.drawText(int(x) - 8, int(y) - 5, f"{bin_data['goal_days']}✓")
         
         # Legend
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 8))
         painter.drawText(chart_rect.left() + 5, chart_rect.top() + 15, f"Weekly avg ({len(self._water_data)} entries)")
     
@@ -25076,7 +24961,7 @@ class HydrationChartWidget(QtWidgets.QWidget):
     def _draw_date_labels(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect,
                           first_date: datetime, last_date: datetime, total_days: int) -> None:
         """Draw date labels."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 8))
         
         if total_days <= 14:
@@ -25117,23 +25002,23 @@ class HydrationChartWidget(QtWidgets.QWidget):
             painter.setPen(QtCore.Qt.PenStyle.NoPen)
             painter.drawRoundedRect(int(legend_x), int(legend_y) - 4, 12, 8, 2, 2)
             
-            painter.setPen(QtGui.QColor(self.COLORS["text_light"]))
+            painter.setPen(QtGui.QColor(current_theme().text))
             painter.drawText(int(legend_x) + 15, int(legend_y) + 4, label)
             
             legend_x += 70
         
         # Goal met star
         legend_x += 10
-        painter.setBrush(QtGui.QColor(self.COLORS["streak_glow"]))
+        painter.setBrush(QtGui.QColor(current_theme().reward))
         painter.setPen(QtCore.Qt.PenStyle.NoPen)
         painter.drawEllipse(QtCore.QPointF(legend_x + 5, legend_y), 4, 4)
         
-        painter.setPen(QtGui.QColor(self.COLORS["text_light"]))
+        painter.setPen(QtGui.QColor(current_theme().text))
         painter.drawText(int(legend_x) + 12, int(legend_y) + 4, "Goal day")
     
     def _draw_zoom_indicator(self, painter: QtGui.QPainter, chart_rect: QtCore.QRect) -> None:
         """Draw zoom level indicator."""
-        painter.setPen(QtGui.QColor(self.COLORS["text"]))
+        painter.setPen(QtGui.QColor(current_theme().muted))
         painter.setFont(QtGui.QFont("Segoe UI", 8))
         zoom_text = f"🔍 {self._zoom_level:.1f}x (double-click to reset)"
         painter.drawText(chart_rect.right() - 160, chart_rect.bottom() + 45, zoom_text)
@@ -25172,7 +25057,7 @@ class HydrationTab(QtWidgets.QWidget):
         # Header
         header_layout = QtWidgets.QHBoxLayout()
         header = QtWidgets.QLabel("💧 Hydration Tracker")
-        header.setStyleSheet("font-size: 18px; font-weight: bold; color: #ffffff;")
+        header.setStyleSheet("font-size: 18px; font-weight: bold;")
         header_layout.addWidget(header)
         header_layout.addStretch()
         layout.addLayout(header_layout)
@@ -25194,35 +25079,15 @@ class HydrationTab(QtWidgets.QWidget):
         # Big water button
         self.water_btn = QtWidgets.QPushButton("💧 Log Glass of Water")
         self.water_btn.setMinimumHeight(60)
-        self.water_btn.setStyleSheet("""
-            QPushButton {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #4fc3f7, stop:1 #0288d1);
-                color: white;
-                font-size: 16px;
-                font-weight: bold;
-                border-radius: 10px;
-                border: 2px solid #0288d1;
-            }
-            QPushButton:hover {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #81d4fa, stop:1 #03a9f4);
-            }
-            QPushButton:pressed {
-                background: #0277bd;
-            }
-            QPushButton:disabled {
-                background: #555555;
-                border: 2px solid #444444;
-                color: #888888;
-            }
-        """)
+        self.water_btn.setProperty("themeRole", "primary")
+        self.water_btn.setStyleSheet("font-size: 16px; border-radius: 10px;")
         self.water_btn.clicked.connect(self._log_water)
         left_layout.addWidget(self.water_btn)
         
         # Status/countdown label
         self.status_label = QtWidgets.QLabel("🕐 Ready to log!")
-        self.status_label.setStyleSheet("font-size: 14px; font-weight: bold; color: #4caf50;")
+        self.status_label.setProperty("themeRole", "success")
+        self.status_label.setStyleSheet("font-size: 14px; font-weight: bold;")
         self.status_label.setAlignment(QtCore.Qt.AlignCenter)
         left_layout.addWidget(self.status_label)
         
@@ -25231,7 +25096,8 @@ class HydrationTab(QtWidgets.QWidget):
         progress_layout = QtWidgets.QVBoxLayout(progress_group)
         
         self.glasses_label = QtWidgets.QLabel("0 / 5 glasses")
-        self.glasses_label.setStyleSheet("font-size: 24px; font-weight: bold; color: #4fc3f7;")
+        self.glasses_label.setProperty("themeRole", "info")
+        self.glasses_label.setStyleSheet("font-size: 24px; font-weight: bold;")
         self.glasses_label.setAlignment(QtCore.Qt.AlignCenter)
         progress_layout.addWidget(self.glasses_label)
         
@@ -25239,19 +25105,7 @@ class HydrationTab(QtWidgets.QWidget):
         self.progress_bar.setMaximum(HYDRATION_MAX_DAILY_GLASSES)
         self.progress_bar.setValue(0)
         self.progress_bar.setTextVisible(False)
-        self.progress_bar.setStyleSheet("""
-            QProgressBar {
-                background: #2d3436;
-                border: 1px solid #4fc3f7;
-                border-radius: 5px;
-                height: 20px;
-            }
-            QProgressBar::chunk {
-                background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                    stop:0 #4fc3f7, stop:1 #0288d1);
-                border-radius: 4px;
-            }
-        """)
+        self.progress_bar.setMinimumHeight(20)
         progress_layout.addWidget(self.progress_bar)
         
         left_layout.addWidget(progress_group)
@@ -25274,7 +25128,7 @@ class HydrationTab(QtWidgets.QWidget):
             "• The daily goal is 5 glasses. Entity perks can increase your logging limit or shorten the cooldown.<br>"
             "• The default cooldown is 2 hours between glasses.<br><br>"
             "<b>💧 Per-Glass Reward:</b><br>"
-            "<table style='font-size:10px; color:#888888;'>"
+            "<table style='font-size:10px;'>"
             "<tr><th>Glass</th><th>Center Tier</th></tr>"
             "<tr><td>1st</td><td>Common-centered</td></tr>"
             "<tr><td>2nd</td><td>Uncommon-centered</td></tr>"
@@ -25286,7 +25140,7 @@ class HydrationTab(QtWidgets.QWidget):
             "3d=Uncommon, 7d=Rare, 14d=Epic, 30d=Legendary"
         )
         rewards_info.setWordWrap(True)
-        rewards_info.setStyleSheet("color: #888888; font-size: 10px;")
+        rewards_info.setStyleSheet("color: palette(placeholder-text); font-size: 10px;")
         rewards_layout.addWidget(rewards_info)
         left_layout.addWidget(rewards_group)
         
@@ -25318,14 +25172,9 @@ class HydrationTab(QtWidgets.QWidget):
         self.history_list = QtWidgets.QListWidget()
         self.history_list.setMaximumHeight(200)
         self.history_list.setStyleSheet("""
-            QListWidget {
-                background: #2d3436;
-                border: 1px solid #4a5568;
-                border-radius: 5px;
-            }
             QListWidget::item {
                 padding: 5px;
-                border-bottom: 1px solid #3d4852;
+                border-bottom: 1px solid palette(mid);
             }
         """)
         right_layout.addWidget(self.history_list)
@@ -25632,10 +25481,7 @@ class HydrationTab(QtWidgets.QWidget):
         self.progress_bar.setMaximum(daily_cap)
         self.progress_bar.setValue(min(glasses_today, daily_cap))
         
-        if glasses_today >= daily_cap:
-            self.glasses_label.setStyleSheet("font-size: 24px; font-weight: bold; color: #4caf50;")
-        else:
-            self.glasses_label.setStyleSheet("font-size: 24px; font-weight: bold; color: #4fc3f7;")
+        _set_theme_role(self.glasses_label, "success" if glasses_today >= daily_cap else "info")
         
         # Update status/countdown (with entity perk support)
         if can_log_water:
@@ -25643,7 +25489,7 @@ class HydrationTab(QtWidgets.QWidget):
             if check["can_log"]:
                 self.water_btn.setEnabled(True)
                 self.status_label.setText("✅ Ready to log!")
-                self.status_label.setStyleSheet("font-size: 14px; font-weight: bold; color: #4caf50;")
+                _set_theme_role(self.status_label, "success")
             else:
                 if check.get("minutes_remaining", 0) > 0:
                     mins = check["minutes_remaining"]
@@ -25653,11 +25499,11 @@ class HydrationTab(QtWidgets.QWidget):
                         status_text = status_text.replace("⏳", "⏳✨")  # Perk indicator
                     self.water_btn.setEnabled(False)
                     self.status_label.setText(status_text)
-                    self.status_label.setStyleSheet("font-size: 14px; font-weight: bold; color: #ff9800;")
+                    _set_theme_role(self.status_label, "warning")
                 else:
                     self.water_btn.setEnabled(False)
                     self.status_label.setText("🎯 Daily goal complete!")
-                    self.status_label.setStyleSheet("font-size: 14px; font-weight: bold; color: #4caf50;")
+                    _set_theme_role(self.status_label, "success")
         
         # Update timeline
         times_today = [e.get("time", "") for e in today_entries if e.get("time")]
@@ -25743,7 +25589,7 @@ class HydrationTab(QtWidgets.QWidget):
             title_text = f"✨ Entity Patrons ({', '.join(parts)})" if parts else "✨ Entity Patrons"
             
             title = QtWidgets.QLabel(title_text)
-            title.setStyleSheet("color: #888; font-size: 10px; font-weight: bold;")
+            title.setStyleSheet("color: palette(placeholder-text); font-size: 10px; font-weight: bold;")
             self.entity_perks_layout.addWidget(title)
             
             # Create mini-cards using shared function
@@ -26531,15 +26377,6 @@ class InventoryTableModel(QtCore.QAbstractTableModel):
         "🎲 Merge Luck\nIncreases success chance in Lucky Merge\nBase merge success is 25%, this adds to it\nVery valuable for upgrading your gear!",
     ]
 
-    RARITY_COLORS = {
-        "Common": "#9e9e9e",
-        "Uncommon": "#4caf50",
-        "Rare": "#2196f3",
-        "Epic": "#9c27b0",
-        "Legendary": "#ff9800",
-        "Celestial": "#00e5ff",
-    }
-
     def __init__(self, parent: Optional[QtCore.QObject] = None) -> None:
         super().__init__(parent)
         self._rows: list[dict] = []
@@ -26602,20 +26439,27 @@ class InventoryTableModel(QtCore.QAbstractTableModel):
             return int(QtCore.Qt.AlignCenter)
 
         if role == QtCore.Qt.ForegroundRole:
+            theme = current_theme()
             if col == 0:
-                if row["is_equipped"]:
-                    return QtGui.QColor("#666666")
-                return QtGui.QColor("#00ff00" if row["checked"] else "#888888")
+                return QtGui.QColor(theme.success if row["checked"] else theme.muted)
             if col == 1 and row["is_equipped"]:
-                return QtGui.QColor("#4caf50")
+                return QtGui.QColor(theme.success)
             if col in {2, 4}:
-                return QtGui.QColor(row["rarity_color"])
+                background = QtGui.QColor(theme.surface)
+                rarity_colors = {
+                    "Uncommon": theme.success,
+                    "Rare": "#164f99" if background.lightness() > 127 else "#8ec9ff",
+                    "Epic": "#782689" if background.lightness() > 127 else "#e2a8ef",
+                    "Legendary": theme.reward,
+                    "Celestial": "#005769" if background.lightness() > 127 else "#80eeef",
+                }
+                return QtGui.QColor(rarity_colors.get(row["rarity"], theme.muted))
             if col == 7 and row["coin_discount"] > 0:
-                return QtGui.QColor("#fbbf24")
+                return QtGui.QColor(theme.reward)
             if col == 8 and row["xp_bonus"] > 0:
-                return QtGui.QColor("#8b5cf6")
+                return QtGui.QColor(theme.primary)
             if col == 9 and row["merge_luck"] > 0:
-                return QtGui.QColor("#06b6d4")
+                return QtGui.QColor(theme.info)
 
         if role == QtCore.Qt.ToolTipRole:
             tooltips = row.get("tooltips", [])
@@ -26623,7 +26467,7 @@ class InventoryTableModel(QtCore.QAbstractTableModel):
                 return tooltips[col]
 
         if role == QtCore.Qt.BackgroundRole and row["checked"] and not row["is_equipped"]:
-            return QtGui.QColor("#2a4a2a")
+            return QtGui.QColor(current_theme().raised)
 
         if role == QtCore.Qt.UserRole:
             return row["orig_idx"]
@@ -26683,8 +26527,6 @@ class InventoryTableModel(QtCore.QAbstractTableModel):
             if slot_display is None:
                 slot_display = get_slot_display_name(slot, active_story) if get_slot_display_name else slot
                 slot_display_cache[slot] = slot_display
-            rarity_color = self.RARITY_COLORS.get(item_rarity, "#9e9e9e")
-
             lucky_options = item.get("lucky_options", {})
             coin_discount = int(lucky_options.get("coin_discount", 0) or 0)
             xp_bonus = int(lucky_options.get("xp_bonus", 0) or 0)
@@ -26737,7 +26579,7 @@ class InventoryTableModel(QtCore.QAbstractTableModel):
                     "coin_discount": coin_discount,
                     "xp_bonus": xp_bonus,
                     "merge_luck": merge_luck,
-                    "rarity_color": rarity_color,
+                    "rarity": item_rarity,
                     "tooltips": row_tooltips,
                 }
                 self._row_template_cache[template_key] = template
@@ -27477,7 +27319,8 @@ class ADHDBusterTab(QtWidgets.QWidget):
         # Inventory stats header
         stats_layout = QtWidgets.QHBoxLayout()
         self.inv_stats_label = QtWidgets.QLabel()
-        self.inv_stats_label.setStyleSheet("color: #666; font-size: 10px;")
+        self.inv_stats_label.setProperty("themeRole", "muted")
+        self.inv_stats_label.setStyleSheet("font-size: 10px;")
         stats_layout.addWidget(self.inv_stats_label)
         stats_layout.addStretch()
         inv_main_layout.addLayout(stats_layout)
@@ -27519,31 +27362,13 @@ class ADHDBusterTab(QtWidgets.QWidget):
         # Scrollbars are enabled by default
         
         self.inv_table.setStyleSheet("""
-            QTableView {
-                background-color: #2b2b2b;
-                color: #ddd;
-                border: 1px solid #444;
-                gridline-color: #3a3a3a;
-            }
             QTableView::item {
                 padding: 3px 5px;
-                border-bottom: 1px solid #3a3a3a;
-            }
-            QTableView::item:selected {
-                background-color: #4a6fa5;
+                border-bottom: 1px solid palette(mid);
             }
             QHeaderView::section {
-                background-color: #1e1e2e;
-                color: #aaa;
-                padding: 5px;
-                border: none;
                 font-weight: bold;
                 font-size: 10px;
-            }
-            QToolTip { 
-                color: #ffffff; 
-                background-color: #2a2a2a; 
-                border: 1px solid #555; 
             }
         """)
         
@@ -30910,19 +30735,20 @@ class WaterRingWidget(QtWidgets.QWidget):
         self.repaint()  # Force immediate repaint
 
     def paintEvent(self, event):
+        theme = current_theme()
         painter = QtGui.QPainter(self)
         painter.setRenderHint(QtGui.QPainter.Antialiasing)
         
         rect = self.rect().adjusted(5, 5, -5, -5)
         
         # Background Track
-        pen = QtGui.QPen(QtGui.QColor("#1a3a5c"), 6)
+        pen = QtGui.QPen(QtGui.QColor(theme.raised), 6)
         pen.setCapStyle(QtCore.Qt.RoundCap)
         painter.setPen(pen)
         painter.drawEllipse(rect)
         
         # Progress Arc (cyan/blue for water)
-        pen.setColor(QtGui.QColor("#4fc3f7"))
+        pen.setColor(QtGui.QColor(theme.info))
         painter.setPen(pen)
         
         start_angle = 90 * 16
@@ -30930,7 +30756,7 @@ class WaterRingWidget(QtWidgets.QWidget):
         painter.drawArc(rect, start_angle, span_angle)
         
         # Main text: glasses count with emoji
-        painter.setPen(QtGui.QColor("#ffffff"))
+        painter.setPen(QtGui.QColor(theme.text))
         font = painter.font()
         font.setPixelSize(14)
         font.setBold(True)
@@ -30944,7 +30770,7 @@ class WaterRingWidget(QtWidgets.QWidget):
         font.setBold(False)
         painter.setFont(font)
         sub_rect = QtCore.QRectF(rect.adjusted(0, 20, 0, 0))
-        painter.setPen(QtGui.QColor("#4fc3f7"))
+        painter.setPen(QtGui.QColor(theme.info))
         painter.drawText(sub_rect, QtCore.Qt.AlignmentFlag.AlignCenter, f"of {self.goal}")
 
     def mousePressEvent(self, event):
@@ -30982,19 +30808,20 @@ class ChapterRingWidget(QtWidgets.QWidget):
         self.repaint()  # Force immediate repaint
 
     def paintEvent(self, event):
+        theme = current_theme()
         painter = QtGui.QPainter(self)
         painter.setRenderHint(QtGui.QPainter.Antialiasing)
         
         rect = self.rect().adjusted(5, 5, -5, -5)
         
         # Background Track
-        pen = QtGui.QPen(QtGui.QColor("#2a3a2a"), 6)
+        pen = QtGui.QPen(QtGui.QColor(theme.raised), 6)
         pen.setCapStyle(QtCore.Qt.RoundCap)
         painter.setPen(pen)
         painter.drawEllipse(rect)
         
         # Progress Arc (green for story progress, gold if complete)
-        arc_color = "#ffd700" if self.is_complete else "#8bc34a"
+        arc_color = theme.reward if self.is_complete else theme.success
         pen.setColor(QtGui.QColor(arc_color))
         painter.setPen(pen)
         
@@ -31003,7 +30830,7 @@ class ChapterRingWidget(QtWidgets.QWidget):
         painter.drawArc(rect, start_angle, span_angle)
         
         # Main text: "📖 X/Y" chapters
-        painter.setPen(QtGui.QColor("#ffffff"))
+        painter.setPen(QtGui.QColor(theme.text))
         font = painter.font()
         font.setPixelSize(13)
         font.setBold(True)
@@ -31076,6 +30903,7 @@ class EyeRingWidget(QtWidgets.QWidget):
         self.repaint()  # Force immediate repaint
 
     def paintEvent(self, event):
+        theme = current_theme()
         painter = QtGui.QPainter(self)
         painter.setRenderHint(QtGui.QPainter.Antialiasing)
         
@@ -31083,7 +30911,7 @@ class EyeRingWidget(QtWidgets.QWidget):
         rect = self.rect().adjusted(5, 5, -5, -5)
         
         # Draw Background Track
-        pen = QtGui.QPen(QtGui.QColor("#2a2a4a"), 6)
+        pen = QtGui.QPen(QtGui.QColor(theme.raised), 6)
         pen.setCapStyle(QtCore.Qt.RoundCap)
         painter.setPen(pen)
         painter.drawEllipse(rect)
@@ -31097,7 +30925,7 @@ class EyeRingWidget(QtWidgets.QWidget):
         painter.drawArc(rect, start_angle, span_angle)
         
         # Draw count text
-        painter.setPen(QtGui.QColor("#ffffff"))
+        painter.setPen(QtGui.QColor(theme.text))
         font = painter.font()
         font.setPixelSize(12)
         font.setBold(True)
@@ -31111,7 +30939,7 @@ class EyeRingWidget(QtWidgets.QWidget):
         font.setBold(False)
         painter.setFont(font)
         sub_rect = QtCore.QRectF(rect.adjusted(-5, 22, 5, 0))
-        painter.setPen(QtGui.QColor(self.ring_color))
+        painter.setPen(QtGui.QColor(theme.muted))
         
         # Truncate long labels
         subtext = self.subtext
@@ -31155,6 +30983,7 @@ class XPRingWidget(QtWidgets.QWidget):
         self.repaint()
 
     def paintEvent(self, event):
+        theme = current_theme()
         painter = QtGui.QPainter(self)
         painter.setRenderHint(QtGui.QPainter.Antialiasing)
         
@@ -31162,13 +30991,13 @@ class XPRingWidget(QtWidgets.QWidget):
         rect = self.rect().adjusted(5, 5, -5, -5)
         
         # Draw Background Track
-        pen = QtGui.QPen(QtGui.QColor("#2a2a4a"), 6)
+        pen = QtGui.QPen(QtGui.QColor(theme.raised), 6)
         pen.setCapStyle(QtCore.Qt.RoundCap)
         painter.setPen(pen)
         painter.drawEllipse(rect)
         
         # Draw Progress Arc (gold/yellow for XP)
-        pen.setColor(QtGui.QColor("#ffd700"))
+        pen.setColor(QtGui.QColor(theme.reward))
         painter.setPen(pen)
         
         start_angle = 90 * 16
@@ -31176,7 +31005,7 @@ class XPRingWidget(QtWidgets.QWidget):
         painter.drawArc(rect, start_angle, span_angle)
         
         # Draw Level Text
-        painter.setPen(QtGui.QColor("#ffffff"))
+        painter.setPen(QtGui.QColor(theme.text))
         font = painter.font()
         font.setPixelSize(13)
         font.setBold(True)
@@ -31190,7 +31019,7 @@ class XPRingWidget(QtWidgets.QWidget):
         font.setBold(False)
         painter.setFont(font)
         sub_rect = QtCore.QRectF(rect.adjusted(0, 20, 0, 0))
-        painter.setPen(QtGui.QColor("#ffd700"))
+        painter.setPen(QtGui.QColor(theme.reward))
         painter.drawText(sub_rect, QtCore.Qt.AlignmentFlag.AlignCenter, self.subtext)
 
     def mousePressEvent(self, event):
@@ -31230,6 +31059,7 @@ class FocusRingWidget(QtWidgets.QWidget):
         self.repaint()  # Force immediate repaint
 
     def paintEvent(self, event):
+        theme = current_theme()
         painter = QtGui.QPainter(self)
         painter.setRenderHint(QtGui.QPainter.Antialiasing)
         
@@ -31237,7 +31067,7 @@ class FocusRingWidget(QtWidgets.QWidget):
         rect = self.rect().adjusted(5, 5, -5, -5)
         
         # Draw Background Track
-        pen = QtGui.QPen(QtGui.QColor("#2a2a4a"), 6)
+        pen = QtGui.QPen(QtGui.QColor(theme.raised), 6)
         pen.setCapStyle(QtCore.Qt.RoundCap)
         painter.setPen(pen)
         painter.drawEllipse(rect)
@@ -31249,7 +31079,7 @@ class FocusRingWidget(QtWidgets.QWidget):
         # But wait, 90 is 12 o'clock. 
         # To draw clockwise, we need negative span.
         
-        pen.setColor(QtGui.QColor("#6366f1"))
+        pen.setColor(QtGui.QColor(theme.primary))
         painter.setPen(pen)
         
         start_angle = 90 * 16
@@ -31259,7 +31089,7 @@ class FocusRingWidget(QtWidgets.QWidget):
         painter.drawArc(rect, start_angle, span_angle)
         
         # Draw Text
-        painter.setPen(QtGui.QColor("#ffffff"))
+        painter.setPen(QtGui.QColor(theme.text))
         
         # Center Text
         font = painter.font()
@@ -31276,7 +31106,7 @@ class FocusRingWidget(QtWidgets.QWidget):
         font.setBold(False)
         painter.setFont(font)
         sub_rect = QtCore.QRectF(rect.adjusted(0, 20, 0, 0))
-        painter.setPen(QtGui.QColor("#aaaaaa"))
+        painter.setPen(QtGui.QColor(theme.muted))
         painter.drawText(sub_rect, QtCore.Qt.AlignmentFlag.AlignCenter, self.subtext)
 
     def mousePressEvent(self, event):
@@ -31318,23 +31148,20 @@ class EntitiesRingWidget(QtWidgets.QWidget):
         self.repaint()  # Force immediate repaint
 
     def paintEvent(self, event):
+        theme = current_theme()
         painter = QtGui.QPainter(self)
         painter.setRenderHint(QtGui.QPainter.Antialiasing)
         
         rect = self.rect().adjusted(5, 5, -5, -5)
         
         # Background Track
-        pen = QtGui.QPen(QtGui.QColor("#2a2a3a"), 6)
+        pen = QtGui.QPen(QtGui.QColor(theme.raised), 6)
         pen.setCapStyle(QtCore.Qt.RoundCap)
         painter.setPen(pen)
         painter.drawEllipse(rect)
         
-        # Progress Arc (purple/magenta for entities)
-        # Golden glow if we have any exceptional entities
-        if self.exceptional_count > 0:
-            arc_color = "#ba68c8"  # Purple for exceptional
-        else:
-            arc_color = "#9c27b0"  # Darker purple for normal only
+        # Distinguish an exceptional collection with the reward accent.
+        arc_color = theme.reward if self.exceptional_count > 0 else theme.info
         
         pen.setColor(QtGui.QColor(arc_color))
         painter.setPen(pen)
@@ -31366,19 +31193,19 @@ class EntitiesRingWidget(QtWidgets.QWidget):
             start_x = center_x - total_width / 2
             text_y = main_rect.center().y() + fm.ascent() / 2 - 2
             
-            # Draw normal part in white
-            painter.setPen(QtGui.QColor("#ffffff"))
+            # Draw the normal count
+            painter.setPen(QtGui.QColor(theme.text))
             painter.drawText(QtCore.QPointF(start_x, text_y), text)
             
-            # Draw exceptional part in bright gold
-            painter.setPen(QtGui.QColor("#ffd700"))
+            # Draw the exceptional count with the reward accent
+            painter.setPen(QtGui.QColor(theme.reward))
             painter.drawText(QtCore.QPointF(start_x + fm.horizontalAdvance(text), text_y), exc_text)
         else:
             # Just show total in appropriate color
             if self.exceptional_count > 0:
-                painter.setPen(QtGui.QColor("#ffd700"))  # All exceptional - gold
+                painter.setPen(QtGui.QColor(theme.reward))
             else:
-                painter.setPen(QtGui.QColor("#ffffff"))  # Normal only - white
+                painter.setPen(QtGui.QColor(theme.text))
             painter.drawText(main_rect, QtCore.Qt.AlignmentFlag.AlignCenter, f"\u2B50{total_bonded}")
         
         # Subtext: "Bonded" or show exceptional count if any
@@ -31540,7 +31367,7 @@ class MiniHeroWidget(QtWidgets.QWidget):
             painter.setClipping(False)
             
             # Fill background to match timeline
-            painter.fillRect(self.rect(), QtGui.QColor("#1a1a2e"))
+            painter.fillRect(self.rect(), QtGui.QColor(current_theme().surface))
             
             pm = self._scaled_pixmap
             if pm and not pm.isNull():
@@ -31704,9 +31531,11 @@ class ChronoStreamWidget(QtWidgets.QWidget):
             return
         
         # Colors
-        bg_color = QtGui.QColor("#16213e")
-        grid_color = QtGui.QColor("#2a2a4a")
-        text_color = QtGui.QColor("#6688aa")
+        theme = current_theme()
+        bg_color = QtGui.QColor(theme.background)
+        grid_color = QtGui.QColor(theme.border)
+        grid_color.setAlpha(110)
+        text_color = QtGui.QColor(theme.muted)
         
         # Background
         painter.fillRect(rect, bg_color)
@@ -31732,7 +31561,7 @@ class ChronoStreamWidget(QtWidgets.QWidget):
             painter.drawLine(0, lane_y + self.LANE_HEIGHT, width, lane_y + self.LANE_HEIGHT)
         
         # Draw point events row background (subtle)
-        point_bg = QtGui.QColor("#1e2d4a")
+        point_bg = QtGui.QColor(theme.raised)
         painter.fillRect(0, point_row_y, width, self.POINT_ROW_HEIGHT, point_bg)
         painter.setPen(QtGui.QPen(grid_color, 1))
         painter.drawLine(0, point_row_y + self.POINT_ROW_HEIGHT, width, point_row_y + self.POINT_ROW_HEIGHT)
@@ -31895,17 +31724,19 @@ class ChronoStreamWidget(QtWidgets.QWidget):
         cx = int((curr_h / 24.0) * width)
         
         # Vertical line through all lanes
-        pen_curr = QtGui.QPen(QtGui.QColor("#ff5252"), 2)
+        theme = current_theme()
+        color = QtGui.QColor(theme.primary)
+        pen_curr = QtGui.QPen(color, 2)
         painter.setPen(pen_curr)
         painter.drawLine(cx, 0, cx, header_height + lanes_height + 5)
         
         # "NOW" bubble at top
         bubble_rect = QtCore.QRectF(cx - 16, 1, 32, 13)
-        painter.setBrush(QtGui.QBrush(QtGui.QColor("#ff5252")))
+        painter.setBrush(color)
         painter.setPen(QtCore.Qt.PenStyle.NoPen)
         painter.drawRoundedRect(bubble_rect, 6, 6)
         
-        painter.setPen(QtGui.QColor("#ffffff"))
+        painter.setPen(QtGui.QColor(theme.on_primary))
         font = painter.font()
         font.setPixelSize(8)
         font.setBold(True)
@@ -31916,16 +31747,15 @@ class ChronoStreamWidget(QtWidgets.QWidget):
         """Draw summary labels on right side margin for duration lanes."""
         painter.setFont(QtGui.QFont("Segoe UI", 6))
         legend_x = width - 20
+        painter.setPen(QtGui.QColor(current_theme().muted))
         
         # Draw duration lane emojis
         for i, (lane_id, color, label, emoji) in enumerate(self.DURATION_LANES):
             lane_y = header_height + i * (self.LANE_HEIGHT + self.LANE_GAP)
-            painter.setPen(QtGui.QColor("#888888"))
             painter.drawText(legend_x, lane_y + self.LANE_HEIGHT - 2, emoji)
         
         # Draw point events row label
         point_y = self._get_point_row_y(header_height)
-        painter.setPen(QtGui.QColor("#666666"))
         painter.drawText(legend_x - 5, point_y + self.POINT_ROW_HEIGHT - 4, "⬇")
 
 
@@ -31947,8 +31777,8 @@ class DailyTimelineWidget(QtWidgets.QFrame):
         self.setObjectName("DailyTimeline")
         self.setStyleSheet("""
             #DailyTimeline {
-                background-color: #1a1a2e;
-                border-bottom: 1px solid #2a2a4a;
+                background-color: palette(base);
+                border-bottom: 1px solid palette(mid);
             }
         """)
         self.setFixedHeight(110)
@@ -32263,7 +32093,7 @@ class DailyTimelineWidget(QtWidgets.QFrame):
         hero_sep = QtWidgets.QFrame()
         hero_sep.setFrameShape(QtWidgets.QFrame.Shape.VLine)
         hero_sep.setFrameShadow(QtWidgets.QFrame.Shadow.Sunken)
-        hero_sep.setStyleSheet("background-color: #3a3a5a;")
+        hero_sep.setStyleSheet("background-color: palette(mid);")
         layout.addWidget(hero_sep)
         
         # Ring widgets in order: Water, Chapter, Focus, Entities, XP
@@ -32308,7 +32138,7 @@ class DailyTimelineWidget(QtWidgets.QFrame):
         line = QtWidgets.QFrame()
         line.setFrameShape(QtWidgets.QFrame.Shape.VLine)
         line.setFrameShadow(QtWidgets.QFrame.Shadow.Sunken)
-        line.setStyleSheet("background-color: #2a2a4a;")
+        line.setStyleSheet("background-color: palette(mid);")
         layout.addWidget(line)
         
         # 2. Chrono-Stream
@@ -32717,7 +32547,8 @@ class StoryTab(QtWidgets.QWidget):
                 "Sam bohater — postać i ekwipunek • "
                 "Wyłączony — sesje bez gry</i>"
             )
-            mode_desc.setStyleSheet("color: #666; font-size: 11px;")
+            mode_desc.setProperty("themeRole", "muted")
+            mode_desc.setStyleSheet("font-size: 11px;")
             mode_desc.setWordWrap(True)
             mode_layout.addWidget(mode_desc)
         
@@ -32755,7 +32586,7 @@ class StoryTab(QtWidgets.QWidget):
             # Restart Story button
             self.restart_story_btn = QtWidgets.QPushButton("🔄 Zacznij od nowa")
             self.restart_story_btn.setToolTip("Zacznij z nowym bohaterem. Stracisz jego sprzęt, postępy i decyzje z tej opowieści.")
-            self.restart_story_btn.setStyleSheet("color: #c62828;")
+            self.restart_story_btn.setProperty("themeRole", "danger")
             self.restart_story_btn.clicked.connect(self._on_restart_story)
             story_select_bar.addWidget(self.restart_story_btn)
             
@@ -32765,7 +32596,8 @@ class StoryTab(QtWidgets.QWidget):
             # Story description
             self.story_desc_lbl = QtWidgets.QLabel()
             self.story_desc_lbl.setWordWrap(True)
-            self.story_desc_lbl.setStyleSheet("color: #888; font-style: italic; padding: 10px; font-size: 12px;")
+            self.story_desc_lbl.setProperty("themeRole", "muted")
+            self.story_desc_lbl.setStyleSheet("font-style: italic; padding: 10px; font-size: 12px;")
             self._update_story_description()
             story_layout.addWidget(self.story_desc_lbl)
         
@@ -32783,7 +32615,7 @@ class StoryTab(QtWidgets.QWidget):
             progress_layout.addWidget(self.story_progress_lbl)
             
             self.story_next_lbl = QtWidgets.QLabel()
-            self.story_next_lbl.setStyleSheet("color: #666;")
+            self.story_next_lbl.setProperty("themeRole", "muted")
             progress_layout.addWidget(self.story_next_lbl)
             
             # Progress bar for next chapter
@@ -32793,19 +32625,7 @@ class StoryTab(QtWidgets.QWidget):
             self.chapter_progress_bar.setMinimum(0)
             self.chapter_progress_bar.setMaximum(100)
             self.chapter_progress_bar.setTextVisible(True)
-            self.chapter_progress_bar.setStyleSheet("""
-                QProgressBar {
-                    border: 1px solid #444;
-                    border-radius: 5px;
-                    text-align: center;
-                    height: 20px;
-                }
-                QProgressBar::chunk {
-                    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                        stop:0 #4caf50, stop:0.5 #8bc34a, stop:1 #cddc39);
-                    border-radius: 4px;
-                }
-            """)
+            self.chapter_progress_bar.setMinimumHeight(20)
             progress_bar_layout.addWidget(self.chapter_progress_bar, 1)
             progress_layout.addLayout(progress_bar_layout)
             
@@ -32903,7 +32723,7 @@ class StoryTab(QtWidgets.QWidget):
                 self.story_progress_lbl.setText(
                     f"👁️ Fragment  |  📖 Rozdział 1 za darmo  |  💰 Pełna opowieść za 100 monet"
                 )
-                self.story_progress_lbl.setStyleSheet("color: #ff9800; font-weight: bold;")
+                _set_theme_role(self.story_progress_lbl, "reward")
             else:
                 chapters_read = len(progress.get('chapters_read', []))
                 self.story_progress_lbl.setText(
@@ -32911,14 +32731,14 @@ class StoryTab(QtWidgets.QWidget):
                     f"🔓 Odblokowane: {len(progress['unlocked_chapters'])}/{progress['total_chapters']}  |  "
                     f"⚡ Decyzje: {progress['decisions_made']}/3"
                 )
-                self.story_progress_lbl.setStyleSheet("")
+                _set_theme_role(self.story_progress_lbl, "normal")
         
         if hasattr(self, 'story_next_lbl'):
             if is_preview:
                 self.story_next_lbl.setText(
                     "Pierwszy rozdział możesz przeczytać za darmo."
                 )
-                self.story_next_lbl.setStyleSheet("color: #2196f3;")
+                _set_theme_role(self.story_next_lbl, "info")
             elif progress.get('next_readable_chapter'):
                 next_ch = progress['next_readable_chapter']
                 # Find chapter title
@@ -32930,21 +32750,21 @@ class StoryTab(QtWidgets.QWidget):
                 self.story_next_lbl.setText(
                     f"📖 Dalej: {next_title}"
                 )
-                self.story_next_lbl.setStyleSheet("color: #4caf50;")
+                _set_theme_role(self.story_next_lbl, "success")
             elif progress['next_threshold']:
                 self.story_next_lbl.setText(
                     f"🔒 Następny rozdział od mocy {progress['next_threshold']} "
                     f"(brakuje {progress['power_to_next']} pkt)"
                 )
-                self.story_next_lbl.setStyleSheet("color: #666;")
+                _set_theme_role(self.story_next_lbl, "muted")
             else:
                 chapters_read = len(progress.get('chapters_read', []))
                 if chapters_read >= progress['total_chapters']:
                     self.story_next_lbl.setText("✨ Koniec opowieści!")
-                    self.story_next_lbl.setStyleSheet("color: #f1c40f; font-weight: bold;")
+                    _set_theme_role(self.story_next_lbl, "reward")
                 else:
                     self.story_next_lbl.setText("✨ Wszystkie rozdziały są już dostępne.")
-                    self.story_next_lbl.setStyleSheet("color: #4caf50; font-weight: bold;")
+                    _set_theme_role(self.story_next_lbl, "success")
         
         # Update progress bar
         if hasattr(self, 'chapter_progress_bar'):
@@ -33349,7 +33169,8 @@ class StoryTab(QtWidgets.QWidget):
         dialog.setMinimumSize(650, 550)
         layout = dialog._content_layout
         
-        title_lbl = QtWidgets.QLabel(f"<h2 style='color: #f1c40f; margin-bottom: 15px;'>{chapter_data['title']}</h2>")
+        title_lbl = QtWidgets.QLabel(f"<h2 style='margin-bottom: 15px;'>{chapter_data['title']}</h2>")
+        title_lbl.setProperty("themeRole", "reward")
         title_lbl.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title_lbl)
         
@@ -33361,12 +33182,12 @@ class StoryTab(QtWidgets.QWidget):
                 background: transparent; 
             }
             QScrollBar:vertical {
-                background: #2d2d2d;
+                background: palette(base);
                 width: 10px;
                 border-radius: 5px;
             }
             QScrollBar::handle:vertical {
-                background: #555;
+                background: palette(mid);
                 border-radius: 5px;
                 min-height: 20px;
             }
@@ -33384,7 +33205,6 @@ class StoryTab(QtWidgets.QWidget):
         content_lbl.setStyleSheet("""
             font-size: 14px; 
             line-height: 1.7; 
-            color: #e0e0e0;
             padding: 5px;
         """)
         content_lbl.setTextFormat(QtCore.Qt.TextFormat.RichText)
@@ -33457,10 +33277,11 @@ class StoryTab(QtWidgets.QWidget):
             return
         
         decision_frame = QtWidgets.QFrame()
+        decision_frame.setObjectName("storyDecision")
         decision_frame.setStyleSheet("""
-            QFrame {
-                background-color: rgba(241, 196, 15, 0.1);
-                border: 2px solid #f1c40f;
+            QFrame#storyDecision {
+                background-color: palette(base);
+                border: 1px solid palette(link-visited);
                 border-radius: 10px;
                 padding: 15px;
                 margin-top: 10px;
@@ -33468,33 +33289,22 @@ class StoryTab(QtWidgets.QWidget):
         """)
         decision_layout = QtWidgets.QVBoxLayout(decision_frame)
         
-        decision_title = QtWidgets.QLabel("<h3 style='color: #f1c40f;'>Twój wybór</h3>")
+        decision_title = QtWidgets.QLabel("<h3>Twój wybór</h3>")
+        decision_title.setProperty("themeRole", "reward")
         decision_title.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         decision_layout.addWidget(decision_title)
         
         decision_prompt = QtWidgets.QLabel(decision_info.get("prompt", "Co robisz?"))
         decision_prompt.setWordWrap(True)
         decision_prompt.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
-        decision_prompt.setStyleSheet("font-size: 13px; padding: 10px; color: #fff;")
+        decision_prompt.setStyleSheet("font-size: 13px; padding: 10px;")
         decision_layout.addWidget(decision_prompt)
         
         btn_layout = QtWidgets.QVBoxLayout()
         for option_key, option_data in decision_info.get("choices", {}).items():
             btn = QtWidgets.QPushButton(option_data.get("label", option_key))
-            btn.setStyleSheet("""
-                QPushButton {
-                    padding: 12px 25px; 
-                    font-size: 13px;
-                    background: #3498db;
-                    color: white;
-                    border: none;
-                    border-radius: 6px;
-                    font-weight: bold;
-                }
-                QPushButton:hover {
-                    background: #2980b9;
-                }
-            """)
+            btn.setProperty("themeRole", "primary")
+            btn.setStyleSheet("padding: 12px 25px; font-size: 13px;")
             btn.clicked.connect(lambda checked, ok=option_key, ch=chapter_num, d=dialog: self._make_story_decision(ch, ok, d))
             btn_layout.addWidget(btn)
             stakes = QtWidgets.QLabel(option_data["description"])
@@ -33503,10 +33313,9 @@ class StoryTab(QtWidgets.QWidget):
             btn_layout.addWidget(stakes)
         decision_layout.addLayout(btn_layout)
         
-        warning_lbl = QtWidgets.QLabel(
-            "<p style='color: #e74c3c; font-size: 11px; text-align: center;'>"
-            "Gra zapamięta ten wybór.</p>"
-        )
+        warning_lbl = QtWidgets.QLabel("Gra zapamięta ten wybór.")
+        warning_lbl.setProperty("themeRole", "warning")
+        warning_lbl.setStyleSheet("font-size: 11px;")
         warning_lbl.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         decision_layout.addWidget(warning_lbl)
         
@@ -33605,10 +33414,11 @@ class StoryTab(QtWidgets.QWidget):
                 
                 # Show compact decision outcome
                 outcome_frame = QtWidgets.QFrame()
+                outcome_frame.setObjectName("storyOutcome")
                 outcome_frame.setStyleSheet("""
-                    QFrame {
-                        background-color: rgba(46, 204, 113, 0.08);
-                        border: 1px solid #2ecc71;
+                    QFrame#storyOutcome {
+                        background-color: palette(base);
+                        border: 1px solid palette(mid);
                         border-radius: 6px;
                         padding: 8px 12px;
                         margin-top: 8px;
@@ -33619,8 +33429,10 @@ class StoryTab(QtWidgets.QWidget):
                 outcome_layout.setContentsMargins(5, 5, 5, 5)
                 
                 # Compact decision header with choice inline
-                choice_text = f"<p style='font-size: 12px; color: #2ecc71; margin: 0;'><b>✅ Twój wybór:</b> {result.get('choice_label', option_key)}</p>"
+                choice_text = f"<b>✅ Twój wybór:</b> {result.get('choice_label', option_key)}"
                 choice_lbl = QtWidgets.QLabel(choice_text)
+                choice_lbl.setProperty("themeRole", "success")
+                choice_lbl.setStyleSheet("font-size: 12px;")
                 choice_lbl.setWordWrap(True)
                 outcome_layout.addWidget(choice_lbl)
                 
@@ -36340,20 +36152,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         
         # Previous user button (for quick switch back)
         self.prev_user_btn = QtWidgets.QPushButton()
-        self.prev_user_btn.setStyleSheet("""
-            QPushButton {
-                font-weight: bold; 
-                padding: 4px 8px; 
-                background-color: #2d3748;
-                border: 1px solid #4a5568;
-                border-radius: 4px;
-                color: #a0aec0;
-            }
-            QPushButton:hover {
-                background-color: #4a5568;
-                color: #e2e8f0;
-            }
-        """)
+        self.prev_user_btn.setStyleSheet("font-weight: bold; padding: 4px 8px;")
         self.prev_user_btn.clicked.connect(self._quick_switch_to_previous)
         self.prev_user_btn.setVisible(False)  # Hidden until we have a previous user
         quick_bar.addWidget(self.prev_user_btn)
@@ -36362,24 +36161,13 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         # Current username button - click to switch users
         current_user = self.blocker.user_dir.name if hasattr(self.blocker, 'user_dir') else "Default"
         self.user_btn = QtWidgets.QPushButton(f"👤 {current_user}")
-        self.user_btn.setStyleSheet("""
-            QPushButton {
-                font-weight: bold; 
-                padding: 6px 12px;
-                background-color: #38a169;
-                border: 1px solid #48bb78;
-                border-radius: 4px;
-                color: white;
-            }
-            QPushButton:hover {
-                background-color: #48bb78;
-            }
-        """)
+        self.user_btn.setStyleSheet("font-weight: bold; padding: 6px 12px;")
         self.user_btn.setToolTip("Click to switch user profiles")
         self.user_btn.clicked.connect(self._switch_user)
         quick_bar.addWidget(self.user_btn)
         
         self.admin_label = QtWidgets.QLabel()
+        self.admin_label.setStyleSheet("font-weight: bold;")
         quick_bar.addWidget(self.admin_label)
         main_layout.addLayout(quick_bar)
 
@@ -37209,11 +36997,11 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         if hasattr(self, "admin_label"):
             if self.blocker.is_admin():
                 self.admin_label.setText("✅ Admin")
-                self.admin_label.setStyleSheet("color: green; font-weight: bold;")
+                _set_theme_role(self.admin_label, "success")
                 self.admin_label.setToolTip("Running with administrator privileges - website blocking will work.")
             else:
                 self.admin_label.setText("⚠ Not Admin")
-                self.admin_label.setStyleSheet("color: #d32f2f; font-weight: bold;")
+                _set_theme_role(self.admin_label, "warning")
                 self.admin_label.setToolTip(
                     "Not running as administrator - website blocking won't work!\n\n"
                     "Right-click the app and select 'Run as administrator',\n"
@@ -37539,6 +37327,35 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         if hasattr(self, 'buster_btn') and calculate_character_power:
             power = calculate_character_power(self.blocker.adhd_buster)
             self._refresh_hero_theme_labels(power)
+
+    def _refresh_after_adventure_reset(self) -> None:
+        """Refresh views that display game progress or its effects on other features."""
+        self._last_city_contribution = None
+        enabled = is_gamification_enabled(self.blocker.adhd_buster)
+        for widget_name in ("buster_btn", "coin_label"):
+            widget = getattr(self, widget_name, None)
+            if widget is not None:
+                widget.setVisible(enabled)
+        city = getattr(self, "city_tab", None)
+        if city is not None:
+            city.adhd_buster = self.blocker.adhd_buster
+            city._refresh_city()
+        for name, refresh in (
+            ("story_tab", "_refresh_story_combo"),
+            ("story_tab", "_refresh_all"),
+            ("entitidex_tab", "reload_data"),
+            ("hydration_tab", "_refresh_display"),
+            ("weight_tab", "_update_weight_entity_perk_display"),
+            ("sleep_tab", "_update_sleep_entity_perk_display"),
+            ("activity_tab", "_update_activity_entity_perk_display"),
+            ("eye_tab", "_update_entity_perk_display"),
+            ("eye_tab", "_refresh_owl_tips"),
+            ("eye_tab", "_update_cooldown_display"),
+            ("eye_tab", "update_stats_display"),
+        ):
+            tab = getattr(self, name, None)
+            if tab is not None:
+                getattr(tab, refresh)()
     
     def _show_coin_info(self) -> None:
         """Show information about the coin economy."""
@@ -39329,10 +39146,11 @@ def main() -> None:
     
     # Create application instance
     app = QtWidgets.QApplication(sys.argv)
-    _configure_app_font_fallback(app)
     app.setApplicationName("Personal Liberty")
     app.setOrganizationName("PersonalLiberty")
     app.setApplicationVersion(APP_VERSION)
+    theme_controller(app)
+    _configure_app_font_fallback(app)
     
     # Check lock file first (faster, works better during startup)
     if not _check_and_create_lock_file():

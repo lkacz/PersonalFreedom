@@ -2,57 +2,57 @@
 <title>Common street champion cloak</title>
 <defs>
 <linearGradient id="pantBaseCommon" x1="90" y1="119" x2="90" y2="197" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2E3D4D"/>
-      <stop offset="100%" stop-color="#1F2A36"/>
+      <stop offset="0%" stop-color="#6CFAC8"/>
+      <stop offset="100%" stop-color="#142C52"/>
     </linearGradient>
     <pattern id="stitchCommon" width="4" height="4" patternUnits="userSpaceOnUse">
       <path d="M0 2 L4 2 M2 0 L2 4" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="0.45"/>
     </pattern>
 <linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#bdc8c6"/>
-<stop offset="31%" stop-color="#76869a"/>
-<stop offset="54%" stop-color="#35465b"/>
-<stop offset="88%" stop-color="#76869a"/>
-<stop offset="100%" stop-color="#1c2633"/>
+<stop offset="0%" stop-color="#6CFAC8"/>
+<stop offset="31%" stop-color="#00DF9B"/>
+<stop offset="54%" stop-color="#008F6F"/>
+<stop offset="88%" stop-color="#00DF9B"/>
+<stop offset="100%" stop-color="#142C52"/>
 </linearGradient>
 <linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#eff1d9"/>
-<stop offset="31%" stop-color="#bdc8c6"/>
-<stop offset="54%" stop-color="#76869a"/>
-<stop offset="88%" stop-color="#eff1d9"/>
-<stop offset="100%" stop-color="#35465b"/>
+<stop offset="0%" stop-color="#8BFBD4"/>
+<stop offset="31%" stop-color="#00E99E"/>
+<stop offset="54%" stop-color="#00BD88"/>
+<stop offset="88%" stop-color="#8BFBD4"/>
+<stop offset="100%" stop-color="#007864"/>
 </linearGradient>
 <linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#bdc8c6"/>
-<stop offset="17%" stop-color="#76869a"/>
-<stop offset="47%" stop-color="#35465b"/>
-<stop offset="84%" stop-color="#1c2633"/>
-<stop offset="100%" stop-color="#35465b"/>
+<stop offset="0%" stop-color="#6CFAC8"/>
+<stop offset="17%" stop-color="#00DF9B"/>
+<stop offset="47%" stop-color="#008F6F"/>
+<stop offset="84%" stop-color="#142C52"/>
+<stop offset="100%" stop-color="#008F6F"/>
 </linearGradient>
 <linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#fff0bd"/>
-<stop offset="24%" stop-color="#d5a77c"/>
-<stop offset="57%" stop-color="#603d33"/>
-<stop offset="75%" stop-color="#d5a77c"/>
-<stop offset="100%" stop-color="#603d33"/>
+<stop offset="0%" stop-color="#FFF86B"/>
+<stop offset="24%" stop-color="#FFE217"/>
+<stop offset="57%" stop-color="#A73D39"/>
+<stop offset="75%" stop-color="#FFE217"/>
+<stop offset="100%" stop-color="#A73D39"/>
 </linearGradient>
 <linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#ffffff"/>
-<stop offset="26%" stop-color="#aa7458"/>
-<stop offset="68%" stop-color="#76869a"/>
-<stop offset="100%" stop-color="#1c2633"/>
+<stop offset="0%" stop-color="#FFBDDF"/>
+<stop offset="26%" stop-color="#D00079"/>
+<stop offset="68%" stop-color="#C50278"/>
+<stop offset="100%" stop-color="#31044F"/>
 </linearGradient>
 </defs>
 <g id="cloak_common_trousers">
 <g id="waistbandDetail">
-<path d="M82 68Q74 66 66 72 56 77 54 100L58 115 56 140 65 137 69 144Q75 132 72 110L77 82Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.4"/>
-<path d="M103 66q10-2 16 6l6 21 2 21 6 28 -9-4 -5 5-7-11-2-35-6-16Z" fill="url(#fabric)" stroke="#191d2c" stroke-width="1.4"/>
-<path d="M77 69l5-5 9 7 10-7 7 4 4 9-10-3-9 5-10-6-9 6Z" fill="url(#forged)" stroke="#191d2c" stroke-width="1"/>
-<path d="M59 117l9-2-1 7-8 2Z" fill="url(#forged)" stroke="#191d2c" stroke-width="0.8"/>
-<path d="M116 117l8-1 2 7-8 2Z" fill="url(#forged)" stroke="#191d2c" stroke-width="0.8"/>
-<path d="M61 137l2-10m60-9 3 12" fill="none" stroke="#76869a" stroke-width="1"/>
-<ellipse cx="64" cy="118" rx="1" ry="1" fill="#d5a77c"/>
-<ellipse cx="121" cy="119" rx="1" ry="1" fill="#d5a77c"/>
+<path d="M82 68Q74 66 66 72 56 77 54 100L58 115 56 140 65 137 69 144Q75 132 72 110L77 82Z" fill="url(#fabric)" stroke="#2C0356" stroke-width="1.4"/>
+<path d="M103 66q10-2 16 6l6 21 2 21 6 28 -9-4 -5 5-7-11-2-35-6-16Z" fill="url(#fabric)" stroke="#2C0356" stroke-width="1.4"/>
+<path d="M77 69l5-5 9 7 10-7 7 4 4 9-10-3-9 5-10-6-9 6Z" fill="url(#forged)" stroke="#2C0356" stroke-width="1"/>
+<path d="M59 117l9-2-1 7-8 2Z" fill="url(#forged)" stroke="#2C0356" stroke-width="0.8"/>
+<path d="M116 117l8-1 2 7-8 2Z" fill="url(#forged)" stroke="#2C0356" stroke-width="0.8"/>
+<path d="M61 137l2-10m60-9 3 12" fill="none" stroke="#00C68E" stroke-width="1"/>
+<ellipse cx="64" cy="118" rx="1" ry="1" fill="#FFEF0A"/>
+<ellipse cx="121" cy="119" rx="1" ry="1" fill="#FFEF0A"/>
 </g>
 </g>
 </svg>

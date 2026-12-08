@@ -3,7 +3,6 @@ import sys
 import random
 import time
 import math
-import os
 import threading
 import wave
 import io
@@ -12,13 +11,15 @@ import logging
 from pathlib import Path
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Tuple
-from PySide6 import QtWidgets, QtCore, QtGui, QtSvg
+from PySide6 import QtWidgets, QtCore, QtGui
 from PySide6.QtCore import QSettings
 
 from gamification import generate_item, get_entity_qol_perks, get_entity_eye_perks, is_gamification_enabled
 from game_state import get_game_state
 from entitidex.celebration_audio import CelebrationAudioManager, Synthesizer
+from entitidex.artwork import load_entity_pixmap
 from styled_dialog import styled_info, styled_warning, add_tab_help_button
+from app_theme import current_theme, theme_controller
 from app_utils import get_app_dir
 
 # Try to import piper for offline TTS
@@ -427,30 +428,6 @@ class EyeProtectionChartWidget(QtWidgets.QWidget):
     BAR_WIDTH: float = 0.7  # Fraction of available space
     LINE_WIDTH: int = 2
     
-    # Theme colors - eye protection themed (greens and teals)
-    COLORS = {
-        "background": "#1a1a2e",
-        "border": "#4a6a4a",
-        "grid": "#335533",
-        "text": "#888888",
-        "text_light": "#aaaaaa",
-        "bar_full": "#4CAF50",           # Green - met daily cap
-        "bar_high": "#66BB6A",           # Light green - above average
-        "bar_mid": "#81C784",             # Lighter green - average
-        "bar_low": "#A5D6A7",             # Pale green - below average
-        "bar_zero": "#455A64",            # Gray - no routines
-        "line_ma": "#FF9800",             # Orange for moving average
-        "cap_line": "#4CAF50",            # Green cap line
-        "streak_glow": "#FFD700",         # Gold for streaks
-        "tier_common": "#9e9e9e",
-        "tier_uncommon": "#4caf50",
-        "tier_rare": "#2196f3",
-        "tier_epic": "#9c27b0",
-        "tier_legendary": "#ff9800",
-        "gradient_top": (129, 199, 132, 150),     # Light green
-        "gradient_bottom": (56, 142, 60, 40),    # Dark green
-    }
-    
     # Daily routine cap (can be overridden)
     DEFAULT_DAILY_CAP: int = 20
     
@@ -484,6 +461,26 @@ class EyeProtectionChartWidget(QtWidgets.QWidget):
         # Accessibility
         self.setAccessibleName("Eye Protection Progress Chart")
         self.setAccessibleDescription("Visual chart showing eye protection routine completion over time")
+        self.apply_theme()
+
+    def apply_theme(self) -> None:
+        theme = current_theme()
+        self.COLORS = {
+            "background": theme.surface,
+            "border": theme.border,
+            "grid": theme.border,
+            "text": theme.muted,
+            "text_light": theme.text,
+            "bar_full": theme.success,
+            "bar_high": theme.info,
+            "bar_mid": theme.primary,
+            "bar_low": theme.muted,
+            "bar_zero": theme.border,
+            "line_ma": theme.reward,
+            "cap_line": theme.success,
+            "streak_glow": theme.reward,
+        }
+        self.update()
     
     # =========================================================================
     # Public API
@@ -1438,8 +1435,10 @@ class EyeProtectionTab(QtWidgets.QWidget):
         self.blink_state = "open" # open, closed, hold
         self.gaze_seconds_left = 20
         
+        appearance = theme_controller()
         self.init_ui()
         self.update_stats_display()
+        appearance.changed.connect(self._apply_theme)
 
         # Timer for routine steps
         self.timer = QtCore.QTimer(self)
@@ -1506,7 +1505,7 @@ class EyeProtectionTab(QtWidgets.QWidget):
         title.setStyleSheet("""
             font-size: 18px;
             font-weight: bold;
-            color: #81c784;
+            color: palette(link);
             background: transparent;
             padding: 5px 0px;
         """)
@@ -1519,7 +1518,7 @@ class EyeProtectionTab(QtWidgets.QWidget):
         
         # Guidance Settings (New)
         guidance_label = QtWidgets.QLabel("Speaker:")
-        guidance_label.setStyleSheet("color: #b0bec5; font-weight: bold; margin-left: 10px;")
+        guidance_label.setStyleSheet("color: palette(window-text); font-weight: bold; margin-left: 10px;")
         
         self.guidance_combo = NoScrollComboBox()
         # Only show Voice mode if Piper is actually working
@@ -1542,21 +1541,7 @@ class EyeProtectionTab(QtWidgets.QWidget):
             self.guidance.set_mode(saved_mode)
         self.guidance_combo.setCurrentText(saved_mode)
         self.guidance_combo.currentTextChanged.connect(self.guidance.set_mode)
-        self.guidance_combo.setStyleSheet("""
-            QComboBox {
-                background: #2d3436;
-                color: #e0e0e0;
-                border: 1px solid #4caf50;
-                border-radius: 4px;
-                padding: 4px;
-                min-width: 80px;
-            }
-            QComboBox QAbstractItemView {
-                background: #2d3436;
-                color: #e0e0e0;
-                selection-background-color: #4caf50;
-            }
-        """)
+        self.guidance_combo.setMinimumWidth(80)
         
         header_row.addWidget(guidance_label)
         header_row.addWidget(self.guidance_combo)
@@ -1575,21 +1560,7 @@ class EyeProtectionTab(QtWidgets.QWidget):
         self.voice_combo.blockSignals(False)
             
         self.voice_combo.currentTextChanged.connect(self.guidance.set_voice)
-        self.voice_combo.setStyleSheet("""
-            QComboBox {
-                background: #2d3436;
-                color: #e0e0e0;
-                border: 1px solid #4caf50;
-                border-radius: 4px;
-                padding: 4px;
-                min-width: 120px;
-            }
-            QComboBox QAbstractItemView {
-                background: #2d3436;
-                color: #e0e0e0;
-                selection-background-color: #4caf50;
-            }
-        """)
+        self.voice_combo.setMinimumWidth(120)
         
         header_row.addWidget(self.voice_combo)
         
@@ -1603,8 +1574,8 @@ class EyeProtectionTab(QtWidgets.QWidget):
         self.entity_perk_card = QtWidgets.QFrame()
         self.entity_perk_card.setStyleSheet("""
             QFrame {
-                background-color: rgba(255, 255, 255, 0.04);
-                border: 1px solid rgba(102, 187, 106, 0.3);
+                background-color: palette(alternate-base);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
             }
         """)
@@ -1615,6 +1586,7 @@ class EyeProtectionTab(QtWidgets.QWidget):
         # SVG icon container
         self.entity_svg_label = QtWidgets.QLabel()
         self.entity_svg_label.setFixedSize(48, 48)
+        self.entity_svg_label.setAlignment(QtCore.Qt.AlignCenter)
         self.entity_svg_label.setStyleSheet("background: transparent;")
         entity_perk_layout.addWidget(self.entity_svg_label)
         
@@ -1623,7 +1595,7 @@ class EyeProtectionTab(QtWidgets.QWidget):
         self.entity_perk_label.setStyleSheet("""
             font-size: 14px;
             font-weight: bold;
-            color: #a5d6a7;
+            color: palette(window-text);
             background: transparent;
         """)
         self.entity_perk_label.setWordWrap(True)
@@ -1642,8 +1614,8 @@ class EyeProtectionTab(QtWidgets.QWidget):
         self.owl_tips_section = QtWidgets.QFrame()
         self.owl_tips_section.setStyleSheet("""
             QFrame {
-                background-color: rgba(255, 255, 255, 0.04);
-                border: 1px solid rgba(92, 107, 192, 0.3);
+                background-color: palette(alternate-base);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
             }
         """)
@@ -1654,6 +1626,7 @@ class EyeProtectionTab(QtWidgets.QWidget):
         # Left: Icon
         self.owl_icon_label = QtWidgets.QLabel()
         self.owl_icon_label.setFixedSize(40, 40)
+        self.owl_icon_label.setAlignment(QtCore.Qt.AlignCenter)
         self.owl_icon_label.setStyleSheet("""
             QLabel {
                 background: transparent;
@@ -1669,11 +1642,11 @@ class EyeProtectionTab(QtWidgets.QWidget):
         # Title row with entity name and tip number
         owl_title_row = QtWidgets.QHBoxLayout()
         self.owl_section_title = QtWidgets.QLabel("🦉 Study Owl Eye Care Tips")
-        self.owl_section_title.setStyleSheet("color: #7986cb; font-size: 10px;")
+        self.owl_section_title.setStyleSheet("color: palette(link); font-size: 10px;")
         owl_title_row.addWidget(self.owl_section_title)
         
         self.owl_tip_number = QtWidgets.QLabel("Tip #1 of 100")
-        self.owl_tip_number.setStyleSheet("color: #7986cb; font-size: 10px;")
+        self.owl_tip_number.setStyleSheet("color: palette(link); font-size: 10px;")
         self.owl_tip_number.hide()  # Hidden - tip number not important
         owl_title_row.addWidget(self.owl_tip_number)
         owl_title_row.addStretch()
@@ -1681,7 +1654,7 @@ class EyeProtectionTab(QtWidgets.QWidget):
         
         # Tip text (larger, more readable)
         self.owl_tip_text = QtWidgets.QLabel("Loading tip...")
-        self.owl_tip_text.setStyleSheet("color: #e8eaf6; font-size: 14px;")
+        self.owl_tip_text.setStyleSheet("color: palette(window-text); font-size: 14px;")
         self.owl_tip_text.setWordWrap(True)
         owl_content_col.addWidget(self.owl_tip_text)
         
@@ -1694,27 +1667,8 @@ class EyeProtectionTab(QtWidgets.QWidget):
         # Right: Acknowledge button (compact)
         self.owl_acknowledge_btn = QtWidgets.QPushButton("📖 +1🪙")
         self.owl_acknowledge_btn.setFixedWidth(70)
-        self.owl_acknowledge_btn.setStyleSheet("""
-            QPushButton {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #5c6bc0, stop:1 #3949ab);
-                color: white;
-                font-size: 11px;
-                font-weight: bold;
-                border-radius: 4px;
-                border: 1px solid #3f51b5;
-                padding: 6px 8px;
-            }
-            QPushButton:hover {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #7986cb, stop:1 #5c6bc0);
-            }
-            QPushButton:disabled {
-                background: #444;
-                color: #777;
-                border: 1px solid #333;
-            }
-        """)
+        self.owl_acknowledge_btn.setProperty("themeRole", "primary")
+        self.owl_acknowledge_btn.setStyleSheet("font-size: 11px;")
         self.owl_acknowledge_btn.clicked.connect(self._acknowledge_owl_tip)
         owl_tips_layout.addWidget(self.owl_acknowledge_btn)
         
@@ -1726,16 +1680,16 @@ class EyeProtectionTab(QtWidgets.QWidget):
 
         # Compact Instructions - collapsible hint
         instructions_hint = QtWidgets.QLabel(
-            "<span style='color:#81c784;'>📋 Step A:</span> Low→CLOSE, High→HOLD, Silence→OPEN (5x) | "
-            "<span style='color:#81c784;'>Step B:</span> Look far, Rising=INHALE(4s), Falling=EXHALE(6s)"
+            "<span style='font-weight:bold;'>📋 Step A:</span> Low→CLOSE, High→HOLD, Silence→OPEN (5x) | "
+            "<span style='font-weight:bold;'>Step B:</span> Look far, Rising=INHALE(4s), Falling=EXHALE(6s)"
         )
         instructions_hint.setStyleSheet("""
             font-size: 11px;
-            color: #b0bec5;
-            background: #1a1a1a;
+            color: palette(window-text);
+            background: palette(base);
             padding: 6px 10px;
             border-radius: 6px;
-            border: 1px solid #333;
+            border: 1px solid palette(mid);
         """)
         instructions_hint.setWordWrap(True)
         layout.addWidget(instructions_hint)
@@ -1744,9 +1698,8 @@ class EyeProtectionTab(QtWidgets.QWidget):
         action_row = QtWidgets.QFrame()
         action_row.setStyleSheet("""
             QFrame {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #1e3c72, stop:1 #2a5298);
-                border: 2px solid #2196f3;
+                background: palette(alternate-base);
+                border: 2px solid palette(mid);
                 border-radius: 10px;
                 padding: 8px;
             }
@@ -1760,9 +1713,9 @@ class EyeProtectionTab(QtWidgets.QWidget):
         self.status_label.setStyleSheet("""
             font-size: 12px;
             font-weight: bold;
-            color: #90caf9;
-            background: #1a2a4a;
-            border: 1px solid #2196f3;
+            color: palette(link);
+            background: palette(base);
+            border: 1px solid palette(mid);
             border-radius: 6px;
             padding: 8px 12px;
         """)
@@ -1792,24 +1745,6 @@ class EyeProtectionTab(QtWidgets.QWidget):
 
         # Reminder Settings Section with gradient card
         reminder_frame = QtWidgets.QGroupBox("🔔 Reminders")
-        reminder_frame.setStyleSheet("""
-            QGroupBox {
-                font-size: 13px;
-                font-weight: bold;
-                color: #ffa726;
-                border: 2px solid #2d3436;
-                border-radius: 10px;
-                margin-top: 10px;
-                padding: 15px;
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #2d3436, stop:1 #1a1a1a);
-            }
-            QGroupBox::title {
-                subcontrol-origin: margin;
-                left: 10px;
-                padding: 0 5px;
-            }
-        """)
         reminder_layout = QtWidgets.QHBoxLayout(reminder_frame)
         
         self.reminder_checkbox = QtWidgets.QCheckBox("🔔 Remind me every")
@@ -1841,29 +1776,11 @@ class EyeProtectionTab(QtWidgets.QWidget):
 
         # Reward Info Box with modern gradient card
         info_frame = QtWidgets.QGroupBox("🎁 Today's Progress & Rewards")
-        info_frame.setStyleSheet("""
-            QGroupBox {
-                font-size: 14px;
-                font-weight: bold;
-                color: #ffd700;
-                border: 2px solid #3d3d3d;
-                border-radius: 10px;
-                margin-top: 10px;
-                padding: 15px;
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #2d3436, stop:1 #1a1a1a);
-            }
-            QGroupBox::title {
-                subcontrol-origin: margin;
-                left: 10px;
-                padding: 0 5px;
-            }
-        """)
         info_layout = QtWidgets.QVBoxLayout(info_frame)
         
         self.stats_label = QtWidgets.QLabel()
         self.stats_label.setStyleSheet("""
-            color: #e0e0e0;
+            color: palette(window-text);
             font-size: 13px;
             background: transparent;
             padding: 10px;
@@ -1874,7 +1791,7 @@ class EyeProtectionTab(QtWidgets.QWidget):
         
         # Progress Chart - Eye Protection history visualization
         chart_label = QtWidgets.QLabel("📊 Eye Protection Progress:")
-        chart_label.setStyleSheet("font-weight: bold; margin-top: 8px; color: #81c784;")
+        chart_label.setStyleSheet("font-weight: bold; margin-top: 8px; color: palette(link);")
         info_layout.addWidget(chart_label)
         
         self.eye_chart = EyeProtectionChartWidget()
@@ -1945,92 +1862,38 @@ class EyeProtectionTab(QtWidgets.QWidget):
             self.voice_combo.hide()
     
     def _set_main_action_ready_style(self):
-        """Style the main action button for ready/start state."""
-        self.main_action_btn.setStyleSheet("""
-            QPushButton {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #66bb6a, stop:1 #43a047);
-                color: white;
-                font-size: 24px;
-                font-weight: bold;
-                border-radius: 8px;
-                border: 2px solid #4caf50;
-                padding: 15px;
-            }
-            QPushButton:hover {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #81c784, stop:1 #66bb6a);
-                border: 2px solid #66bb6a;
-            }
-            QPushButton:pressed {
-                background: #388e3c;
-                border: 2px solid #2e7d32;
-            }
-        """)
-    
+        self._style_main_action("highlight", "highlighted-text", "highlight", 24)
+
     def _set_main_action_cooldown_style(self):
-        """Style the main action button for cooldown/waiting state."""
-        self.main_action_btn.setStyleSheet("""
-            QPushButton {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #5d4037, stop:1 #3e2723);
-                color: #ff9800;
-                font-size: 18px;
-                font-weight: bold;
-                border-radius: 8px;
-                border: 2px solid #ff9800;
-                padding: 15px;
-            }
-            QPushButton:disabled {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #5d4037, stop:1 #3e2723);
-                color: #ff9800;
-                border: 2px solid #ff9800;
-            }
-        """)
-    
+        self._style_main_action("base", "link-visited", "link-visited", 18)
+
     def _set_main_action_limit_style(self):
-        """Style the main action button for daily limit reached state."""
-        self.main_action_btn.setStyleSheet("""
-            QPushButton {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #2e7d32, stop:1 #1b5e20);
-                color: #a5d6a7;
-                font-size: 18px;
-                font-weight: bold;
-                border-radius: 8px;
-                border: 2px solid #4caf50;
-                padding: 15px;
-            }
-            QPushButton:disabled {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #2e7d32, stop:1 #1b5e20);
-                color: #a5d6a7;
-                border: 2px solid #4caf50;
-            }
-        """)
-    
+        self._style_main_action("base", "window-text", "mid", 18)
+
     def _set_main_action_running_style(self):
-        """Style the main action button for running/active routine state."""
-        self.main_action_btn.setStyleSheet("""
-            QPushButton {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #1e3c72, stop:1 #2a5298);
-                color: #64b5f6;
-                font-size: 24px;
+        self._style_main_action("base", "link", "link", 24)
+
+    def _style_main_action(self, background: str, text: str, border: str, font_size: int):
+        self.main_action_btn.setStyleSheet(f"""
+            QPushButton, QPushButton:disabled {{
+                background: palette({background});
+                color: palette({text});
+                font-size: {font_size}px;
                 font-weight: bold;
                 border-radius: 8px;
-                border: 2px solid #2196f3;
+                border: 2px solid palette({border});
                 padding: 15px;
-            }
-            QPushButton:disabled {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #1e3c72, stop:1 #2a5298);
-                color: #64b5f6;
-                border: 2px solid #2196f3;
-            }
+            }}
+            QPushButton:hover, QPushButton:focus {{
+                border-color: palette(window-text);
+            }}
         """)
-    
+
+    def _apply_theme(self):
+        self.eye_chart.apply_theme()
+        self.update_stats_display()
+        self._update_entity_perk_display()
+
     def _on_main_action_click(self):
         """Handle click on main action button - delegates to start_routine."""
         self.start_routine()
@@ -2077,18 +1940,19 @@ class EyeProtectionTab(QtWidgets.QWidget):
             entity_name = eye_perks.get("entity_name", "Desk Succulent Sam")
             is_exceptional = eye_perks.get("is_exceptional", False)
             
+            theme = current_theme()
             # Update label text based on which perk is active
             if is_exceptional:
                 # Pam: 50% Reroll only
                 perk_text = (
                     f"<b>🌵 {entity_name}</b><br>"
-                    f"<span style='color:#ffa726;'>{reroll_chance}% Reroll on Fail</span>"
+                    f"<span style='color:{theme.reward};'>{reroll_chance}% Reroll on Fail</span>"
                 )
             else:
                 # Sam: +1 Eye Tier only
                 perk_text = (
                     f"<b>🌵 {entity_name}</b><br>"
-                    f"<span style='color:#81c784;'>+{tier_bonus} Eye Tier</span>"
+                    f"<span style='color:{theme.success};'>+{tier_bonus} Eye Tier</span>"
                 )
             self.entity_perk_label.setText(perk_text)
             
@@ -2099,16 +1963,16 @@ class EyeProtectionTab(QtWidgets.QWidget):
             if is_exceptional:
                 self.entity_perk_card.setStyleSheet("""
                     QFrame {
-                        background-color: rgba(255, 255, 255, 0.04);
-                        border: 1px solid rgba(186, 104, 200, 0.3);
+                        background-color: palette(alternate-base);
+                        border: 1px solid palette(link-visited);
                         border-radius: 8px;
                     }
                 """)
             else:
                 self.entity_perk_card.setStyleSheet("""
                     QFrame {
-                        background-color: rgba(255, 255, 255, 0.04);
-                        border: 1px solid rgba(102, 187, 106, 0.3);
+                        background-color: palette(alternate-base);
+                        border: 1px solid palette(mid);
                         border-radius: 8px;
                     }
                 """)
@@ -2120,34 +1984,16 @@ class EyeProtectionTab(QtWidgets.QWidget):
             self.entity_perk_card.hide()
     
     def _load_entity_svg(self, is_exceptional: bool):
-        """Load Sam's SVG icon into the label (static, not animated)."""
-        try:
-            # Determine the SVG path (use helper for PyInstaller compatibility)
-            base_path = str(get_app_dir())
-            if is_exceptional:
-                svg_path = os.path.join(base_path, "icons", "entities", "exceptional", 
-                                        "underdog_005_desk_succulent_sam_exceptional.svg")
-            else:
-                svg_path = os.path.join(base_path, "icons", "entities", 
-                                        "underdog_005_desk_succulent_sam.svg")
-            
-            if os.path.exists(svg_path):
-                # Render SVG to pixmap (static rendering)
-                renderer = QtSvg.QSvgRenderer(svg_path)
-                if renderer.isValid():
-                    pixmap = QtGui.QPixmap(48, 48)
-                    pixmap.fill(QtCore.Qt.GlobalColor.transparent)
-                    painter = QtGui.QPainter(pixmap)
-                    renderer.render(painter)
-                    painter.end()
-                    self.entity_svg_label.setPixmap(pixmap)
-                else:
-                    self.entity_svg_label.setText("🌵")
-            else:
-                self.entity_svg_label.setText("🌵")
-        except Exception as e:
-            logger.warning(f"[Eye Tab] Error loading SVG: {e}")
-            self.entity_svg_label.setText("🌵")
+        """Load Sam's current variant at the display resolution."""
+        from entitidex.entity_pools import get_entity_by_id
+
+        entity = get_entity_by_id("underdog_005")
+        label = self.entity_svg_label
+        pixmap = load_entity_pixmap(entity, is_exceptional, 48, label.devicePixelRatioF()) if entity else None
+        if pixmap is not None:
+            label.setPixmap(pixmap)
+        else:
+            label.setText("🌵")
 
     def _refresh_owl_tips(self) -> None:
         """Refresh the Study Owl Athena eye protection tips section."""
@@ -2157,7 +2003,6 @@ class EyeProtectionTab(QtWidgets.QWidget):
         
         try:
             from gamification import get_entitidex_manager
-            from entitidex_tab import _resolve_entity_svg_path
             from entitidex.entity_pools import get_entity_by_id as get_entity
             from eye_protection_tips import get_tip_by_index, get_tip_count
         except ImportError as e:
@@ -2190,49 +2035,22 @@ class EyeProtectionTab(QtWidgets.QWidget):
         # Update section title based on variant
         if is_exceptional:
             self.owl_section_title.setText("⭐ Study Owl (Exceptional) Advanced Eye Tips")
-            self.owl_section_title.setStyleSheet("color: #ffd700; padding: 4px;")
+            self.owl_section_title.setStyleSheet("color: palette(link-visited); padding: 4px;")
             self.owl_entity_name.setText("⭐ Study Owl Athena")
-            self.owl_entity_name.setStyleSheet("color: #ffd700; font-weight: bold; font-size: 12px;")
+            self.owl_entity_name.setStyleSheet("color: palette(link-visited); font-weight: bold; font-size: 12px;")
         else:
             self.owl_section_title.setText("🦉 Study Owl Eye Care Tips")
-            self.owl_section_title.setStyleSheet("color: #9fa8da; padding: 4px;")
+            self.owl_section_title.setStyleSheet("color: palette(link); padding: 4px;")
             self.owl_entity_name.setText("Study Owl Athena")
-            self.owl_entity_name.setStyleSheet("color: #e5e7eb; font-weight: bold; font-size: 12px;")
+            self.owl_entity_name.setStyleSheet("color: palette(window-text); font-weight: bold; font-size: 12px;")
         
-        # Load entity icon
-        try:
-            entity = get_entity(OWL_ENTITY_ID)
-            if entity:
-                svg_path = _resolve_entity_svg_path(entity, is_exceptional)
-                if svg_path:
-                    renderer = QtSvg.QSvgRenderer(svg_path)
-                    if renderer.isValid():
-                        icon_size = 48
-                        pixmap = QtGui.QPixmap(icon_size, icon_size)
-                        pixmap.fill(QtCore.Qt.transparent)
-                        painter = QtGui.QPainter(pixmap)
-                        renderer.render(painter)
-                        painter.end()
-                        self.owl_icon_label.setPixmap(pixmap)
-                        
-                        # Update icon border for exceptional
-                        if is_exceptional:
-                            self.owl_icon_label.setStyleSheet("""
-                                QLabel {
-                                    background: transparent;
-                                    border: none;
-                                }
-                            """)
-                        else:
-                            self.owl_icon_label.setStyleSheet("""
-                                QLabel {
-                                    background: transparent;
-                                    border: none;
-                                }
-                            """)
-        except Exception:
-            # Fallback - just show text
-            self.owl_icon_label.setText("🦉")
+        entity = get_entity(OWL_ENTITY_ID)
+        label = self.owl_icon_label
+        pixmap = load_entity_pixmap(entity, is_exceptional, label.width(), label.devicePixelRatioF()) if entity else None
+        if pixmap is not None:
+            label.setPixmap(pixmap)
+        else:
+            label.setText("🦉")
         
         # Get current tip index (sequential cycling)
         tip_key = "owl_tip_index_exceptional" if is_exceptional else "owl_tip_index"
@@ -2379,6 +2197,7 @@ class EyeProtectionTab(QtWidgets.QWidget):
             return BASE_EYE_REST_CAP
 
     def update_stats_display(self):
+        theme = current_theme()
         count = self.get_daily_count()
         daily_cap = self.get_daily_cap()
         
@@ -2386,7 +2205,7 @@ class EyeProtectionTab(QtWidgets.QWidget):
         if count >= daily_cap:
             text = (
                 f"<b>Today's Routines: {count} / {daily_cap}</b><br><br>"
-                f"<span style='color:#4caf50;'>🎯 Daily limit reached!</span><br>"
+                f"<span style='color:{theme.success};'>🎯 Daily limit reached!</span><br>"
                 f"Come back tomorrow for more rewards!"
             )
             self.stats_label.setText(text)
@@ -2402,7 +2221,7 @@ class EyeProtectionTab(QtWidgets.QWidget):
         next_count = min(count + 1, daily_cap)
         window_tier = min((next_count - 1) // 4, 4)
         tier_names = ["Common", "Uncommon", "Rare", "Epic", "Legendary"]
-        tier_colors = ["#9e9e9e", "#4caf50", "#2196f3", "#9c27b0", "#ff9800"]
+        tier_colors = [theme.muted, theme.success, theme.info, theme.danger, theme.reward]
         success_rates = [99, 80, 60, 40, 20]
         
         # Get entity perk tier bonus
@@ -2432,9 +2251,9 @@ class EyeProtectionTab(QtWidgets.QWidget):
         if tier_bonus > 0:
             tier_display = (
                 f"<span style='color:{base_color};'>{base_tier}</span> "
-                f"<span style='color:#66bb6a;'>→</span> "
+                f"<span style='color:{theme.success};'>→</span> "
                 f"<span style='color:{effective_color};'><b>{effective_tier_name}</b></span> "
-                f"<span style='color:#a5d6a7;'>(+{tier_bonus} 🌵)</span>"
+                f"<span style='color:{theme.success};'>(+{tier_bonus} 🌵)</span>"
             )
         else:
             tier_display = f"<span style='color:{base_color};'>{window_start}-{window_end} ({base_tier}-centered)</span>"
@@ -2442,7 +2261,7 @@ class EyeProtectionTab(QtWidgets.QWidget):
         text = (
             f"<b>Today's Routines: {count} / {daily_cap}</b><br><br>"
             f"Next Routine: {tier_display}<br>"
-            f"🎲 Success Rate: <span style='color:#4caf50'>{success_rate}%</span><br>"
+            f"🎲 Success Rate: <span style='color:{theme.success};'>{success_rate}%</span><br>"
             f"🎰 Tier Distribution: [5%, 15%, <span style='color:{effective_color};'><b>60%</b></span>, 15%, 5%]"
         )
         self.stats_label.setText(text)

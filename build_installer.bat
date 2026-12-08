@@ -1,6 +1,8 @@
 @echo off
 :: Build installer using Inno Setup
-:: Requires Inno Setup 6.0+: https://jrsoftware.org/isinfo.php
+:: Requires Inno Setup 6.3+: https://jrsoftware.org/isinfo.php
+
+cd /d "%~dp0" || exit /b 1
 
 echo.
 echo =============================================
@@ -13,7 +15,7 @@ set "ISCC=C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
 if not exist "%ISCC%" (
     echo [ERROR] Inno Setup not found!
     echo.
-    echo Please install Inno Setup 6.0 or later from:
+    echo Please install Inno Setup 6.3 or later from:
     echo https://jrsoftware.org/isinfo.php
     echo.
     echo Default installation path: C:\Program Files ^(x86^)\Inno Setup 6\
@@ -50,18 +52,9 @@ echo   Installer Build Complete!
 echo =============================================
 echo.
 
-:: Find the created installer
-for %%f in (installer_output\PersonalLiberty_Setup_*.exe) do (
-    set "INSTALLER=%%f"
-    echo Installer created: %%f
-    echo File size: 
-    dir "%%f" | findstr /R "[0-9].*PersonalLiberty"
-)
-
 echo.
 echo DISTRIBUTION:
-echo   Location: installer_output\
-echo   Ready to distribute!
+echo   The compiler output above gives the exact installer path.
 echo.
 echo INSTALLER FEATURES:
 echo   - Professional Windows installer
@@ -71,11 +64,9 @@ echo   - Autostart option
 echo   - Clean uninstall with data preservation option
 echo.
 echo WHAT'S BUNDLED:
-echo   - PersonalLiberty.exe (with ALL AI dependencies)
+echo   - PersonalLiberty.exe with Qt, artwork and offline voice models
 echo   - Complete documentation
 echo   - No Python or pip required
-echo   - GPU auto-detection
 echo.
-echo Users just run the installer - everything works immediately!
-echo (First launch downloads AI models ~400MB, then fully offline)
-echo.
+
+exit /b 0

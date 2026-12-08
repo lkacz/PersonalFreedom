@@ -1,118 +1,112 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- EXCEPTIONAL Timeworn Backpack - Celestial starweave void bag variant -->
   <defs>
     <linearGradient id="voidCanvas" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#1A237E"/>
-      <stop offset="50%" style="stop-color:#0D1B2A"/>
-      <stop offset="100%" style="stop-color:#0A0F14"/>
+      <stop offset="0%" style="stop-color:#6A1351" />
+      <stop offset="50%" style="stop-color:#300E3E" />
+      <stop offset="100%" style="stop-color:#230D3A" />
     </linearGradient>
     <linearGradient id="cosmicStrap" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#5C6BC0"/>
-      <stop offset="50%" style="stop-color:#3F51B5"/>
-      <stop offset="100%" style="stop-color:#5C6BC0"/>
+      <stop offset="0%" style="stop-color:#FD006E" />
+      <stop offset="50%" style="stop-color:#CB0864" />
+      <stop offset="100%" style="stop-color:#FD006E" />
     </linearGradient>
     <linearGradient id="starGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#E8EAF6"/>
-      <stop offset="100%" style="stop-color:#9FA8DA"/>
+      <stop offset="0%" style="stop-color:#C5FDE9" />
+      <stop offset="100%" style="stop-color:#3EF7B7" />
     </linearGradient>
     <filter id="cosmicGlow">
-      <feGaussianBlur stdDeviation="2.5" result="glow"/>
+      <feGaussianBlur stdDeviation="2.5" result="glow" />
       <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
   </defs>
-  
-  <!-- Cosmic aura -->
-  <ellipse cx="32" cy="36" rx="24" ry="26" fill="url(#starGlow)" filter="url(#cosmicGlow)" opacity="0.12"/>
-  
-  <!-- Shadow -->
-  <ellipse cx="34" cy="60" rx="18" ry="3" fill="#00000020"/>
-  
-  <!-- Straps (cosmic blue) -->
-  <path d="M18 20 L14 58" stroke="url(#cosmicStrap)" stroke-width="4" stroke-linecap="round"/>
-  <path d="M46 20 L50 58" stroke="url(#cosmicStrap)" stroke-width="4" stroke-linecap="round"/>
-  
-  <!-- Main backpack body (void/night sky) -->
-  <path d="M14 18 Q12 24, 14 46 Q16 56, 32 58 Q48 56, 50 46 Q52 24, 50 18 Q46 10, 32 8 Q18 10, 14 18" 
-        fill="url(#voidCanvas)" stroke="#3F51B5" stroke-width="1.5"/>
-  
-  <!-- Stars in the void (the infinite pockets) - twinkling like distant galaxies -->
-  <g fill="white" filter="url(#cosmicGlow)">
-    <circle cx="22" cy="26" r="1" opacity="0.9">
-      <animate attributeName="opacity" values="0.9;0.3;0.9;0.6;0.9" dur="3s" repeatCount="indefinite"/>
-      <animate attributeName="r" values="1;1.4;1;0.8;1" dur="3s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="28" cy="38" r="1.2" opacity="0.8">
-      <animate attributeName="opacity" values="0.8;0.5;1;0.3;0.8" dur="4s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="38" cy="32" r="0.8" opacity="0.9">
-      <animate attributeName="opacity" values="0.9;0.2;0.9;0.7;0.9" dur="2.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="42" cy="44" r="1" opacity="0.7">
-      <animate attributeName="opacity" values="0.7;1;0.4;0.7;1;0.7" dur="3.5s" repeatCount="indefinite"/>
-      <animate attributeName="r" values="1;1.3;1;0.7;1" dur="3.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="20" cy="48" r="0.6" opacity="0.8">
-      <animate attributeName="opacity" values="0.8;0.2;0.8;0.5;0.8" dur="2.8s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="34" cy="22" r="0.8" opacity="0.6">
-      <animate attributeName="opacity" values="0.6;1;0.3;0.6;0.9;0.6" dur="4.2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="44" cy="24" r="1.1" opacity="0.7">
-      <animate attributeName="opacity" values="0.7;0.3;0.9;0.5;0.7" dur="3.2s" repeatCount="indefinite"/>
-      <animate attributeName="r" values="1.1;1.5;1.1;0.9;1.1" dur="3.2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="26" cy="50" r="0.9" opacity="0.5">
-      <animate attributeName="opacity" values="0.5;0.9;0.3;0.7;0.5" dur="3.8s" repeatCount="indefinite"/>
-    </circle>
+  <g transform="translate(32 32) scale(0.945) translate(-32 -32)">
+    <!-- EXCEPTIONAL Timeworn Backpack - Celestial starweave void bag variant -->
+    <!-- Cosmic aura -->
+    <g>
+      <animateTransform attributeName="transform" values="0 32 14;2.4 32 14;0 32 14;-1.2 32 14;0 32 14" dur="6.8s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .58 1;.38 0 .58 1;.38 0 .58 1;.38 0 .58 1" />
+      <ellipse cx="32" cy="36" rx="24" ry="26" fill="url(#starGlow)" filter="url(#cosmicGlow)" opacity="0" />
+      <ellipse cx="34" cy="60" rx="18" ry="3" fill="#00000020" />
+      <path d="M18 20 L14 58" stroke="url(#cosmicStrap)" stroke-width="4" stroke-linecap="round" />
+      <path d="M46 20 L50 58" stroke="url(#cosmicStrap)" stroke-width="4" stroke-linecap="round" />
+      <path d="M14 18 Q12 24, 14 46 Q16 56, 32 58 Q48 56, 50 46 Q52 24, 50 18 Q46 10, 32 8 Q18 10, 14 18" fill="url(#voidCanvas)" stroke="#CB0864" stroke-width="1.5" />
+      <g fill="white" filter="url(#cosmicGlow)">
+        <circle cx="22" cy="26" r="1" opacity="0.9">
+          <animate attributeName="opacity" values="0.835;0.451;0.835;0.643;0.835" dur="3s" repeatCount="indefinite" />
+          <animate attributeName="r" values="1;1.4;1;0.8;1" dur="3s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="28" cy="38" r="1.2" opacity="0.8">
+          <animate attributeName="opacity" values="0.757;0.565;0.885;0.437;0.757" dur="4s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="38" cy="32" r="0.8" opacity="0.9">
+          <animate attributeName="opacity" values="0.835;0.387;0.835;0.707;0.835" dur="4.60s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="42" cy="44" r="1" opacity="0.7">
+          <animate attributeName="opacity" values="0.718;0.91;0.526;0.718;0.91;0.718" dur="3.5s" repeatCount="indefinite" />
+          <animate attributeName="r" values="1;1.3;1;0.7;1" dur="3.5s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="20" cy="48" r="0.6" opacity="0.8">
+          <animate attributeName="opacity" values="0.735;0.351;0.735;0.543;0.735" dur="2.8s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="34" cy="22" r="0.8" opacity="0.6">
+          <animate attributeName="opacity" values="0.624;0.88;0.432;0.624;0.816;0.624" dur="4.2s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="44" cy="24" r="1.1" opacity="0.7">
+          <animate attributeName="opacity" values="0.671;0.415;0.799;0.543;0.671" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="r" values="1.1;1.5;1.1;0.9;1.1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="26" cy="50" r="0.9" opacity="0.5">
+          <animate attributeName="opacity" values="0.529;0.785;0.401;0.657;0.529" dur="3.8s" repeatCount="indefinite" />
+        </circle>
+      </g>
+      <g stroke="#43FFFC" stroke-width="0.3" fill="none" opacity="0.4">
+        <path d="M22 26 L28 38 L34 22" stroke-dasharray="30" stroke-dashoffset="0">
+          <animate attributeName="stroke-dashoffset" values="30;0;0;30" dur="8s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.101;0.357;0.485;0.357;0.101" dur="8s" repeatCount="indefinite" />
+        </path>
+        <path d="M38 32 L42 44" stroke-dasharray="20" stroke-dashoffset="0">
+          <animate attributeName="stroke-dashoffset" values="20;0;0;20" dur="6s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.09;0.41;0.41;0.09" dur="6s" repeatCount="indefinite" />
+        </path>
+        <path d="M44 24 L42 44" stroke-dasharray="25" stroke-dashoffset="0">
+          <animate attributeName="stroke-dashoffset" values="25;0;0;25" dur="7s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0;0.4;0.4;0" dur="7s" repeatCount="indefinite" />
+        </path>
+      </g>
+      <g stroke="#FFFD86" stroke-width="0.5" fill="none">
+        <rect x="18" y="28" width="8" height="10" rx="1" />
+        <path d="M18 30 L26 30 M18 34 L26 34" />
+        <rect x="36" y="38" width="10" height="8" rx="1" />
+        <path d="M38 38 L38 46 M42 38 L42 46" />
+      </g>
+      <path d="M16 18 Q18 12, 32 10 Q46 12, 48 18 L48 24 Q32 28, 16 24 Z" fill="url(#voidCanvas)" stroke="#CB0864" stroke-width="1" />
+      <ellipse cx="32" cy="18" rx="5" ry="4" fill="#F6F1EE" filter="url(#cosmicGlow)">
+        <animate attributeName="opacity" values="0.7;1;0.9;0.7;0.8;1;0.7" dur="10s" repeatCount="indefinite" />
+      </ellipse>
+      <ellipse cx="34" cy="18" rx="3" ry="2.5" fill="url(#voidCanvas)">
+        <animate attributeName="rx" values="3;2.5;1.5;0.5;1.5;2.5;3" dur="10s" repeatCount="indefinite" />
+      </ellipse>
+      <rect x="8" y="32" width="6" height="12" rx="2" fill="#CB0864" stroke="#FD006E" stroke-width="0.5" />
+      <ellipse cx="11" cy="38" rx="2" ry="1.5" fill="#43FFFC" opacity="0.5" />
+      <circle cx="6" cy="20" r="1.5" fill="white" opacity="0.8" />
+      <circle cx="58" cy="16" r="1" fill="#F6F1EE" opacity="0.6" />
+      <circle cx="8" cy="52" r="1.2" fill="#43FFFC" opacity="0.5" />
+      <circle cx="56" cy="44" r="0.8" fill="white" opacity="0.7" />
+      <path d="M14 19q8-6 15-5m7 0 6 3m-22 8 4 3m2 22 3-1m8 1 3-1m-26 2 4 3m27-3 3-2" fill="none" stroke="#FFFEC0" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round" opacity="0.71" />
+      <path d="M12 39q4 3 8 3m23-1 8-3m-37-4 3 0m29 0 4-1" fill="none" stroke="#FFFEC0" stroke-width="0.73" stroke-linecap="round" stroke-linejoin="round" opacity="0.77" stroke-dasharray="1.2 1.3" />
+      <path d="M35 25.88l0.336 0.784 0.784 0.336 -0.784 0.336 -0.336 0.784 -0.336 -0.784 -0.784 -0.336 0.784 -0.336Z" fill="#FFFEA9" stroke-linejoin="round" opacity="0.85" />
+    </g>
+    <!-- Shadow -->
+    <!-- Straps (cosmic blue) -->
+    <!-- Main backpack body (void/night sky) -->
+    <!-- Stars in the void (the infinite pockets) - twinkling like distant galaxies -->
+    <!-- Constellation lines - slowly tracing like being drawn by cosmic hand -->
+    <!-- Silver stitching repair patches (cosmic character) -->
+    <!-- Flap top (dark void) -->
+    <!-- Moon buckle on flap (silver) - lunar phase glow cycle -->
+    <!-- Side pocket (glowing) -->
+    <!-- Sparkles around bag -->
   </g>
-  
-  <!-- Constellation lines - slowly tracing like being drawn by cosmic hand -->
-  <g stroke="#9FA8DA" stroke-width="0.3" fill="none" opacity="0.4">
-    <path d="M22 26 L28 38 L34 22" stroke-dasharray="30" stroke-dashoffset="0">
-      <animate attributeName="stroke-dashoffset" values="30;0;0;30" dur="8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.4;0.6;0.4;0" dur="8s" repeatCount="indefinite"/>
-    </path>
-    <path d="M38 32 L42 44" stroke-dasharray="20" stroke-dashoffset="0">
-      <animate attributeName="stroke-dashoffset" values="20;0;0;20" dur="6s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.5;0.5;0" dur="6s" repeatCount="indefinite"/>
-    </path>
-    <path d="M44 24 L42 44" stroke-dasharray="25" stroke-dashoffset="0">
-      <animate attributeName="stroke-dashoffset" values="25;0;0;25" dur="7s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.4;0.4;0" dur="7s" repeatCount="indefinite"/>
-    </path>
-  </g>
-  
-  <!-- Silver stitching repair patches (cosmic character) -->
-  <g stroke="#C5CAE9" stroke-width="0.5" fill="none">
-    <rect x="18" y="28" width="8" height="10" rx="1"/>
-    <path d="M18 30 L26 30 M18 34 L26 34"/>
-    <rect x="36" y="38" width="10" height="8" rx="1"/>
-    <path d="M38 38 L38 46 M42 38 L42 46"/>
-  </g>
-  
-  <!-- Flap top (dark void) -->
-  <path d="M16 18 Q18 12, 32 10 Q46 12, 48 18 L48 24 Q32 28, 16 24 Z" 
-        fill="url(#voidCanvas)" stroke="#3F51B5" stroke-width="1"/>
-  
-  <!-- Moon buckle on flap (silver) - lunar phase glow cycle -->
-  <ellipse cx="32" cy="18" rx="5" ry="4" fill="#E8EAF6" filter="url(#cosmicGlow)">
-    <animate attributeName="opacity" values="0.7;1;0.9;0.7;0.8;1;0.7" dur="10s" repeatCount="indefinite"/>
-  </ellipse>
-  <ellipse cx="34" cy="18" rx="3" ry="2.5" fill="url(#voidCanvas)">
-    <animate attributeName="rx" values="3;2.5;1.5;0.5;1.5;2.5;3" dur="10s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Side pocket (glowing) -->
-  <rect x="8" y="32" width="6" height="12" rx="2" fill="#3F51B5" stroke="#5C6BC0" stroke-width="0.5"/>
-  <ellipse cx="11" cy="38" rx="2" ry="1.5" fill="#9FA8DA" opacity="0.5"/>
-  
-  <!-- Sparkles around bag -->
-  <circle cx="6" cy="20" r="1.5" fill="white" opacity="0.8"/>
-  <circle cx="58" cy="16" r="1" fill="#E8EAF6" opacity="0.6"/>
-  <circle cx="8" cy="52" r="1.2" fill="#9FA8DA" opacity="0.5"/>
-  <circle cx="56" cy="44" r="0.8" fill="white" opacity="0.7"/>
 </svg>

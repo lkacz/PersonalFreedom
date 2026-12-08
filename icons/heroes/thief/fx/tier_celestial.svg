@@ -2,8 +2,8 @@
     <!-- Thief Tier: "The Shadow Realm" -->
     <defs>
         <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1e1b4b" />
-            <stop offset="100%" stop-color="#312e81" />
+            <stop offset="0%" stop-color="#240046" />
+            <stop offset="100%" stop-color="#3F286F" />
         </linearGradient>
 
         <filter id="cityBlur">
@@ -27,22 +27,22 @@
         <rect x="130" y="50" width="35" height="180" fill="#0f172a" />
         
         <!-- Lit Windows (Glitches) -->
-        <rect x="15" y="90" width="4" height="6" fill="#fde047" opacity="0.8">
+        <rect x="15" y="90" width="4" height="6" fill="#FFF173" opacity="0.8">
              <animate attributeName="opacity" values="0.8;0;0.8" dur="0.5s" repeatCount="indefinite" begin="0s" />
         </rect>
-        <rect x="50" y="120" width="4" height="6" fill="#fde047" opacity="0.8">
+        <rect x="50" y="120" width="4" height="6" fill="#FFF173" opacity="0.8">
              <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" repeatCount="indefinite" begin="1s" />
         </rect>
-        <rect x="140" y="60" width="4" height="6" fill="#fde047" opacity="0.8">
+        <rect x="140" y="60" width="4" height="6" fill="#FFF173" opacity="0.8">
              <animate attributeName="opacity" values="0.8;0;0.8" dur="4s" repeatCount="indefinite" begin="2s" />
         </rect>
     </g>
 
     <!-- 3. Foreground Smoke/Fog (Heavy Blur) -->
-    <circle cx="20" cy="200" r="40" fill="#4338ca" opacity="0.4" filter="url(#smokeBlur)">
+    <circle cx="20" cy="200" r="40" fill="#6841D4" opacity="0.4" filter="url(#smokeBlur)">
          <animate attributeName="cx" values="20;40;20" dur="8s" repeatCount="indefinite" />
     </circle>
-    <circle cx="160" cy="180" r="50" fill="#4338ca" opacity="0.4" filter="url(#smokeBlur)">
+    <circle cx="160" cy="180" r="50" fill="#6841D4" opacity="0.4" filter="url(#smokeBlur)">
          <animate attributeName="cx" values="160;140;160" dur="10s" repeatCount="indefinite" />
     </circle>
 

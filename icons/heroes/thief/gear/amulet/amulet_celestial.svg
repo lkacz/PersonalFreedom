@@ -2,7 +2,7 @@
   <defs>
     <filter id="celestialGlow" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
-      <feFlood flood-color="#00FFFF" result="color"/> <!-- Cyan/Electric Blue -->
+      <feFlood flood-color="#DFFFFF" result="color"/> <!-- Cyan/Electric Blue -->
       <feComposite in="color" in2="blur" operator="in" result="shadow"/>
       <feMerge>
         <feMergeNode in="shadow"/>
@@ -11,8 +11,8 @@
     </filter>
 
     <radialGradient id="celestialGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
-        <stop offset="0%" stop-color="#E0FFFF"/>
-        <stop offset="100%" stop-color="#00CED1"/>
+        <stop offset="0%" stop-color="#D9FFF1"/>
+        <stop offset="100%" stop-color="#00C68E"/>
     </radialGradient>
 
     <filter id="shadowDissolve">

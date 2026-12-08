@@ -1,114 +1,50 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- EXCEPTIONAL Old War Ant General - Crimson fire ant general -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Cold War Ant General</title>
+  <desc>A three-segment ant in profile with two bent antennae, four intact thoracic legs and two shortened stubs. Frost lights only the crystal resting on the gaster.</desc>
   <defs>
-    <linearGradient id="crimsonChitin" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FF3232"/>
-      <stop offset="100%" style="stop-color:#CC0000"/>
-    </linearGradient>
-    <linearGradient id="crimsonGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FF8080"/>
-      <stop offset="100%" style="stop-color:#FF3232"/>
-    </linearGradient>
-    <linearGradient id="goldMetal" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD700"/>
-      <stop offset="100%" style="stop-color:#CC9900"/>
-    </linearGradient>
-    <filter id="fireGlow">
-      <feGaussianBlur stdDeviation="1.5" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="coat" x1=".12" x2=".77" y1="0" y2="1"><stop stop-color="#81F7F6"/><stop offset=".44" stop-color="#1EE7EB"/><stop offset="1" stop-color="#354D81"/></linearGradient>
+    <linearGradient id="belly" x1=".12" x2=".52" y1="0" y2="1"><stop stop-color="#F7FAD5"/><stop offset="1" stop-color="#CEDA5D"/></linearGradient>
+    <linearGradient id="trim" x1=".10" x2=".90" y1="0" y2="1"><stop stop-color="#FFFD5D"/><stop offset=".45" stop-color="#FFFD5D"/><stop offset="1" stop-color="#BCBB11"/></linearGradient>
+    <radialGradient id="emission"><stop stop-color="#9BFBDA" stop-opacity=".64"/><stop offset=".38" stop-color="#4CF8BC" stop-opacity=".43"/><stop offset="1" stop-color="#4CF8BC" stop-opacity="0"/></radialGradient>
   </defs>
-  
-  <!-- Fire aura -->
-  <ellipse cx="32" cy="36" rx="28" ry="24" fill="#FF3232" opacity="0.12" filter="url(#fireGlow)"/>
-  
-  <!-- Fire particles - flickering flames of war -->
-  <circle cx="12" cy="18" r="1.5" fill="#FF8080" opacity="0.5">
-    <animate attributeName="cy" values="18;14;18;22;18" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.5;0.8;0.3;0.6;0.5" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="52" cy="22" r="1" fill="#FFAA80" opacity="0.4">
-    <animate attributeName="cy" values="22;18;22;26;22" dur="2.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.4;0.7;0.2;0.5;0.4" dur="2.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="8" cy="40" r="1.2" fill="#FF8080" opacity="0.3">
-    <animate attributeName="cy" values="40;36;40;44;40" dur="3s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.3;0.6;0.1;0.4;0.3" dur="3s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Abdomen (large, segmented, crimson) -->
-  <ellipse cx="42" cy="42" rx="12" ry="10" fill="url(#crimsonChitin)"/>
-  <path d="M34 38 Q42 36, 50 38" stroke="#FF8080" stroke-width="0.5" opacity="0.5"/>
-  <path d="M34 42 Q42 40, 50 42" stroke="#FF8080" stroke-width="0.5" opacity="0.5"/>
-  <path d="M36 46 Q42 44, 48 46" stroke="#FF8080" stroke-width="0.5" opacity="0.5"/>
-  
-  <!-- Thorax (armored, military medals) -->
-  <ellipse cx="28" cy="36" rx="8" ry="7" fill="url(#crimsonChitin)"/>
-  
-  <!-- Battle scars (glowing) -->
-  <path d="M24 34 L28 38" stroke="#FF8080" stroke-width="0.8" opacity="0.6"/>
-  
-  <!-- Gold medal decoration - glowing with military honor -->
-  <circle cx="30" cy="34" r="2" fill="url(#goldMetal)">
-    <animate attributeName="r" values="2;2.3;2;1.8;2" dur="3s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="30" cy="34" r="1" fill="#FFFF00" opacity="0.5">
-    <animate attributeName="opacity" values="0.5;0.9;0.4;0.7;0.5" dur="3s" repeatCount="indefinite"/>
-    <animate attributeName="r" values="1;1.3;1;0.8;1" dur="3s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Head (commanding, wise) -->
-  <ellipse cx="16" cy="30" rx="7" ry="6" fill="url(#crimsonChitin)"/>
-  
-  <!-- Compound eyes (fiery red) -->
-  <ellipse cx="12" cy="28" rx="3" ry="2.5" fill="#FF8080"/>
-  <ellipse cx="12" cy="28" rx="2" ry="1.5" fill="#FFAA00"/>
-  
-  <ellipse cx="18" cy="28" rx="2.5" ry="2" fill="#FF8080"/>
-  <ellipse cx="18" cy="28" rx="1.5" ry="1" fill="#FFAA00"/>
-  
-  <!-- Mandibles (battle-worn, sharp) -->
-  <path d="M10 34 L6 38 L8 40 L12 36" fill="#990000" stroke="#660000" stroke-width="0.5"/>
-  <path d="M16 34 L14 38 L16 40 L18 36" fill="#990000" stroke="#660000" stroke-width="0.5"/>
-  
-  <!-- Antennae (tactical, alert) - twitching to sense battlefield danger -->
-  <path d="M12 24 Q8 18, 6 12" stroke="#CC0000" stroke-width="1.5" fill="none">
-    <animate attributeName="d" values="M12 24 Q8 18, 6 12;M12 24 Q6 16, 4 10;M12 24 Q10 20, 8 14;M12 24 Q8 18, 6 12" dur="1.5s" repeatCount="indefinite"/>
-  </path>
-  <path d="M18 24 Q16 16, 12 10" stroke="#CC0000" stroke-width="1.5" fill="none">
-    <animate attributeName="d" values="M18 24 Q16 16, 12 10;M18 24 Q18 14, 14 8;M18 24 Q14 18, 10 12;M18 24 Q16 16, 12 10" dur="1.8s" repeatCount="indefinite"/>
-  </path>
-  <circle cx="6" cy="12" r="1.5" fill="#FF8080">
-    <animate attributeName="cy" values="12;10;12;14;12" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="12" cy="10" r="1.5" fill="#FF8080">
-    <animate attributeName="cy" values="10;8;10;12;10" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Six legs (military stance) -->
-  <!-- Front legs -->
-  <path d="M20 36 Q16 42, 12 48 Q10 52, 14 54" stroke="#990000" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <path d="M22 38 Q20 44, 18 50 Q16 54, 20 56" stroke="#990000" stroke-width="2" fill="none" stroke-linecap="round"/>
-  
-  <!-- Middle legs -->
-  <path d="M26 40 Q28 48, 26 54 Q24 58, 28 60" stroke="#990000" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <path d="M30 40 Q34 48, 36 54 Q38 58, 34 60" stroke="#990000" stroke-width="2" fill="none" stroke-linecap="round"/>
-  
-  <!-- Back legs -->
-  <path d="M44 46 Q48 52, 50 56 Q52 60, 48 62" stroke="#990000" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <path d="M48 44 Q54 50, 58 54 Q60 58, 56 60" stroke="#990000" stroke-width="2" fill="none" stroke-linecap="round"/>
-  
-  <!-- Commander's crown hint - pulsing with leadership -->
-  <path d="M10 22 L8 18 L12 20 L14 16 L16 20 L20 18 L18 22" stroke="url(#goldMetal)" stroke-width="1" fill="none">
-    <animate attributeName="opacity" values="1;0.6;1;0.8;1" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="stroke-width" values="1;1.5;1;1.2;1" dur="4s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Sparkles -->
-  <circle cx="4" cy="8" r="1" fill="#FFAA00" opacity="0.8"/>
-  <circle cx="58" cy="48" r="0.8" fill="white" opacity="0.7"/>
+  <path d="M35 32l1-8 9-5 3-5" fill="none" stroke="#180C33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 32l1-8 9-5 3-5" fill="none" stroke="#2C7BA7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31 33l-1-8-7-8-1-5" fill="none" stroke="#180C33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31 33l-1-8-7-8-1-5" fill="none" stroke="#2C7BA7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 34l9 1 4 7 6 3" fill="none" stroke="#180C33" stroke-width="2.95" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 34l9 1 4 7 6 3" fill="none" stroke="#1EE7EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M33 35l-1 8 6 7 6 1" fill="none" stroke="#180C33" stroke-width="2.95" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M33 35l-1 8 6 7 6 1" fill="none" stroke="#1EE7EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30 33l-5 2-2 2" fill="none" stroke="#180C33" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30 33l-5 2-2 2" fill="none" stroke="#1EE7EB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29 32l-5-3-3 .8" fill="none" stroke="#180C33" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29 32l-5-3-3 .8" fill="none" stroke="#2C7BA7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="36" cy="24" rx="1.2" ry="1.2" fill="#7EFEFA" stroke="#180C33" stroke-width="0.55"/>
+  <ellipse cx="44" cy="35" rx="1.15" ry="1.15" fill="#7EFEFA" stroke="#180C33" stroke-width="0.55"/>
+  <ellipse cx="32" cy="43" rx="1.1" ry="1.1" fill="#7EFEFA" stroke="#180C33" stroke-width="0.55"/>
+  <ellipse cx="25" cy="35" rx="1.1" ry="1.1" fill="#7EFEFA" stroke="#180C33" stroke-width="0.55"/>
+  <path d="M46 40l2 2 4 2m-19 1 5 5" fill="none" stroke="#7EFEFA" stroke-width="0.54" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="0 43 27;9.5 43 27;-4.75 43 27;0 43 27" dur="7.1s" keyTimes="0;.29;.68;1" repeatCount="indefinite"/>
+    <path d="M44 27l1-7 6-5 5 1" fill="none" stroke="#180C33" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44 27l1-7 6-5 5 1" fill="none" stroke="#1EE7EB" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="56" cy="16" rx="0.7" ry="0.7" fill="#7EFEFA"/>
+    <path d="M42 25l-1-7 3-4 3-.8" fill="none" stroke="#180C33" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M42 25l-1-7 3-4 3-.8" fill="none" stroke="#2C7BA7" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="47" cy="13.2" rx="0.65" ry="0.65" fill="#7EFEFA"/>
+  </g>
+  <path d="M7 39q1-7 9-10 7-2 13 3l1 4q-5 7-14 9-7 2-10-2Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29 33q-1-3 3-4 5-2 7 2l-1 4-4 2-4-.7Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37 30l2-2 2 1-1 4-2 1Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 28q1-4 6-5l6 3.2 1.2 5.2-5 3.1-6-2Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M49 32l3-1.6 3.4-.2-2 2.8-3.2 1Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 27l2.4 .3 2-.9-.3 2-2.7 1.3Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10 40q1-4.3 6-7m1 9q6-1.5 9-5.3m6-6 3-1.1m6.3-2.7 3-2.2" fill="none" stroke="#7EFEFA" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+  <path d="M15 31q3 2.8 2 5m5-6.7q3 2.7 2 5.6" fill="none" stroke="#2C7BA7" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11 41l2.2 1.4 2-3m7-7.5 1.6 1.3-.6 2.8" fill="none" stroke="#FFFD5D" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".69"/>
+  <ellipse cx="46.4" cy="28.2" rx="1.52" ry="1.3" fill="#FFFD8C" stroke="#180C33" stroke-width="0.55"/>
+  <ellipse cx="46.68" cy="28.2" rx="0.58" ry="0.58" fill="#242654"/>
+  <ellipse cx="46.1" cy="27.82" rx="0.34" ry="0.34" fill="#FFFEAD"/>
+  <path d="M24 28l-1.3-4.4 4 1.4 1.5-2.8 1.6 4.3-1.7 2.5Z" fill="url(#trim)" stroke="#180C33" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="26" cy="26" rx="4.2" ry="4.0" fill="url(#emission)" opacity=".72"><animate attributeName="opacity" values=".72;1;.72" dur="6.6s" repeatCount="indefinite"/></ellipse>
 </svg>

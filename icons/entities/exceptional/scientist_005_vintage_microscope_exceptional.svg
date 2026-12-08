@@ -1,103 +1,46 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- EXCEPTIONAL Vintage Microscope - Crystalline moonsilver microscope variant -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Vintage Microscope – exceptional</title>
   <defs>
-    <linearGradient id="moonsilver" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#E8EAF6"/>
-      <stop offset="30%" style="stop-color:#C5CAE9"/>
-      <stop offset="70%" style="stop-color:#9FA8DA"/>
-      <stop offset="100%" style="stop-color:#7986CB"/>
-    </linearGradient>
-    <linearGradient id="crystalLens" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#E1BEE7"/>
-      <stop offset="50%" style="stop-color:#CE93D8"/>
-      <stop offset="100%" style="stop-color:#BA68C8"/>
-    </linearGradient>
-    <linearGradient id="lunarGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#E8EAF6"/>
-      <stop offset="100%" style="stop-color:#C5CAE9"/>
-    </linearGradient>
-    <filter id="moonGlow">
-      <feGaussianBlur stdDeviation="2" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="body" x1="0%" y1="0%" x2="84%" y2="100%"><stop stop-color="#FBC1DF"/><stop offset=".46" stop-color="#EB2985"/><stop offset="1" stop-color="#842664"/></linearGradient>
+    <linearGradient id="accent" x1="0%" y1="8%" x2="76%" y2="100%"><stop stop-color="#FFFCD9"/><stop offset=".5" stop-color="#FFFC3D"/><stop offset="1" stop-color="#F3EC04"/></linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#FAE4E0"/><stop offset=".62" stop-color="#FAE4E0"/><stop offset="1" stop-color="#CFBE64"/></linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#FFFEC9" stop-opacity=".85"/><stop offset=".45" stop-color="#FFFB16" stop-opacity=".48"/><stop offset="1" stop-color="#997C25" stop-opacity=".84"/></linearGradient>
   </defs>
-  
-  <!-- Lunar aura -->
-  <ellipse cx="32" cy="36" rx="26" ry="26" fill="url(#lunarGlow)" filter="url(#moonGlow)" opacity="0.18"/>
-  
-  <!-- Heavy base (moonsilver) -->
-  <path d="M12 56 Q12 60, 16 60 L48 60 Q52 60, 52 56 L52 52 L12 52 Z" fill="url(#moonsilver)" filter="url(#moonGlow)"/>
-  <rect x="14" y="50" width="36" height="4" fill="#C5CAE9"/>
-  
-  <!-- Rune engravings on base - pulsing with moon magic -->
-  <text x="20" y="58" fill="#7986CB" font-size="4" opacity="0.5">
-    <animate attributeName="opacity" values="0.5;0.9;0.5;0.3;0.5" dur="3s" repeatCount="indefinite"/>
-    ✧
-  </text>
-  <text x="40" y="58" fill="#7986CB" font-size="4" opacity="0.5">
-    <animate attributeName="opacity" values="0.3;0.5;0.9;0.5;0.3" dur="3s" repeatCount="indefinite"/>
-    ✧
-  </text>
-  
-  <!-- Stage (crystal platform) -->
-  <rect x="20" y="42" width="24" height="4" rx="1" fill="url(#moonsilver)"/>
-  <rect x="22" y="40" width="20" height="4" fill="#1A1A2E"/>
-  
-  <!-- Stage clips (silver) -->
-  <rect x="18" y="42" width="4" height="2" fill="#9FA8DA"/>
-  <rect x="42" y="42" width="4" height="2" fill="#9FA8DA"/>
-  
-  <!-- Crystal slide on stage (glowing) -->
-  <rect x="24" y="41" width="16" height="3" fill="url(#crystalLens)" opacity="0.8" filter="url(#moonGlow)"/>
-  
-  <!-- Pillar/arm (silver with engravings) -->
-  <rect x="28" y="20" width="8" height="26" fill="url(#moonsilver)"/>
-  <g stroke="#7986CB" stroke-width="0.5" opacity="0.4">
-    <line x1="30" y1="24" x2="30" y2="44"/>
-    <line x1="34" y1="24" x2="34" y2="44"/>
-  </g>
-  
-  <!-- Curved arm at top -->
-  <path d="M28 20 Q28 12, 32 10 Q36 8, 38 14 L38 20 Z" fill="url(#moonsilver)"/>
-  
-  <!-- Eyepiece tube (crystal topped) -->
-  <rect x="30" y="4" width="8" height="10" rx="2" fill="url(#moonsilver)"/>
-  <ellipse cx="34" cy="4" rx="5" ry="2" fill="#C5CAE9"/>
-  <ellipse cx="34" cy="3" rx="4" ry="1.5" fill="url(#crystalLens)" filter="url(#moonGlow)"/>
-  
-  <!-- Objective lenses (magical crystal) -->
-  <circle cx="32" cy="36" r="6" fill="#1A1A2E"/>
-  <rect x="30" y="36" width="4" height="8" rx="1" fill="url(#moonsilver)"/>
-  <circle cx="32" cy="44" r="2" fill="url(#crystalLens)" filter="url(#moonGlow)"/>
-  
-  <!-- Focus knobs (silver) -->
-  <circle cx="24" cy="32" r="4" fill="url(#moonsilver)"/>
-  <circle cx="24" cy="32" r="2" fill="#9FA8DA"/>
-  <circle cx="40" cy="32" r="4" fill="url(#moonsilver)"/>
-  <circle cx="40" cy="32" r="2" fill="#9FA8DA"/>
-  
-  <!-- Moon phases decorating the arm - glowing softly -->
-  <circle cx="32" cy="16" r="1.5" fill="white" filter="url(#moonGlow)">
-    <animate attributeName="r" values="1.5;2;1.5;1.8;1.5" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;0.8;1;0.9;1" dur="4s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Sparkles - twinkling with lunar light -->
-  <circle cx="10" cy="44" r="1.5" fill="white" opacity="0.9">
-    <animate attributeName="opacity" values="0.9;0.5;0.9;1;0.9" dur="1.5s" repeatCount="indefinite"/>
-    <animate attributeName="r" values="1.5;2;1.5;1.3;1.5" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="54" cy="46" r="1" fill="#E1BEE7" opacity="0.8">
-    <animate attributeName="opacity" values="0.8;1;0.8;0.5;0.8" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="8" cy="28" r="1.2" fill="#C5CAE9" opacity="0.7">
-    <animate attributeName="opacity" values="0.7;1;0.7;0.4;0.7" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="56" cy="24" r="0.8" fill="white" opacity="0.6">
-    <animate attributeName="opacity" values="0.6;0.9;0.6;0.3;0.6" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
+  <ellipse cx="32" cy="56" rx="21" ry="2.3" fill="#170C32" opacity="0.27"/>
+  <path d="M14 48h36l4 4-3 5H12l-2-5Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41 18q13 5 11 18-1 11-12 14H29v-5q15-1 17-10 2-7-7-11Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 22q10 6 5 17-2 5-9 7m-23 4h31" fill="none" stroke="url(#shine)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+  <path d="M14 39h27v4H14Z" fill="url(#accent)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="20" y="37" width="16" height="2.2" rx="0.55" fill="#86FCD0" stroke="#180C34" stroke-width="0.6"/>
+  <g opacity="1" transform="rotate(32 30 23)">
+      <path d="M25 12h11v18H25Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M23 9h15v5H23Z" fill="url(#accent)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 27h9v5h-9Z" fill="url(#accent)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M28 32h5v5h-5Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 11h10m-9 6v10m2 2h3" fill="none" stroke="url(#shine)" stroke-width="0.88" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+    </g>
+  <circle cx="43" cy="27" r="4.3" fill="url(#accent)" opacity="1" stroke="#180C34" stroke-width="0.85"/>
+  <circle cx="43" cy="27" r="1.8" fill="#7B215A" opacity="1" stroke="#180C34" stroke-width="0.59"/>
+  <path d="M16 53h18m4 0h11" fill="none" stroke="#B7FFE1" stroke-width="0.88" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+  <g opacity="1">
+      <defs><radialGradient id="microscope-stage-light"><stop offset="0" stop-color="#A8FFFE" stop-opacity="0.52"/><stop offset=".52" stop-color="#A8FFFE" stop-opacity="0.218"/><stop offset="1" stop-color="#A8FFFE" stop-opacity="0"/></radialGradient></defs>
+      <g opacity="1">
+      <animate attributeName="opacity" values="1;0.67;1" dur="5.3s" repeatCount="indefinite"/>
+      <ellipse cx="27.5" cy="37" rx="8.3" ry="4.4" fill="url(#microscope-stage-light)" opacity="1"/>
+    </g>
+    </g>
+  <g opacity="1">
+      <animate attributeName="opacity" values="1;0.43;1" dur="5.3s" repeatCount="indefinite"/>
+      <rect x="25" y="38" width="7" height="1" rx="0.45" fill="#AFFEDE"/>
+    </g>
+  <path d="M43 23q11 6 6 17-2 5-9 7" fill="none" stroke="#C7FEE6" stroke-width="0.95" stroke-linecap="round" stroke-dasharray="3.7 72" stroke-dashoffset="-2" opacity=".58"><animate attributeName="stroke-dashoffset" values="6;-45;-67" dur="7.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.72;0;0" keyTimes="0;.24;.68;1" dur="7.9s" repeatCount="indefinite"/></path>
+  <g opacity="1">
+      <circle cx="16" cy="52" r="1" fill="url(#shine)" opacity="0.86" stroke="#180C34" stroke-width="0.35"/>
+      <circle cx="49" cy="52" r="1" fill="url(#shine)" opacity="0.86" stroke="#180C34" stroke-width="0.35"/>
+      <circle cx="47" cy="34" r="1" fill="url(#shine)" opacity="0.86" stroke="#180C34" stroke-width="0.35"/>
+    </g>
+  <g opacity="1">
+      <animate attributeName="opacity" values="1;0.2;1" dur="4.8s" repeatCount="indefinite"/>
+      <path d="M26 36q1.6 -0.4 2 -2q0.4 1.6 2 2q-1.6 0.4 -2 2q-0.4 -1.6 -2 -2Z" fill="url(#shine)"/>
+    </g>
 </svg>

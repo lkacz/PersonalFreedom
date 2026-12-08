@@ -6,16 +6,15 @@ focus sessions. Features an animated reveal with bonding attempt mechanics.
 """
 
 import random
-import os
 from typing import Optional
 
 from PySide6 import QtCore, QtGui, QtWidgets
-from PySide6.QtSvgWidgets import QSvgWidget
 
 # Import entitidex components
 from entitidex import Entity
+from entitidex.artwork import resolve_entity_svg_path
 from entitidex.catch_mechanics import CATCH_CONFIG
-from app_utils import get_app_dir
+from entitidex_tab import AnimatedSvgWidget
 from styled_dialog import styled_info
 
 
@@ -167,17 +166,8 @@ class EntityEncounterDialog(QtWidgets.QDialog):
         svg_layout.setContentsMargins(0, 0, 0, 0)
         svg_layout.addStretch()
         
-        # SVG Widget
-        self.entity_svg = QSvgWidget()
-        self.entity_svg.setFixedSize(120, 120)
-        
-        # Construct SVG filename: entity_id + name in snake_case
-        name_snake = self.entity.name.lower().replace(" ", "_").replace("'", "")
-        svg_filename = f"{self.entity.id}_{name_snake}.svg"
-        svg_path = os.path.join(str(get_app_dir()), "icons", "entities", svg_filename)
-        if os.path.exists(svg_path):
-            self.entity_svg.load(svg_path)
-        self.entity_svg.setStyleSheet("border: none; background: transparent;")
+        svg_path = resolve_entity_svg_path(self.entity, self.is_exceptional)
+        self.entity_svg = AnimatedSvgWidget(svg_path, self.svg_container, size=120)
         
         svg_layout.addWidget(self.entity_svg)
         svg_layout.addStretch()
@@ -432,7 +422,11 @@ class EntityEncounterDialog(QtWidgets.QDialog):
 
         # APPLY OPACITY EFFECTS (Initially Invisible)
         self._set_opacity(self.name_label, 0)
-        self._set_opacity(self.svg_container, 0)
+        if self.entity_svg.web_view is None:
+            self._set_opacity(self.svg_container, 0)
+        else:
+            # Reveal the composited SVG directly instead of fading its parent.
+            self.entity_svg.hide()
         self._set_opacity(self.rarity_container, 0)
         self._set_opacity(self.power_label, 0)
         self._set_opacity(self.theme_label, 0)
@@ -488,6 +482,7 @@ class EntityEncounterDialog(QtWidgets.QDialog):
         self.title_label.setText(f"✨ {display_name} ✨")
         
         self._fade_in(self.name_label)
+        self.entity_svg.show()
         self._fade_in(self.svg_container)
         self._fade_in(self.rarity_container)
         

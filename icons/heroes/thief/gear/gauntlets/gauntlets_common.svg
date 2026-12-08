@@ -16,11 +16,11 @@
         <g transform="translate(-90, -205)">
             <!-- Left Hand (Glove) -->
             <!-- Base Hand -->
-            <path d="M60 136 Q58 140 60 145 Q62 148 66 148 Q70 148 71 144 Q72 140 70 136 Z" fill="#888888"/>
+            <path d="M60 136 Q58 140 60 145 Q62 148 66 148 Q70 148 71 144 Q72 140 70 136 Z" fill="#7C38E3"/>
             <!-- Fingers Base -->
-            <path d="M60 145 Q59 150 61 152 Q63 150 62 147" fill="#888888"/>
-            <path d="M63 147 Q62 152 64 154 Q66 152 65 148" fill="#888888"/>
-            <path d="M66 147 Q65 151 67 153 Q69 151 68 147" fill="#888888"/>
+            <path d="M60 145 Q59 150 61 152 Q63 150 62 147" fill="#7C38E3"/>
+            <path d="M63 147 Q62 152 64 154 Q66 152 65 148" fill="#7C38E3"/>
+            <path d="M66 147 Q65 151 67 153 Q69 151 68 147" fill="#7C38E3"/>
 
             <!-- Geometry & Highlights (Polygonal Style) - Adapted for Gloves -->
             <!-- Knuckle Plane (Light) -->
@@ -42,11 +42,11 @@
 
             <!-- Right Hand (Glove) -->
             <!-- Base Hand -->
-            <path d="M120 136 Q122 140 120 145 Q118 148 114 148 Q110 148 109 144 Q108 140 110 136 Z" fill="#888888"/>
+            <path d="M120 136 Q122 140 120 145 Q118 148 114 148 Q110 148 109 144 Q108 140 110 136 Z" fill="#7C38E3"/>
             <!-- Fingers Base -->
-            <path d="M120 145 Q121 150 119 152 Q117 150 118 147" fill="#888888"/>
-            <path d="M117 147 Q118 152 116 154 Q114 152 115 148" fill="#888888"/>
-            <path d="M114 147 Q115 151 113 153 Q111 151 112 147" fill="#888888"/>
+            <path d="M120 145 Q121 150 119 152 Q117 150 118 147" fill="#7C38E3"/>
+            <path d="M117 147 Q118 152 116 154 Q114 152 115 148" fill="#7C38E3"/>
+            <path d="M114 147 Q115 151 113 153 Q111 151 112 147" fill="#7C38E3"/>
 
             <!-- Geometry & Highlights (Polygonal Style) - Adapted for Gloves -->
             <!-- Knuckle Plane (Light) -->

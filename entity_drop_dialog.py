@@ -6,19 +6,14 @@ merge-dialog-style workflow using standard message boxes and
 the reliable lottery animation.
 """
 
-import os
 import random
-from pathlib import Path
 from PySide6 import QtWidgets, QtCore, QtGui
-from PySide6.QtSvgWidgets import QSvgWidget
+from app_theme import current_theme
 from lottery_animation import LotteryRollDialog
 from typing import Callable, Optional, Dict, Any
-from app_utils import get_app_dir
+from entitidex.artwork import resolve_entity_svg_path as _resolve_entity_svg_path, static_svg_portrait
+from entitidex_tab import AnimatedSvgWidget
 from styled_dialog import styled_info, styled_warning, styled_error, styled_question
-
-# Path constants for entity SVGs (use helper for PyInstaller compatibility)
-ENTITY_ICONS_PATH = get_app_dir() / "icons" / "entities"
-EXCEPTIONAL_ICONS_PATH = ENTITY_ICONS_PATH / "exceptional"
 
 # Chad's jokes about failure - cycles through these when user skips
 CHAD_FAILURE_JOKES = [
@@ -64,46 +59,6 @@ MICROSCOPE_TIPS = [
 
 # Track which microscope tip index we're on
 _microscope_tip_index = 0
-
-
-def _resolve_entity_svg_path(entity, is_exceptional: bool = False) -> Optional[str]:
-    """
-    Resolve the SVG path for an entity.
-    
-    Args:
-        entity: The Entity object
-        is_exceptional: If True, look for exceptional variant first
-    
-    Returns:
-        Path to SVG file or None if not found
-    """
-    name_snake = entity.name.lower().replace(" ", "_").replace("-", "_").replace("'", "")
-    
-    # If exceptional, try to find the exceptional variant first
-    if is_exceptional and EXCEPTIONAL_ICONS_PATH.exists():
-        # Try filename pattern {id}_{name_snake_case}_exceptional.svg
-        exceptional_path = EXCEPTIONAL_ICONS_PATH / f"{entity.id}_{name_snake}_exceptional.svg"
-        if exceptional_path.exists():
-            return str(exceptional_path)
-        
-        # Search for file starting with entity id in exceptional folder
-        for svg_file in EXCEPTIONAL_ICONS_PATH.glob(f"{entity.id}*_exceptional.svg"):
-            return str(svg_file)
-    
-    # Fall back to regular SVG resolution
-    # Try filename pattern {id}_{name_snake_case}.svg
-    pattern_path = ENTITY_ICONS_PATH / f"{entity.id}_{name_snake}.svg"
-    if pattern_path.exists():
-        return str(pattern_path)
-    
-    # Search for file starting with entity id
-    if ENTITY_ICONS_PATH.exists():
-        for svg_file in ENTITY_ICONS_PATH.glob(f"{entity.id}*.svg"):
-            # Skip exceptional variants
-            if "_exceptional" not in svg_file.name:
-                return str(svg_file)
-    
-    return None
 
 
 def _create_mini_entity_card(entity_id: str, is_exceptional: bool = False, size: int = 80) -> QtWidgets.QFrame:
@@ -170,17 +125,8 @@ def _create_mini_entity_card(entity_id: str, is_exceptional: bool = False, size:
     
     # Entity icon
     svg_path = _resolve_entity_svg_path(entity, is_exceptional)
-    if svg_path and os.path.exists(svg_path):
-        svg_widget = QSvgWidget(svg_path)
-        svg_widget.setFixedSize(size, size)
-        svg_widget.setStyleSheet("background: transparent;")
-        layout.addWidget(svg_widget, alignment=QtCore.Qt.AlignCenter)
-    else:
-        # Fallback: emoji placeholder
-        icon_label = QtWidgets.QLabel("🤖" if entity_id.startswith("underdog") else "✨")
-        icon_label.setStyleSheet(f"font-size: {size // 2}px;")
-        icon_label.setAlignment(QtCore.Qt.AlignCenter)
-        layout.addWidget(icon_label)
+    icon_widget = static_svg_portrait(svg_path, size, card)
+    layout.addWidget(icon_widget, alignment=QtCore.Qt.AlignCenter)
     
     # Entity name (short version)
     display_name = entity.exceptional_name if is_exceptional and entity.exceptional_name else entity.name
@@ -267,11 +213,13 @@ class EntityEncounterDialog(QtWidgets.QDialog):
         self.setFixedSize(320, 420 if self.is_exceptional else 400)
         self.setModal(True)
         
+        theme = current_theme()
         color = self.RARITY_COLORS.get(self.entity.rarity.lower(), "#2c3e50")
         
         # For exceptional, use gold accent
         exceptional_color = "#FFD700"
         display_color = exceptional_color if self.is_exceptional else color
+        text_color = "palette(link-visited)" if self.is_exceptional else "palette(window-text)"
         
         # Main layout
         layout = QtWidgets.QVBoxLayout(self)
@@ -285,8 +233,8 @@ class EntityEncounterDialog(QtWidgets.QDialog):
             exceptional_banner.setStyleSheet(f"""
                 font-size: 16px;
                 font-weight: bold;
-                color: {exceptional_color};
-                background: {exceptional_color}30;
+                color: palette(link-visited);
+                background: palette(alternate-base);
                 padding: 6px 12px;
                 border-radius: 8px;
                 border: 1px solid {exceptional_color};
@@ -294,9 +242,9 @@ class EntityEncounterDialog(QtWidgets.QDialog):
             layout.addWidget(exceptional_banner)
         
         # Title
-        title = QtWidgets.QLabel(f"You encountered:")
+        title = QtWidgets.QLabel("You encountered:")
         title.setAlignment(QtCore.Qt.AlignCenter)
-        title.setStyleSheet("font-size: 14px; color: #aaa;")
+        title.setStyleSheet(f"font-size: 14px; color: {theme.muted};")
         layout.addWidget(title)
         
         # Entity name - use exceptional_name if available and this is exceptional
@@ -307,13 +255,13 @@ class EntityEncounterDialog(QtWidgets.QDialog):
         name_label.setStyleSheet(f"""
             font-size: 18px;
             font-weight: bold;
-            color: {display_color};
+            color: {text_color};
         """)
         layout.addWidget(name_label)
         
         # SVG Container - gold border for exceptional
         svg_container = QtWidgets.QFrame()
-        svg_container.setFixedSize(140, 140)
+        svg_container.setFixedSize(144, 144)
         border_color = exceptional_color if self.is_exceptional else color
         svg_container.setStyleSheet(f"""
             QFrame {{
@@ -326,14 +274,9 @@ class EntityEncounterDialog(QtWidgets.QDialog):
         svg_layout = QtWidgets.QVBoxLayout(svg_container)
         svg_layout.setContentsMargins(10, 10, 10, 10)
         
-        # SVG Widget
-        svg_widget = QSvgWidget()
-        svg_widget.setFixedSize(120, 120)
-        
         # Load SVG using the helper function - try exceptional first if applicable
         svg_path = _resolve_entity_svg_path(self.entity, is_exceptional=self.is_exceptional)
-        if svg_path:
-            svg_widget.load(svg_path)
+        svg_widget = AnimatedSvgWidget(svg_path, svg_container, size=120)
         
         svg_layout.addWidget(svg_widget, alignment=QtCore.Qt.AlignCenter)
         layout.addWidget(svg_container, alignment=QtCore.Qt.AlignCenter)
@@ -345,9 +288,10 @@ class EntityEncounterDialog(QtWidgets.QDialog):
         rarity_label.setStyleSheet(f"""
             font-size: 12px;
             font-weight: bold;
-            color: {display_color};
+            color: {text_color};
             padding: 4px 12px;
-            background: {display_color}30;
+            background: palette(alternate-base);
+            border: 1px solid {display_color};
             border-radius: 8px;
         """)
         layout.addWidget(rarity_label, alignment=QtCore.Qt.AlignCenter)
@@ -359,7 +303,7 @@ class EntityEncounterDialog(QtWidgets.QDialog):
             flavor_label.setWordWrap(True)
             flavor_label.setStyleSheet("""
                 font-size: 13px;
-                color: #aaa;
+                color: palette(window-text);
                 font-style: italic;
                 padding: 5px;
             """)
@@ -368,12 +312,12 @@ class EntityEncounterDialog(QtWidgets.QDialog):
         # Stats
         stats_label = QtWidgets.QLabel(f"Power: {self.entity.power}")
         stats_label.setAlignment(QtCore.Qt.AlignCenter)
-        stats_label.setStyleSheet("font-size: 13px; color: #ccc;")
+        stats_label.setStyleSheet("font-size: 13px;")
         layout.addWidget(stats_label)
         
         # Bonding chance
         prob_pct = int(self.join_probability * 100)
-        prob_color = "#4caf50" if prob_pct >= 50 else "#ff9800" if prob_pct >= 25 else "#f44336"
+        prob_color = theme.success if prob_pct >= 50 else theme.warning if prob_pct >= 25 else theme.danger
         prob_label = QtWidgets.QLabel(f"Bonding Chance: {prob_pct}%")
         prob_label.setAlignment(QtCore.Qt.AlignCenter)
         prob_label.setStyleSheet(f"font-size: 14px; font-weight: bold; color: {prob_color};")
@@ -407,17 +351,7 @@ class EntityEncounterDialog(QtWidgets.QDialog):
         skip_btn = QtWidgets.QPushButton(skip_text)
         skip_btn.setFixedHeight(36)
         skip_btn.setToolTip(skip_tooltip)
-        skip_btn.setStyleSheet("""
-            QPushButton {
-                background: #444;
-                color: white;
-                border: none;
-                border-radius: 6px;
-                padding: 8px 16px;
-                font-size: 12px;
-            }
-            QPushButton:hover { background: #555; }
-        """)
+        skip_btn.setStyleSheet("font-size: 12px;")
         skip_btn.clicked.connect(self._on_skip_confirm)
         btn_layout.addWidget(skip_btn)
         
@@ -539,7 +473,7 @@ class EntityEncounterDialog(QtWidgets.QDialog):
             if has_bookmark:
                 bookmark_indicator = QtWidgets.QLabel()
                 variant_type = "exceptional" if self.bookmark_data.get("has_exceptional", False) else "normal"
-                indicator_color = "#FFD700" if variant_type == "exceptional" else "#4CAF50"
+                indicator_color = theme.reward if variant_type == "exceptional" else theme.success
                 bookmark_indicator.setText(f"📖 {current_saved}/{max_free}")
                 bookmark_indicator.setStyleSheet(f"""
                     QLabel {{
@@ -567,30 +501,13 @@ class EntityEncounterDialog(QtWidgets.QDialog):
             f"     pity bonus for future encounters\n\n"
             f"Fortune favors the bold! 🍀"
         )
-        bond_btn.setStyleSheet(f"""
-            QPushButton {{
-                background: {display_color};
-                color: {'#000' if self.is_exceptional else 'white'};
-                border: none;
-                border-radius: 6px;
-                padding: 8px 20px;
-                font-size: 13px;
-                font-weight: bold;
-            }}
-            QPushButton:hover {{ background: {display_color}dd; }}
-        """)
+        bond_btn.setProperty("themeRole", "primary")
+        bond_btn.setStyleSheet("font-size: 13px;")
         bond_btn.clicked.connect(self._on_bond)
         btn_layout.addWidget(bond_btn)
         
         layout.addLayout(btn_layout)
         
-        # Dialog styling
-        self.setStyleSheet("""
-            QDialog {
-                background: #1a1a2e;
-            }
-        """)
-    
     def _on_bond(self):
         self.accepted_bond = True
         self.accept()
@@ -629,23 +546,13 @@ class EntityEncounterDialog(QtWidgets.QDialog):
             f"<b>Are you absolutely sure?</b>"
         )
         msg_box.setStyleSheet("""
-            QMessageBox {
-                background: #1a1a2e;
-            }
             QMessageBox QLabel {
-                color: #eee;
                 font-size: 13px;
             }
             QPushButton {
-                background: #444;
-                color: white;
-                border: none;
-                border-radius: 6px;
-                padding: 8px 16px;
                 font-size: 12px;
                 min-width: 100px;
             }
-            QPushButton:hover { background: #555; }
         """)
         
         # Custom buttons
@@ -1324,7 +1231,7 @@ def _show_exceptional_celebration(entity, exceptional_colors: dict, parent: QtWi
     
     # SVG Container with glow effect
     svg_container = QtWidgets.QFrame()
-    svg_container.setFixedSize(180, 180)
+    svg_container.setFixedSize(184, 184)
     svg_container.setStyleSheet(f"""
         QFrame {{
             background: qradialgradient(cx:0.5, cy:0.5, radius:0.8,
@@ -1338,12 +1245,8 @@ def _show_exceptional_celebration(entity, exceptional_colors: dict, parent: QtWi
     svg_layout.setContentsMargins(15, 15, 15, 15)
     
     # Load the EXCEPTIONAL SVG variant
-    svg_widget = QSvgWidget()
-    svg_widget.setFixedSize(150, 150)
     exceptional_svg_path = _resolve_entity_svg_path(entity, is_exceptional=True)
-    if exceptional_svg_path:
-        svg_widget.load(exceptional_svg_path)
-    svg_widget.setStyleSheet("background: transparent;")
+    svg_widget = AnimatedSvgWidget(exceptional_svg_path, svg_container, size=150)
     svg_layout.addWidget(svg_widget, alignment=QtCore.Qt.AlignCenter)
     
     # Center the SVG container

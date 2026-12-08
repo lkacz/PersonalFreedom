@@ -5,9 +5,9 @@
             <feComposite in="SourceGraphic" in2="blur" operator="over"/>
         </filter>
         <linearGradient id="magmaScale" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stop-color="#FF4500" /> <!-- OrangeRed -->
-            <stop offset="50%" stop-color="#FF8C00" /> <!-- DarkOrange -->
-            <stop offset="100%" stop-color="#FFA500" /> <!-- Orange -->
+            <stop offset="0%" stop-color="#B54532" /> <!-- OrangeRed -->
+            <stop offset="50%" stop-color="#FFF109" /> <!-- DarkOrange -->
+            <stop offset="100%" stop-color="#FFF7A0" /> <!-- Orange -->
         </linearGradient>
     </defs>
     
@@ -21,17 +21,17 @@
             <g opacity="0.6" filter="url(#fireGlow)">
                  <!-- Left Hand Rising Steam/Embers -->
                  <g transform="translate(65, 140)">
-                    <circle r="3" fill="#FF4500" opacity="0">
+                    <circle r="3" fill="#FFE1F4" opacity="0">
                         <animateTransform attributeName="transform" type="translate" values="-5 0; -8 -30" dur="1.5s" repeatCount="indefinite" begin="0s"/>
                         <animate attributeName="opacity" values="0;0.8;0" dur="1.5s" repeatCount="indefinite" begin="0s"/>
                         <animate attributeName="r" values="3;1;0" dur="1.5s" repeatCount="indefinite" begin="0s"/>
                     </circle>
-                    <circle r="2" fill="#FFA500" opacity="0">
+                    <circle r="2" fill="#FFF6BB" opacity="0">
                         <animateTransform attributeName="transform" type="translate" values="5 5; 8 -25" dur="1.8s" repeatCount="indefinite" begin="0.5s"/>
                         <animate attributeName="opacity" values="0;0.6;0" dur="1.8s" repeatCount="indefinite" begin="0.5s"/>
                          <animate attributeName="r" values="2;4;0" dur="1.8s" repeatCount="indefinite" begin="0.5s"/>
                     </circle>
-                    <circle r="4" fill="#FF8C00" opacity="0">
+                    <circle r="4" fill="#FFF6BB" opacity="0">
                         <animateTransform attributeName="transform" type="translate" values="0 0; -2 -40" dur="2.2s" repeatCount="indefinite" begin="0.2s"/>
                         <animate attributeName="opacity" values="0;0.5;0" dur="2.2s" repeatCount="indefinite" begin="0.2s"/>
                     </circle>
@@ -39,17 +39,17 @@
                  
                  <!-- Right Hand Rising Steam/Embers -->
                  <g transform="translate(115, 140)">
-                    <circle r="3" fill="#FF4500" opacity="0">
+                    <circle r="3" fill="#FFE1F4" opacity="0">
                         <animateTransform attributeName="transform" type="translate" values="-5 0; -2 -35" dur="1.6s" repeatCount="indefinite" begin="0.1s"/>
                         <animate attributeName="opacity" values="0;0.8;0" dur="1.6s" repeatCount="indefinite" begin="0.1s"/>
                         <animate attributeName="r" values="3;1;0" dur="1.6s" repeatCount="indefinite" begin="0.1s"/>
                     </circle>
-                    <circle r="2" fill="#FFA500" opacity="0">
+                    <circle r="2" fill="#FFF6BB" opacity="0">
                         <animateTransform attributeName="transform" type="translate" values="6 5; 3 -20" dur="1.4s" repeatCount="indefinite" begin="0.6s"/>
                         <animate attributeName="opacity" values="0;0.6;0" dur="1.4s" repeatCount="indefinite" begin="0.6s"/>
                         <animate attributeName="r" values="2;4;0" dur="1.4s" repeatCount="indefinite" begin="0.6s"/>
                     </circle>
-                     <circle r="4" fill="#FF8C00" opacity="0">
+                     <circle r="4" fill="#FFF6BB" opacity="0">
                         <animateTransform attributeName="transform" type="translate" values="0 0; 5 -45" dur="2.5s" repeatCount="indefinite" begin="0.3s"/>
                         <animate attributeName="opacity" values="0;0.5;0" dur="2.5s" repeatCount="indefinite" begin="0.3s"/>
                     </circle>
@@ -57,7 +57,7 @@
             </g>
 
             <!-- LEFT HAND (Glove) -->
-            <g stroke="#FFD700" stroke-width="0.5" stroke-opacity="0.5"> <!-- Gold Outline for "Hot" Look -->
+            <g stroke="#FFF6BB" stroke-width="0.5" stroke-opacity="0.5"> <!-- Gold Outline for "Hot" Look -->
                 <animateTransform attributeName="transform" type="rotate" values="0 65 140; 1 65 140; 0 65 140" dur="2s" repeatCount="indefinite"/>
                 <!-- Base Hand -->
                 <path d="M60 136 Q58 140 60 145 Q62 148 66 148 Q70 148 71 144 Q72 140 70 136 Z" fill="url(#magmaScale)"/>
@@ -69,7 +69,7 @@
                    <path d="M66 147 Q65 151 67 153 Q69 151 68 147" fill="url(#magmaScale)"/>
                 </g>
                 <!-- Highlights & Geometry -->
-                <g fill="#FFFF00" opacity="0.6" filter="url(#fireGlow)">
+                <g fill="#FFF6BB" opacity="0.6" filter="url(#fireGlow)">
                      <polygon points="62,138 65,137 68,138 67,141 63,141" />
                      <g>
                         <animateTransform attributeName="transform" type="translate" values="0 0; 0.2 0.3; 0 0" dur="1.5s" repeatCount="indefinite"/>
@@ -78,13 +78,13 @@
                         <polygon points="66.5,148 67.5,148 67.2,152 66.2,151" />
                      </g>
                 </g>
-                 <g fill="#8B0000" opacity="0.3">
+                 <g fill="#EA0073" opacity="0.3">
                     <polygon points="70,136 72,140 71,144 68,145 67,140"/>
                  </g>
             </g>
 
             <!-- RIGHT HAND (Glove) -->
-            <g stroke="#FFD700" stroke-width="0.5" stroke-opacity="0.5">
+            <g stroke="#FFF6BB" stroke-width="0.5" stroke-opacity="0.5">
                 <animateTransform attributeName="transform" type="rotate" values="0 115 140; -1 115 140; 0 115 140" dur="2.2s" repeatCount="indefinite"/>
                 <!-- Base Hand -->
                 <path d="M120 136 Q122 140 120 145 Q118 148 114 148 Q110 148 109 144 Q108 140 110 136 Z" fill="url(#magmaScale)"/>
@@ -96,7 +96,7 @@
                    <path d="M114 147 Q115 151 113 153 Q111 151 112 147" fill="url(#magmaScale)"/>
                 </g>
                 <!-- Highlights & Geometry -->
-                <g fill="#FFFF00" opacity="0.6" filter="url(#fireGlow)">
+                <g fill="#FFF6BB" opacity="0.6" filter="url(#fireGlow)">
                      <polygon points="118,138 115,137 112,138 113,141 117,141" />
                      <g>
                         <animateTransform attributeName="transform" type="translate" values="0 0; -0.2 0.3; 0 0" dur="1.6s" repeatCount="indefinite"/>
@@ -105,7 +105,7 @@
                         <polygon points="113.5,148 112.5,148 112.8,152 113.8,151" />
                      </g>
                 </g>
-                 <g fill="#8B0000" opacity="0.3">
+                 <g fill="#EA0073" opacity="0.3">
                     <polygon points="110,136 108,140 109,144 112,145 113,140"/>
                  </g>
             </g>

@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
 <defs>
 <linearGradient id="scholar_boots_surface" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#d2ab79"/>
-  <stop offset="50%" stop-color="#775747"/>
-  <stop offset="100%" stop-color="#423146"/>
+  <stop offset="0%" stop-color="#D3AEFF"/>
+  <stop offset="50%" stop-color="#6E2DD2"/>
+  <stop offset="100%" stop-color="#360669"/>
 </linearGradient>
 <linearGradient id="scholar_boots_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ffdf94"/>
-  <stop offset="50%" stop-color="#ada07c"/>
-  <stop offset="100%" stop-color="#423146"/>
+  <stop offset="0%" stop-color="#6CFAC8"/>
+  <stop offset="50%" stop-color="#00D094"/>
+  <stop offset="100%" stop-color="#142C52"/>
 </linearGradient>
 <linearGradient id="scholar_boots_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#775747"/>
-  <stop offset="50%" stop-color="#423146"/>
-  <stop offset="100%" stop-color="#211d31"/>
+  <stop offset="0%" stop-color="#00B080"/>
+  <stop offset="50%" stop-color="#0E4258"/>
+  <stop offset="100%" stop-color="#210A49"/>
 </linearGradient>
 <radialGradient id="scholar_boots_lens" cx="36%" cy="28%" r="77%">
-  <stop offset="0%" stop-color="#f5fff3"/>
-  <stop offset="33%" stop-color="#93b7b6"/>
-  <stop offset="67%" stop-color="#423146"/>
-  <stop offset="100%" stop-color="#211d31"/>
+  <stop offset="0%" stop-color="#FFBDDF"/>
+  <stop offset="33%" stop-color="#EE0072"/>
+  <stop offset="67%" stop-color="#4A0D62"/>
+  <stop offset="100%" stop-color="#31044F"/>
 </radialGradient>
 <linearGradient id="scholar_boots_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#93b7b6"/>
-  <stop offset="50%" stop-color="#775747"/>
-  <stop offset="100%" stop-color="#423146"/>
+  <stop offset="0%" stop-color="#6CFAC8"/>
+  <stop offset="50%" stop-color="#00AE7E"/>
+  <stop offset="100%" stop-color="#142C52"/>
 </linearGradient>
 <linearGradient id="scholar_boots_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ffdf94"/>
-  <stop offset="50%" stop-color="#93b7b6"/>
-  <stop offset="100%" stop-color="#423146"/>
+  <stop offset="0%" stop-color="#6CFAC8"/>
+  <stop offset="50%" stop-color="#00DB9B"/>
+  <stop offset="100%" stop-color="#142C52"/>
 </linearGradient>
 <linearGradient id="scholar_boots_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#7c5656"/>
-  <stop offset="50%" stop-color="#553340"/>
-  <stop offset="100%" stop-color="#312539"/>
+  <stop offset="0%" stop-color="#D3AEFF"/>
+  <stop offset="50%" stop-color="#7734DE"/>
+  <stop offset="100%" stop-color="#360669"/>
 </linearGradient>
 <linearGradient id="scholar_boots_paper" x1="0%" y1="0%" x2="95%" y2="65%">
   <stop offset="0%" stop-color="#ffefd0"/>
@@ -43,19 +43,19 @@
 </linearGradient>
 </defs>
 <g id="boots_common">
-<path d="M62 173 L75 176 74 185 70 194 75 198 74 202 65 204 39 205 36 202 39 199 50 196 56 190Z" fill="url(#scholar_boots_shadow)" stroke="#211d31" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M61 179 l9 -3 2 6 -8 10 -8 3Z" fill="url(#scholar_boots_cloak)" stroke="#211d31" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M56 191 l8 -2 4 6 -7 5 -19 2 1 -3Z" fill="url(#scholar_boots_surface)" stroke="#211d31" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M38 202 q14 2 30 -5 l5 2 -2 4 -32 3Z" fill="url(#scholar_boots_inlay)" stroke="#211d31" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M58 185 l11 -4 1 3 -12 4Z" fill="url(#scholar_boots_inlay)" stroke="#211d31" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M44 200 l10 -4 5 .4" fill="none" stroke="#ffdf94" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62 173 L75 176 74 185 70 194 75 198 74 202 65 204 39 205 36 202 39 199 50 196 56 190Z" fill="url(#scholar_boots_shadow)" stroke="#2D0357" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61 179 l9 -3 2 6 -8 10 -8 3Z" fill="url(#scholar_boots_cloak)" stroke="#2D0357" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 191 l8 -2 4 6 -7 5 -19 2 1 -3Z" fill="url(#scholar_boots_surface)" stroke="#2D0357" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M38 202 q14 2 30 -5 l5 2 -2 4 -32 3Z" fill="url(#scholar_boots_inlay)" stroke="#2D0357" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 185 l11 -4 1 3 -12 4Z" fill="url(#scholar_boots_inlay)" stroke="#2D0357" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 200 l10 -4 5 .4" fill="none" stroke="#FFF86B" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(180 0) scale(-1 1)">
-<path d="M62 173 L75 176 74 185 70 194 75 198 74 202 65 204 39 205 36 202 39 199 50 196 56 190Z" fill="url(#scholar_boots_shadow)" stroke="#211d31" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M61 179 l9 -3 2 6 -8 10 -8 3Z" fill="url(#scholar_boots_cloak)" stroke="#211d31" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M56 191 l8 -2 4 6 -7 5 -19 2 1 -3Z" fill="url(#scholar_boots_surface)" stroke="#211d31" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M38 202 q14 2 30 -5 l5 2 -2 4 -32 3Z" fill="url(#scholar_boots_inlay)" stroke="#211d31" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M58 185 l11 -4 1 3 -12 4Z" fill="url(#scholar_boots_inlay)" stroke="#211d31" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M44 200 l10 -4 5 .4" fill="none" stroke="#ffdf94" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62 173 L75 176 74 185 70 194 75 198 74 202 65 204 39 205 36 202 39 199 50 196 56 190Z" fill="url(#scholar_boots_shadow)" stroke="#2D0357" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61 179 l9 -3 2 6 -8 10 -8 3Z" fill="url(#scholar_boots_cloak)" stroke="#2D0357" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 191 l8 -2 4 6 -7 5 -19 2 1 -3Z" fill="url(#scholar_boots_surface)" stroke="#2D0357" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M38 202 q14 2 30 -5 l5 2 -2 4 -32 3Z" fill="url(#scholar_boots_inlay)" stroke="#2D0357" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 185 l11 -4 1 3 -12 4Z" fill="url(#scholar_boots_inlay)" stroke="#2D0357" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 200 l10 -4 5 .4" fill="none" stroke="#FFF86B" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 </g>
 </svg>

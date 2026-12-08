@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothsshieldcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#526679"/>
-      <stop offset="33%" stop-color="#32455b"/>
-      <stop offset="67%" stop-color="#1d2b3e"/>
-      <stop offset="100%" stop-color="#273647"/>
+      <stop offset="0%" stop-color="#B0FFFF"/>
+      <stop offset="33%" stop-color="#00ACDF"/>
+      <stop offset="67%" stop-color="#20216E"/>
+      <stop offset="100%" stop-color="#1155B2"/>
     </linearGradient>
     <linearGradient id="ateliermetalsshieldcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#714f3e"/>
-      <stop offset="25%" stop-color="#d1ab6f"/>
-      <stop offset="50%" stop-color="#f4ddaa"/>
-      <stop offset="75%" stop-color="#a77754"/>
-      <stop offset="100%" stop-color="#58473f"/>
+      <stop offset="0%" stop-color="#CE6520"/>
+      <stop offset="25%" stop-color="#FFF109"/>
+      <stop offset="50%" stop-color="#FFF7A0"/>
+      <stop offset="75%" stop-color="#F8BC1A"/>
+      <stop offset="100%" stop-color="#B54532"/>
     </linearGradient>
     <linearGradient id="atelieredgesshieldcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#e1e6dd"/>
-      <stop offset="33%" stop-color="#a9c1c8"/>
-      <stop offset="67%" stop-color="#58788b"/>
-      <stop offset="100%" stop-color="#334256"/>
+      <stop offset="0%" stop-color="#CFFFFF"/>
+      <stop offset="33%" stop-color="#05FFFD"/>
+      <stop offset="67%" stop-color="#0097D8"/>
+      <stop offset="100%" stop-color="#1155B2"/>
     </linearGradient>
     <linearGradient id="atelierliningsshieldcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#518e9a"/>
-      <stop offset="50%" stop-color="#4e414b"/>
-      <stop offset="100%" stop-color="#332f3d"/>
+      <stop offset="0%" stop-color="#E00076"/>
+      <stop offset="50%" stop-color="#521067"/>
+      <stop offset="100%" stop-color="#360653"/>
     </linearGradient>
 
   </defs>
@@ -34,10 +34,10 @@
     <g stroke-linejoin="round" stroke-linecap="round">
       <path d="M47 98 Q58 97 64 105 L62 126 Q59 140 51 149 Q39 143 33 132 L32 109Z" fill="url(#atelierclothsshieldcelestial)" stroke="url(#ateliermetalsshieldcelestial)" stroke-width="1.6"/>
       <path d="M48 102 Q58 101 60 107 L57 128 51 143 44 136 36 122 36 110Z" fill="url(#atelierliningsshieldcelestial)" stroke="url(#atelieredgesshieldcelestial)" stroke-width="0.85"/>
-      <path d="M36 116 Q46 108 59 111 M39 131 Q48 136 57 130" fill="none" stroke="#8aebee" stroke-width="0.9"/>
+      <path d="M36 116 Q46 108 59 111 M39 131 Q48 136 57 130" fill="none" stroke="#9EFFFE" stroke-width="0.9"/>
       <circle cx="48" cy="122" r="7.5" fill="url(#atelierclothsshieldcelestial)" stroke="url(#ateliermetalsshieldcelestial)" stroke-width="1.1"/>
       <g transform="translate(48 122) scale(7)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#8aebee"/>
+        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#9EFFFE"/>
       </g>
       <circle cx="48" cy="122" r="1.5" fill="url(#ateliermetalsshieldcelestial)"/>
       <path d="M37 110 L42 107 M52 138 L54 134" fill="none" stroke="url(#atelieredgesshieldcelestial)" stroke-width="1"/>
@@ -48,7 +48,7 @@
       <circle cx="50" cy="145" r="0.85" fill="url(#ateliermetalsshieldcelestial)"/>
     </g>
 
-    <rect x="42" y="115" width="14" height="2.1" rx="1" fill="#00E5FF" opacity="0.85"><animate attributeName="y" values="115;138;115" dur="2.1s" repeatCount="indefinite"/></rect>
+    <rect x="42" y="115" width="14" height="2.1" rx="1" fill="#82FFFE" opacity="0.85"><animate attributeName="y" values="115;138;115" dur="2.1s" repeatCount="indefinite"/></rect>
   </g>
 
   </g>

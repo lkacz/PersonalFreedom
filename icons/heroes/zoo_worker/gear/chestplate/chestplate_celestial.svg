@@ -2,42 +2,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothzchestplatecelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#79b6a5"/>
-      <stop offset="33%" stop-color="#447664"/>
-      <stop offset="67%" stop-color="#324d48"/>
-      <stop offset="100%" stop-color="#49594d"/>
+      <stop offset="0%" stop-color="#FFC6E4"/>
+      <stop offset="33%" stop-color="#DA0077"/>
+      <stop offset="67%" stop-color="#531068"/>
+      <stop offset="100%" stop-color="#9F0873"/>
     </linearGradient>
     <linearGradient id="ateliermetalzchestplatecelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#906447"/>
-      <stop offset="25%" stop-color="#d5a361"/>
-      <stop offset="50%" stop-color="#f6d79a"/>
-      <stop offset="75%" stop-color="#af7c4c"/>
-      <stop offset="100%" stop-color="#734f39"/>
+      <stop offset="0%" stop-color="#DA7618"/>
+      <stop offset="25%" stop-color="#FFEC0D"/>
+      <stop offset="50%" stop-color="#FFF7A0"/>
+      <stop offset="75%" stop-color="#F5B017"/>
+      <stop offset="100%" stop-color="#B54532"/>
     </linearGradient>
     <linearGradient id="atelieredgezchestplatecelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#f5dfb3"/>
-      <stop offset="50%" stop-color="#c8b18a"/>
-      <stop offset="100%" stop-color="#897b66"/>
+      <stop offset="0%" stop-color="#FFD8EF"/>
+      <stop offset="50%" stop-color="#FF147B"/>
+      <stop offset="100%" stop-color="#A90674"/>
     </linearGradient>
     <linearGradient id="atelierliningzchestplatecelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#518e9a"/>
-      <stop offset="50%" stop-color="#6b554c"/>
-      <stop offset="100%" stop-color="#4f4944"/>
+      <stop offset="0%" stop-color="#F1A213"/>
+      <stop offset="50%" stop-color="#943241"/>
+      <stop offset="100%" stop-color="#521748"/>
     </linearGradient>
     <linearGradient id="atelierleatherzchestplatecelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#a77b51"/>
-      <stop offset="50%" stop-color="#75533d"/>
-      <stop offset="100%" stop-color="#503e36"/>
+      <stop offset="0%" stop-color="#F1A213"/>
+      <stop offset="50%" stop-color="#9E383D"/>
+      <stop offset="100%" stop-color="#521748"/>
     </linearGradient>
   </defs>
   <defs>
     <linearGradient id="cv_outer_celestial" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#c8b18d"/>
-      <stop offset="100%" stop-color="#9f8969"/>
+      <stop offset="0%" stop-color="#FFC6E4"/>
+      <stop offset="100%" stop-color="#531068"/>
     </linearGradient>
     <linearGradient id="cv_inner_celestial" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e6d5ba"/>
-      <stop offset="100%" stop-color="#cbb08b"/>
+      <stop offset="0%" stop-color="#FFC6E4"/>
+      <stop offset="100%" stop-color="#531068"/>
     </linearGradient>
   </defs>
 
@@ -48,40 +48,40 @@
   <g id="chestplate_celestial" transform="translate(90 108) scale(1.0) translate(-90 -108)">
     <!-- Dawn-scale harness -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M75 77 L81 74 84 78 83 92 81 99 80 114 84 120 79 127 72 125 71 116 73 100 70 88Z" fill="url(#atelierclothzchestplatecelestial)" stroke="#38483f" stroke-width="1.05"/>
-      <path d="M98 76 L102 74 108 79 111 88 107 99 108 114 110 124 102 129 96 122 99 109 96 97Z" fill="url(#atelierclothzchestplatecelestial)" stroke="#38483f" stroke-width="1.05"/>
-      <path d="M78 77 L81 75 84 79 82 92 77 96 79 85 76 82Z" fill="url(#atelieredgezchestplatecelestial)" stroke="#514638" stroke-width="0.75"/>
-      <path d="M98 77 L102 75 105 78 102 83 104 85 99 92 97 91Z" fill="url(#atelieredgezchestplatecelestial)" stroke="#514638" stroke-width="0.75"/>
-      <path d="M73 105 L80 103 80 112 77 114 72 112Z" fill="url(#atelierleatherzchestplatecelestial)" stroke="#514638" stroke-width="0.7"/>
-      <path d="M72 105 L80 103 81 106 76 109 72 108Z" fill="url(#atelieredgezchestplatecelestial)" stroke="#514638" stroke-width="0.6"/>
-      <path d="M100 103 L107 104 108 113 105 116 99 113Z" fill="url(#atelierleatherzchestplatecelestial)" stroke="#514638" stroke-width="0.8"/>
-      <path d="M100 103 L107 104 108 107 103 109 99 106Z" fill="url(#atelieredgezchestplatecelestial)" stroke="#514638" stroke-width="0.65"/>
-      <path d="M73 117 Q90 119 108 115 L108 119 Q91 123 73 121Z" fill="url(#atelierleatherzchestplatecelestial)" stroke="#514638" stroke-width="0.7"/>
-      <path d="M86 118 L93 118 92 121 86 122Z" fill="url(#ateliermetalzchestplatecelestial)" stroke="#514638" stroke-width="0.7"/>
+      <path d="M75 77 L81 74 84 78 83 92 81 99 80 114 84 120 79 127 72 125 71 116 73 100 70 88Z" fill="url(#atelierclothzchestplatecelestial)" stroke="#008C6E" stroke-width="1.05"/>
+      <path d="M98 76 L102 74 108 79 111 88 107 99 108 114 110 124 102 129 96 122 99 109 96 97Z" fill="url(#atelierclothzchestplatecelestial)" stroke="#008C6E" stroke-width="1.05"/>
+      <path d="M78 77 L81 75 84 79 82 92 77 96 79 85 76 82Z" fill="url(#atelieredgezchestplatecelestial)" stroke="#6629C5" stroke-width="0.75"/>
+      <path d="M98 77 L102 75 105 78 102 83 104 85 99 92 97 91Z" fill="url(#atelieredgezchestplatecelestial)" stroke="#6629C5" stroke-width="0.75"/>
+      <path d="M73 105 L80 103 80 112 77 114 72 112Z" fill="url(#atelierleatherzchestplatecelestial)" stroke="#6629C5" stroke-width="0.7"/>
+      <path d="M72 105 L80 103 81 106 76 109 72 108Z" fill="url(#atelieredgezchestplatecelestial)" stroke="#6629C5" stroke-width="0.6"/>
+      <path d="M100 103 L107 104 108 113 105 116 99 113Z" fill="url(#atelierleatherzchestplatecelestial)" stroke="#6629C5" stroke-width="0.8"/>
+      <path d="M100 103 L107 104 108 107 103 109 99 106Z" fill="url(#atelieredgezchestplatecelestial)" stroke="#6629C5" stroke-width="0.65"/>
+      <path d="M73 117 Q90 119 108 115 L108 119 Q91 123 73 121Z" fill="url(#atelierleatherzchestplatecelestial)" stroke="#6629C5" stroke-width="0.7"/>
+      <path d="M86 118 L93 118 92 121 86 122Z" fill="url(#ateliermetalzchestplatecelestial)" stroke="#6629C5" stroke-width="0.7"/>
       <path d="M74 96 L74 102 M105 96 L106 100 M74 123 L78 124 M102 126 L107 122" fill="none" stroke="url(#atelieredgezchestplatecelestial)" stroke-width="0.65"/>
       <circle cx="76" cy="107" r="0.7" fill="url(#ateliermetalzchestplatecelestial)"/>
       <circle cx="104" cy="107" r="0.7" fill="url(#ateliermetalzchestplatecelestial)"/>
       <path d="M80 81 L84 84 85 95 91 100 98 95 99 84 104 81 103 97 99 107 90 114 80 105 77 98Z" fill="url(#atelierclothzchestplatecelestial)" stroke="url(#ateliermetalzchestplatecelestial)" stroke-width="0.95"/>
       <g transform="translate(90 102) scale(0.72)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M-7 8 Q0 8 2 4 Q3 2 0 0 L-4 -1 -7 -4 -3 -4 -5 -8 0 -6 3 -9 3 -6 6 -5 9 -3 8 -1 4 -1 2 -2 Q7 1 5 5 Q3 10 -7 8Z" fill="url(#ateliermetalzchestplatecelestial)" stroke="#38483f" stroke-width="0.55"/>
-        <circle cx="4" cy="-4.1" r="0.72" fill="#38483f"/>
-        <path d="M-4 6 Q1 6 1 3" fill="none" stroke="#38483f" stroke-width="0.65"/>
+        <path d="M-7 8 Q0 8 2 4 Q3 2 0 0 L-4 -1 -7 -4 -3 -4 -5 -8 0 -6 3 -9 3 -6 6 -5 9 -3 8 -1 4 -1 2 -2 Q7 1 5 5 Q3 10 -7 8Z" fill="url(#ateliermetalzchestplatecelestial)" stroke="#008C6E" stroke-width="0.55"/>
+        <circle cx="4" cy="-4.1" r="0.72" fill="#008C6E"/>
+        <path d="M-4 6 Q1 6 1 3" fill="none" stroke="#008C6E" stroke-width="0.65"/>
       </g>
       <path d="M69 84 L73 77 79 74 81 75 77 81 76 85 72 89Z" fill="url(#atelierclothzchestplatecelestial)" stroke="url(#ateliermetalzchestplatecelestial)" stroke-width="0.7"/>
-      <path d="M71 84 L76 78" fill="none" stroke="#8aebee" stroke-width="0.8"/>
+      <path d="M71 84 L76 78" fill="none" stroke="#9EFFFE" stroke-width="0.8"/>
       <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
         <path d="M69 84 L73 77 79 74 81 75 77 81 76 85 72 89Z" fill="url(#atelierclothzchestplatecelestial)" stroke="url(#ateliermetalzchestplatecelestial)" stroke-width="0.7"/>
-        <path d="M71 84 L76 78" fill="none" stroke="#8aebee" stroke-width="0.8"/>
+        <path d="M71 84 L76 78" fill="none" stroke="#9EFFFE" stroke-width="0.8"/>
       </g>
       <path d="M72 102 L76 99 79 101 77 106 73 108Z" fill="url(#atelierliningzchestplatecelestial)" stroke="url(#ateliermetalzchestplatecelestial)" stroke-width="0.65"/>
-      <path d="M75 117 L79 117" fill="none" stroke="#8aebee" stroke-width="0.8"/>
+      <path d="M75 117 L79 117" fill="none" stroke="#9EFFFE" stroke-width="0.8"/>
       <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
         <path d="M72 102 L76 99 79 101 77 106 73 108Z" fill="url(#atelierliningzchestplatecelestial)" stroke="url(#ateliermetalzchestplatecelestial)" stroke-width="0.65"/>
-        <path d="M75 117 L79 117" fill="none" stroke="#8aebee" stroke-width="0.8"/>
+        <path d="M75 117 L79 117" fill="none" stroke="#9EFFFE" stroke-width="0.8"/>
       </g>
     </g>
 
-    <circle cx="90" cy="104" r="4.4" fill="#00E5FF" opacity="0.2">
+    <circle cx="90" cy="104" r="4.4" fill="#82FFFE" opacity="0.2">
       <animate attributeName="opacity" values="0.1;0.55;0.1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
   </g>

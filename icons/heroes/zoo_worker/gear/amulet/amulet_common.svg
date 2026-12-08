@@ -3,27 +3,27 @@
   <defs>
 
     <linearGradient id="ateliermetalzamuletcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#906447"/>
-      <stop offset="25%" stop-color="#d5a361"/>
-      <stop offset="50%" stop-color="#f6d79a"/>
-      <stop offset="75%" stop-color="#af7c4c"/>
-      <stop offset="100%" stop-color="#734f39"/>
+      <stop offset="0%" stop-color="#CF6720"/>
+      <stop offset="25%" stop-color="#FFE316"/>
+      <stop offset="50%" stop-color="#FFF86B"/>
+      <stop offset="75%" stop-color="#F09D11"/>
+      <stop offset="100%" stop-color="#A73D39"/>
     </linearGradient>
 
     <linearGradient id="atelierleatherzamuletcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#a77b51"/>
-      <stop offset="50%" stop-color="#75533d"/>
-      <stop offset="100%" stop-color="#503e36"/>
+      <stop offset="0%" stop-color="#EC900D"/>
+      <stop offset="50%" stop-color="#903043"/>
+      <stop offset="100%" stop-color="#441346"/>
     </linearGradient>
   </defs>
   <defs>
     <linearGradient id="a_frame_common" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#c69a5c"/>
-      <stop offset="100%" stop-color="#8e6838"/>
+      <stop offset="0%" stop-color="#FFA2CF"/>
+      <stop offset="100%" stop-color="#490C60"/>
     </linearGradient>
     <linearGradient id="a_panel_common" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f1e7d3"/>
-      <stop offset="100%" stop-color="#d8c6a5"/>
+      <stop offset="0%" stop-color="#FFA2CF"/>
+      <stop offset="100%" stop-color="#490C60"/>
     </linearGradient>
   </defs>
   <!-- Zoo Worker amulet (common): Bronze Whistle -->
@@ -32,8 +32,8 @@
     <g stroke-linejoin="round" stroke-linecap="round">
       <path d="M78 85 Q81 98 90 103 Q99 98 102 85" fill="none" stroke="url(#ateliermetalzamuletcommon)" stroke-width="1"/>
       <circle cx="90" cy="103" r="1.65" fill="url(#atelierleatherzamuletcommon)" stroke="url(#ateliermetalzamuletcommon)" stroke-width="0.6"/>
-      <path d="M86 106 L90 104 94 107 94 111 91 113 87 112 85 109Z" fill="url(#ateliermetalzamuletcommon)" stroke="#514638" stroke-width="0.8"/>
-      <path d="M90 105 L94 103 95 105 92 107Z" fill="url(#ateliermetalzamuletcommon)" stroke="#514638" stroke-width="0.65"/>
+      <path d="M86 106 L90 104 94 107 94 111 91 113 87 112 85 109Z" fill="url(#ateliermetalzamuletcommon)" stroke="#6025BC" stroke-width="0.8"/>
+      <path d="M90 105 L94 103 95 105 92 107Z" fill="url(#ateliermetalzamuletcommon)" stroke="#6025BC" stroke-width="0.65"/>
       <circle cx="88.5" cy="109" r="1.4" fill="url(#atelierleatherzamuletcommon)"/>
     </g>
 

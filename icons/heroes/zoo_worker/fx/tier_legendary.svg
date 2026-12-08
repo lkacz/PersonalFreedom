@@ -15,8 +15,8 @@
     
     <!-- Firefly Glow -->
     <radialGradient id="fireflyGlow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#bef264" stop-opacity="1" />
-      <stop offset="100%" stop-color="#bef264" stop-opacity="0" />
+      <stop offset="0%" stop-color="#C7F786" stop-opacity="1" />
+      <stop offset="100%" stop-color="#C7F786" stop-opacity="0" />
     </radialGradient>
     
     <!-- Mist Gradient -->
@@ -56,10 +56,10 @@
   </g>
 
   <!-- Hanging Vines (Animated - Sharp) -->
-  <path d="M60 0 Q50 40 65 80 Q80 120 60 160" fill="none" stroke="#22c55e" stroke-width="3">
+  <path d="M60 0 Q50 40 65 80 Q80 120 60 160" fill="none" stroke="#5CE6A7" stroke-width="3">
     <animate attributeName="d" values="M60 0 Q50 40 65 80 Q80 120 60 160; M60 0 Q55 40 70 80 Q85 120 65 160; M60 0 Q50 40 65 80 Q80 120 60 160" dur="6s" repeatCount="indefinite"/>
   </path>
-  <path d="M120 0 Q130 50 110 100 Q90 150 120 190" fill="none" stroke="#22c55e" stroke-width="3">
+  <path d="M120 0 Q130 50 110 100 Q90 150 120 190" fill="none" stroke="#5CE6A7" stroke-width="3">
     <animate attributeName="d" values="M120 0 Q130 50 110 100 Q90 150 120 190; M120 0 Q125 50 105 100 Q85 150 115 190; M120 0 Q130 50 110 100 Q90 150 120 190" dur="7s" repeatCount="indefinite"/>
   </path>
 
@@ -69,12 +69,12 @@
     <path d="M0 220 Q40 120 90 220" fill="#15803d"/>
     <path d="M0 220 Q40 120 90 220" fill="none" stroke="#166534" stroke-width="1"/>
     <!-- Veins -->
-    <path d="M20 200 L40 180 M30 210 L50 190" stroke="#1ec168" stroke-width="1" opacity="0.3"/>
+    <path d="M20 200 L40 180 M30 210 L50 190" stroke="#00F5A0" stroke-width="1" opacity="0.3"/>
     
     <!-- Right Leaf -->
     <path d="M180 220 Q140 140 80 220" fill="#15803d"/>
     <!-- Veins -->
-    <path d="M160 200 L140 180 M150 210 L130 190" stroke="#1ec168" stroke-width="1" opacity="0.3"/>
+    <path d="M160 200 L140 180 M150 210 L130 190" stroke="#00F5A0" stroke-width="1" opacity="0.3"/>
   </g>
   
   <!-- Low Mist (Soft) -->

@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothsamuletuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#526679"/>
-      <stop offset="33%" stop-color="#32455b"/>
-      <stop offset="67%" stop-color="#1d2b3e"/>
-      <stop offset="100%" stop-color="#273647"/>
+      <stop offset="0%" stop-color="#72FFFE"/>
+      <stop offset="33%" stop-color="#009AD9"/>
+      <stop offset="67%" stop-color="#211A65"/>
+      <stop offset="100%" stop-color="#154AAA"/>
     </linearGradient>
     <linearGradient id="ateliermetalsamuletuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#714f3e"/>
-      <stop offset="25%" stop-color="#d1ab6f"/>
-      <stop offset="50%" stop-color="#f4ddaa"/>
-      <stop offset="75%" stop-color="#a77754"/>
-      <stop offset="100%" stop-color="#58473f"/>
+      <stop offset="0%" stop-color="#C35728"/>
+      <stop offset="25%" stop-color="#FFE811"/>
+      <stop offset="50%" stop-color="#FFF86B"/>
+      <stop offset="75%" stop-color="#F3A915"/>
+      <stop offset="100%" stop-color="#A73D39"/>
     </linearGradient>
     <linearGradient id="atelieredgesamuletuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#e1e6dd"/>
-      <stop offset="33%" stop-color="#a9c1c8"/>
-      <stop offset="67%" stop-color="#58788b"/>
-      <stop offset="100%" stop-color="#334256"/>
+      <stop offset="0%" stop-color="#91FFFE"/>
+      <stop offset="33%" stop-color="#04F0F8"/>
+      <stop offset="67%" stop-color="#0085D2"/>
+      <stop offset="100%" stop-color="#154AAA"/>
     </linearGradient>
     <linearGradient id="atelierliningsamuletuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#4c7864"/>
-      <stop offset="50%" stop-color="#4e414b"/>
-      <stop offset="100%" stop-color="#332f3d"/>
+      <stop offset="0%" stop-color="#D50078"/>
+      <stop offset="50%" stop-color="#5A0F69"/>
+      <stop offset="100%" stop-color="#2C034C"/>
     </linearGradient>
 
   </defs>
@@ -36,7 +36,7 @@
       <g transform="translate(90 99.5) scale(4.4)" stroke-linejoin="round" stroke-linecap="round">
         <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="url(#ateliermetalsamuletuncommon)"/>
       </g>
-      <circle cx="90" cy="99.5" r="1.05" fill="#99c99c"/>
+      <circle cx="90" cy="99.5" r="1.05" fill="#00E69D"/>
     </g>
 
   </g>

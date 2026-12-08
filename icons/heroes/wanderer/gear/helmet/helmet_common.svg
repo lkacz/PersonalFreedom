@@ -2,55 +2,55 @@
 <title>Common dreamweaver helmet</title>
 <defs>
 <linearGradient id="dCirc0Weave" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#6f7791"/>
-      <stop offset="45%" stop-color="#474e66"/>
-      <stop offset="100%" stop-color="#333949"/>
+      <stop offset="0%" stop-color="#FFF85D"/>
+      <stop offset="45%" stop-color="#EB8C0C"/>
+      <stop offset="100%" stop-color="#6B1F4C"/>
     </linearGradient>
     <linearGradient id="dCirc0Deep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#474e66"/>
-      <stop offset="100%" stop-color="#23283a"/>
+      <stop offset="0%" stop-color="#D50078"/>
+      <stop offset="100%" stop-color="#2C034C"/>
     </linearGradient>
 <linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#bdc8c6"/>
-<stop offset="31%" stop-color="#76869a"/>
-<stop offset="54%" stop-color="#454054"/>
-<stop offset="88%" stop-color="#76869a"/>
-<stop offset="100%" stop-color="#1c2633"/>
+<stop offset="0%" stop-color="#FFF85D"/>
+<stop offset="31%" stop-color="#FFDC1B"/>
+<stop offset="54%" stop-color="#C55927"/>
+<stop offset="88%" stop-color="#FFDC1B"/>
+<stop offset="100%" stop-color="#6B1F4C"/>
 </linearGradient>
 <linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#eff1d9"/>
-<stop offset="31%" stop-color="#bdc8c6"/>
-<stop offset="54%" stop-color="#76869a"/>
-<stop offset="88%" stop-color="#eff1d9"/>
-<stop offset="100%" stop-color="#454054"/>
+<stop offset="0%" stop-color="#FFF878"/>
+<stop offset="31%" stop-color="#FFEC0D"/>
+<stop offset="54%" stop-color="#F4AB15"/>
+<stop offset="88%" stop-color="#FFF878"/>
+<stop offset="100%" stop-color="#B54532"/>
 </linearGradient>
 <linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#bdc8c6"/>
-<stop offset="17%" stop-color="#76869a"/>
-<stop offset="47%" stop-color="#454054"/>
-<stop offset="84%" stop-color="#1c2633"/>
-<stop offset="100%" stop-color="#454054"/>
+<stop offset="0%" stop-color="#FFF85D"/>
+<stop offset="17%" stop-color="#FFDC1B"/>
+<stop offset="47%" stop-color="#C55927"/>
+<stop offset="84%" stop-color="#6B1F4C"/>
+<stop offset="100%" stop-color="#C55927"/>
 </linearGradient>
 <linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#fff0bd"/>
-<stop offset="24%" stop-color="#d5a77c"/>
-<stop offset="57%" stop-color="#603d33"/>
-<stop offset="75%" stop-color="#d5a77c"/>
-<stop offset="100%" stop-color="#603d33"/>
+<stop offset="0%" stop-color="#FFF86B"/>
+<stop offset="24%" stop-color="#FFE217"/>
+<stop offset="57%" stop-color="#A73D39"/>
+<stop offset="75%" stop-color="#FFE217"/>
+<stop offset="100%" stop-color="#A73D39"/>
 </linearGradient>
 <linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#ffffff"/>
-<stop offset="26%" stop-color="#aa7458"/>
-<stop offset="68%" stop-color="#76869a"/>
-<stop offset="100%" stop-color="#1c2633"/>
+<stop offset="0%" stop-color="#9BFCDA"/>
+<stop offset="26%" stop-color="#00AB7D"/>
+<stop offset="68%" stop-color="#00A078"/>
+<stop offset="100%" stop-color="#1E104A"/>
 </linearGradient>
 </defs>
 <g id="helmet_common">
-<path d="M72 40Q78 33 91 33L105 29 109 33 107 37 93 39 88 43 77 44 73 47Z" fill="url(#brass)" stroke="#191d2c" stroke-width="1.3"/>
+<path d="M72 40Q78 33 91 33L105 29 109 33 107 37 93 39 88 43 77 44 73 47Z" fill="url(#brass)" stroke="#2C0356" stroke-width="1.3"/>
 <path d="M74 40l12-5 5 .4-4 3-12 4Zm21-5 11-4 .7 3-12 3Z" fill="url(#fabric)"/>
-<path d="M74 44l12-3m11-3 9-2" fill="none" stroke="#eff1d9" stroke-width="0.9"/>
-<path d="M0 -3.8A3.8 3.8 0 1 0 3.42 1.90 Q-2.66 0.76 0 -3.8Z" fill="#bdc8c6" transform="translate(92 35)"/>
-<ellipse cx="74" cy="49" rx="1.3" ry="2.1" fill="#d5a77c"/>
-<ellipse cx="108" cy="40" rx="1.25" ry="2.2" fill="#d5a77c"/>
+<path d="M74 44l12-3m11-3 9-2" fill="none" stroke="#FFFA32" stroke-width="0.9"/>
+<path d="M0 -3.8A3.8 3.8 0 1 0 3.42 1.90 Q-2.66 0.76 0 -3.8Z" fill="#FFE613" transform="translate(92 35)"/>
+<ellipse cx="74" cy="49" rx="1.3" ry="2.1" fill="#FFEF0A"/>
+<ellipse cx="108" cy="40" rx="1.25" ry="2.2" fill="#FFEF0A"/>
 </g>
 </svg>

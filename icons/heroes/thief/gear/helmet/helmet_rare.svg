@@ -2,21 +2,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220">
 <defs>
         <linearGradient id="civicCowlrare" x1="0%" y1="0%" x2="95%" y2="84%">
-          <stop offset="0%" stop-color="#425368"/>
-          <stop offset="33%" stop-color="#213043"/>
-          <stop offset="67%" stop-color="#17202b"/>
-          <stop offset="100%" stop-color="#213043"/>
+          <stop offset="0%" stop-color="#E1C7FF"/>
+          <stop offset="33%" stop-color="#7B37E2"/>
+          <stop offset="67%" stop-color="#3B0873"/>
+          <stop offset="100%" stop-color="#7B37E2"/>
         </linearGradient>
     <!-- Very dark BLUE, almost black -->
     <linearGradient id="hoodieDark" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#0D1B2A"/>
-        <stop offset="100%" stop-color="#020408"/>
+        <stop offset="0%" stop-color="#00BB87"/>
+        <stop offset="100%" stop-color="#1C164C"/>
     </linearGradient>
 
     <!-- String Texture/Gradient (Blue) -->
     <linearGradient id="stringGrad" x1="0" y1="0" x2="0" y2="1">
-       <stop offset="0%" stop-color="#1565C0"/>
-       <stop offset="100%" stop-color="#0D47A1"/>
+       <stop offset="0%" stop-color="#E1C7FF"/>
+       <stop offset="100%" stop-color="#3B0873"/>
     </linearGradient>
 
     <radialGradient id="humanIrisBlue" cx="50%" cy="50%" r="50%">
@@ -39,12 +39,12 @@
       <path d="M129 -10 Q114 -65 53 -86 Q24 -95 8 -91 Q48 -66 64 -26 Q76 12 60 49 L89 54 Q115 30 127 14Z" fill="url(#civicCowlrare)"/>
       <path d="M-126 22 Q-96 56 -60 53 L-42 73 -18 88 Q-48 103 -77 96 Q-112 73 -126 39Z" fill="url(#civicCowlrare)"/>
       <path d="M126 25 Q99 56 60 53 L41 72 17 89 Q42 104 77 96 Q111 75 126 43Z" fill="url(#civicCowlrare)"/>
-      <path d="M-124 -13 Q-98 -68 -53 -82 M18 -92 Q76 -90 111 -52 M-115 50 Q-92 78 -61 80 M61 79 Q89 74 107 58" fill="none" stroke="#93a8bf" stroke-width="2.4"/>
-      <path d="M-52 -116 Q-15 -134 9 -125 L31 -115 M-109 19 L-86 30 M92 27 L108 15" fill="none" stroke="#93a8bf" stroke-width="2"/>
-      <path d="M-7 -139 L7 -140 17 -131 8 -120 -4 -122 -12 -130Z" fill="#213043" stroke="#93a8bf" stroke-width="2"/>
-      <path d="M-5 -130 L0 -126 9 -134" fill="none" stroke="#93a8bf" stroke-width="2.2"/>
-      <path d="M-99 -25 L-89 -38 M99 -25 L89 -38" fill="none" stroke="#93a8bf" stroke-width="2.5"/>
-      <path d="M-115 8 L-101 -6 -96 -5 M115 8 L101 -6 96 -5" fill="none" stroke="#7ab7e5" stroke-width="3"/>
+      <path d="M-124 -13 Q-98 -68 -53 -82 M18 -92 Q76 -90 111 -52 M-115 50 Q-92 78 -61 80 M61 79 Q89 74 107 58" fill="none" stroke="#03E4F3" stroke-width="2.4"/>
+      <path d="M-52 -116 Q-15 -134 9 -125 L31 -115 M-109 19 L-86 30 M92 27 L108 15" fill="none" stroke="#03E4F3" stroke-width="2"/>
+      <path d="M-7 -139 L7 -140 17 -131 8 -120 -4 -122 -12 -130Z" fill="#5F25BB" stroke="#03E4F3" stroke-width="2"/>
+      <path d="M-5 -130 L0 -126 9 -134" fill="none" stroke="#03E4F3" stroke-width="2.2"/>
+      <path d="M-99 -25 L-89 -38 M99 -25 L89 -38" fill="none" stroke="#03E4F3" stroke-width="2.5"/>
+      <path d="M-115 8 L-101 -6 -96 -5 M115 8 L101 -6 96 -5" fill="none" stroke="#44FFFE" stroke-width="3"/>
     </g>
     <ellipse cx="0" cy="10" rx="60" ry="70" fill="#000"/>
 
@@ -66,7 +66,7 @@
                     calcMode="linear"/>
 
                 <circle cx="0" cy="0" r="7" fill="url(#humanIrisBlue)" />
-                <circle cx="0" cy="0" r="3" fill="#1A1A1A" />
+                <circle cx="0" cy="0" r="3" fill="#2A0252" />
                 <circle cx="2" cy="-2" r="1.5" fill="#FFFFFF" opacity="0.8" />
             </g>
 
@@ -120,7 +120,7 @@
                     calcMode="linear"/>
 
                 <circle cx="0" cy="0" r="7" fill="url(#humanIrisBlue)" />
-                <circle cx="0" cy="0" r="3" fill="#1A1A1A" />
+                <circle cx="0" cy="0" r="3" fill="#2A0252" />
                 <circle cx="2" cy="-2" r="1.5" fill="#FFFFFF" opacity="0.8" />
             </g>
 
@@ -175,7 +175,7 @@
                     dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
             </path>
             <!-- Metal Aglet (Tip) -->
-            <rect x="-41" y="130" width="6" height="15" rx="1" fill="#424242">
+            <rect x="-41" y="130" width="6" height="15" rx="1" fill="#2E045A">
                 <animate attributeName="x" values="-41;-43;-41" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
                 <animateTransform attributeName="transform" type="rotate" values="3 -38 130; -3 -38 130; 3 -38 130" dur="4s" repeatCount="indefinite"/>
             </rect>
@@ -189,7 +189,7 @@
                     dur="5.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
             </path>
              <!-- Metal Aglet (Tip) -->
-            <rect x="39" y="135" width="6" height="15" rx="1" fill="#424242">
+            <rect x="39" y="135" width="6" height="15" rx="1" fill="#2E045A">
                  <animate attributeName="x" values="39;37;39" dur="5.5s" repeatCount="indefinite"/>
                  <animateTransform attributeName="transform" type="rotate" values="-2 41 135; 2 41 135; -2 41 135" dur="5.5s" repeatCount="indefinite"/>
             </rect>

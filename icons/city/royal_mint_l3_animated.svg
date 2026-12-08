@@ -1,629 +1,167 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Royal Mint Level 3 (Animated) - Futuristic Quantum Currency Generator -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Royal Mint, level 3</title>
   <defs>
-    <linearGradient id="techWall" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#1A1A2E"/>
-      <stop offset="30%" style="stop-color:#16213E"/>
-      <stop offset="70%" style="stop-color:#0F3460"/>
-      <stop offset="100%" style="stop-color:#1A1A2E"/>
-    </linearGradient>
-    <linearGradient id="techFrame" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#455A64"/>
-      <stop offset="30%" style="stop-color:#37474F"/>
-      <stop offset="70%" style="stop-color:#263238"/>
-      <stop offset="100%" style="stop-color:#1A1A2E"/>
-    </linearGradient>
-    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4da6ff"/>
-      <stop offset="100%" style="stop-color:#87ceeb"/>
-    </linearGradient>
-    <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#7cb342"/>
-      <stop offset="50%" style="stop-color:#689f38"/>
-      <stop offset="100%" style="stop-color:#558b2f"/>
-    </linearGradient>
-    <linearGradient id="hills" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#9ccc65"/>
-      <stop offset="100%" style="stop-color:#8bc34a"/>
-    </linearGradient>
-    <!-- Quantum currency gradients -->
-    <linearGradient id="goldCoinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFEB3B"/>
-      <stop offset="30%" style="stop-color:#FFC107"/>
-      <stop offset="70%" style="stop-color:#FFB300"/>
-      <stop offset="100%" style="stop-color:#FF8F00"/>
-    </linearGradient>
-    <linearGradient id="cryptoCoinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#00E5FF"/>
-      <stop offset="30%" style="stop-color:#00BCD4"/>
-      <stop offset="70%" style="stop-color:#0097A7"/>
-      <stop offset="100%" style="stop-color:#006064"/>
-    </linearGradient>
-    <linearGradient id="quantumCoinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#E040FB"/>
-      <stop offset="30%" style="stop-color:#D500F9"/>
-      <stop offset="70%" style="stop-color:#AA00FF"/>
-      <stop offset="100%" style="stop-color:#7C4DFF"/>
-    </linearGradient>
-    <linearGradient id="goldShimmer" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD700">
-        <animate attributeName="offset" values="0;0.5;0" dur="2s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="50%" style="stop-color:#FFFACD">
-        <animate attributeName="offset" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="100%" style="stop-color:#FFD700"/>
-    </linearGradient>
-    <linearGradient id="cryptoShimmer" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#00E5FF">
-        <animate attributeName="offset" values="0;0.5;0" dur="1.5s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="50%" style="stop-color:#B2EBF2">
-        <animate attributeName="offset" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="100%" style="stop-color:#00E5FF"/>
-    </linearGradient>
-    <linearGradient id="platform" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#37474F"/>
-      <stop offset="50%" style="stop-color:#263238"/>
-      <stop offset="100%" style="stop-color:#1A1A2E"/>
-    </linearGradient>
-    <radialGradient id="goldEnergy" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#FFD54F" stop-opacity="0.9"/>
-      <stop offset="50%" style="stop-color:#FFC107" stop-opacity="0.5"/>
-      <stop offset="100%" style="stop-color:#FF8F00" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="cryptoCore" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#00E5FF" stop-opacity="0.9"/>
-      <stop offset="50%" style="stop-color:#00BCD4" stop-opacity="0.5"/>
-      <stop offset="100%" style="stop-color:#00E5FF" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="quantumCore" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#E040FB" stop-opacity="0.9"/>
-      <stop offset="50%" style="stop-color:#AA00FF" stop-opacity="0.5"/>
-      <stop offset="100%" style="stop-color:#7C4DFF" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="coinShine" cx="30%" cy="30%" r="70%">
-      <stop offset="0%" style="stop-color:#FFFFFF" stop-opacity="0.6"/>
-      <stop offset="100%" style="stop-color:#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="royal-mint-l3-animated-sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#45426B"/> <stop offset="50%" stop-color="#738AA7"/> <stop offset="100%" stop-color="#B4D3D0"/></linearGradient>
+    <linearGradient id="royal-mint-l3-animated-ground" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#8398A4"/> <stop offset="50%" stop-color="#5A767F"/> <stop offset="100%" stop-color="#343E5D"/></linearGradient>
+    <radialGradient id="royal-mint-l3-animated-light" gradientUnits="userSpaceOnUse" cx="21" cy="21" r="52"><stop stop-color="#C4ECEB" stop-opacity=".45"/><stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/></radialGradient>
+    <linearGradient id="royal-mint-l3-animated-flagstone" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="50%" stop-color="#9E82C9"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="royal-mint-l3-animated-bullion-tower-wall" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF3D2"/> <stop offset="100%" stop-color="#725786"/></linearGradient>
+    <linearGradient id="royal-mint-l3-animated-vault-annex-front" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF3D2"/> <stop offset="100%" stop-color="#725786"/></linearGradient>
+    <linearGradient id="royal-mint-l3-animated-vault-annex-roof" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFD6"/> <stop offset="50%" stop-color="#FFFB00"/> <stop offset="100%" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="royal-mint-l3-animated-treasury-annex-front" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF3D2"/> <stop offset="100%" stop-color="#725786"/></linearGradient>
+    <linearGradient id="royal-mint-l3-animated-treasury-annex-roof" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFD6"/> <stop offset="50%" stop-color="#FFFB00"/> <stop offset="100%" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="royal-mint-l3-animated-treasury-stone" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF3D2"/> <stop offset="100%" stop-color="#725786"/></linearGradient>
+    <linearGradient id="royal-mint-l3-animated-treasury-copper" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFD6"/> <stop offset="50%" stop-color="#FFFB00"/> <stop offset="100%" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="finish-royal-mint-l3-animated-lemon" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFFFD6"/><stop offset=".34" stop-color="#FFFB00"/><stop offset=".68" stop-color="#EEA328"/><stop offset="1" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="finish-royal-mint-l3-animated-pink" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFD0E4"/><stop offset=".34" stop-color="#FF006E"/><stop offset=".68" stop-color="#AA176B"/><stop offset="1" stop-color="#742854"/></linearGradient>
+    <linearGradient id="finish-royal-mint-l3-animated-violet" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BA91FF"/><stop offset=".34" stop-color="#754ACD"/><stop offset=".68" stop-color="#403178"/><stop offset="1" stop-color="#240046"/></linearGradient>
   </defs>
-  
-  <!-- Background: Blue sky -->
-  <rect width="128" height="128" fill="url(#sky)"/>
-  
-  <!-- Distant hills with gradient -->
-  <path d="M-10,78 Q30,65 64,72 Q98,79 138,68 L138,88 L-10,88 Z" fill="url(#hills)" opacity="0.7"/>
-  
-  <!-- Main ground -->
-  <path d="M-10,128 L-10,88 Q30,82 64,85 Q98,88 138,82 L138,128 Z" fill="url(#grass)"/>
-  
-  <!-- Animated holographic platform with gradient -->
-  <ellipse cx="64" cy="100" rx="52" ry="18" fill="url(#platform)"/>
-  <ellipse cx="64" cy="100" rx="50" ry="17" fill="#1A1A2E"/>
-  <!-- Platform rings -->
-  <ellipse cx="64" cy="100" rx="48" ry="16" fill="none" stroke="#FFD54F" stroke-width="1">
-    <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"/>
-  </ellipse>
-  <ellipse cx="64" cy="100" rx="44" ry="14" fill="none" stroke="#00E5FF" stroke-width="0.5">
-    <animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Main building - angular futuristic design -->
-  <polygon points="20,88 20,44 44,32 84,32 108,44 108,88" fill="url(#techWall)" stroke="url(#goldShimmer)" stroke-width="1.5"/>
-  <!-- Building inner panels -->
-  <polygon points="24,84 24,48 44,36 84,36 104,48 104,84" fill="none" stroke="#0F3460" stroke-width="0.5"/>
-  
-  <!-- Animated energy lines on building -->
-  <g stroke="url(#goldShimmer)" stroke-width="0.75">
-    <line x1="24" y1="80" x2="104" y2="80">
-      <animate attributeName="stroke-dasharray" values="0 100;60 40;0 100" dur="3s" repeatCount="indefinite"/>
-    </line>
-    <line x1="24" y1="68" x2="104" y2="68">
-      <animate attributeName="stroke-dasharray" values="60 40;0 100;60 40" dur="3s" repeatCount="indefinite"/>
-    </line>
-    <line x1="28" y1="56" x2="100" y2="56">
-      <animate attributeName="stroke-dasharray" values="30 70;80 20;30 70" dur="3s" repeatCount="indefinite"/>
-    </line>
-    <line x1="36" y1="44" x2="92" y2="44">
-      <animate attributeName="stroke-dasharray" values="80 20;30 70;80 20" dur="3s" repeatCount="indefinite"/>
-    </line>
-  </g>
-  <!-- Cyan accent lines -->
-  <g stroke="url(#cryptoShimmer)" stroke-width="0.5">
-    <line x1="26" y1="74" x2="102" y2="74">
-      <animate attributeName="stroke-dasharray" values="20 80;70 30;20 80" dur="2.5s" repeatCount="indefinite"/>
-    </line>
-    <line x1="30" y1="62" x2="98" y2="62">
-      <animate attributeName="stroke-dasharray" values="70 30;20 80;70 30" dur="2.5s" repeatCount="indefinite"/>
-    </line>
-  </g>
-  
-  <!-- Central quantum dome -->
-  <ellipse cx="64" cy="42" rx="20" ry="10" fill="url(#techFrame)"/>
-  <ellipse cx="64" cy="42" rx="18" ry="9" fill="#16213E"/>
-  <ellipse cx="64" cy="42" rx="16" ry="8" fill="none" stroke="url(#cryptoShimmer)" stroke-width="1">
-    <animate attributeName="stroke-dasharray" values="0 100;50 50;0 100" dur="4s" repeatCount="indefinite"/>
-  </ellipse>
-  <ellipse cx="64" cy="42" rx="12" ry="6" fill="none" stroke="#E040FB" stroke-width="0.5">
-    <animate attributeName="stroke-dasharray" values="50 50;0 100;50 50" dur="4s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Animated quantum currency core with layered glow -->
-  <circle cx="64" cy="36" r="12" fill="url(#quantumCore)" filter="url(#strongGlow)">
-    <animate attributeName="r" values="10;14;10" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="64" cy="36" r="8" fill="url(#cryptoCore)">
-    <animate attributeName="r" values="6;9;6" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="64" cy="36" r="5" fill="url(#quantumCoinGrad)">
-    <animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="64" cy="36" r="5" fill="url(#coinShine)"/>
-  <!-- Bitcoin symbol rotating -->
-  <text x="61" y="39" font-size="6" fill="#FFFFFF" font-weight="bold">â‚ż
-    <animateTransform attributeName="transform" type="rotate" values="0 64 36;360 64 36" dur="8s" repeatCount="indefinite"/>
-  </text>
-  
-  <!-- Animated holographic ledger displays - left with scrolling data -->
-  <rect x="26" y="58" width="14" height="18" fill="#0F3460" rx="1"/>
-  <rect x="26" y="58" width="14" height="2" fill="#16213E"/>
-  <g fill="url(#goldShimmer)">
-    <rect x="28" y="61" width="10" height="2">
-      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="1.5s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="28" y="65" width="8" height="2">
-      <animate attributeName="opacity" values="0.9;0.4;0.9" dur="1.5s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="28" y="69" width="10" height="2">
-      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="28" y="73" width="6" height="2">
-      <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  
-  <!-- Animated holographic ledger displays - right -->
-  <rect x="88" y="58" width="14" height="18" fill="#0F3460" rx="1"/>
-  <rect x="88" y="58" width="14" height="2" fill="#16213E"/>
-  <g fill="url(#cryptoShimmer)">
-    <rect x="90" y="61" width="10" height="2">
-      <animate attributeName="opacity" values="0.9;0.4;0.9" dur="1.5s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="90" y="65" width="8" height="2">
-      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="1.5s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="90" y="69" width="10" height="2">
-      <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="90" y="73" width="6" height="2">
-      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  
-  <!-- Animated crypto mining towers with enhanced gradients -->
-  <rect x="12" y="64" width="6" height="28" fill="url(#techFrame)"/>
-  <rect x="12" y="64" width="6" height="3" fill="#455A64"/>
-  <circle cx="15" cy="62" r="4" fill="url(#cryptoCore)" filter="url(#glow)">
-    <animate attributeName="r" values="3;5;3" dur="1s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="15" cy="62" r="2" fill="url(#cryptoCoinGrad)"/>
-  <line x1="15" y1="67" x2="15" y2="90" stroke="url(#cryptoShimmer)" stroke-width="1.5">
-    <animate attributeName="stroke-dasharray" values="0 30;15 15;0 30" dur="1.5s" repeatCount="indefinite"/>
-  </line>
-  
-  <rect x="110" y="64" width="6" height="28" fill="url(#techFrame)"/>
-  <rect x="110" y="64" width="6" height="3" fill="#455A64"/>
-  <circle cx="113" cy="62" r="4" fill="url(#cryptoCore)" filter="url(#glow)">
-    <animate attributeName="r" values="5;3;5" dur="1s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="113" cy="62" r="2" fill="url(#cryptoCoinGrad)"/>
-  <line x1="113" y1="67" x2="113" y2="90" stroke="url(#cryptoShimmer)" stroke-width="1.5">
-    <animate attributeName="stroke-dasharray" values="15 15;0 30;15 15" dur="1.5s" repeatCount="indefinite"/>
-  </line>
-  
-  <!-- Animated quantum vault entrance with layered glow -->
-  <ellipse cx="64" cy="82" rx="14" ry="7" fill="url(#goldEnergy)">
-    <animate attributeName="rx" values="14;16;14" dur="2s" repeatCount="indefinite"/>
-  </ellipse>
-  <ellipse cx="64" cy="82" rx="12" ry="6" fill="#0F3460"/>
-  <ellipse cx="64" cy="82" rx="10" ry="5" fill="url(#goldShimmer)">
-    <animate attributeName="opacity" values="0.15;0.4;0.15" dur="2s" repeatCount="indefinite"/>
-  </ellipse>
-  <ellipse cx="64" cy="82" rx="6" ry="3" fill="url(#goldShimmer)">
-    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2s" repeatCount="indefinite"/>
-  </ellipse>
-  <ellipse cx="64" cy="82" rx="3" ry="1.5" fill="#FFD54F">
-    <animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Animated floating currency symbols with gradient fills -->
-  <g fill="url(#goldCoinGrad)">
-    <text x="48" y="55" font-size="7" font-weight="bold">$
-      <animate attributeName="y" values="55;51;55" dur="2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
-    </text>
-    <text x="72" y="55" font-size="7" font-weight="bold">â‚¬
-      <animate attributeName="y" values="55;52;55" dur="2.5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0.5;1" dur="2.5s" repeatCount="indefinite"/>
-    </text>
-  </g>
-  <g fill="url(#cryptoCoinGrad)">
-    <text x="36" y="48" font-size="6" font-weight="bold">ÂĄ
-      <animate attributeName="y" values="48;44;48" dur="3s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
-    </text>
-    <text x="86" y="48" font-size="6" font-weight="bold">ÂŁ
-      <animate attributeName="y" values="48;45;48" dur="2.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0.6;1" dur="2.8s" repeatCount="indefinite"/>
-    </text>
-  </g>
-  
-  <!-- Animated holographic gold bars materializing with glow -->
-  <g transform="translate(50, 70)">
-    <!-- Gold bar 1 -->
-    <rect x="0" y="0" width="8" height="4" rx="0.5" fill="url(#goldCoinGrad)">
-      <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="0" y="0" width="8" height="4" rx="0.5" fill="url(#coinShine)"/>
-    <!-- Gold bar 2 -->
-    <rect x="10" y="0" width="8" height="4" rx="0.5" fill="url(#goldCoinGrad)">
-      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" begin="0.3s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="10" y="0" width="8" height="4" rx="0.5" fill="url(#coinShine)"/>
-    <!-- Gold bar 3 -->
-    <rect x="20" y="0" width="8" height="4" rx="0.5" fill="url(#goldCoinGrad)">
-      <animate attributeName="opacity" values="0.7;0.3;0.7" dur="2s" begin="0.6s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="20" y="0" width="8" height="4" rx="0.5" fill="url(#coinShine)"/>
-  </g>
-  
-  <!-- Animated energy pylons with gradient -->
-  <rect x="32" y="80" width="4" height="12" fill="url(#techFrame)"/>
-  <rect x="32" y="80" width="4" height="2" fill="#455A64"/>
-  <circle cx="34" cy="78" r="3" fill="url(#quantumCore)" filter="url(#glow)">
-    <animate attributeName="r" values="2;3.5;2" dur="0.8s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="34" cy="78" r="1.5" fill="url(#quantumCoinGrad)"/>
-  
-  <rect x="92" y="80" width="4" height="12" fill="url(#techFrame)"/>
-  <rect x="92" y="80" width="4" height="2" fill="#455A64"/>
-  <circle cx="94" cy="78" r="3" fill="url(#quantumCore)" filter="url(#glow)">
-    <animate attributeName="r" values="3.5;2;3.5" dur="0.8s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="94" cy="78" r="1.5" fill="url(#quantumCoinGrad)"/>
-  
-  <!-- Animated holographic visitors/traders - Complex with continuous movement -->
-  
-  <!-- VISITOR A: Cyan trader walking left-to-right (continuous loop with 2 instances) -->
-  <!-- Instance A1 -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="-40,0;90,0" dur="12s" repeatCount="indefinite"/>
-    <!-- Body with holographic flicker -->
-    <ellipse cx="30" cy="97" rx="3.5" ry="6" fill="url(#cryptoShimmer)" opacity="0.7">
-      <animate attributeName="opacity" values="0.6;0.8;0.5;0.7;0.6" dur="0.8s" repeatCount="indefinite"/>
-    </ellipse>
-    <!-- Head with scan lines -->
-    <circle cx="30" cy="90" r="3" fill="url(#cryptoCoinGrad)" opacity="0.8"/>
-    <line x1="27" y1="89" x2="33" y2="89" stroke="#B2EBF2" stroke-width="0.3" opacity="0.5">
-      <animate attributeName="y1" values="88;92;88" dur="0.3s" repeatCount="indefinite"/>
-      <animate attributeName="y2" values="88;92;88" dur="0.3s" repeatCount="indefinite"/>
-    </line>
-    <!-- Arms swinging -->
-    <line x1="27" y1="94" x2="24" y2="98" stroke="#00E5FF" stroke-width="1" opacity="0.6">
-      <animate attributeName="x2" values="24;26;24" dur="0.5s" repeatCount="indefinite"/>
-    </line>
-    <line x1="33" y1="94" x2="36" y2="98" stroke="#00E5FF" stroke-width="1" opacity="0.6">
-      <animate attributeName="x2" values="36;34;36" dur="0.5s" repeatCount="indefinite"/>
-    </line>
-    <!-- Walking legs with alternating motion -->
-    <line x1="28" y1="103" x2="26" y2="108" stroke="#00BCD4" stroke-width="1.2" opacity="0.6">
-      <animate attributeName="x2" values="26;30;26" dur="0.5s" repeatCount="indefinite"/>
-    </line>
-    <line x1="32" y1="103" x2="34" y2="108" stroke="#00BCD4" stroke-width="1.2" opacity="0.6">
-      <animate attributeName="x2" values="34;30;34" dur="0.5s" repeatCount="indefinite"/>
-    </line>
-    <!-- Holographic briefcase -->
-    <rect x="35" y="96" width="4" height="3" rx="0.5" fill="#00E5FF" opacity="0.5">
-      <animate attributeName="opacity" values="0.4;0.7;0.4" dur="1s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  <!-- Instance A2 (offset by half cycle for seamless) -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="25,0;155,0" dur="12s" repeatCount="indefinite"/>
-    <ellipse cx="30" cy="97" rx="3.5" ry="6" fill="url(#cryptoShimmer)" opacity="0.7">
-      <animate attributeName="opacity" values="0.6;0.8;0.5;0.7;0.6" dur="0.8s" repeatCount="indefinite"/>
-    </ellipse>
-    <circle cx="30" cy="90" r="3" fill="url(#cryptoCoinGrad)" opacity="0.8"/>
-    <line x1="27" y1="89" x2="33" y2="89" stroke="#B2EBF2" stroke-width="0.3" opacity="0.5">
-      <animate attributeName="y1" values="88;92;88" dur="0.3s" repeatCount="indefinite"/>
-      <animate attributeName="y2" values="88;92;88" dur="0.3s" repeatCount="indefinite"/>
-    </line>
-    <line x1="27" y1="94" x2="24" y2="98" stroke="#00E5FF" stroke-width="1" opacity="0.6">
-      <animate attributeName="x2" values="24;26;24" dur="0.5s" repeatCount="indefinite"/>
-    </line>
-    <line x1="33" y1="94" x2="36" y2="98" stroke="#00E5FF" stroke-width="1" opacity="0.6">
-      <animate attributeName="x2" values="36;34;36" dur="0.5s" repeatCount="indefinite"/>
-    </line>
-    <line x1="28" y1="103" x2="26" y2="108" stroke="#00BCD4" stroke-width="1.2" opacity="0.6">
-      <animate attributeName="x2" values="26;30;26" dur="0.5s" repeatCount="indefinite"/>
-    </line>
-    <line x1="32" y1="103" x2="34" y2="108" stroke="#00BCD4" stroke-width="1.2" opacity="0.6">
-      <animate attributeName="x2" values="34;30;34" dur="0.5s" repeatCount="indefinite"/>
-    </line>
-    <rect x="35" y="96" width="4" height="3" rx="0.5" fill="#00E5FF" opacity="0.5">
-      <animate attributeName="opacity" values="0.4;0.7;0.4" dur="1s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  
-  <!-- VISITOR B: Gold investor walking right-to-left (opposite direction, different speed) -->
-  <!-- Instance B1 -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="50,0;-80,0" dur="14s" repeatCount="indefinite"/>
-    <!-- Taller body - investor type -->
-    <ellipse cx="98" cy="96" rx="3" ry="7" fill="url(#goldShimmer)" opacity="0.65">
-      <animate attributeName="opacity" values="0.5;0.75;0.6;0.5" dur="1.2s" repeatCount="indefinite"/>
-    </ellipse>
-    <!-- Head -->
-    <circle cx="98" cy="88" r="3.5" fill="url(#goldCoinGrad)" opacity="0.75"/>
-    <!-- Glitch effect on head -->
-    <rect x="95" y="87" width="6" height="1" fill="#FFFACD" opacity="0.3">
-      <animate attributeName="y" values="86;90;86" dur="0.2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.5;0" dur="0.2s" repeatCount="indefinite"/>
-    </rect>
-    <!-- Arms - one holding tablet -->
-    <line x1="95" y1="92" x2="92" y2="97" stroke="#FFD54F" stroke-width="1" opacity="0.6">
-      <animate attributeName="x2" values="92;94;92" dur="0.6s" repeatCount="indefinite"/>
-    </line>
-    <line x1="101" y1="92" x2="104" y2="95" stroke="#FFD54F" stroke-width="1" opacity="0.6"/>
-    <!-- Holographic tablet -->
-    <rect x="103" y="93" width="5" height="4" rx="0.5" fill="#FFD54F" opacity="0.4">
-      <animate attributeName="fill" values="#FFD54F;#FFEB3B;#FFC107;#FFD54F" dur="2s" repeatCount="indefinite"/>
-    </rect>
-    <!-- Walking legs (slower gait) -->
-    <line x1="96" y1="103" x2="98" y2="108" stroke="#FFC107" stroke-width="1.2" opacity="0.55">
-      <animate attributeName="x2" values="98;94;98" dur="0.6s" repeatCount="indefinite"/>
-    </line>
-    <line x1="100" y1="103" x2="98" y2="108" stroke="#FFC107" stroke-width="1.2" opacity="0.55">
-      <animate attributeName="x2" values="98;102;98" dur="0.6s" repeatCount="indefinite"/>
-    </line>
-  </g>
-  <!-- Instance B2 -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="-15,0;-145,0" dur="14s" repeatCount="indefinite"/>
-    <ellipse cx="98" cy="96" rx="3" ry="7" fill="url(#goldShimmer)" opacity="0.65">
-      <animate attributeName="opacity" values="0.5;0.75;0.6;0.5" dur="1.2s" repeatCount="indefinite"/>
-    </ellipse>
-    <circle cx="98" cy="88" r="3.5" fill="url(#goldCoinGrad)" opacity="0.75"/>
-    <rect x="95" y="87" width="6" height="1" fill="#FFFACD" opacity="0.3">
-      <animate attributeName="y" values="86;90;86" dur="0.2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.5;0" dur="0.2s" repeatCount="indefinite"/>
-    </rect>
-    <line x1="95" y1="92" x2="92" y2="97" stroke="#FFD54F" stroke-width="1" opacity="0.6">
-      <animate attributeName="x2" values="92;94;92" dur="0.6s" repeatCount="indefinite"/>
-    </line>
-    <line x1="101" y1="92" x2="104" y2="95" stroke="#FFD54F" stroke-width="1" opacity="0.6"/>
-    <rect x="103" y="93" width="5" height="4" rx="0.5" fill="#FFD54F" opacity="0.4">
-      <animate attributeName="fill" values="#FFD54F;#FFEB3B;#FFC107;#FFD54F" dur="2s" repeatCount="indefinite"/>
-    </rect>
-    <line x1="96" y1="103" x2="98" y2="108" stroke="#FFC107" stroke-width="1.2" opacity="0.55">
-      <animate attributeName="x2" values="98;94;98" dur="0.6s" repeatCount="indefinite"/>
-    </line>
-    <line x1="100" y1="103" x2="98" y2="108" stroke="#FFC107" stroke-width="1.2" opacity="0.55">
-      <animate attributeName="x2" values="98;102;98" dur="0.6s" repeatCount="indefinite"/>
-    </line>
-  </g>
-  
-  <!-- VISITOR C: Purple quantum scientist - walks to center and stops, then walks back -->
-  <!-- Instance C1 -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="-30,0;15,0;15,0;-30,0" dur="10s" keyTimes="0;0.4;0.6;1" repeatCount="indefinite"/>
-    <!-- Shorter, rounder body -->
-    <ellipse cx="50" cy="97" rx="4" ry="5" fill="url(#quantumCoinGrad)" opacity="0.6">
-      <animate attributeName="opacity" values="0.5;0.7;0.5" dur="0.5s" repeatCount="indefinite"/>
-    </ellipse>
-    <!-- Head with data visor -->
-    <circle cx="50" cy="91" r="2.5" fill="#E040FB" opacity="0.7"/>
-    <rect x="47" y="90" width="6" height="1.5" rx="0.5" fill="#B2EBF2" opacity="0.6">
-      <animate attributeName="opacity" values="0.4;0.8;0.4" dur="0.3s" repeatCount="indefinite"/>
-    </rect>
-    <!-- Arms gesturing -->
-    <line x1="46" y1="94" x2="43" y2="92" stroke="#E040FB" stroke-width="0.8" opacity="0.5">
-      <animate attributeName="x2" values="43;45;43" dur="0.8s" repeatCount="indefinite"/>
-      <animate attributeName="y2" values="92;94;92" dur="0.8s" repeatCount="indefinite"/>
-    </line>
-    <line x1="54" y1="94" x2="57" y2="92" stroke="#E040FB" stroke-width="0.8" opacity="0.5">
-      <animate attributeName="x2" values="57;55;57" dur="0.8s" repeatCount="indefinite"/>
-      <animate attributeName="y2" values="92;94;92" dur="0.8s" repeatCount="indefinite"/>
-    </line>
-    <!-- Walking legs -->
-    <line x1="48" y1="102" x2="46" y2="106" stroke="#AA00FF" stroke-width="1" opacity="0.5">
-      <animate attributeName="x2" values="46;50;46" dur="0.45s" repeatCount="indefinite"/>
-    </line>
-    <line x1="52" y1="102" x2="54" y2="106" stroke="#AA00FF" stroke-width="1" opacity="0.5">
-      <animate attributeName="x2" values="54;50;54" dur="0.45s" repeatCount="indefinite"/>
-    </line>
-    <!-- Floating holographic clipboard -->
-    <rect x="42" y="88" width="3" height="4" rx="0.3" fill="#7C4DFF" opacity="0.4">
-      <animate attributeName="y" values="88;86;88" dur="1.5s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  <!-- Instance C2 (different timing) -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="15,0;60,0;60,0;15,0" dur="10s" keyTimes="0;0.4;0.6;1" repeatCount="indefinite"/>
-    <ellipse cx="50" cy="97" rx="4" ry="5" fill="url(#quantumCoinGrad)" opacity="0.6">
-      <animate attributeName="opacity" values="0.5;0.7;0.5" dur="0.5s" repeatCount="indefinite"/>
-    </ellipse>
-    <circle cx="50" cy="91" r="2.5" fill="#E040FB" opacity="0.7"/>
-    <rect x="47" y="90" width="6" height="1.5" rx="0.5" fill="#B2EBF2" opacity="0.6">
-      <animate attributeName="opacity" values="0.4;0.8;0.4" dur="0.3s" repeatCount="indefinite"/>
-    </rect>
-    <line x1="46" y1="94" x2="43" y2="92" stroke="#E040FB" stroke-width="0.8" opacity="0.5">
-      <animate attributeName="x2" values="43;45;43" dur="0.8s" repeatCount="indefinite"/>
-      <animate attributeName="y2" values="92;94;92" dur="0.8s" repeatCount="indefinite"/>
-    </line>
-    <line x1="54" y1="94" x2="57" y2="92" stroke="#E040FB" stroke-width="0.8" opacity="0.5">
-      <animate attributeName="x2" values="57;55;57" dur="0.8s" repeatCount="indefinite"/>
-      <animate attributeName="y2" values="92;94;92" dur="0.8s" repeatCount="indefinite"/>
-    </line>
-    <line x1="48" y1="102" x2="46" y2="106" stroke="#AA00FF" stroke-width="1" opacity="0.5">
-      <animate attributeName="x2" values="46;50;46" dur="0.45s" repeatCount="indefinite"/>
-    </line>
-    <line x1="52" y1="102" x2="54" y2="106" stroke="#AA00FF" stroke-width="1" opacity="0.5">
-      <animate attributeName="x2" values="54;50;54" dur="0.45s" repeatCount="indefinite"/>
-    </line>
-    <rect x="42" y="88" width="3" height="4" rx="0.3" fill="#7C4DFF" opacity="0.4">
-      <animate attributeName="y" values="88;86;88" dur="1.5s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  
-  <!-- VISITOR D: Small fast-moving delivery bot (not human, but adds variety) -->
-  <!-- Instance D1 -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="-20,0;120,0" dur="8s" repeatCount="indefinite"/>
-    <rect x="64" y="102" width="6" height="4" rx="1" fill="#00E5FF" opacity="0.6">
-      <animate attributeName="opacity" values="0.5;0.8;0.5" dur="0.3s" repeatCount="indefinite"/>
-    </rect>
-    <circle cx="65" cy="106" r="1" fill="#263238"/>
-    <circle cx="69" cy="106" r="1" fill="#263238"/>
-    <!-- Antenna -->
-    <line x1="67" y1="102" x2="67" y2="99" stroke="#00E5FF" stroke-width="0.5"/>
-    <circle cx="67" cy="98" r="1" fill="#00E5FF">
-      <animate attributeName="r" values="0.8;1.2;0.8" dur="0.4s" repeatCount="indefinite"/>
-    </circle>
-    <!-- Cargo light -->
-    <rect x="65" y="103" width="4" height="2" fill="#FFD54F" opacity="0.5">
-      <animate attributeName="opacity" values="0.3;0.7;0.3" dur="0.5s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  <!-- Instance D2 -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="50,0;190,0" dur="8s" repeatCount="indefinite"/>
-    <rect x="64" y="102" width="6" height="4" rx="1" fill="#00E5FF" opacity="0.6">
-      <animate attributeName="opacity" values="0.5;0.8;0.5" dur="0.3s" repeatCount="indefinite"/>
-    </rect>
-    <circle cx="65" cy="106" r="1" fill="#263238"/>
-    <circle cx="69" cy="106" r="1" fill="#263238"/>
-    <line x1="67" y1="102" x2="67" y2="99" stroke="#00E5FF" stroke-width="0.5"/>
-    <circle cx="67" cy="98" r="1" fill="#00E5FF">
-      <animate attributeName="r" values="0.8;1.2;0.8" dur="0.4s" repeatCount="indefinite"/>
-    </circle>
-    <rect x="65" y="103" width="4" height="2" fill="#FFD54F" opacity="0.5">
-      <animate attributeName="opacity" values="0.3;0.7;0.3" dur="0.5s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  
-  <!-- Animated antenna array with enhanced glow -->
-  <line x1="64" y1="28" x2="64" y2="14" stroke="#455A64" stroke-width="2"/>
-  <circle cx="64" cy="12" r="4" fill="url(#goldEnergy)" filter="url(#strongGlow)">
-    <animate attributeName="r" values="3;5;3" dur="1s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="64" cy="12" r="2" fill="url(#goldCoinGrad)"/>
-  
-  <!-- Left antenna -->
-  <line x1="54" y1="28" x2="48" y2="18" stroke="#455A64" stroke-width="1.5"/>
-  <circle cx="46" cy="16" r="3" fill="url(#cryptoCore)" filter="url(#glow)">
-    <animate attributeName="r" values="2;3.5;2" dur="1.2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="46" cy="16" r="1.5" fill="url(#cryptoCoinGrad)"/>
-  
-  <!-- Right antenna -->
-  <line x1="74" y1="28" x2="80" y2="18" stroke="#455A64" stroke-width="1.5"/>
-  <circle cx="82" cy="16" r="3" fill="url(#cryptoCore)" filter="url(#glow)">
-    <animate attributeName="r" values="3.5;2;3.5" dur="1.2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="82" cy="16" r="1.5" fill="url(#cryptoCoinGrad)"/>
-  
-  <!-- Animated ground energy lines with shimmer -->
-  <line x1="20" y1="98" x2="48" y2="98" stroke="url(#goldShimmer)" stroke-width="0.75">
-    <animate attributeName="stroke-dasharray" values="0 40;20 20;0 40" dur="2s" repeatCount="indefinite"/>
-  </line>
-  <line x1="80" y1="98" x2="108" y2="98" stroke="url(#goldShimmer)" stroke-width="0.75">
-    <animate attributeName="stroke-dasharray" values="20 20;0 40;20 20" dur="2s" repeatCount="indefinite"/>
-  </line>
-  
-  <!-- Animated LED trim with multiple colors -->
-  <ellipse cx="64" cy="100" rx="52" ry="18" fill="none" stroke="#E040FB" stroke-width="1.5">
-    <animate attributeName="stroke-dasharray" values="0 350;175 175;0 350" dur="6s" repeatCount="indefinite"/>
-  </ellipse>
-  <ellipse cx="64" cy="100" rx="52" ry="18" fill="none" stroke="#00E5FF" stroke-width="0.5">
-    <animate attributeName="stroke-dasharray" values="175 175;0 350;175 175" dur="6s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Falling crypto coins (like L1) -->
-  <g fill="url(#goldShimmer)">
-    <circle cx="28" cy="26" r="3">
-      <animate attributeName="cy" values="26;106" dur="2.2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0" dur="2.2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="100" cy="20" r="3">
-      <animate attributeName="cy" values="20;106" dur="2.5s" repeatCount="indefinite" begin="0.8s"/>
-      <animate attributeName="opacity" values="1;0" dur="2.5s" repeatCount="indefinite" begin="0.8s"/>
-    </circle>
-  </g>
-  <g fill="url(#cryptoShimmer)">
-    <circle cx="20" cy="30" r="2.5">
-      <animate attributeName="cy" values="30;106" dur="2.8s" repeatCount="indefinite" begin="0.4s"/>
-      <animate attributeName="opacity" values="1;0" dur="2.8s" repeatCount="indefinite" begin="0.4s"/>
-    </circle>
-    <circle cx="108" cy="24" r="2.5">
-      <animate attributeName="cy" values="24;106" dur="2.4s" repeatCount="indefinite" begin="1.2s"/>
-      <animate attributeName="opacity" values="1;0" dur="2.4s" repeatCount="indefinite" begin="1.2s"/>
-    </circle>
-  </g>
-  
-  <!-- Sparkle effects (like L1) -->
-  <polygon points="26,52 27,55 30,55 28,57 29,60 26,58 23,60 24,57 22,55 25,55" fill="#00E5FF">
-    <animate attributeName="opacity" values="0;1;0" dur="1.6s" repeatCount="indefinite"/>
-  </polygon>
-  <polygon points="102,50 103,52 105,52 104,53.5 104.5,56 102,54 99.5,56 100,53.5 99,52 101,52" fill="#E040FB">
-    <animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite" begin="0.5s"/>
-  </polygon>
-  <polygon points="64,26 65,28 67,28 66,29.5 66.5,32 64,30 61.5,32 62,29.5 61,28 63,28" fill="#FFD54F">
-    <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" begin="1s"/>
-  </polygon>
-  <polygon points="40,60 41,62 43,62 42,63.5 42.5,66 40,64 37.5,66 38,63.5 37,62 39,62" fill="#FFFFFF">
-    <animate attributeName="opacity" values="0;0.8;0" dur="1.5s" repeatCount="indefinite" begin="0.8s"/>
-  </polygon>
-  <polygon points="88,58 89,60 91,60 90,61.5 90.5,64 88,62 85.5,64 86,61.5 85,60 87,60" fill="#FFFFFF">
-    <animate attributeName="opacity" values="0;0.8;0" dur="1.7s" repeatCount="indefinite" begin="0.3s"/>
-  </polygon>
-  
-  <!-- Animated ambient particles with colors -->
-  <circle cx="42" cy="38" r="1.5" fill="url(#goldCoinGrad)">
-    <animate attributeName="cy" values="38;33;38" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="86" cy="40" r="1.5" fill="url(#cryptoCoinGrad)">
-    <animate attributeName="cy" values="40;35;40" dur="2.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;0.5;1" dur="2.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="64" cy="20" r="1.5" fill="url(#quantumCoinGrad)">
-    <animate attributeName="cx" values="64;70;64" dur="3s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="50" cy="46" r="1" fill="#E040FB">
-    <animate attributeName="cy" values="46;42;46" dur="1.8s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.4;0.9;0.4" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="78" cy="44" r="1" fill="#00E5FF">
-    <animate attributeName="cy" values="44;40;44" dur="2.2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
+  <!-- Misted hills and the stone approach -->
+  <rect x="0" y="0" width="128" height="128" fill="url(#royal-mint-l3-animated-sky)"/>
+  <rect x="0" y="0" width="128" height="128" fill="url(#royal-mint-l3-animated-light)"/>
+  <path d="M1 43 C18 45 29 44 43 41 C48 40 56 41 59 42 C39 46 16 48 1 46Z" fill="#D1EBEE" opacity=".47"/>
+  <path d="M74 24Q101 29 126 23M88 27Q100 30 117 28" fill="none" stroke="#D3ECED" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" opacity=".44"/>
+  <path d="M0 71 Q13 55 27 61 T55 65 Q75 43 96 53 T128 58V94H0Z" fill="#8DA7B5"/>
+  <path d="M0 68Q22 63 36 70 T66 68 Q80 64 92 70 T128 58V95H0Z" fill="#6B8C9C" opacity=".95"/>
+  <path d="M0 76Q23 70 40 77 Q61 81 79 74 T128 73V95H0Z" fill="#557482"/>
+  <path d="M0 83Q28 76 48 83 T85 80Q102 75 128 79V128H0Z" fill="url(#royal-mint-l3-animated-ground)"/>
+  <path d="M1 95Q25 86 44 91T86 86Q101 81 127 84M0 108Q30 99 57 103T128 94" fill="none" stroke="#BCD2CC" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+  <path d="M0 120Q28 111 53 114T103 108Q111 106 128 107V128H0Z" fill="#3D506C" opacity=".53"/>
+  <ellipse cx="67" cy="109" rx="52" ry="12" fill="#231739" opacity=".20"/>
+  <path d="M17 107L25 100 99 93 118 101 114 109 88 117 39 116Z" fill="#465371" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M17 105L25 98 99 91 118 99 114 106 88 114 39 113Z" fill="url(#royal-mint-l3-animated-flagstone)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 104L26 99 99 92 115 99M40 112L87 113 114 105" fill="none" stroke="#BDC6DB" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>
+  <path d="M34 104L45 111M46 102L58 112M63 101L73 111M76 99L89 110M94 97L104 106M28 105L78 103 110 98M39 110L96 105" fill="none" stroke="#647292" stroke-width="0.62" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <ellipse cx="12.48" cy="99" rx="4.8" ry="1.12" fill="#231739" opacity=".24"/>
+  <path d="M12 99l-0.32 -10.88" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 79.8q-5.76 7.92 -5.44 12.96q3.68 4.64 11.44 0.32q-0.64 -4.8 -6 -13.28Z" fill="#38566A" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 80.92q-1.44 7.2 -4.56 11.36q3.84 -0.32 6 -3.2Z" fill="#6C969F"/>
+  <path d="M8.96 89.96l2.72 -2.96" fill="none" stroke="#A9B6BF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <ellipse cx="115.48" cy="93" rx="4.8" ry="1.12" fill="#231739" opacity=".24"/>
+  <path d="M115 93l-0.32 -10.88" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M115 73.8q-5.76 7.92 -5.44 12.96q3.68 4.64 11.44 0.32q-0.64 -4.8 -6 -13.28Z" fill="#38566A" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M115 74.92q-1.44 7.2 -4.56 11.36q3.84 -0.32 6 -3.2Z" fill="#6C969F"/>
+  <path d="M111.96 83.96l2.72 -2.96" fill="none" stroke="#A9B6BF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <polygon points="102,42 114,35.4 114,88.4 102,95" fill="url(#finish-royal-mint-l3-animated-violet)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="85" y="42" width="17" height="53" fill="url(#royal-mint-l3-animated-bullion-tower-wall)" stroke="#231739" stroke-width="1.03" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M85.9 55.25H101.3m.9 0l12 -6.6" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M85.9 69.56H101.3m.9 0l12 -6.6" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M85.9 82.81H101.3m.9 0l12 -6.6" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M87 43v52M100 44v51" fill="none" stroke="#fcdfaa" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M85 46h17l12 -6.6" fill="none" stroke="#fbdfb0" stroke-width="1.26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M85 91h17l12 -6.6" fill="none" stroke="#fbdfb0" stroke-width="1.26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M90.27 90v-8.77a3.23 3.23 0 0 1 6.46 0v8.77Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M91.6266 88.4v-7.17a1.8734 1.8734 0 0 1 3.7468 0v7.17Z" fill="#05FFFD" opacity=".78"/>
+  <path d="M93.5 79v11M90.27 84.96h6.46" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M89.27 90h8.46" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M90.27 58v-5.77a3.23 3.23 0 0 1 6.46 0v5.77Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M91.6266 56.4v-4.17a1.8734 1.8734 0 0 1 3.7468 0v4.17Z" fill="#A3FFF0" opacity=".78"/>
+  <path d="M93.5 50v8M90.27 54.22h6.46" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M89.27 58h8.46" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M84 42v-6h4v3h4v-3h4v3h4v-3h3v6Z" fill="url(#finish-royal-mint-l3-animated-lemon)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M102 42v-6l12 -6.6v6Z" fill="url(#finish-royal-mint-l3-animated-lemon)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M84 41h18l12 -6.6" fill="none" stroke="#fcdfaa" stroke-width="0.73" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="44,84 57,76.85 57,100.85 44,108" fill="url(#finish-royal-mint-l3-animated-violet)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="16" y="84" width="28" height="24" fill="url(#royal-mint-l3-animated-vault-annex-front)" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M16.9 90H43.3m.9 0l13 -7.15" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M16.9 96.48H43.3m.9 0l13 -7.15" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M16.9 102.48H43.3m.9 0l13 -7.15" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M18 85v23M42 86v22" fill="none" stroke="#fcdfaa" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M16 105h28l13 -7.15" fill="none" stroke="#534e55" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" opacity=".84"/>
+  <path d="M17 107h27l13 -7.15" fill="none" stroke="#fcdfaa" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+  <path d="M22.6333 102v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23.7673 100.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#05FFFD" opacity=".78"/>
+  <path d="M25.3333 91v11M22.6333 96.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M21.6333 102h7.4" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M31.9667 102v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M33.1007 100.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#05FFFD" opacity=".78"/>
+  <path d="M34.6667 91v11M31.9667 96.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30.9667 102h7.4" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M48 86.8l3-1.65v8l-3 1.65Z" fill="#39434f" stroke="#fbdfb0" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 87.8l1.2-.66v4l-1.2 .66Z" fill="#8EFBD5"/>
+  <polygon points="13,84 30,72 45,64.85 60,76.85 47,84" fill="url(#royal-mint-l3-animated-vault-annex-roof)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="13,84 30,72 47,84" fill="url(#finish-royal-mint-l3-animated-lemon)" stroke="#231739" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 83L30 72l15 -7.15" fill="none" stroke="#fcdfaa" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round" opacity=".86"/>
+  <path d="M20 82.8L30 76l10 6.8" fill="none" stroke="#FFFFD6" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M35.1 75.6l15 -7.15" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M39.86 78.96l15 -7.15" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M43.6 81.6l15 -7.15" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <polygon points="108,76 119,69.95 119,92.95 108,99" fill="url(#finish-royal-mint-l3-animated-violet)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="83" y="76" width="25" height="23" fill="url(#royal-mint-l3-animated-treasury-annex-front)" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M83.9 81.75H107.3m.9 0l11 -6.05" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M83.9 87.96H107.3m.9 0l11 -6.05" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M83.9 93.71H107.3m.9 0l11 -6.05" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M85 77v22M106 78v21" fill="none" stroke="#fcdfaa" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M83 96h25l11 -6.05" fill="none" stroke="#534e55" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" opacity=".84"/>
+  <path d="M84 98h24l11 -6.05" fill="none" stroke="#fcdfaa" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+  <path d="M88.6333 94v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M89.7673 92.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#05FFFD" opacity=".78"/>
+  <path d="M91.3333 83v11M88.6333 88.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M87.6333 94h7.4" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M96.9667 94v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M98.1007 92.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#05FFFD" opacity=".78"/>
+  <path d="M99.6667 83v11M96.9667 88.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M95.9667 94h7.4" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M112 78.8l3-1.65v8l-3 1.65Z" fill="#39434f" stroke="#fbdfb0" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M113 79.8l1.2-.66v4l-1.2 .66Z" fill="#8EFBD5"/>
+  <polygon points="80,76 95.5,65 108.5,58.95 122,69.95 111,76" fill="url(#royal-mint-l3-animated-treasury-annex-roof)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="80,76 95.5,65 111,76" fill="url(#finish-royal-mint-l3-animated-lemon)" stroke="#231739" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M81 75L95.5 65l13 -6.05" fill="none" stroke="#fcdfaa" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round" opacity=".86"/>
+  <path d="M87 74.8L95.5 69l8.5 5.8" fill="none" stroke="#FFFFD6" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M100.15 68.3l13 -6.05" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M104.49 71.38l13 -6.05" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M107.9 73.8l13 -6.05" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <!-- Copper treasury and a strongroom beneath the hammered coin seal -->
+  <polygon points="84,64 104,53 104,89 84,100" fill="url(#finish-royal-mint-l3-animated-violet)" stroke="#231739" stroke-width="1.02" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="31" y="64" width="53" height="36" fill="url(#royal-mint-l3-animated-treasury-stone)" stroke="#231739" stroke-width="1.04" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M31.9 73H83.3m.9 0l20 -11" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M31.9 82.72H83.3m.9 0l20 -11" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M31.9 91.72H83.3m.9 0l20 -11" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M33 65v35M82 66v34" fill="none" stroke="#fcdfaa" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M29 64l20-11h57l-20 11Z" fill="url(#royal-mint-l3-animated-treasury-copper)" stroke="#231739" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M29 61l20-11h57l-20 11v4H29Z" fill="url(#finish-royal-mint-l3-animated-pink)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M29 61l20-11h57l-20 11Z" fill="url(#royal-mint-l3-animated-treasury-copper)" stroke="#231739" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 61l20-10h54M30 63h54l20-11M32 98h52l20-11" fill="none" stroke="#FFFED9" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M35 94v-9a3 3 0 0 1 6 0v9Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M36.26 92.4v-7.4a1.74 1.74 0 0 1 3.48 0v7.4Z" fill="#b6bc9d" opacity=".78"/>
+  <path d="M38 83v11M35 88.96h6" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M34 94h8" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M75 94v-9a3 3 0 0 1 6 0v9Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M76.26 92.4v-7.4a1.74 1.74 0 0 1 3.48 0v7.4Z" fill="#b6bc9d" opacity=".78"/>
+  <path d="M78 83v11M75 88.96h6" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M74 94h8" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M91 71l5-3v11l-5 3Z" fill="#36444d" stroke="#FFE3F2" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M38 70H78L82 75 78 79H38Z" fill="url(#finish-royal-mint-l3-animated-pink)" stroke="#231739" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M40 83l17.5-8 17.5 8v17H40Z" fill="#baa387" stroke="#231739" stroke-width="0.87" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M37 84l20.5-10L78 84Z" fill="url(#finish-royal-mint-l3-animated-lemon)" stroke="#231739" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M39 84h37M43 85v14m29-14v14" fill="none" stroke="#ffdc9a" stroke-width="1.87" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.5 100V89a6 6 0 0 1 12 0v11Z" fill="#34434a" stroke="#F2A533" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M57.5 86v12m-4-6h8m-7 5h6" fill="none" stroke="#FF99C0" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 100h17l4 4v4h-25v-4Z" fill="#899084" stroke="#231739" stroke-width="0.78" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 100h17l4 4h-25Z" fill="#dcc6a0" stroke="#231739" stroke-width="0.57" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M45 106h25" fill="none" stroke="#dfcba7" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="57.5" cy="70" rx="6.2" ry="6.2" fill="#916344" stroke="#231739" stroke-width="0.84" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="57.5" cy="69" rx="5" ry="5" fill="url(#finish-royal-mint-l3-animated-lemon)" stroke="#f4d392" stroke-width="0.84" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M55.5 67.5l.8 1.5 1.2-2 1.2 2 .8-1.5-.5 3.4h-3Z" fill="#765e4c"/>
+  <path d="M87 65q5 1 10-1v15l-5-3-5 4Z" fill="url(#finish-royal-mint-l3-animated-pink)" stroke="#231739" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"><animate attributeName="d" values="M87 65q5 1 10-1v15l-5-3-5 4Z;M87 65q4-1 10-1v15l-4-4-6 5Z;M87 65q5 1 10-1v15l-5-3-5 4Z" dur="5.6s" repeatCount="indefinite"/></path>
+  <path d="M92 69l2 3-2 3-2-3Z" fill="#FFFB00" opacity=".92"/>
+  <path d="M86 65h12" fill="none" stroke="#FFFB00" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="61.3,64.29 61.7623,65.8377 63.31,66.3 61.7623,66.7623 61.3,68.31 60.8377,66.7623 59.29,66.3 60.8377,65.8377" fill="#ffe7a2" opacity=".76"><animate attributeName="opacity" values=".76;.24;.95;.76" dur="5.4s" repeatCount="indefinite"/></polygon>
+  <!-- Foreground grasses and small glints on the approach -->
+  <path d="M7 111q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M7 109l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 117q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 115l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 119q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 117l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 124q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 122l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 120q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 118l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 113q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 111l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 104q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 102l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 117l5 1-3 1-5-1Zm73 1l4-1 3 1-5 2Zm18-21 4-1 2 1-3 1Z" fill="#98AABC" stroke="#51687A" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M9 115h.6m11 7h.6m83-3h.7m18-8h.6" fill="none" stroke="#efd6a5" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".78"/>
 </svg>
-

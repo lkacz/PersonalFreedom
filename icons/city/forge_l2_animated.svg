@@ -1,335 +1,126 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Forge Level 2 Animated - Industrial Steelworks with Master Craftsmen -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Forge, level 2</title>
   <defs>
-    <linearGradient id="metalWall" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#607D8B"/>
-      <stop offset="50%" style="stop-color:#78909C"/>
-      <stop offset="100%" style="stop-color:#546E7A"/>
+    <linearGradient id="city-forge-sky" x2="0" y2="1">
+      <stop stop-color="#45426B"/>
+      <stop offset=".68" stop-color="#A3C6CB"/>
+      <stop offset="1" stop-color="#ADC9C9"/>
     </linearGradient>
-    <linearGradient id="furnaceGlow" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" style="stop-color:#FF3D00"/>
-      <stop offset="40%" style="stop-color:#FF9100"/>
-      <stop offset="80%" style="stop-color:#FFAB00"/>
-      <stop offset="100%" style="stop-color:#FFD54F"/>
-    </linearGradient>
-    <radialGradient id="heatGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#FF9100" stop-opacity="0.6"/>
-      <stop offset="100%" style="stop-color:#FF3D00" stop-opacity="0"/>
+    <radialGradient id="city-forge-dawn" gradientUnits="userSpaceOnUse" cx="26" cy="30" r="32">
+      <stop stop-color="#C4ECEB" stop-opacity=".63"/>
+      <stop offset=".45" stop-color="#D7FBF3" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4da6ff"/>
-      <stop offset="100%" style="stop-color:#87ceeb"/>
+    <linearGradient id="city-forge-grass" x2="0" y2="1">
+      <stop stop-color="#788F98"/>
+      <stop offset="1" stop-color="#42586B"/>
     </linearGradient>
-    <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#7cb342"/>
-      <stop offset="100%" style="stop-color:#558b2f"/>
+    <linearGradient id="city-forge-sandstone" x2=".95" y2="1">
+      <stop stop-color="#E4D6FF"/>
+      <stop offset=".6" stop-color="#9E82C9"/>
+      <stop offset="1" stop-color="#40366C"/>
     </linearGradient>
-    <linearGradient id="workerUniform" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#455A64"/>
-      <stop offset="100%" style="stop-color:#37474F"/>
+    <linearGradient id="city-forge-fire" x2="0" y2="1">
+      <stop stop-color="#FFFFD6"/>
+      <stop offset="1" stop-color="#B45D44"/>
     </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="fireGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="4"/>
-    </filter>
+    <linearGradient id="finish-forge-l2-animated-lavender" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#E4D6FF"/><stop offset=".34" stop-color="#9E82C9"/><stop offset=".68" stop-color="#655294"/><stop offset="1" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="finish-forge-l2-animated-lemon" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFFFD6"/><stop offset=".34" stop-color="#FFFB00"/><stop offset=".68" stop-color="#EEA328"/><stop offset="1" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="finish-forge-l2-animated-mint" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BAFFDB"/><stop offset=".34" stop-color="#00F5A0"/><stop offset=".68" stop-color="#0E9A76"/><stop offset="1" stop-color="#196764"/></linearGradient>
+    <linearGradient id="finish-forge-l2-animated-pink" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFD0E4"/><stop offset=".34" stop-color="#FF006E"/><stop offset=".68" stop-color="#AA176B"/><stop offset="1" stop-color="#742854"/></linearGradient>
+    <linearGradient id="finish-forge-l2-animated-violet" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BA91FF"/><stop offset=".34" stop-color="#754ACD"/><stop offset=".68" stop-color="#403178"/><stop offset="1" stop-color="#240046"/></linearGradient>
   </defs>
-  
-  <!-- Background: Blue sky -->
-  <rect width="128" height="128" fill="url(#sky)"/>
-  
-  <!-- Subtle cloud wisps -->
-  <g fill="white" opacity="0.25">
-    <ellipse cx="25" cy="20" rx="18" ry="5">
-      <animate attributeName="cx" values="25;35;25" dur="30s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="95" cy="28" rx="15" ry="4">
-      <animate attributeName="cx" values="95;105;95" dur="35s" repeatCount="indefinite"/>
-    </ellipse>
-  </g>
-  
-  <!-- Distant hills -->
-  <path d="M-10,78 Q30,65 64,72 Q98,79 138,68 L138,88 L-10,88 Z" fill="#8bc34a" opacity="0.6"/>
-  
-  <!-- Main ground -->
-  <path d="M-10,128 L-10,88 Q30,82 64,85 Q98,88 138,82 L138,128 Z" fill="url(#grass)"/>
-  
-  <!-- Main industrial building -->
-  <rect x="10" y="38" width="108" height="82" fill="url(#metalWall)" rx="2"/>
-  
-  <!-- Industrial roof with vents -->
-  <polygon points="6,38 64,10 122,38" fill="#455A64"/>
-  <polygon points="64,10 122,38 118,38 64,14 10,38 6,38" fill="#546E7A"/>
-  
-  <!-- Main smokestack -->
-  <rect x="100" y="4" width="12" height="20" fill="#37474F"/>
-  <rect x="98" y="2" width="16" height="4" fill="#455A64"/>
-  
-  <!-- Industrial smoke - thick billowing clouds -->
-  <g fill="#78909C">
-    <ellipse cx="106" cy="0" rx="10" ry="6">
-      <animate attributeName="cy" values="0;-25" dur="4s" repeatCount="indefinite"/>
-      <animate attributeName="rx" values="10;18" dur="4s" repeatCount="indefinite"/>
-      <animate attributeName="ry" values="6;10" dur="4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.7;0" dur="4s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="104" cy="2" rx="8" ry="4">
-      <animate attributeName="cy" values="2;-22" dur="3.5s" repeatCount="indefinite" begin="1s"/>
-      <animate attributeName="rx" values="8;14" dur="3.5s" repeatCount="indefinite" begin="1s"/>
-      <animate attributeName="opacity" values="0.6;0" dur="3.5s" repeatCount="indefinite" begin="1s"/>
-    </ellipse>
-    <ellipse cx="108" cy="1" rx="6" ry="3">
-      <animate attributeName="cy" values="1;-20" dur="3s" repeatCount="indefinite" begin="2s"/>
-      <animate attributeName="rx" values="6;12" dur="3s" repeatCount="indefinite" begin="2s"/>
-      <animate attributeName="opacity" values="0.5;0" dur="3s" repeatCount="indefinite" begin="2s"/>
-    </ellipse>
-  </g>
-  
-  <!-- Secondary vent smoke -->
-  <g fill="#9E9E9E" opacity="0.5">
-    <ellipse cx="48" cy="16" rx="5" ry="3">
-      <animate attributeName="cy" values="16;6" dur="3s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.5;0" dur="3s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="80" cy="14" rx="4" ry="2">
-      <animate attributeName="cy" values="14;4" dur="2.5s" repeatCount="indefinite" begin="0.5s"/>
-      <animate attributeName="opacity" values="0.4;0" dur="2.5s" repeatCount="indefinite" begin="0.5s"/>
-    </ellipse>
-  </g>
-  
-  <!-- Roof vents -->
-  <rect x="42" y="18" width="14" height="6" fill="#37474F"/>
-  <rect x="74" y="18" width="14" height="6" fill="#37474F"/>
-  
-  <!-- Metal rivets -->
-  <g fill="#455A64">
-    <circle cx="16" cy="44" r="2"/>
-    <circle cx="16" cy="60" r="2"/>
-    <circle cx="16" cy="76" r="2"/>
-    <circle cx="16" cy="92" r="2"/>
-    <circle cx="112" cy="44" r="2"/>
-    <circle cx="112" cy="60" r="2"/>
-    <circle cx="112" cy="76" r="2"/>
-    <circle cx="112" cy="92" r="2"/>
-  </g>
-  
-  <!-- Warning stripes -->
-  <g fill="#FFC107">
-    <polygon points="10,38 18,38 18,44 10,44"/>
-    <polygon points="26,38 34,38 34,44 26,44"/>
-    <polygon points="94,38 102,38 102,44 94,44"/>
-    <polygon points="110,38 118,38 118,44 110,44"/>
-  </g>
-  <g fill="#212121">
-    <polygon points="18,38 26,38 26,44 18,44"/>
-    <polygon points="102,38 110,38 110,44 102,44"/>
-  </g>
-  
-  <!-- Electric furnace housing -->
-  <rect x="16" y="46" width="44" height="54" fill="#37474F" rx="2"/>
-  <rect x="18" y="48" width="40" height="50" fill="#263238" rx="1"/>
-  
-  <!-- Furnace opening with animated flames -->
-  <rect x="22" y="54" width="32" height="38" fill="#1A1A1A"/>
-  
-  <!-- Multi-layer industrial flames - "AHA!" dancing fire like L1 -->
   <g>
-    <!-- Heat glow -->
-    <ellipse cx="38" cy="80" rx="20" ry="16" fill="url(#heatGlow)" filter="url(#fireGlow)">
-      <animate attributeName="opacity" values="0.5;0.8;0.5" dur="0.5s" repeatCount="indefinite"/>
-    </ellipse>
-    
-    <!-- Outer flames -->
-    <ellipse cx="28" cy="86" rx="5" ry="14" fill="url(#furnaceGlow)">
-      <animate attributeName="ry" values="14;18;12;16;14" dur="0.4s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="38" cy="82" rx="7" ry="20" fill="url(#furnaceGlow)">
-      <animate attributeName="ry" values="20;16;22;18;20" dur="0.35s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="48" cy="86" rx="5" ry="14" fill="url(#furnaceGlow)">
-      <animate attributeName="ry" values="12;16;14;18;12" dur="0.45s" repeatCount="indefinite"/>
-    </ellipse>
-    
-    <!-- Inner bright flames -->
-    <ellipse cx="32" cy="88" rx="3" ry="10" fill="#FFD54F">
-      <animate attributeName="ry" values="10;14;8;12;10" dur="0.3s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="38" cy="84" rx="5" ry="14" fill="#FFECB3">
-      <animate attributeName="ry" values="14;10;16;12;14" dur="0.25s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="44" cy="88" rx="3" ry="10" fill="#FFD54F">
-      <animate attributeName="ry" values="8;12;10;14;8" dur="0.35s" repeatCount="indefinite"/>
-    </ellipse>
-  </g>
-  
-  <!-- Temperature gauge -->
-  <rect x="20" y="96" width="36" height="6" fill="#1A1A1A" rx="2"/>
-  <rect x="22" y="98" width="24" height="2" fill="#FF3D00">
-    <animate attributeName="width" values="24;30;24" dur="3s" repeatCount="indefinite"/>
-    <animate attributeName="fill" values="#FF3D00;#FFAB00;#FF3D00" dur="3s" repeatCount="indefinite"/>
-  </rect>
-  
-  <!-- WORKER 1: Furnace Operator - sophisticated silhouette with tongs -->
-  <g>
-    <!-- Worker body leaning to inspect furnace -->
-    <ellipse cx="58" cy="68" rx="4" ry="5" fill="#5D4037"/> <!-- Head -->
-    <rect x="52" y="72" width="12" height="16" fill="url(#workerUniform)" rx="2"/> <!-- Body -->
-    <rect x="50" y="86" width="5" height="14" fill="#37474F"/> <!-- Left leg -->
-    <rect x="59" y="86" width="5" height="14" fill="#37474F"/> <!-- Right leg -->
-    
-    <!-- Hard hat -->
-    <ellipse cx="58" cy="66" rx="5" ry="2" fill="#FFC107"/>
-    <rect x="53" y="65" width="10" height="4" fill="#FFC107" rx="1"/>
-    
-    <!-- Arm holding long tongs - animated reaching into furnace -->
-    <g>
-      <animateTransform attributeName="transform" type="rotate" values="0 55 76;-10 55 76;0 55 76" dur="3s" repeatCount="indefinite"/>
-      <rect x="40" y="74" width="18" height="3" fill="#5D4037" rx="1"/> <!-- Arm -->
-      <!-- Industrial tongs -->
-      <line x1="26" y1="76" x2="42" y2="76" stroke="#546E7A" stroke-width="2"/>
-      <line x1="24" y1="74" x2="28" y2="80" stroke="#546E7A" stroke-width="2"/>
-      <line x1="24" y1="78" x2="28" y2="72" stroke="#546E7A" stroke-width="2"/>
-      <!-- Hot metal in tongs - glowing -->
-      <rect x="22" y="74" width="4" height="4" fill="#FFAB00" rx="1" filter="url(#glow)">
-        <animate attributeName="fill" values="#FFAB00;#FF6D00;#FFAB00" dur="1s" repeatCount="indefinite"/>
-      </rect>
+    <rect width="128" height="128" fill="url(#city-forge-sky)"/>
+    <rect width="128" height="75" fill="url(#city-forge-dawn)"/>
+    <path d="M0 56Q24 47 42 56t27 3q17-6 28-2t31-5v7q-20 8-33 5t-29 1q-13 3-30-4T0 63Z" fill="#CBEBEC" opacity=".48"/>
+    <path d="M0 75 13 61l16-9 12 7 11 2 17 10 14-8 12-11 13-6 20 13v36H0Z" fill="#8DA7B5"/>
+    <path d="M17 60l12-8 12 7 11 2-11 2-10-4-7 4Zm77-7 14-7 16 11-13-3-7 3Z" fill="#B7D1CF" opacity=".78"/>
+    <path d="M0 84Q15 69 37 75q20 10 37-3t54 4v36H0Z" fill="#678897"/>
+    <path d="M0 95q22-15 41-15t33 1q22-7 54 4v43H0Z" fill="url(#city-forge-grass)"/>
+    <path d="M2 93q18-10 34-10m58 0q16-2 30 3" fill="none" stroke="#AEC2C4" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 118q27-13 55-8 21 4 43-1 16-4 30-1v20H0Z" fill="#344260" opacity=".55"/>
+    <path d="M3 108l8-2 6 1m87-4l8-2 12 1M9 115l6-1m83 1l5-1m12 6 6-1" fill="none" stroke="#9BB6BC" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity=".66"/>
+    <g transform="translate(2 65) scale(0.72)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
-    
-    <!-- Face detail - looking at work -->
-    <circle cx="60" cy="68" r="1" fill="#3E2723"/> <!-- Eye -->
-  </g>
-  
-  <!-- Power hammer system -->
-  <rect x="74" y="42" width="24" height="10" fill="#455A64"/>
-  <rect x="82" y="36" width="8" height="8" fill="#546E7A"/>
-  
-  <!-- Power hammer arm - animated pounding -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="0,0;0,-10;0,0" dur="0.6s" repeatCount="indefinite"/>
-    <rect x="82" y="52" width="8" height="18" fill="#37474F"/>
-    <rect x="78" y="68" width="16" height="10" fill="#455A64"/>
-    <!-- Hammer face -->
-    <rect x="80" y="76" width="12" height="4" fill="#78909C"/>
-  </g>
-  
-  <!-- Industrial anvil -->
-  <rect x="68" y="92" width="36" height="6" fill="#37474F"/>
-  <rect x="72" y="98" width="28" height="16" fill="#546E7A"/>
-  <rect x="82" y="114" width="8" height="6" fill="#455A64"/>
-  
-  <!-- Hot metal on anvil being shaped - glowing piece -->
-  <rect x="80" y="88" width="14" height="4" fill="#FFAB00" rx="1" filter="url(#glow)">
-    <animate attributeName="fill" values="#FFAB00;#FF6D00;#FFAB00" dur="0.6s" repeatCount="indefinite"/>
-    <animate attributeName="width" values="14;12;14" dur="0.6s" repeatCount="indefinite"/>
-  </rect>
-  
-  <!-- Dramatic spark shower from hammer impact - THE "AHA!" -->
-  <g fill="#FFEB3B">
-    <circle cx="86" cy="86" r="2">
-      <animate attributeName="cy" values="86;70;86" dur="0.3s" repeatCount="indefinite"/>
-      <animate attributeName="cx" values="86;78;86" dur="0.3s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0;1" dur="0.3s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="88" cy="84" r="1.5">
-      <animate attributeName="cy" values="84;66;84" dur="0.35s" repeatCount="indefinite"/>
-      <animate attributeName="cx" values="88;98;88" dur="0.35s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0;1" dur="0.35s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="84" cy="82" r="1.8">
-      <animate attributeName="cy" values="82;60;82" dur="0.4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0;1" dur="0.4s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="90" cy="80" r="1.2">
-      <animate attributeName="cy" values="80;62;80" dur="0.25s" repeatCount="indefinite"/>
-      <animate attributeName="cx" values="90;102;90" dur="0.25s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0;1" dur="0.25s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="82" cy="84" r="1">
-      <animate attributeName="cy" values="84;68;84" dur="0.32s" repeatCount="indefinite"/>
-      <animate attributeName="cx" values="82;70;82" dur="0.32s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0;1" dur="0.32s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-  <!-- Orange sparks too -->
-  <g fill="#FF9100">
-    <circle cx="87" cy="78" r="1.5">
-      <animate attributeName="cy" values="78;58;78" dur="0.38s" repeatCount="indefinite" begin="0.1s"/>
-      <animate attributeName="cx" values="87;95;87" dur="0.38s" repeatCount="indefinite" begin="0.1s"/>
-      <animate attributeName="opacity" values="1;0;1" dur="0.38s" repeatCount="indefinite" begin="0.1s"/>
-    </circle>
-    <circle cx="85" cy="80" r="1">
-      <animate attributeName="cy" values="80;64;80" dur="0.28s" repeatCount="indefinite" begin="0.15s"/>
-      <animate attributeName="cx" values="85;75;85" dur="0.28s" repeatCount="indefinite" begin="0.15s"/>
-      <animate attributeName="opacity" values="1;0;1" dur="0.28s" repeatCount="indefinite" begin="0.15s"/>
-    </circle>
-  </g>
-  
-  <!-- WORKER 2: Power Hammer Operator - at control lever -->
-  <g transform="translate(104, 56)">
-    <!-- Worker standing at controls -->
-    <ellipse cx="0" cy="0" rx="3" ry="4" fill="#5D4037"/> <!-- Head -->
-    <rect x="-4" y="3" width="8" height="12" fill="url(#workerUniform)" rx="1"/> <!-- Body -->
-    <rect x="-5" y="14" width="4" height="10" fill="#37474F"/> <!-- Left leg -->
-    <rect x="1" y="14" width="4" height="10" fill="#37474F"/> <!-- Right leg -->
-    
-    <!-- Safety helmet -->
-    <ellipse cx="0" cy="-2" rx="4" ry="1.5" fill="#FF5722"/>
-    <rect x="-4" y="-3" width="8" height="3" fill="#FF5722" rx="1"/>
-    
-    <!-- Arm on lever - animated pulling -->
-    <g>
-      <animateTransform attributeName="transform" type="rotate" values="0 -4 6;-20 -4 6;0 -4 6" dur="0.6s" repeatCount="indefinite"/>
-      <rect x="-12" y="4" width="10" height="3" fill="#5D4037" rx="1"/>
+    <g transform="translate(10 73) scale(0.56)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
-    
-    <!-- Face looking at anvil -->
-    <circle cx="-1" cy="0" r="0.8" fill="#3E2723"/>
+    <g transform="translate(111 65) scale(0.8)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(122 75) scale(0.48)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
   </g>
-  
-  <!-- Control lever -->
-  <rect x="92" y="54" width="4" height="16" fill="#37474F"/>
-  <circle cx="94" cy="54" r="3" fill="#D32F2F"/>
-  
-  <!-- Water quench bucket - with steam! -->
-  <ellipse cx="68" cy="114" rx="6" ry="3" fill="#37474F"/>
-  <ellipse cx="68" cy="112" rx="5" ry="2" fill="#1976D2" opacity="0.8"/>
-  <!-- Steam rising from bucket -->
-  <g fill="white" opacity="0.5">
-    <ellipse cx="68" cy="108" rx="3" ry="2">
-      <animate attributeName="cy" values="108;100;108" dur="2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.5;0;0.5" dur="2s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="66" cy="106" rx="2" ry="1.5">
-      <animate attributeName="cy" values="106;98;106" dur="1.8s" repeatCount="indefinite" begin="0.5s"/>
-      <animate attributeName="opacity" values="0.4;0;0.4" dur="1.8s" repeatCount="indefinite" begin="0.5s"/>
-    </ellipse>
+  <g>
+    <ellipse cx="67" cy="104" rx="46" ry="9" fill="#263f39" opacity=".5"/>
+    <path d="M10 116 35 99l53-4 28 10 3 12-41 5-44 2Z" fill="#9390AC"/>
+    <path d="M14 117l22 4 42-2 23-3m-36-14-17 9m25-8 16 8" fill="none" stroke="#d8c59d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <path d="M83 32q-1-4 5-6t8-5q1-3-2-5 7 0 7 6t-7 8q-8 1-11 2Z" fill="#DFD2F5" opacity=".56"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;2 -1;0 0" dur="6.5s" repeatCount="indefinite"/>
+    </g>
+    <path d="M82 81v-47h10v47Z" fill="url(#finish-forge-l2-animated-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M92 81l6 -3v-47l-6 3Z" fill="url(#finish-forge-l2-animated-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M80 34v-4h14v4Z" fill="url(#finish-forge-l2-animated-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M80 30l6 -3h14l-6 3Z" fill="url(#finish-forge-l2-animated-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M94 34l6 -3v-4l-6 3Z" fill="url(#finish-forge-l2-animated-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M83 40h8m-8 6h8m-8 6h8" fill="none" stroke="#c49873" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 98v-24h33v24Z" fill="url(#finish-forge-l2-animated-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M48 98l12 -8v-24l-12 8Z" fill="url(#finish-forge-l2-animated-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13 74L31.5 64l12 -8l18.5 10l-12 8Z" fill="url(#finish-forge-l2-animated-pink)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31.5 64l12 -8l18.5 10l-12 8Z" fill="url(#finish-forge-l2-animated-pink)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13 74L31.5 64l18.5 10Z" fill="url(#finish-forge-l2-animated-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13 74L31.5 64l18.5 11" fill="none" stroke="#CEA3E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M35.5 65l8 -7M51 77l8 -7" fill="none" stroke="#CEA3E0" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 76h31M17 78v17" fill="none" stroke="#CEA3E0" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M23 96v-13.0a6.0 6.0 0 0 1 12 0v13.0Z" fill="#39434a" stroke="#deb386" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M23 95h12m-6-12v11" fill="none" stroke="#b28b6e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M40 101v-33h50v33Z" fill="url(#city-forge-sandstone)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M90 101l17 -11v-33l-17 11Z" fill="url(#finish-forge-l2-animated-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38 68L65.0 52l17 -11l27.0 16l-17 11Z" fill="url(#finish-forge-l2-animated-pink)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M65.0 52l17 -11l27.0 16l-17 11Z" fill="url(#finish-forge-l2-animated-pink)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38 68L65.0 52l27.0 16Z" fill="url(#city-forge-sandstone)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38 68L65.0 52l27.0 17" fill="none" stroke="#FFDBEA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M69.0 53l13 -10M93 71l13 -10" fill="none" stroke="#FFDBEA" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M41 70h48M42 72v26" fill="none" stroke="#FFDBEA" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44 75h7m-5 7h11m-14 9h6m29-16h5m-6 16h6m-14 6h7" fill="none" stroke="#96654f" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M43 91h6m-4-7h8m29-4h5m-8 16h5" fill="none" stroke="#FFF9B2" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+    <path d="M49 100v-18.0a12.0 12.0 0 0 1 24 0v18.0Z" fill="url(#finish-forge-l2-animated-lavender)" stroke="#623c38" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M53 99v-16.0a8.0 8.0 0 0 1 16 0v16.0Z" fill="#240046" stroke="#6c463c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M54 99q0-6 3-9 0 4 2 4 4-4 3-11 6 7 7 16Z" fill="url(#city-forge-fire)"/>
+    <path d="M57 99q1-5 3-5v2q2-1 3-4 3 3 4 7Z" fill="#FFFFDB"/>
+    <path d="M52 93q-2-10 4-16m1-2q4-3 8 0" fill="none" stroke="#FFF9B2" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="61" cy="101" rx="12" ry="3" fill="url(#finish-forge-l2-animated-lemon)" opacity=".36"/>
+    <path d="M76 91v-10.0a4.0 4.0 0 0 1 8 0v10.0Z" fill="#233d49" stroke="#e4c59a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M77 89v-8h6v8Z" fill="url(#finish-forge-l2-animated-lemon)"/>
+    <path d="M80.0 89v-10M77 86h6" fill="none" stroke="#231739" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M64 104l10-3 1 4-6 3Z" fill="#5d4b42"/>
+    <path d="M19 111h23l-4 9H22Z" fill="#89654b" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 106h22l8-5-1 4-6 4h-8v4h5v2H24v-2h3v-4h-7Z" fill="#394754" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19 105h21l7-4M25 114h11" fill="none" stroke="#beccd2" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <circle cx="61" cy="89" r="0.85" fill="#FFF9B2"/>
+      <circle cx="59" cy="83" r="0.75" fill="url(#finish-forge-l2-animated-lemon)"/>
+      <circle cx="64" cy="79" r="0.7" fill="url(#finish-forge-l2-animated-lemon)"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;2 -6;0 0" dur="3.8s" repeatCount="indefinite"/>
+    </g>
+    <path d="M88 110l7-1 3 2 7-2m-11 7 9-1m-70 2 10 1" fill="none" stroke="#6b6955" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  
-  <!-- Finished products on shelf -->
-  <rect x="14" y="108" width="20" height="4" fill="#455A64"/>
-  <polygon points="16,104 20,108 12,108" fill="#78909C"/> <!-- Blade -->
-  <rect x="22" y="104" width="10" height="4" fill="#90A4AE" rx="1"/> <!-- Bar -->
-  
-  <!-- Window with furnace glow reflection -->
-  <rect x="64" y="46" width="12" height="16" fill="#1A1A1A" rx="1"/>
-  <rect x="65" y="47" width="10" height="14" fill="#FF6D00" opacity="0.4">
-    <animate attributeName="opacity" values="0.3;0.5;0.3" dur="0.5s" repeatCount="indefinite"/>
-  </rect>
-  
-  <!-- Control panel with blinking lights -->
-  <rect x="96" y="72" width="16" height="18" fill="#37474F" rx="1"/>
-  <circle cx="100" cy="78" r="2" fill="#4CAF50">
-    <animate attributeName="opacity" values="1;0.5;1" dur="1s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="108" cy="78" r="2" fill="#4CAF50">
-    <animate attributeName="opacity" values="0.5;1;0.5" dur="1.2s" repeatCount="indefinite"/>
-  </circle>
-  <rect x="98" y="82" width="12" height="4" fill="#1A1A1A"/>
-  <text x="100" y="86" font-size="3" fill="#4CAF50">PWR</text>
+  <g>
+    <path d="M4 123l3-2m-1 4 4-2m9 2 4-3m1 3 2-4m87 3 3-4m-1 6 4-2m4 0 2-2" fill="none" stroke="#A2BFC0" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16" cy="123" r="1.05" fill="url(#finish-forge-l2-animated-lemon)"/>
+    <circle cx="108" cy="124" r="1.0" fill="#FFF9B2"/>
+    <path d="M5 100l1-2m-2 1 4-1M118 96l1-3m-2 2 3-2" fill="none" stroke="#A5B6C5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>

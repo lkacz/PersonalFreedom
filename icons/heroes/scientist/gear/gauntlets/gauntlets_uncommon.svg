@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
 <defs>
 <linearGradient id="scientist_gauntlets_surface" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#bfe4d7"/>
-  <stop offset="50%" stop-color="#75949a"/>
-  <stop offset="100%" stop-color="#344d60"/>
+  <stop offset="0%" stop-color="#6CFAC8"/>
+  <stop offset="50%" stop-color="#00B986"/>
+  <stop offset="100%" stop-color="#142C52"/>
 </linearGradient>
 <linearGradient id="scientist_gauntlets_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#bcfcf4"/>
-  <stop offset="50%" stop-color="#439b97"/>
-  <stop offset="100%" stop-color="#344d60"/>
+  <stop offset="0%" stop-color="#72FFFE"/>
+  <stop offset="50%" stop-color="#0277CB"/>
+  <stop offset="100%" stop-color="#211A65"/>
 </linearGradient>
 <linearGradient id="scientist_gauntlets_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#75889b"/>
-  <stop offset="50%" stop-color="#344d60"/>
-  <stop offset="100%" stop-color="#152636"/>
+  <stop offset="0%" stop-color="#0081D1"/>
+  <stop offset="50%" stop-color="#1C3084"/>
+  <stop offset="100%" stop-color="#23064D"/>
 </linearGradient>
 <radialGradient id="scientist_gauntlets_lens" cx="36%" cy="28%" r="77%">
-  <stop offset="0%" stop-color="#f5fff3"/>
-  <stop offset="33%" stop-color="#76cf96"/>
-  <stop offset="67%" stop-color="#344d60"/>
-  <stop offset="100%" stop-color="#152636"/>
+  <stop offset="0%" stop-color="#9BFCDA"/>
+  <stop offset="33%" stop-color="#00D799"/>
+  <stop offset="67%" stop-color="#0B4C5A"/>
+  <stop offset="100%" stop-color="#1E104A"/>
 </radialGradient>
 <linearGradient id="scientist_gauntlets_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#76cf96"/>
-  <stop offset="50%" stop-color="#75889b"/>
-  <stop offset="100%" stop-color="#344d60"/>
+  <stop offset="0%" stop-color="#72FFFE"/>
+  <stop offset="50%" stop-color="#00B8E4"/>
+  <stop offset="100%" stop-color="#211A65"/>
 </linearGradient>
 <linearGradient id="scientist_gauntlets_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#bcfcf4"/>
-  <stop offset="50%" stop-color="#76cf96"/>
-  <stop offset="100%" stop-color="#344d60"/>
+  <stop offset="0%" stop-color="#72FFFE"/>
+  <stop offset="50%" stop-color="#01D0EC"/>
+  <stop offset="100%" stop-color="#211A65"/>
 </linearGradient>
 <linearGradient id="scientist_gauntlets_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ecf7dd"/>
-  <stop offset="50%" stop-color="#b2d8d1"/>
-  <stop offset="100%" stop-color="#467684"/>
+  <stop offset="0%" stop-color="#6CFAC8"/>
+  <stop offset="50%" stop-color="#00E59D"/>
+  <stop offset="100%" stop-color="#142C52"/>
 </linearGradient>
 <linearGradient id="scientist_gauntlets_paper" x1="0%" y1="0%" x2="95%" y2="65%">
   <stop offset="0%" stop-color="#ffefd0"/>
@@ -43,23 +43,23 @@
 </linearGradient>
 </defs>
 <g id="gauntlets_uncommon">
-<path d="M44 122 L57 124 59 131 56 140 60 144 57 151 53 150 49 156 43 153 38 145Z" fill="url(#scientist_gauntlets_shadow)" stroke="#152636" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M44 122 l12 1 2 5 -13 5 -4 -3Z" fill="url(#scientist_gauntlets_cloak)" stroke="#152636" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M42 132 l13 -4 2 8 -12 7 -5 -2Z" fill="url(#scientist_gauntlets_surface)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M41 143 l4 1 4 8 -4 -1 -5 -6Z M48 142 l4 -2 3 7 -4 3Z" fill="url(#scientist_gauntlets_enamel)" stroke="#152636" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 122 L57 124 59 131 56 140 60 144 57 151 53 150 49 156 43 153 38 145Z" fill="url(#scientist_gauntlets_shadow)" stroke="#2D0358" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 122 l12 1 2 5 -13 5 -4 -3Z" fill="url(#scientist_gauntlets_cloak)" stroke="#2D0358" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M42 132 l13 -4 2 8 -12 7 -5 -2Z" fill="url(#scientist_gauntlets_surface)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 143 l4 1 4 8 -4 -1 -5 -6Z M48 142 l4 -2 3 7 -4 3Z" fill="url(#scientist_gauntlets_enamel)" stroke="#2D0358" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M44 136 l8 -4" fill="none" stroke="#d9ecee" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="52" cy="135" rx="2.35" ry="2.35" fill="#152636" stroke="#75889b" stroke-width="0.55"/>
+<ellipse cx="52" cy="135" rx="2.35" ry="2.35" fill="#2D0358" stroke="#00C78E" stroke-width="0.55"/>
 <ellipse cx="52" cy="135" rx="1.35" ry="1.35" fill="url(#scientist_gauntlets_lens)" stroke="none" stroke-width="1"/>
-<path d="M43 127 l11 -2" fill="none" stroke="#76cf96" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M43 127 l11 -2" fill="none" stroke="#00E99D" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(180 0) scale(-1 1)">
-<path d="M44 122 L57 124 59 131 56 140 60 144 57 151 53 150 49 156 43 153 38 145Z" fill="url(#scientist_gauntlets_shadow)" stroke="#152636" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M44 122 l12 1 2 5 -13 5 -4 -3Z" fill="url(#scientist_gauntlets_cloak)" stroke="#152636" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M42 132 l13 -4 2 8 -12 7 -5 -2Z" fill="url(#scientist_gauntlets_surface)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M41 143 l4 1 4 8 -4 -1 -5 -6Z M48 142 l4 -2 3 7 -4 3Z" fill="url(#scientist_gauntlets_enamel)" stroke="#152636" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 122 L57 124 59 131 56 140 60 144 57 151 53 150 49 156 43 153 38 145Z" fill="url(#scientist_gauntlets_shadow)" stroke="#2D0358" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 122 l12 1 2 5 -13 5 -4 -3Z" fill="url(#scientist_gauntlets_cloak)" stroke="#2D0358" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M42 132 l13 -4 2 8 -12 7 -5 -2Z" fill="url(#scientist_gauntlets_surface)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 143 l4 1 4 8 -4 -1 -5 -6Z M48 142 l4 -2 3 7 -4 3Z" fill="url(#scientist_gauntlets_enamel)" stroke="#2D0358" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M44 136 l8 -4" fill="none" stroke="#d9ecee" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="52" cy="135" rx="2.35" ry="2.35" fill="#152636" stroke="#75889b" stroke-width="0.55"/>
+<ellipse cx="52" cy="135" rx="2.35" ry="2.35" fill="#2D0358" stroke="#00C78E" stroke-width="0.55"/>
 <ellipse cx="52" cy="135" rx="1.35" ry="1.35" fill="url(#scientist_gauntlets_lens)" stroke="none" stroke-width="1"/>
-<path d="M43 127 l11 -2" fill="none" stroke="#76cf96" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M43 127 l11 -2" fill="none" stroke="#00E99D" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 </g>
 </svg>

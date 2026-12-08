@@ -3,14 +3,14 @@
     <!-- Cloud Gradient -->
     <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#4B5563" />
-      <stop offset="100%" stop-color="#1F2937" />
+      <stop offset="100%" stop-color="#242138" />
     </linearGradient>
 
     <!-- Lightning Gradient -->
     <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FEF08A" />
-      <stop offset="50%" stop-color="#FFFF00" />
-      <stop offset="100%" stop-color="#FEF08A" />
+      <stop offset="0%" stop-color="#FFFFBE" />
+      <stop offset="50%" stop-color="#FFFB00" />
+      <stop offset="100%" stop-color="#FFFFBE" />
     </linearGradient>
 
     <!-- Simple Glow Filter -->
@@ -39,7 +39,7 @@
 
   <!-- BLURRED SKYLINE -->
   <g transform="translate(-20, 20)" filter="url(#skyBlur)">
-    <path d="M40 70 Q50 50 70 55 Q75 40 95 45 Q110 30 130 45 Q150 35 165 50 Q180 45 190 65 L180 80 Q160 95 140 85 Q120 100 100 90 Q80 105 60 95 Q40 100 30 80 Z" fill="#374151" opacity="0.7">
+    <path d="M40 70 Q50 50 70 55 Q75 40 95 45 Q110 30 130 45 Q150 35 165 50 Q180 45 190 65 L180 80 Q160 95 140 85 Q120 100 100 90 Q80 105 60 95 Q40 100 30 80 Z" fill="#39304D" opacity="0.7">
       <animateTransform attributeName="transform" type="translate" values="0,0; 10,0; 0,0" dur="10s" repeatCount="indefinite" />
     </path>
   </g>
@@ -51,7 +51,7 @@
     <animate attributeName="opacity" values="0; 1; 0; 0; 0; 0" dur="3s" repeatCount="indefinite" begin="0s" />
     
     <!-- Glow Layer -->
-    <path d="M60 80 L40 120 L55 125 L35 180" fill="none" stroke="#FFFF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#simpleGlow)" opacity="0.6">
+    <path d="M60 80 L40 120 L55 125 L35 180" fill="none" stroke="#FFFB00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#simpleGlow)" opacity="0.6">
       <animate attributeName="d" values="M60 80 L40 120 L55 125 L35 180; M62 80 L42 120 L57 125 L37 180; M60 80 L40 120 L55 125 L35 180" dur="0.2s" repeatCount="indefinite" />
     </path>
     <!-- Core Bolt -->
@@ -65,13 +65,13 @@
     <animate attributeName="opacity" values="0; 0; 0; 1; 0; 0" dur="4s" repeatCount="indefinite" begin="1.5s" />
     
     <!-- Glow -->
-    <path d="M120 75 L140 110 L125 115 L150 170" fill="none" stroke="#FFFF00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#simpleGlow)" opacity="0.6" />
+    <path d="M120 75 L140 110 L125 115 L150 170" fill="none" stroke="#FFFB00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#simpleGlow)" opacity="0.6" />
     <!-- Core -->
     <path d="M120 75 L140 110 L125 115 L150 170" fill="none" stroke="url(#boltGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
   </g>
 
   <!-- Ground Flash glow -->
-  <ellipse cx="90" cy="180" rx="60" ry="10" fill="#FFFF00" opacity="0" filter="url(#simpleGlow)">
+  <ellipse cx="90" cy="180" rx="60" ry="10" fill="#FFFB00" opacity="0" filter="url(#simpleGlow)">
       <animate attributeName="opacity" values="0; 0.4; 0; 0.4; 0; 0" dur="3s" repeatCount="indefinite" />
   </ellipse>
 </svg>

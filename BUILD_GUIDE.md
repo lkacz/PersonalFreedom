@@ -37,7 +37,7 @@ Professional installer with Start menu, shortcuts, autostart option.
 - The first Windows build downloads two pinned Piper voice models (about 184 MB total) and verifies their checksums. For an offline build, run `python tools/prepare_voice_models.py` while connected, then keep the verified files in `voices/`.
 
 ### For Building Installer (Optional):
-- [Inno Setup 6.0+](https://jrsoftware.org/isinfo.php) (free)
+- [Inno Setup 6.3+](https://jrsoftware.org/isinfo.php)
 
 ## 🚀 Quick Start: Build Everything
 
@@ -48,7 +48,7 @@ build_all.bat
 
 This creates:
 1. `dist\PersonalLiberty_Package\` - Portable version
-2. `installer_output\PersonalLiberty_Setup_v6.0.44.exe` - Windows installer
+2. `installer_output\PersonalLiberty_Setup_v<version>.exe` - Windows installer
 
 ### Option B: Build Just the Executables
 ```bash

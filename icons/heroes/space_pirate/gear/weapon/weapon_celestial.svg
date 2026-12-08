@@ -2,27 +2,27 @@
   <defs>
 
     <linearGradient id="ateliermetalsweaponcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#714f3e"/>
-      <stop offset="25%" stop-color="#d1ab6f"/>
-      <stop offset="50%" stop-color="#f4ddaa"/>
-      <stop offset="75%" stop-color="#a77754"/>
-      <stop offset="100%" stop-color="#58473f"/>
+      <stop offset="0%" stop-color="#CE6520"/>
+      <stop offset="25%" stop-color="#FFF109"/>
+      <stop offset="50%" stop-color="#FFF7A0"/>
+      <stop offset="75%" stop-color="#F8BC1A"/>
+      <stop offset="100%" stop-color="#B54532"/>
     </linearGradient>
     <linearGradient id="atelieredgesweaponcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#e1e6dd"/>
-      <stop offset="33%" stop-color="#a9c1c8"/>
-      <stop offset="67%" stop-color="#58788b"/>
-      <stop offset="100%" stop-color="#334256"/>
+      <stop offset="0%" stop-color="#CFFFFF"/>
+      <stop offset="33%" stop-color="#05FFFD"/>
+      <stop offset="67%" stop-color="#0097D8"/>
+      <stop offset="100%" stop-color="#1155B2"/>
     </linearGradient>
     <linearGradient id="atelierliningsweaponcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#518e9a"/>
-      <stop offset="50%" stop-color="#4e414b"/>
-      <stop offset="100%" stop-color="#332f3d"/>
+      <stop offset="0%" stop-color="#E00076"/>
+      <stop offset="50%" stop-color="#521067"/>
+      <stop offset="100%" stop-color="#360653"/>
     </linearGradient>
     <linearGradient id="atelierleathersweaponcelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#815c4e"/>
-      <stop offset="50%" stop-color="#523c37"/>
-      <stop offset="100%" stop-color="#372e31"/>
+      <stop offset="0%" stop-color="#E00076"/>
+      <stop offset="50%" stop-color="#740C6D"/>
+      <stop offset="100%" stop-color="#360653"/>
     </linearGradient>
   </defs>
   <g id="qt_anim_driver">
@@ -31,33 +31,33 @@
   <g id="weapon_celestial" transform="rotate(-26 122 130)">
     <!-- Bowed boarding tool with brass hand guard -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M117 129 L123 129 123 153 121 161 117 159 116 153Z" fill="url(#atelierleathersweaponcelestial)" stroke="#1a2431" stroke-width="1"/>
-      <path d="M116 154 L123 153 124 157 121 162 118 162 116 159Z" fill="url(#ateliermetalsweaponcelestial)" stroke="#1a2431" stroke-width="0.8"/>
+      <path d="M117 129 L123 129 123 153 121 161 117 159 116 153Z" fill="url(#atelierleathersweaponcelestial)" stroke="#2D0357" stroke-width="1"/>
+      <path d="M116 154 L123 153 124 157 121 162 118 162 116 159Z" fill="url(#ateliermetalsweaponcelestial)" stroke="#2D0357" stroke-width="0.8"/>
       <path d="M117 132 L122 130" fill="none" stroke="url(#ateliermetalsweaponcelestial)" stroke-width="0.9"/>
       <path d="M117 136 L122 134" fill="none" stroke="url(#ateliermetalsweaponcelestial)" stroke-width="0.9"/>
       <path d="M117 140 L122 138" fill="none" stroke="url(#ateliermetalsweaponcelestial)" stroke-width="0.9"/>
       <path d="M117 144 L122 142" fill="none" stroke="url(#ateliermetalsweaponcelestial)" stroke-width="0.9"/>
       <path d="M117 148 L122 146" fill="none" stroke="url(#ateliermetalsweaponcelestial)" stroke-width="0.9"/>
-      <path d="M118 126 Q122 108 126 94 Q132 96 143 88 Q139 101 132 116 Q128 122 124 127Z" fill="url(#atelieredgesweaponcelestial)" stroke="#1a2431" stroke-width="1.2"/>
-      <path d="M121 125 Q126 116 129 97 L141 90 Q132 115 124 126Z" fill="#bdcdd0"/>
-      <path d="M123 122 Q129 111 130 97" fill="none" stroke="#518e9a" stroke-width="0.85"/>
-      <path d="M110 128 Q115 123 121 122 L129 121 134 118 Q132 125 123 128 L123 131 116 131 115 128 111 131Z" fill="url(#ateliermetalsweaponcelestial)" stroke="#1a2431" stroke-width="0.9"/>
+      <path d="M118 126 Q122 108 126 94 Q132 96 143 88 Q139 101 132 116 Q128 122 124 127Z" fill="url(#atelieredgesweaponcelestial)" stroke="#2D0357" stroke-width="1.2"/>
+      <path d="M121 125 Q126 116 129 97 L141 90 Q132 115 124 126Z" fill="#04F6FA"/>
+      <path d="M123 122 Q129 111 130 97" fill="none" stroke="#00B8E3" stroke-width="0.85"/>
+      <path d="M110 128 Q115 123 121 122 L129 121 134 118 Q132 125 123 128 L123 131 116 131 115 128 111 131Z" fill="url(#ateliermetalsweaponcelestial)" stroke="#2D0357" stroke-width="0.9"/>
       <path d="M127 129 Q136 143 122 153" fill="none" stroke="url(#ateliermetalsweaponcelestial)" stroke-width="1.65"/>
-      <circle cx="121" cy="127" r="1.5" fill="#518e9a"/>
-      <path d="M121 119 L120 113 125 108 124 116Z" fill="url(#ateliermetalsweaponcelestial)" stroke="#1a2431" stroke-width="0.7"/>
-      <path d="M127 115 L131 98 L135 96" fill="none" stroke="#8aebee" stroke-width="1.15"/>
+      <circle cx="121" cy="127" r="1.5" fill="#00B8E3"/>
+      <path d="M121 119 L120 113 125 108 124 116Z" fill="url(#ateliermetalsweaponcelestial)" stroke="#2D0357" stroke-width="0.7"/>
+      <path d="M127 115 L131 98 L135 96" fill="none" stroke="#9EFFFE" stroke-width="1.15"/>
       <path d="M128 96 Q129 89 135 84 L133 94Z" fill="url(#atelierliningsweaponcelestial)" stroke="url(#ateliermetalsweaponcelestial)" stroke-width="0.7"/>
       <g transform="translate(122 126) scale(2.1)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#8aebee"/>
+        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#9EFFFE"/>
       </g>
-      <path d="M129 130 Q134 134 134 140" fill="none" stroke="#8aebee" stroke-width="0.8"/>
+      <path d="M129 130 Q134 134 134 140" fill="none" stroke="#9EFFFE" stroke-width="0.8"/>
       <g transform="translate(139 95) scale(2.2)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#8aebee"/>
+        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#9EFFFE"/>
       </g>
-      <circle cx="141" cy="90" r="0.75" fill="#8aebee"/>
+      <circle cx="141" cy="90" r="0.75" fill="#9EFFFE"/>
     </g>
 
-    <path d="M126 118 Q140 112 149 105" stroke="#00E5FF" stroke-width="0.95" fill="none" opacity="0.82"><animate attributeName="opacity" values="0.45;1;0.45" dur="1.4s" repeatCount="indefinite"/></path>
+    <path d="M126 118 Q140 112 149 105" stroke="#82FFFE" stroke-width="0.95" fill="none" opacity="0.82"><animate attributeName="opacity" values="0.45;1;0.45" dur="1.4s" repeatCount="indefinite"/></path>
   </g>
 
   </g>

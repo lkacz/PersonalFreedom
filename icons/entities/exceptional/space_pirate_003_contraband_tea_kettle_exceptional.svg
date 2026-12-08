@@ -1,25 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <title>Contraband Tea Kettle - Exceptional</title>
   <defs>
-    <linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#b8f6e8"/><stop offset=".31" stop-color="#916888"/><stop offset="1" stop-color="#273552"/></linearGradient>
-    <linearGradient id="paint" x2=".65" y2="1"><stop stop-color="#d88871"/><stop offset="1" stop-color="#503451"/></linearGradient>
-    <linearGradient id="edge" x2=".65" y2="1"><stop stop-color="#fff5df"/><stop offset=".67" stop-color="#b8f6e8"/><stop offset="1" stop-color="#916888"/></linearGradient>
-    <radialGradient id="halo"><stop stop-color="#916888" stop-opacity=".49"/><stop offset="1" stop-color="#916888" stop-opacity="0"/></radialGradient>
+    <linearGradient id="metal" x2=".8" y2="1">
+      <stop stop-color="#FF86BD" />
+      <stop offset=".31" stop-color="#D10765" />
+      <stop offset="1" stop-color="#57114B" />
+    </linearGradient>
+    <linearGradient id="paint" x2=".65" y2="1">
+      <stop stop-color="#46F0E9" />
+      <stop offset="1" stop-color="#323A6D" />
+    </linearGradient>
+    <linearGradient id="edge" x2=".65" y2="1">
+      <stop stop-color="#FFFEB9" />
+      <stop offset=".67" stop-color="#FFFD86" />
+      <stop offset="1" stop-color="#9D9E19" />
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#4798B8" stop-opacity=".49" />
+      <stop offset="1" stop-color="#4798B8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ent-space-pirate-03-x-121b2c" x1=".08" y1="0" x2=".84" y2="1">
+      <stop offset="0" stop-color="#474573" />
+      <stop offset=".32" stop-color="#282E5B" />
+      <stop offset=".61" stop-color="#170C31" />
+      <stop offset="1" stop-color="#22234F" />
+    </linearGradient>
+    <linearGradient id="ent-space-pirate-03-x-caffef" x1=".08" y1="0" x2=".84" y2="1">
+      <stop offset="0" stop-color="#FFFEAE" />
+      <stop offset=".32" stop-color="#FFFEAA" />
+      <stop offset=".61" stop-color="#FFFEA9" />
+      <stop offset="1" stop-color="#FFFC32" />
+    </linearGradient>
   </defs>
-  <g transform="translate(0 0) scale(8)">
-    <ellipse cx="32" cy="32" rx="32" ry="31" fill="url(#halo)"/>
-    <ellipse cx="32" cy="58" rx="23" ry="3" fill="#121b2c"/>
-    <path d="M12 41q-2-14 8-19l7-1 3-5 8 1 3 6 6 2 11-11 2 4-11 15-2 12q-5 13-20 13-13 0-15-17Z" fill="url(#metal)" stroke="#e7ad91" stroke-width="1.4"/>
-    <path d="M15 41Q2 39 5 29q3-8 12-4" fill="none" stroke="url(#edge)" stroke-width="3"/>
-    <path d="M20 23l24 2-3-5-16-2Z" fill="url(#edge)"/>
-    <path d="M19 37q12-8 22 1l-2 10-10 5-9-5Z" fill="url(#paint)" stroke="#f4c8a9" stroke-width="1.1"/>
-    <path d="M24 43q7-7 12 0-4 6-9 5Z" fill="url(#edge)"/>
-    <path d="M14 30q-3 4 0 12m29-18 6 2m4-15q-5-6 2-8" fill="none" stroke="#f8d9b4" stroke-linecap="round"/>
-    <path d="M29 13q-4-7 5-9 2-.3 4-2m6 13q4-5 2-9m4 31v8m-4-4h8" stroke="#caffef" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-    <path d="M20 50l6 2 6-2 6 2-9 4Z" fill="#caffef"/>
-    <g opacity=".8">
-      <animate attributeName="opacity" values=".4;.88;.4" dur="3.7s" repeatCount="indefinite"/>
-      <path d="M52 11v6m-3-3h6M10 28v4m-2-2h4" fill="none" stroke="url(#edge)" stroke-width="1.3" stroke-linecap="round"/>
+  <g transform="translate(32 32) scale(0.108623) translate(-254.72 -249.6)">
+    <g transform="translate(0 0) scale(8)">
+      <g opacity="0.15">
+        <ellipse cx="32" cy="32" rx="32" ry="31" fill="url(#halo)" display="none" />
+      </g>
+      <ellipse cx="32" cy="58" rx="23" ry="3" fill="url(#ent-space-pirate-03-x-121b2c)" />
+      <path d="M12 41q-2-14 8-19l7-1 3-5 8 1 3 6 6 2 11-11 2 4-11 15-2 12q-5 13-20 13-13 0-15-17Z" fill="url(#metal)" stroke="#FF3C91" stroke-width="1.4" />
+      <path d="M15 41Q2 39 5 29q3-8 12-4" fill="none" stroke="url(#edge)" stroke-width="3" />
+      <path d="M20 23l24 2-3-5-16-2Z" fill="url(#edge)" />
+      <path d="M19 37q12-8 22 1l-2 10-10 5-9-5Z" fill="url(#paint)" stroke="#FF68AC" stroke-width="1.1" />
+      <path d="M24 43q7-7 12 0-4 6-9 5Z" fill="url(#edge)" />
+      <path d="M14 30q-3 4 0 12m29-18 6 2m4-15q-5-6 2-8" fill="none" stroke="#FF7AB6" stroke-linecap="round" />
+      <path d="M29 13q-4-7 5-9 2-.3 4-2m6 13q4-5 2-9m4 31v8m-4-4h8" stroke="#FFFEA9" stroke-width="1.4" stroke-linecap="round" fill="none" />
+      <path d="M20 50l6 2 6-2 6 2-9 4Z" fill="url(#ent-space-pirate-03-x-caffef)" />
+      <g>
+        <path d="M18 28q8-5 16-3l-5 3q-7 1-13 8-1-5 2-8Z" fill="url(#edge)" opacity=".56" />
+        <path d="M46 26l12-10-7 12-6 7Z" fill="#304179" opacity=".45" />
+        <path d="M16 47q4 8 13 8 11 0 16-9m-17-25 10 1m11 7 7-8" fill="none" stroke="#FFFD8B" stroke-width=".78" opacity=".88" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="13" cy="34" r="1" fill="#2F3F76" opacity=".82" />
+        <circle cx="12.8" cy="33.76" r=".46" fill="#FFFD8B" />
+        <circle cx="42" cy="46" r="1" fill="#2F3F76" opacity=".82" />
+        <circle cx="41.8" cy="45.76" r=".46" fill="#FFFD8B" />
+      </g>
+      <g opacity=".8">
+        <animate attributeName="opacity" values=".4;.88;.4" dur="3.7s" repeatCount="indefinite" />
+        <path d="M52 11v6m-3-3h6M10 28v4m-2-2h4" fill="none" stroke="url(#edge)" stroke-width="1.3" stroke-linecap="round" />
+      </g>
+      <g transform="matrix(1.15077 0 0 1.15077 -4.98461 -5.62461)">
+        <path d="M18 30q4-4 10-5m-10 13q1 7 6 10m12-2 3-4m-4-20 5-3" fill="none" stroke="#1A0C36" stroke-width="1.13" opacity=".66" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M18 30q4-4 10-5m-10 13q1 7 6 10m12-2 3-4m-4-20 5-3" fill="none" stroke="#FFFEBB" stroke-width=".47" opacity=".9" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="18" cy="30" r="1" fill="#2F3F76" opacity=".82" />
+        <circle cx="17.8" cy="29.76" r=".46" fill="#FFFEBB" />
+        <circle cx="41" cy="38" r="1" fill="#2F3F76" opacity=".82" />
+        <circle cx="40.8" cy="37.76" r=".46" fill="#FFFEBB" />
+      </g>
+      <g opacity=".66">
+        <path d="M55 15q5-1 3-4t2-5" fill="none" stroke="#FFFE9E" stroke-width=".92" stroke-linecap="round" />
+        <animateTransform attributeName="transform" type="translate" values="0 0;.8 -2.4;1.4 -4.4" dur="6.9s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values=".42;.78;.07" dur="6.9s" repeatCount="indefinite" />
+      </g>
     </g>
   </g>
 </svg>

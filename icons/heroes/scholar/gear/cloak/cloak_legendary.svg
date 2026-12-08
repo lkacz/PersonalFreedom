@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
 <defs>
 <linearGradient id="scholar_cloak_surface" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#f3c26f"/>
-  <stop offset="50%" stop-color="#c69b5c"/>
-  <stop offset="100%" stop-color="#423146"/>
+  <stop offset="0%" stop-color="#FFC6E4"/>
+  <stop offset="50%" stop-color="#FF4699"/>
+  <stop offset="100%" stop-color="#531068"/>
 </linearGradient>
 <linearGradient id="scholar_cloak_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ffdf94"/>
-  <stop offset="50%" stop-color="#d5b674"/>
-  <stop offset="100%" stop-color="#423146"/>
+  <stop offset="0%" stop-color="#B0FFFF"/>
+  <stop offset="50%" stop-color="#04F5F9"/>
+  <stop offset="100%" stop-color="#20216E"/>
 </linearGradient>
 <linearGradient id="scholar_cloak_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#775747"/>
-  <stop offset="50%" stop-color="#423146"/>
-  <stop offset="100%" stop-color="#211d31"/>
+  <stop offset="0%" stop-color="#0093D7"/>
+  <stop offset="50%" stop-color="#1C3085"/>
+  <stop offset="100%" stop-color="#220D56"/>
 </linearGradient>
 <radialGradient id="scholar_cloak_lens" cx="36%" cy="28%" r="77%">
-  <stop offset="0%" stop-color="#f5fff3"/>
-  <stop offset="33%" stop-color="#ffcc6c"/>
-  <stop offset="67%" stop-color="#423146"/>
-  <stop offset="100%" stop-color="#211d31"/>
+  <stop offset="0%" stop-color="#FFF6BB"/>
+  <stop offset="33%" stop-color="#FFF95B"/>
+  <stop offset="67%" stop-color="#7B244D"/>
+  <stop offset="100%" stop-color="#591A49"/>
 </radialGradient>
 <linearGradient id="scholar_cloak_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ffcc6c"/>
-  <stop offset="50%" stop-color="#775747"/>
-  <stop offset="100%" stop-color="#423146"/>
+  <stop offset="0%" stop-color="#B0FFFF"/>
+  <stop offset="50%" stop-color="#076CC3"/>
+  <stop offset="100%" stop-color="#20216E"/>
 </linearGradient>
 <linearGradient id="scholar_cloak_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ffdf94"/>
-  <stop offset="50%" stop-color="#ffcc6c"/>
-  <stop offset="100%" stop-color="#423146"/>
+  <stop offset="0%" stop-color="#B0FFFF"/>
+  <stop offset="50%" stop-color="#94FFFE"/>
+  <stop offset="100%" stop-color="#20216E"/>
 </linearGradient>
 <linearGradient id="scholar_cloak_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#7c5656"/>
-  <stop offset="50%" stop-color="#553340"/>
-  <stop offset="100%" stop-color="#312539"/>
+  <stop offset="0%" stop-color="#FFC6E4"/>
+  <stop offset="50%" stop-color="#E10075"/>
+  <stop offset="100%" stop-color="#531068"/>
 </linearGradient>
 <linearGradient id="scholar_cloak_paper" x1="0%" y1="0%" x2="95%" y2="65%">
   <stop offset="0%" stop-color="#ffefd0"/>
@@ -43,54 +43,54 @@
 </linearGradient>
 </defs>
 <g id="cloak_legendary">
-<path d="M71 69 Q61 70 56 86 L54 108 Q51 141 35 173 L44 165 38 184.4 52 172 49 180 Q68 164 72 145 L81 89Z" fill="url(#scholar_cloak_cloak)" stroke="#211d31" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M102 68 Q113 68 119 83 L127 118 Q132 147 144 159 L137 156 144 165 135 164 139 172 Q115 163 107 144 L97 90Z" fill="url(#scholar_cloak_cloak)" stroke="#211d31" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M71 69 Q61 70 56 86 L54 108 Q51 141 35 173 L44 165 38 184.4 52 172 49 180 Q68 164 72 145 L81 89Z" fill="url(#scholar_cloak_cloak)" stroke="#2D0357" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M102 68 Q113 68 119 83 L127 118 Q132 147 144 159 L137 156 144 165 135 164 139 172 Q115 163 107 144 L97 90Z" fill="url(#scholar_cloak_cloak)" stroke="#2D0357" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M65 76 Q59 92 59 110 55 146 43 166 Q58 154 65 129 L73 85Z" fill="url(#scholar_cloak_shadow)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M111 76 Q117 98 124 128 L135 152 126 145 116 122Z" fill="url(#scholar_cloak_shadow)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M43 171 Q60 153 65 134 M116 129 Q122 151 136 161" fill="none" stroke="#bf935e" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M51 168 q10 -12 13 -22 m62 5 9 10" fill="none" stroke="#ffcc6c" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M65 76 Q69 67 77 69 L82 75 75 80Z" fill="url(#scholar_cloak_inlay)" stroke="#211d31" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M99 72 L108 69 114 76 108 80 101 76Z" fill="url(#scholar_cloak_inlay)" stroke="#211d31" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M43 171 Q60 153 65 134 M116 129 Q122 151 136 161" fill="none" stroke="#FFE910" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M51 168 q10 -12 13 -22 m62 5 9 10" fill="none" stroke="#FFF6BB" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M65 76 Q69 67 77 69 L82 75 75 80Z" fill="url(#scholar_cloak_inlay)" stroke="#2D0357" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M99 72 L108 69 114 76 108 80 101 76Z" fill="url(#scholar_cloak_inlay)" stroke="#2D0357" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(57 146)">
-<path d="M0 -2.3L1.472 0 0 2.3 -1.472 0Z" fill="url(#scholar_cloak_inlay)" stroke="#211d31" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -2.3L1.472 0 0 2.3 -1.472 0Z" fill="url(#scholar_cloak_inlay)" stroke="#2D0357" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 <g transform="translate(124 142)">
-<path d="M0 -2.2L1.4080000000000001 0 0 2.2 -1.4080000000000001 0Z" fill="url(#scholar_cloak_inlay)" stroke="#211d31" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -2.2L1.4080000000000001 0 0 2.2 -1.4080000000000001 0Z" fill="url(#scholar_cloak_inlay)" stroke="#2D0357" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<path d="M48 157 L55 150 61 132 M127 147 l-6 -15 -3 -12" fill="none" stroke="#bf935e" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="48" cy="157" rx="1.1" ry="1.1" fill="#ffcc6c" stroke="none" stroke-width="1"/>
-<ellipse cx="55" cy="150" rx="1.1" ry="1.1" fill="#ffcc6c" stroke="none" stroke-width="1"/>
-<ellipse cx="61" cy="132" rx="1.1" ry="1.1" fill="#ffcc6c" stroke="none" stroke-width="1"/>
-<ellipse cx="127" cy="147" rx="1.1" ry="1.1" fill="#ffcc6c" stroke="none" stroke-width="1"/>
-<ellipse cx="121" cy="132" rx="1.1" ry="1.1" fill="#ffcc6c" stroke="none" stroke-width="1"/>
-<path d="M67 71 L52 75 43 86 54 82 57 88 71 79Z" fill="url(#scholar_cloak_inlay)" stroke="#211d31" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M108 69 L123 75 133 84 121 81 118 85 106 76Z" fill="url(#scholar_cloak_inlay)" stroke="#211d31" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 157 L55 150 61 132 M127 147 l-6 -15 -3 -12" fill="none" stroke="#FFE910" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="48" cy="157" rx="1.1" ry="1.1" fill="#FFF6BB" stroke="none" stroke-width="1"/>
+<ellipse cx="55" cy="150" rx="1.1" ry="1.1" fill="#FFF6BB" stroke="none" stroke-width="1"/>
+<ellipse cx="61" cy="132" rx="1.1" ry="1.1" fill="#FFF6BB" stroke="none" stroke-width="1"/>
+<ellipse cx="127" cy="147" rx="1.1" ry="1.1" fill="#FFF6BB" stroke="none" stroke-width="1"/>
+<ellipse cx="121" cy="132" rx="1.1" ry="1.1" fill="#FFF6BB" stroke="none" stroke-width="1"/>
+<path d="M67 71 L52 75 43 86 54 82 57 88 71 79Z" fill="url(#scholar_cloak_inlay)" stroke="#2D0357" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M108 69 L123 75 133 84 121 81 118 85 106 76Z" fill="url(#scholar_cloak_inlay)" stroke="#2D0357" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(59 80) scale(0.72)">
-<ellipse cx="0" cy="0" rx="5.3" ry="5.3" fill="none" stroke="#bf935e" stroke-width="0.8"/>
-<path d="M0 -7 L1.6 -1.6 6 0 1.5 1.4 0 6 -1.6 1.4 -6 0 -1.4 -1.6Z" fill="#ffcc6c" stroke="#211d31" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="0" cy="0" rx="1.25" ry="1.25" fill="#ffdf94" stroke="none" stroke-width="1"/>
+<ellipse cx="0" cy="0" rx="5.3" ry="5.3" fill="none" stroke="#FFE910" stroke-width="0.8"/>
+<path d="M0 -7 L1.6 -1.6 6 0 1.5 1.4 0 6 -1.6 1.4 -6 0 -1.4 -1.6Z" fill="#FFF6BB" stroke="#2D0357" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="0" cy="0" rx="1.25" ry="1.25" fill="#FFF6BB" stroke="none" stroke-width="1"/>
 </g>
-<path d="M60 86 Q46 99 40 127 L23 165 36 154 47 146 55 124Z" fill="url(#scholar_cloak_cloak)" stroke="#211d31" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M53 104 Q46 130 33 151" fill="none" stroke="#bf935e" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 86 Q46 99 40 127 L23 165 36 154 47 146 55 124Z" fill="url(#scholar_cloak_cloak)" stroke="#2D0357" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M53 104 Q46 130 33 151" fill="none" stroke="#FFE910" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
 <g opacity=".8">
-<path d="M47 125 l2 8 -6 6 1 -7Z" fill="none" stroke="#ffcc6c" stroke-width="0.64" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="47" cy="125" rx="1.1" ry="1.1" fill="#ffdf94" stroke="none" stroke-width="1"/>
-<ellipse cx="43" cy="139" rx="0.8" ry="0.8" fill="#ffdf94" stroke="none" stroke-width="1"/>
+<path d="M47 125 l2 8 -6 6 1 -7Z" fill="none" stroke="#FFF6BB" stroke-width="0.64" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="47" cy="125" rx="1.1" ry="1.1" fill="#FFF6BB" stroke="none" stroke-width="1"/>
+<ellipse cx="43" cy="139" rx="0.8" ry="0.8" fill="#FFF6BB" stroke="none" stroke-width="1"/>
 </g>
 <g transform="translate(180 0) scale(-1 1)">
-<path d="M60 86 Q46 99 40 127 L23 165 36 154 47 146 55 124Z" fill="url(#scholar_cloak_cloak)" stroke="#211d31" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M53 104 Q46 130 33 151" fill="none" stroke="#bf935e" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 86 Q46 99 40 127 L23 165 36 154 47 146 55 124Z" fill="url(#scholar_cloak_cloak)" stroke="#2D0357" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M53 104 Q46 130 33 151" fill="none" stroke="#FFE910" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
 <g opacity=".8">
-<path d="M47 125 l2 8 -6 6 1 -7Z" fill="none" stroke="#ffcc6c" stroke-width="0.64" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="47" cy="125" rx="1.1" ry="1.1" fill="#ffdf94" stroke="none" stroke-width="1"/>
-<ellipse cx="43" cy="139" rx="0.8" ry="0.8" fill="#ffdf94" stroke="none" stroke-width="1"/>
+<path d="M47 125 l2 8 -6 6 1 -7Z" fill="none" stroke="#FFF6BB" stroke-width="0.64" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="47" cy="125" rx="1.1" ry="1.1" fill="#FFF6BB" stroke="none" stroke-width="1"/>
+<ellipse cx="43" cy="139" rx="0.8" ry="0.8" fill="#FFF6BB" stroke="none" stroke-width="1"/>
 </g>
 </g>
 <g id="cloak_signal">
 <animateTransform attributeName="transform" type="translate" values="0 0;.35 -.65;0 0" dur="4.2s" repeatCount="indefinite"/>
 <animate attributeName="opacity" values=".4;.96;.4" dur="4.2s" repeatCount="indefinite"/>
 <g transform="translate(51 119)">
-<path d="M0 -1.55 Q.25 -.25 1.55 0 Q.25 .25 0 1.55 Q-.25 .25 -1.55 0 Q-.25 -.25 0 -1.55Z" fill="#ffdf94" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -1.55 Q.25 -.25 1.55 0 Q.25 .25 0 1.55 Q-.25 .25 -1.55 0 Q-.25 -.25 0 -1.55Z" fill="#FFF6BB" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 </g>
 </g>

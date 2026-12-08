@@ -1,91 +1,27 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Thief 007: Safe Cracker Stethoscope (Normal) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Safe Cracker Stethoscope</title>
   <defs>
-    <!-- Steel Dial Gradient -->
-    <radialGradient id="dialSteel" cx="50%" cy="50%" r="50%">
-      <stop offset="70%" stop-color="#CFD8DC"/>
-      <stop offset="90%" stop-color="#90A4AE"/>
-      <stop offset="100%" stop-color="#607D8B"/>
-    </radialGradient>
-    
-    <!-- Rubber Tube Gradient -->
-    <linearGradient id="tubeBlack" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#212121"/>
-      <stop offset="40%" stop-color="#424242"/>
-      <stop offset="100%" stop-color="#212121"/>
-    </linearGradient>
-
-    <filter id="shadow">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
+    <linearGradient id="body" x1="0%" y1="0%" x2="84%" y2="100%"><stop stop-color="#A37FE7"/><stop offset=".46" stop-color="#542E98"/><stop offset="1" stop-color="#210B43"/></linearGradient>
+    <linearGradient id="accent" x1="0%" y1="8%" x2="76%" y2="100%"><stop stop-color="#9FFEE6"/><stop offset=".5" stop-color="#04E69A"/><stop offset="1" stop-color="#1A9B7B"/></linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#DEF0F5"/><stop offset=".62" stop-color="#80CDC8"/><stop offset="1" stop-color="#5B73AC"/></linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#5FFACA" stop-opacity=".85"/><stop offset=".45" stop-color="#11BA88" stop-opacity=".48"/><stop offset="1" stop-color="#244956" stop-opacity=".84"/></linearGradient>
   </defs>
-
-  <!-- Background Space -->
-  <rect x="0" y="0" width="512" height="512" fill="#1A1A1A" rx="32" opacity="0"/> 
-
-  <g transform="translate(256, 256)">
-    
-    <!-- Safe Door Background Surface -->
-    <rect x="-150" y="-150" width="300" height="300" rx="10" fill="#455A64" opacity="0.3"/>
-    
-    <!-- Safe Dial Group -->
-    <!-- Spinning Animation -->
-    <g>
-        <animateTransform attributeName="transform" type="rotate"
-            values="0 0 0; 360 0 0; 720 0 0; 700 0 0; 740 0 0; 720 0 0"
-            keyTimes="0; 0.4; 0.7; 0.8; 0.9; 1"
-            dur="4s"
-            repeatCount="indefinite"/>
-        
-        <!-- Dial Body -->
-        <circle cx="0" cy="0" r="80" fill="url(#dialSteel)" stroke="#37474F" stroke-width="4" filter="url(#shadow)"/>
-        
-        <!-- Ticks -->
-        <g stroke="#37474F" stroke-width="2">
-            <line x1="0" y1="-70" x2="0" y2="-80"/>
-            <line x1="0" y1="70" x2="0" y2="80"/>
-            <line x1="70" y1="0" x2="80" y2="0"/>
-            <line x1="-70" y1="0" x2="-80" y2="0"/>
-            <!-- Diagonals -->
-            <line x1="50" y1="-50" x2="56" y2="-56"/>
-            <line x1="-50" y1="-50" x2="-56" y2="-56"/>
-            <line x1="50" y1="50" x2="56" y2="56"/>
-            <line x1="-50" y1="50" x2="-56" y2="56"/>
-        </g>
-        
-        <!-- Knob Handle -->
-        <circle cx="0" cy="0" r="30" fill="#ECEFF1" stroke="#37474F" stroke-width="2"/>
-        <rect x="-5" y="-30" width="10" height="60" fill="#B0BEC5"/>
+  <ellipse cx="33" cy="55" rx="18" ry="2.3" fill="#170C32" opacity="0.27"/>
+  <path d="M18 12l-3 8q-3 9 4 14t13 0l4-8M29 37q-1 8 4 13t10 1l4-8" fill="none" stroke="#180C34" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M18 12l-3 8q-3 9 4 14t13 0l4-8M29 37q-1 8 4 13t10 1l4-8" fill="none" stroke="url(#body)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M17 16q-5 10 0 14m11 5 5-4m-3 10q1 7 6 8" fill="none" stroke="url(#shine)" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round" opacity="0.94"/>
+  <path d="M15 8l5 3-3 7-5-3Z" fill="url(#accent)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 21l5 2-3 7-5-2Z" fill="url(#accent)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <g opacity="1">
+      <circle cx="46" cy="35" r="11" fill="url(#body)" opacity="1" stroke="#180C34" stroke-width="1.4"/>
+      <circle cx="46" cy="35" r="7.8" fill="url(#accent)" opacity="1" stroke="#69FBCE" stroke-width="0.83"/>
+      <circle cx="46" cy="35" r="5" fill="#210442" opacity="1" stroke="#180C34" stroke-width="0.65"/>
+      <path d="M43 32h6m-3 0v5m-5-7q4-3 8-1" fill="none" stroke="url(#shine)" stroke-width="0.83" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+      <g opacity="1">
+      <animateTransform attributeName="transform" type="rotate" values="0 46 35;31 46 35;-24 46 35;0 46 35" dur="5.9s" repeatCount="indefinite"/>
+      <path d="M46 35l2-3" fill="none" stroke="url(#shine)" stroke-width="1.12" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
     </g>
-
-    <!-- Stethoscope Head (Held against safe) -->
-    <g transform="translate(-100, 80)">
-         <!-- Shadow underneath -->
-         <ellipse cx="0" cy="0" rx="40" ry="30" fill="black" opacity="0.4" filter="url(#shadow)"/>
-         
-         <!-- Metal Head -->
-         <circle cx="0" cy="0" r="35" fill="#90A4AE" stroke="#CFD8DC" stroke-width="4"/>
-         <circle cx="0" cy="0" r="10" fill="#546E7A"/>
-         
-         <!-- Tube Connection -->
-         <path d="M0,0 Q-20,0 -30,50 L-40,150" fill="none" stroke="url(#tubeBlack)" stroke-width="12" stroke-linecap="round">
-             <!-- Vibrate when dial stops (last keyframes of dial anim) -->
-             <animate attributeName="d" 
-                values="M0,0 Q-20,0 -30,50 L-40,150; M0,0 Q-25,0 -35,50 L-45,150; M0,0 Q-20,0 -30,50 L-40,150"
-                dur="0.24s"
-                repeatCount="indefinite"
-                begin="2.8s" end="4s"/> <!-- Vibrates during the 'finding' phase -->
-         </path>
+      <circle cx="46" cy="35" r="0.76" fill="url(#shine)" opacity="0.91"/>
     </g>
-
-    <!-- Click Sound Waves (Visualized) -->
-    <g transform="translate(0, 0)" opacity="0">
-        <circle cx="0" cy="0" r="90" fill="none" stroke="white" stroke-width="2">
-          <animate attributeName="r" values="90;90;105;123" dur="4s" keyTimes="0;.86;.95;1" repeatCount="indefinite"/>
-        </circle>
-        <animate attributeName="opacity" values="0;0;.8;0" dur="4s" keyTimes="0;.86;.95;1" repeatCount="indefinite"/>
-    </g>
-
-  </g>
+  <path d="M43 47l2-4m4-5h2" fill="none" stroke="url(#shine)" stroke-width="0.96" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
 </svg>

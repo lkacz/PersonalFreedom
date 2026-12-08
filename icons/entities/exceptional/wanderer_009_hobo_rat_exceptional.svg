@@ -1,219 +1,50 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- EXCEPTIONAL Hobo Rat - "Robo Rat" - Cybernetic traveler variant -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Hobo Rat – exceptional</title>
   <defs>
-    <linearGradient id="metalBody" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#78909C"/>
-      <stop offset="30%" style="stop-color:#B0BEC5"/>
-      <stop offset="70%" style="stop-color:#607D8B"/>
-      <stop offset="100%" style="stop-color:#455A64"/>
-    </linearGradient>
-    <linearGradient id="chrome" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#ECEFF1"/>
-      <stop offset="50%" style="stop-color:#90A4AE"/>
-      <stop offset="100%" style="stop-color:#546E7A"/>
-    </linearGradient>
-    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFB74D"/>
-      <stop offset="50%" style="stop-color:#FF8A65"/>
-      <stop offset="100%" style="stop-color:#E65100"/>
-    </linearGradient>
-    <linearGradient id="ledGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#00E5FF"/>
-      <stop offset="100%" style="stop-color:#00B8D4"/>
-    </linearGradient>
-    <filter id="techGlow">
-      <feGaussianBlur stdDeviation="2" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="ledGlowFilter">
-      <feGaussianBlur stdDeviation="1.5" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="body" x1="0%" y1="0%" x2="84%" y2="100%"><stop stop-color="#88F7F3"/><stop offset=".46" stop-color="#28E7E8"/><stop offset="1" stop-color="#395587"/></linearGradient>
+    <linearGradient id="accent" x1="0%" y1="8%" x2="76%" y2="100%"><stop stop-color="#FF98C1"/><stop offset=".5" stop-color="#EF1676"/><stop offset="1" stop-color="#771D5B"/></linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#D7F0F1"/><stop offset=".62" stop-color="#C7A1C4"/><stop offset="1" stop-color="#756EA2"/></linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#F97AB4" stop-opacity=".85"/><stop offset=".45" stop-color="#F11777" stop-opacity=".48"/><stop offset="1" stop-color="#741C58" stop-opacity=".84"/></linearGradient>
   </defs>
-  
-  <!-- Ground shadow -->
-  <ellipse cx="32" cy="58" rx="16" ry="4" fill="#37474F" opacity="0.3"/>
-  
-  <!-- Segmented mechanical tail with glowing joints -->
-  <g>
-    <!-- Tail segments -->
-    <rect x="46" y="48" width="6" height="4" rx="1" fill="url(#metalBody)" transform="rotate(-10 49 50)"/>
-    <rect x="51" y="45" width="5" height="3.5" rx="1" fill="url(#chrome)" transform="rotate(-25 53 46)"/>
-    <rect x="54" y="41" width="4" height="3" rx="1" fill="url(#metalBody)" transform="rotate(-40 56 42)"/>
-    <rect x="56" y="37" width="3" height="2.5" rx="1" fill="url(#chrome)" transform="rotate(-55 57 38)"/>
-    <!-- Joint LEDs -->
-    <circle cx="50" cy="47" r="1" fill="url(#ledGlow)" filter="url(#ledGlowFilter)">
-      <animate attributeName="opacity" values="1;0.4;1" dur="1.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="54" cy="43" r="0.8" fill="url(#ledGlow)" filter="url(#ledGlowFilter)">
-      <animate attributeName="opacity" values="0.4;1;0.4" dur="1.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="57" cy="38" r="0.6" fill="url(#ledGlow)" filter="url(#ledGlowFilter)">
-      <animate attributeName="opacity" values="1;0.4;1" dur="1.2s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-  
-  <!-- Back mechanical leg -->
-  <g>
-    <ellipse cx="42" cy="52" rx="5" ry="6" fill="url(#metalBody)"/>
-    <rect x="40" y="54" width="6" height="4" rx="1" fill="url(#chrome)"/>
-    <ellipse cx="43" cy="57" rx="3" ry="2" fill="#37474F"/>
-    <!-- Leg joint -->
-    <circle cx="42" cy="50" r="1.5" fill="#455A64" stroke="url(#copper)" stroke-width="0.5"/>
-  </g>
-  
-  <!-- Main body (metallic plating) -->
-  <ellipse cx="34" cy="44" rx="14" ry="10" fill="url(#metalBody)"/>
-  
-  <!-- Body panel lines -->
-  <g stroke="#455A64" stroke-width="0.5" fill="none" opacity="0.7">
-    <path d="M22 44 Q34 38, 46 44"/>
-    <path d="M24 48 L44 48"/>
-    <line x1="34" y1="36" x2="34" y2="52"/>
-  </g>
-  
-  <!-- Circuit patterns on body -->
-  <g stroke="url(#ledGlow)" stroke-width="0.4" fill="none" opacity="0.6">
-    <path d="M28 42 L32 42 L32 46 L36 46"/>
-    <path d="M38 40 L42 40 L42 44"/>
-    <circle cx="32" cy="42" r="1" fill="url(#ledGlow)" opacity="0.4">
-      <animate attributeName="opacity" values="0.2;0.6;0.2" dur="2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="42" cy="44" r="0.8" fill="url(#ledGlow)" opacity="0.3">
-      <animate attributeName="opacity" values="0.5;0.2;0.5" dur="1.8s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-  
-  <!-- Vent/exhaust on back -->
-  <g fill="#37474F">
-    <rect x="36" y="38" width="1" height="4" rx="0.5"/>
-    <rect x="38" y="38" width="1" height="4" rx="0.5"/>
-    <rect x="40" y="38" width="1" height="4" rx="0.5"/>
-  </g>
-  
-  <!-- Front mechanical leg -->
-  <g>
-    <ellipse cx="22" cy="52" rx="4" ry="5" fill="url(#metalBody)"/>
-    <rect x="19" y="54" width="5" height="4" rx="1" fill="url(#chrome)"/>
-    <ellipse cx="21" cy="57" rx="3" ry="2" fill="#37474F"/>
-    <circle cx="22" cy="50" r="1.2" fill="#455A64" stroke="url(#copper)" stroke-width="0.5"/>
-  </g>
-  
-  <!-- Head (robotic) -->
-  <ellipse cx="22" cy="36" rx="10" ry="9" fill="url(#metalBody)"/>
-  
-  <!-- Head panel lines -->
-  <path d="M14 36 Q22 30, 30 36" stroke="#455A64" stroke-width="0.5" fill="none"/>
-  
-  <!-- Mechanical ears (radar dish style) -->
-  <g>
-    <ellipse cx="14" cy="26" rx="5" ry="7" fill="url(#chrome)"/>
-    <ellipse cx="28" cy="26" rx="5" ry="7" fill="url(#chrome)"/>
-    <!-- Inner ear tech -->
-    <ellipse cx="14" cy="26" rx="3" ry="4" fill="#455A64"/>
-    <ellipse cx="28" cy="26" rx="3" ry="4" fill="#455A64"/>
-    <!-- Ear LEDs -->
-    <circle cx="14" cy="26" r="1.5" fill="url(#ledGlow)" filter="url(#ledGlowFilter)">
-      <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="28" cy="26" r="1.5" fill="url(#ledGlow)" filter="url(#ledGlowFilter)">
-      <animate attributeName="opacity" values="1;0.6;1" dur="2s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-  
-  <!-- Antenna on head -->
-  <line x1="20" y1="28" x2="20" y2="18" stroke="url(#copper)" stroke-width="1.5" stroke-linecap="round"/>
-  <circle cx="20" cy="16" r="2" fill="#00E5FF" filter="url(#ledGlowFilter)">
-    <animate attributeName="r" values="2;2.5;2" dur="1s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;0.7;1" dur="1s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- LED Eyes (glowing cyan) -->
-  <g>
-    <ellipse cx="18" cy="34" rx="3.5" ry="2.5" fill="#263238"/>
-    <ellipse cx="26" cy="34" rx="3.5" ry="2.5" fill="#263238"/>
-    <!-- Eye screens -->
-    <ellipse cx="18" cy="34" rx="2.5" ry="1.8" fill="url(#ledGlow)" filter="url(#ledGlowFilter)">
-      <animate attributeName="opacity" values="1;0.7;1;0.9;1" dur="2s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="26" cy="34" rx="2.5" ry="1.8" fill="url(#ledGlow)" filter="url(#ledGlowFilter)">
-      <animate attributeName="opacity" values="0.9;1;0.7;1;0.9" dur="2s" repeatCount="indefinite"/>
-    </ellipse>
-    <!-- Scan line effect -->
-    <rect x="15.5" y="33" width="5" height="0.5" fill="white" opacity="0.4">
-      <animate attributeName="y" values="32;36;32" dur="1.5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.4;0.1;0.4" dur="1.5s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="23.5" y="33" width="5" height="0.5" fill="white" opacity="0.4">
-      <animate attributeName="y" values="36;32;36" dur="1.5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.1;0.4;0.1" dur="1.5s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  
-  <!-- Snout (metallic) -->
-  <ellipse cx="16" cy="40" rx="4" ry="3" fill="url(#chrome)"/>
-  <path d="M13 38 L19 38" stroke="#455A64" stroke-width="0.3"/>
-  
-  <!-- Nose (sensor array) -->
-  <ellipse cx="13" cy="40" rx="1.5" ry="1" fill="#263238"/>
-  <circle cx="12.5" cy="39.5" r="0.5" fill="#00E5FF" filter="url(#ledGlowFilter)">
-    <animate attributeName="opacity" values="1;0.3;1" dur="0.8s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="13.5" cy="40.5" r="0.4" fill="#00E5FF" filter="url(#ledGlowFilter)">
-    <animate attributeName="opacity" values="0.3;1;0.3" dur="0.8s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Whiskers (wire/antenna style) -->
-  <g stroke="url(#copper)" stroke-width="0.6" fill="none">
-    <path d="M14 38 L4 34"/>
-    <path d="M14 40 L2 40"/>
-    <path d="M14 42 L4 46"/>
-  </g>
-  <!-- Whisker tips (LED) -->
-  <circle cx="4" cy="34" r="0.8" fill="#00E5FF" opacity="0.6"/>
-  <circle cx="2" cy="40" r="0.8" fill="#00E5FF" opacity="0.6"/>
-  <circle cx="4" cy="46" r="0.8" fill="#00E5FF" opacity="0.6"/>
-  
-  <!-- Bindle stick (metal pipe with wires) -->
-  <line x1="30" y1="32" x2="46" y2="26" stroke="#78909C" stroke-width="2.5" stroke-linecap="round"/>
-  <line x1="30" y1="32" x2="46" y2="26" stroke="url(#copper)" stroke-width="1" stroke-linecap="round"/>
-  
-  <!-- Bindle bundle (tech container/battery pack) -->
-  <rect x="40" y="18" width="12" height="12" rx="2" fill="url(#metalBody)" stroke="#455A64" stroke-width="0.5"/>
-  <!-- Container details -->
-  <rect x="42" y="20" width="3" height="2" rx="0.5" fill="#263238"/>
-  <rect x="42" y="23" width="8" height="1" rx="0.5" fill="url(#ledGlow)" opacity="0.6">
-    <animate attributeName="opacity" values="0.6;0.3;0.6" dur="2s" repeatCount="indefinite"/>
-  </rect>
-  <rect x="42" y="25" width="8" height="1" rx="0.5" fill="url(#ledGlow)" opacity="0.4">
-    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2s" repeatCount="indefinite"/>
-  </rect>
-  <rect x="42" y="27" width="8" height="1" rx="0.5" fill="url(#ledGlow)" opacity="0.5">
-    <animate attributeName="opacity" values="0.5;0.2;0.5" dur="1.5s" repeatCount="indefinite"/>
-  </rect>
-  <!-- Power indicator -->
-  <circle cx="47" cy="21" r="1.2" fill="#00E676" filter="url(#ledGlowFilter)">
-    <animate attributeName="opacity" values="1;0.5;1" dur="3s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Floating data particles -->
-  <g fill="url(#ledGlow)" opacity="0.5">
-    <circle cx="6" cy="20" r="1">
-      <animate attributeName="cy" values="20;16;20" dur="4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.5;0.8;0.5" dur="4s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="58" cy="28" r="0.8">
-      <animate attributeName="cy" values="28;24;28" dur="3s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="8" cy="48" r="0.6">
-      <animate attributeName="cy" values="48;44;48" dur="3.5s" repeatCount="indefinite"/>
-    </circle>
-  </g>
+  <ellipse cx="33" cy="52" rx="22" ry="2.3" fill="#170C32" opacity="0.27"/>
+  <path d="M43.1 38.7C49.3 40.1 56.4 44 59 40.1C60.8 37.2 57.4 34.8 55.8 36.3" fill="none" stroke="#180C34" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"><animate attributeName="d" values="M43.1 38.7C49.3 40.1 56.4 44 59 40.1C60.8 37.2 57.4 34.8 55.8 36.3;M43.1 38.7C49.3 39.2 55.7 42.9 57.9 38.3C59.1 35.4 56.7 33.7 54.8 35;M43.1 38.7C49.3 40.1 56.4 44 59 40.1C60.8 37.2 57.4 34.8 55.8 36.3" dur="6.5s" repeatCount="indefinite"/></path>
+  <path d="M43.1 38.7C49.3 40.1 56.4 44 59 40.1C60.8 37.2 57.4 34.8 55.8 36.3" fill="none" stroke="url(#accent)" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round" opacity="1"><animate attributeName="d" values="M43.1 38.7C49.3 40.1 56.4 44 59 40.1C60.8 37.2 57.4 34.8 55.8 36.3;M43.1 38.7C49.3 39.2 55.7 42.9 57.9 38.3C59.1 35.4 56.7 33.7 54.8 35;M43.1 38.7C49.3 40.1 56.4 44 59 40.1C60.8 37.2 57.4 34.8 55.8 36.3" dur="6.5s" repeatCount="indefinite"/></path>
+  <path d="M20.1 34.2q-3.9-.4-5.9 3.6l-.2 5-4.1 2.9.9 2.1 7.2-1 1.5-6.6 2.9-.5Z" fill="url(#glass)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39.5 36.3q5.4-4 8.6.1l-.5 4.2 5.4 3.2-1.2 2.3-5.9-.6-3.6-3.3Z" fill="url(#glass)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17.4 30.7Q22.9 23 34.4 23.5Q46.3 23.2 48.4 33.4Q49.3 40.7 41.5 43.7Q32.5 47.4 24.3 42.6Q17.3 39.6 17.4 30.7Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18.7 34.7q7.8 8.2 20.9 5.9 6.4-1.1 8.6-6.1.1 6.7-6.7 9.2-8.3 3.6-17.2-1.1-5.1-2.5-5.6-7.9Z" fill="url(#glass)" opacity="0.8"/>
+  <path d="M24.3 27.2q5.9-3.7 13.3-2.1l2.9 10.8-4.3 5.3-8.4-.9Z" fill="url(#accent)" stroke="#180C34" stroke-width="0.83" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 27.4q-.9 6.6 2.3 11.6l-2.6 1.1q-3.3-5.9-3-10.4Z" fill="#494471" stroke="#180C34" stroke-width="0.51" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 35.3h8.8v6.4q-1.4 2.8-4.7 2.1l-4.4-.9Z" fill="url(#accent)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32.6 36.9h7.4l-2.8 2.8h-2.5Z" fill="none" stroke="#180C34" stroke-width="0.58" stroke-linecap="round" stroke-linejoin="round" opacity="0.89"/>
+  <path d="M22.2 35.3q3.1-1.9 4.8.2l-2 6.7.6 4.3-3.7 3.7h-5.3q-1.5-.8-.5-2.3l4.8-3.2-.7-4.1Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36.9 37.1q4.8-4.2 8.2.3 1.6 2.6-.2 5.8l-4.3 3.3 3.5 2-.9 1.7-6.2.5-3.4-2.7.6-2.7 3.4-3.7-1.9-1.1Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22.9 37.4l-1.1 4.2m-5.1 6.5 4.7.4m15.6-9.9q2-2.6 5.3-1.7m-4.8 11.9 4.6.2" fill="none" stroke="#FFFEB8" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+  <path d="M18.7 48.5l-.7 1.2m2.7-1.2-.8 1.3m19.4-.6-.8 1m2.4-1.1-.7 1" fill="none" stroke="#180C34" stroke-width="0.46" stroke-linecap="round" stroke-linejoin="round" opacity="0.63"/>
+  <path d="M14.7 25.1q-5-4.9-1.8-8.5 3.5-2.5 6.5 4Z" fill="url(#accent)" stroke="#180C34" stroke-width="0.84" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5.5 31.1l3.6-3.6 5-1.9q1.3-4.4 7.1-4.1 6.5.1 8.4 7.9.8 5.5-4.6 7.3-7.1 1.8-12-2.2l-5.6-.5Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <g opacity="1">
+      <animateTransform attributeName="transform" type="rotate" values="0 22 25;6 22 25;-4 22 25;0 22 25" dur="6.9s" repeatCount="indefinite"/>
+      <ellipse cx="23.3" cy="21.8" rx="4.3" ry="5.4" fill="url(#body)" opacity="1" stroke="#180C34" stroke-width="0.94"/>
+      <ellipse cx="23.4" cy="22" rx="2.43" ry="3.5" fill="url(#accent)" opacity="1"/>
+    </g>
+  <g opacity="1" transform="rotate(-6 17.2 28)">
+      <g opacity="1" transform="translate(0 28)">
+      <g opacity="1">
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .1;1 1;1 1" keyTimes="0;.64;.67;.70;1" dur="6.6s" repeatCount="indefinite"/>
+      <g opacity="1" transform="translate(0 -28)">
+      <ellipse cx="17.2" cy="28" rx="1.48" ry="1" fill="#FE61A4" opacity="1" stroke="#180C34" stroke-width="0.43"/>
+      <ellipse cx="16.82" cy="28.05" rx="0.65" ry="0.76" fill="#4E492B" opacity="1"/>
+      <circle cx="16.63" cy="27.6" r="0.31" fill="#FFFCD3" opacity="1"/>
+    </g>
+    </g>
+    </g>
+    </g>
+  <circle cx="6.6" cy="31.5" r="0.86" fill="#F9066F" opacity="1" stroke="#180C34" stroke-width="0.45"/>
+  <path d="M9.2 32.2l-5.3-1m5.9 2.3-5.2.3m10.4-9q1.7-2.3 4.3-2.5m2.6 11.2q2.8-.7 3.7-2.6m2.5-4.6q4.2-1.5 8.4-1" fill="none" stroke="#FFFEB8" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+  <path d="M14.7 25.2l6.8-1.1 1.9 2.6-1.3 3.1-6.9.6Z" fill="url(#accent)" stroke="#180C34" stroke-width="0.84" stroke-linecap="round" stroke-linejoin="round"/>
+  <g opacity="1">
+      <animate attributeName="opacity" values="1;0.42;1" dur="6s" repeatCount="indefinite"/>
+      <ellipse cx="17.9" cy="27.4" rx="1.8" ry="0.66" fill="#FFFEA4" opacity="0.85"/>
+    </g>
 </svg>

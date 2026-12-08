@@ -1,93 +1,42 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- EXCEPTIONAL Bubbling Flask - Volcanic lava flask variant -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Bubbling Flask – exceptional</title>
   <defs>
-    <linearGradient id="obsidianGlass" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#37474F;stop-opacity:0.9"/>
-      <stop offset="30%" style="stop-color:#263238;stop-opacity:0.7"/>
-      <stop offset="70%" style="stop-color:#37474F;stop-opacity:0.5"/>
-      <stop offset="100%" style="stop-color:#1A1A1A;stop-opacity:0.8"/>
-    </linearGradient>
-    <linearGradient id="lavaLiquid" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" style="stop-color:#BF360C"/>
-      <stop offset="30%" style="stop-color:#E65100"/>
-      <stop offset="50%" style="stop-color:#FF6D00"/>
-      <stop offset="70%" style="stop-color:#FF9100"/>
-      <stop offset="100%" style="stop-color:#FFAB00"/>
-    </linearGradient>
-    <linearGradient id="fireGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FF6D00"/>
-      <stop offset="100%" style="stop-color:#FF3D00"/>
-    </linearGradient>
-    <filter id="lavaGlow">
-      <feGaussianBlur stdDeviation="2.5" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="body" x1="0%" y1="0%" x2="84%" y2="100%"><stop stop-color="#FF91BA"/><stop offset=".46" stop-color="#F82175"/><stop offset="1" stop-color="#88265E"/></linearGradient>
+    <linearGradient id="accent" x1="0%" y1="8%" x2="76%" y2="100%"><stop stop-color="#FFFD98"/><stop offset=".5" stop-color="#FFFC32"/><stop offset="1" stop-color="#FEFA00"/></linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#FAE4E0"/><stop offset=".62" stop-color="#E8D4AD"/><stop offset="1" stop-color="#CAB955"/></linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#FFFD90" stop-opacity=".85"/><stop offset=".45" stop-color="#FFFB11" stop-opacity=".48"/><stop offset="1" stop-color="#957727" stop-opacity=".84"/></linearGradient>
   </defs>
-  
-  <!-- Volcanic aura -->
-  <ellipse cx="32" cy="36" rx="26" ry="26" fill="url(#fireGlow)" filter="url(#lavaGlow)" opacity="0.2"/>
-  
-  <!-- Shadow (hot) -->
-  <ellipse cx="34" cy="60" rx="16" ry="3" fill="#BF360C" opacity="0.2"/>
-  
-  <!-- Flask body (obsidian black) -->
-  <path d="M22 56 L12 56 Q8 56, 10 52 L26 20 L26 10 L38 10 L38 20 L54 52 Q56 56, 52 56 L42 56" 
-        fill="url(#obsidianGlass)" stroke="#37474F" stroke-width="1"/>
-  
-  <!-- Neck -->
-  <rect x="26" y="6" width="12" height="16" fill="url(#obsidianGlass)" stroke="#455A64" stroke-width="1"/>
-  
-  <!-- Rim (dark metal) -->
-  <ellipse cx="32" cy="6" rx="7" ry="2" fill="#37474F" stroke="#455A64" stroke-width="0.5"/>
-  
-  <!-- MOLTEN LAVA LIQUID -->
-  <path d="M14 52 L26 24 L38 24 L50 52 Q52 54, 48 54 L16 54 Q12 54, 14 52" 
-        fill="url(#lavaLiquid)" filter="url(#lavaGlow)"/>
-  
-  <!-- Lava surface crust pattern -->
-  <g stroke="#BF360C" stroke-width="1" fill="none" opacity="0.5">
-    <path d="M20 48 Q28 46, 36 48 Q44 50, 48 48"/>
-    <path d="M24 44 Q32 42, 40 44"/>
-  </g>
-  
-  <!-- Fire bubbles -->
-  <g filter="url(#lavaGlow)">
-    <circle cx="24" cy="44" r="3" fill="#FFAB00" opacity="0.8">
-      <animate attributeName="cy" values="48;36;28" dur="2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.8;0.4;0" dur="2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="32" cy="50" r="2.5" fill="#FF6D00" opacity="0.7">
-      <animate attributeName="cy" values="50;38;26" dur="1.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.7;0.3;0" dur="1.8s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="40" cy="46" r="2" fill="#FF9100" opacity="0.6">
-      <animate attributeName="cy" values="46;32;20" dur="2.2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.6;0.2;0" dur="2.2s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-  
-  <!-- Steam/smoke from top -->
-  <g fill="#757575" opacity="0.4" filter="url(#lavaGlow)">
-    <circle cx="30" cy="2" r="2">
-      <animate attributeName="cy" values="4;-4;-12" dur="3s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.4;0.2;0" dur="3s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="34" cy="0" r="1.5">
-      <animate attributeName="cy" values="2;-6;-14" dur="2.5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.3;0.1;0" dur="2.5s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-  
-  <!-- Ember sparks -->
-  <circle cx="18" cy="38" r="1.5" fill="#FFAB00" filter="url(#lavaGlow)"/>
-  <circle cx="46" cy="42" r="1" fill="#FF6D00" filter="url(#lavaGlow)"/>
-  <circle cx="14" cy="46" r="1.2" fill="#FF3D00" filter="url(#lavaGlow)"/>
-  
-  <!-- Sparkles -->
-  <circle cx="8" cy="24" r="1.5" fill="white" opacity="0.8"/>
-  <circle cx="56" cy="28" r="1" fill="#FFAB00" opacity="0.7"/>
+  <ellipse cx="32" cy="55" rx="22" ry="2.3" fill="#170C32" opacity="0.27"/>
+  <path d="M26 14h12v16l13 17q4 5-2 8H15q-6-2-2-8l13-17Z" fill="url(#glass)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 39q6-3 11 0t11-1l8 12q1 3-4 3H17q-4 0-3-3Z" fill="url(#accent)"/>
+  <path d="M23 11h18v5H23Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 13h12m-10 5v13L17 48m-1 2q-1 2 5 2h8m12-16 6 10" fill="none" stroke="url(#shine)" stroke-width="1.16" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+  <path d="M21 39q6-3 11 0t11-1" fill="none" stroke="#8CFCD2" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"><animate attributeName="d" values="M21 39q6-3 11 0t11-1;M21 39q5-1 11-2t11 1;M21 39q6-3 11 0t11-1" dur="5.4s" repeatCount="indefinite"/></path>
+  <g opacity="1">
+      <animateTransform attributeName="transform" type="translate" values="0 0;-.6 -5;0 0" dur="4.8s" repeatCount="indefinite"/>
+      <circle cx="30" cy="47" r="2" fill="#90FDD3" opacity="0.78"/>
+      <circle cx="24" cy="49" r="1.1" fill="#A4FEDA" opacity="0.79"/>
+    </g>
+  <g opacity="1">
+      <animateTransform attributeName="transform" type="translate" values="0 0;1 -5;0 0" dur="5.7s" repeatCount="indefinite"/>
+      <circle cx="39" cy="47" r="1.35" fill="#FF66AB" opacity="0.87"/>
+    </g>
+  <path d="M43 40l-4 1m6 3-4 1m5 3-4 1" fill="none" stroke="#92FDD4" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+  <g opacity="1">
+      <animate attributeName="opacity" values="1;0.26;1" dur="4.5s" repeatCount="indefinite"/>
+      <path d="M25 9q-4-4 0-5m13 4q4-4 0-5" fill="none" stroke="#B0FEDF" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  <g opacity="1">
+      <defs><radialGradient id="heated-flask-light"><stop offset="0" stop-color="#2CFFFD" stop-opacity="0.6"/><stop offset=".52" stop-color="#2CFFFD" stop-opacity="0.252"/><stop offset="1" stop-color="#2CFFFD" stop-opacity="0"/></radialGradient></defs>
+      <g opacity="1">
+      <animate attributeName="opacity" values="1;0.67;1" dur="4.8s" repeatCount="indefinite"/>
+      <ellipse cx="33" cy="46" rx="14.2" ry="8.9" fill="url(#heated-flask-light)" opacity="1"/>
+    </g>
+    </g>
+  <path d="M22 41q7-1 11 2t11-1" fill="none" stroke="#A7FEDC" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.94"/>
+  <circle cx="33" cy="31" r="1.24" fill="url(#shine)" opacity="0.86"/>
+  <g opacity="1">
+      <animate attributeName="opacity" values="1;0.36;1" dur="3.6s" repeatCount="indefinite"/>
+      <path d="M34.25 36q1.4 -0.35 1.75 -1.75q0.35 1.4 1.75 1.75q-1.4 0.35 -1.75 1.75q-0.35 -1.4 -1.75 -1.75Z" fill="url(#shine)"/>
+    </g>
 </svg>

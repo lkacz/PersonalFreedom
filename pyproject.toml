@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "personal-liberty"
-version = "6.0.44"
+version = "6.0.45"
 description = "Gamified Windows application that blocks distracting websites during focus sessions with hero progression"
 readme = "README.md"
 license = {text = "MIT"}
@@ -63,7 +63,7 @@ personal-freedom = "focus_blocker_qt:main"
 [tool.setuptools]
 packages = ["city", "entitidex", "storybook", "personal_liberty_assets.icons", "personal_liberty_assets.voices"]
 py-modules = [
-    "__version__", "app_utils", "browser_monitor", "bypass_logger", "city_sounds", "city_tab",
+    "__version__", "app_theme", "app_utils", "browser_monitor", "bypass_logger", "city_sounds", "city_tab",
     "core_logic", "emergency_cleanup_dialog", "emoji_tokens", "entitidex_tab", "entity_drop_dialog",
     "entity_encounter_dialog", "eye_protection_tab", "eye_protection_tips", "focus_blocker",
     "focus_blocker_qt", "game_state", "gamification", "hero_performance_telemetry", "hero_svg_system",

@@ -942,6 +942,13 @@ class GameStateManager(QtCore.QObject):
         """Request all connected components to do a full refresh."""
         self._log_change("full_refresh_requested", "")
         self._emit(self.full_refresh_required)
+
+    def reset_adventure(self) -> bool:
+        """Restart gameplay once outstanding rewards have settled."""
+        if self._batch_mode or not self._blocker.reset_adventure():
+            return False
+        self.request_full_refresh()
+        return True
     
     # === Convenience Methods for Complex Operations ===
     

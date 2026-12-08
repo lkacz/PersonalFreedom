@@ -3,9 +3,9 @@
     <!-- Hyperspace Center Gradient (Bright Yellow to Orange to Dark) -->
     <radialGradient id="hyperCore" cx="0.5" cy="0.5" r="0.5">
        <stop offset="0%" stop-color="#fff" />
-       <stop offset="20%" stop-color="#fef08a" /> <!-- Yellow-200 -->
-       <stop offset="50%" stop-color="#f97316" /> <!-- Orange-500 -->
-       <stop offset="100%" stop-color="#7c2d12" stop-opacity="0" /> <!-- Dark Orange Transparent -->
+       <stop offset="20%" stop-color="#FFFFB0" /> <!-- Yellow-200 -->
+       <stop offset="50%" stop-color="#FF9D29" /> <!-- Orange-500 -->
+       <stop offset="100%" stop-color="#6B2949" stop-opacity="0" /> <!-- Dark Orange Transparent -->
     </radialGradient>
 
     <!-- Speed Blur Filter -->
@@ -15,7 +15,7 @@
 
     <!-- Cockpit Lighting Overlay (Orange tint) -->
     <linearGradient id="cockpitDash" x1="0" y1="0" x2="0" y2="1">
-       <stop offset="0%" stop-color="#f97316" stop-opacity="0.1"/>
+       <stop offset="0%" stop-color="#FF9D29" stop-opacity="0.1"/>
        <stop offset="100%" stop-color="#c2410c" stop-opacity="0.5"/>
     </linearGradient>
   </defs>
@@ -34,7 +34,7 @@
       <!-- BLURRED SPEED STREAKS -->
       <g filter="url(#speed)">
           <!-- Streak Group 1 -->
-          <g stroke="#fbbf24" stroke-width="2" stroke-linecap="round">
+          <g stroke="#FFFB00" stroke-width="2" stroke-linecap="round">
              <line x1="10" y1="10" x2="60" y2="60">
                  <animate attributeName="x2" values="20;100" dur="0.5s" repeatCount="indefinite"/>
                  <animate attributeName="y2" values="20;100" dur="0.5s" repeatCount="indefinite"/>
@@ -58,7 +58,7 @@
           </g>
     
           <!-- Streak Group 2 (Offset, Warmer Orange) -->
-          <g stroke="#f97316" stroke-width="3" stroke-linecap="round" opacity="0.8">
+          <g stroke="#FF9D29" stroke-width="3" stroke-linecap="round" opacity="0.8">
              <line x1="0" y1="-10" x2="0" y2="-100">
                  <animate attributeName="y2" values="-20;-180" dur="0.2s" repeatCount="indefinite"/>
                  <animate attributeName="opacity" values="0;1;0" dur="0.2s" repeatCount="indefinite"/>
@@ -87,16 +87,16 @@
       <path d="M0 220 V170 L40 160 L60 170 H120 L140 160 L180 170 V220 H0 Z" fill="#292524" stroke="#44403c"/>
       
       <!-- Orange Warning Lights / Speed Indicators -->
-      <rect x="10" y="180" width="20" height="5" fill="#ef4444">
-          <animate attributeName="fill" values="#ef4444;#7f1d1d;#ef4444" dur="0.5s" repeatCount="indefinite"/>
+      <rect x="10" y="180" width="20" height="5" fill="#FF006E">
+          <animate attributeName="fill" values="#FF006E;#7D1854;#FF006E" dur="0.5s" repeatCount="indefinite"/>
       </rect>
-      <rect x="150" y="180" width="20" height="5" fill="#ef4444">
-          <animate attributeName="fill" values="#ef4444;#7f1d1d;#ef4444" dur="0.5s" repeatCount="indefinite"/>
+      <rect x="150" y="180" width="20" height="5" fill="#FF006E">
+          <animate attributeName="fill" values="#FF006E;#7D1854;#FF006E" dur="0.5s" repeatCount="indefinite"/>
       </rect>
 
       <!-- Speedometer Digital Readout Simulation -->
       <path d="M60 170 H120 V190 H60 Z" fill="#431407"/>
-      <path d="M65 180 H115" stroke="#f97316" stroke-width="2" stroke-dasharray="2,2"/>
+      <path d="M65 180 H115" stroke="#FF9D29" stroke-width="2" stroke-dasharray="2,2"/>
       
       <!-- Window Frame (Pillars) -->
       <path d="M0 0 L20 0 L10 100 L0 120 Z" fill="#292524" opacity="0.9"/>

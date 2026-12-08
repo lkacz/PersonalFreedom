@@ -2,27 +2,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220">
 <defs>
         <linearGradient id="civicCowlcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-          <stop offset="0%" stop-color="#66727a"/>
-          <stop offset="33%" stop-color="#344149"/>
-          <stop offset="67%" stop-color="#17202b"/>
-          <stop offset="100%" stop-color="#344149"/>
+          <stop offset="0%" stop-color="#D3AEFF"/>
+          <stop offset="33%" stop-color="#7330DA"/>
+          <stop offset="67%" stop-color="#360669"/>
+          <stop offset="100%" stop-color="#7330DA"/>
         </linearGradient>
     <!-- Common Grey Hood -->
     <linearGradient id="hoodieCommon" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#546E7A"/>
-        <stop offset="100%" stop-color="#37474F"/>
+        <stop offset="0%" stop-color="#D3AEFF"/>
+        <stop offset="100%" stop-color="#360669"/>
     </linearGradient>
 
     <!-- Simple Grey Strings (No Glow) -->
     <linearGradient id="stringGradCommon" x1="0" y1="0" x2="0" y2="1">
-       <stop offset="0%" stop-color="#CFD8DC"/>
-       <stop offset="100%" stop-color="#B0BEC5"/>
+       <stop offset="0%" stop-color="#D3AEFF"/>
+       <stop offset="100%" stop-color="#360669"/>
     </linearGradient>
 
     <!-- Common Face Shadow -->
     <radialGradient id="faceShadow" cx="50%" cy="50%" r="50%">
-        <stop offset="70%" stop-color="#000000"/>
-        <stop offset="100%" stop-color="#263238"/>
+        <stop offset="70%" stop-color="#210A49"/>
+        <stop offset="100%" stop-color="#00B080"/>
     </radialGradient>
 </defs>
 
@@ -38,10 +38,10 @@
       <path d="M129 -10 Q114 -65 53 -86 Q24 -95 8 -91 Q48 -66 64 -26 Q76 12 60 49 L89 54 Q115 30 127 14Z" fill="url(#civicCowlcommon)"/>
       <path d="M-126 22 Q-96 56 -60 53 L-42 73 -18 88 Q-48 103 -77 96 Q-112 73 -126 39Z" fill="url(#civicCowlcommon)"/>
       <path d="M126 25 Q99 56 60 53 L41 72 17 89 Q42 104 77 96 Q111 75 126 43Z" fill="url(#civicCowlcommon)"/>
-      <path d="M-124 -13 Q-98 -68 -53 -82 M18 -92 Q76 -90 111 -52 M-115 50 Q-92 78 -61 80 M61 79 Q89 74 107 58" fill="none" stroke="#9ca8a7" stroke-width="2.4"/>
-      <path d="M-52 -116 Q-15 -134 9 -125 L31 -115 M-109 19 L-86 30 M92 27 L108 15" fill="none" stroke="#9ca8a7" stroke-width="2"/>
-      <path d="M-7 -139 L7 -140 17 -131 8 -120 -4 -122 -12 -130Z" fill="#344149" stroke="#9ca8a7" stroke-width="2"/>
-      <path d="M-5 -130 L0 -126 9 -134" fill="none" stroke="#9ca8a7" stroke-width="2.2"/>
+      <path d="M-124 -13 Q-98 -68 -53 -82 M18 -92 Q76 -90 111 -52 M-115 50 Q-92 78 -61 80 M61 79 Q89 74 107 58" fill="none" stroke="#924DF9" stroke-width="2.4"/>
+      <path d="M-52 -116 Q-15 -134 9 -125 L31 -115 M-109 19 L-86 30 M92 27 L108 15" fill="none" stroke="#924DF9" stroke-width="2"/>
+      <path d="M-7 -139 L7 -140 17 -131 8 -120 -4 -122 -12 -130Z" fill="#5C23B6" stroke="#924DF9" stroke-width="2"/>
+      <path d="M-5 -130 L0 -126 9 -134" fill="none" stroke="#924DF9" stroke-width="2.2"/>
     </g>
     <ellipse cx="0" cy="10" rx="60" ry="70" fill="url(#faceShadow)"/>
 
@@ -49,12 +49,12 @@
     <g transform="translate(0, -5)">
         <!-- Left Eye Line -->
         <g transform="translate(-22, 0)">
-            <path d="M-10 0 L10 0" stroke="#212121" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+            <path d="M-10 0 L10 0" stroke="#2B0253" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
         </g>
 
         <!-- Right Eye Line -->
         <g transform="translate(22, 0)">
-            <path d="M-10 0 L10 0" stroke="#212121" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+            <path d="M-10 0 L10 0" stroke="#2B0253" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
         </g>
     </g>
 

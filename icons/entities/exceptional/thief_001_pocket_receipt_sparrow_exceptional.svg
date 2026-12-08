@@ -1,94 +1,66 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Thief 001: Pocket Receipt Sparrow (Exceptional) - Silver Audit Grade -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Pocket Receipt Sparrow (Exceptional)</title>
   <defs>
-    <!-- Silver Paper Gradient -->
-    <linearGradient id="paperSilver" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ECEFF1"/>
-      <stop offset="30%" stop-color="#CFD8DC"/>
-      <stop offset="70%" stop-color="#B0BEC5"/> <!-- Metallic sheen -->
-      <stop offset="100%" stop-color="#90A4AE"/>
+    <linearGradient id="thief-001-pocket-receipt-sparrow-exceptional-primaries" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#EAE3DD" />
+      <stop offset="0.5" stop-color="#CDBDC0" />
+      <stop offset="1" stop-color="#766884" />
     </linearGradient>
-
-    <!-- Audit Blue Glow -->
-    <filter id="auditGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2" result="blur"/>
-      <feFlood flood-color="#00E5FF" flood-opacity="0.8" result="color"/>
-      <feComposite in="color" in2="blur" operator="in" result="coloredBlur"/>
-      <feComposite in="SourceGraphic" in2="coloredBlur" operator="over"/>
-    </filter>
+    <linearGradient id="thief-001-pocket-receipt-sparrow-exceptional-breast" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#F5EBDE" />
+      <stop offset="0.5" stop-color="#E0D4D2" />
+      <stop offset="1" stop-color="#AC9BA6" />
+    </linearGradient>
+    <linearGradient id="thief-001-pocket-receipt-sparrow-exceptional-crown" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#DDD1D0" />
+      <stop offset="0.5" stop-color="#BFABB3" />
+      <stop offset="1" stop-color="#71627E" />
+    </linearGradient>
+    <linearGradient id="thief-001-pocket-receipt-sparrow-exceptional-receipt" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#F7F3E8" />
+      <stop offset="0.5" stop-color="#E2DAD7" />
+      <stop offset="1" stop-color="#C5B5B6" />
+    </linearGradient>
   </defs>
-
-  <!-- Background Space -->
-  <rect x="0" y="0" width="512" height="512" fill="#1A1A1A" rx="32" opacity="0"/> 
-
-  <!-- Main Floating Group -->
-  <g transform="translate(256, 256)">
-    <!-- Confident Stable Hover -->
-    <animateTransform attributeName="transform" type="translate"
-      values="256, 256; 256, 250; 256, 256"
-      dur="4s"
-      repeatCount="indefinite"
-      calcMode="spline"
-      keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
-
-    <!-- The Silver Sparrow -->
-    <g transform="rotate(-5)">
-        <!-- Back Wing (Far side) -->
-        <path d="M-20,-20 L-110,-90 L-40,10 Z" fill="#90A4AE" stroke="#00E5FF" stroke-width="1">
-            <animateTransform attributeName="transform" type="rotate" values="0 -20 0; -10 -20 0; 0 -20 0" dur="1s" repeatCount="indefinite"/>
-        </path>
-
-        <!-- Body Main Fold -->
-        <path d="M-70,0 L70,0 L0,55 Z" fill="url(#paperSilver)" stroke="#546E7A" stroke-width="1"/>
-        
-        <!-- Tail Feathers (High-Res Barcode) -->
-        <g transform="translate(-70, 0) rotate(10)">
-            <path d="M0,0 L-50,-25 L-50,25 Z" fill="url(#paperSilver)"/>
-            <!-- Clean Laser Edge -->
-            <path d="M-50,-25 L-50,25" stroke="#00E5FF" stroke-width="2" stroke-dasharray="2,2" filter="url(#auditGlow)">
-                <animate attributeName="opacity" values="0.5; 1; 0.5" dur="1s" repeatCount="indefinite"/>
-            </path>
+  <g transform="translate(2.56 2.56) scale(.92)">
+    <g>
+      <animateTransform attributeName="transform" values="0 0;.5 -1.2;0 0;-.4 .55;0 0" dur="6.4s" repeatCount="indefinite" type="translate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+      <g>
+        <animateTransform attributeName="transform" values="0 34 29;-7.2 34 29;3.7 34 29;0 34 29" dur="4.2s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        <path d="M29 30Q37 24 43 16 48 10 55 10q-.2 4.1-4.8 7.5l4.1-1.2q-1.2 4.1-6.6 7.1l3.7-.4q-1.2 3.1-4.5 4.7l-7.4 5Z" fill="url(#thief-001-pocket-receipt-sparrow-exceptional-primaries)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M32 31q9-4 17-11m-5.7 1.8 3.7-5.3m.5 7 4.4-4.4m-8 8.6 3.1-2.5" fill="none" opacity="0.76" stroke="#F5F1EA" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+      <path d="M23 33q-7 1.3-15 6.5l3.9 1.4 3.6-.5-3 3.2 4 .3 7.8-4.2Z" fill="url(#thief-001-pocket-receipt-sparrow-exceptional-primaries)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M11 40.1l8.4-4.6m-4.8 7.2 6.1-4.2" fill="none" opacity="0.8" stroke="#F5F1EA" stroke-width="0.57" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M16 38.8Q20.2 33 28 29.6q3.9-1.1 5.2-4.3 1.9-5.2 6.7-5.8 5.9-.3 8.4 3.2 2.4 5-1 9.3l-3.2 1.8q-2.5 5-9.6 7.9-9.4 3.3-16.7-1.1Z" fill="url(#thief-001-pocket-receipt-sparrow-exceptional-breast)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M35.7 28.7q-2.1-3 .3-6.5 3.2-2.4 6.4-2.2 4.8 1 6 4.8l-1.9 3.3-2.3 2q-1.9-2.9-4.7-2.5l-2.7 2.7Z" fill="url(#thief-001-pocket-receipt-sparrow-exceptional-crown)" />
+      <path d="M37 31.7q4.2-2.3 6.3.8-2.3 3.8-5.4 4l-3 .3.1-3Z" fill="#D7106C" opacity=".86" />
+      <path d="M29 42l-.2 2.2 1.9 .4m3.3-4-.2 1.7 3 .5" fill="none" opacity="0.84" stroke="#D7106C" stroke-width="0.89" stroke-linejoin="round" stroke-linecap="round" />
+      <g>
+        <animateTransform attributeName="transform" values="0 32 33;8.6 32 33;-4.7 32 33;0 32 33" dur="4.2s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        <g>
+          <animateTransform attributeName="transform" values="0 15 28;5.3 15 28;-3.7 15 28;0 15 28" dur="4.2s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+          <path d="M22 26Q15 20 7 20q1 4 7 7l-7-2q1.5 4 7.6 6l-5 .3q1.6 3.1 9.9 5l4.9-2.3Z" fill="url(#thief-001-pocket-receipt-sparrow-exceptional-primaries)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+          <path d="M9 22l8.5 4.5m-9.1-.3 10.2 4.8m-7.1.9 9.2 3" fill="none" opacity="0.75" stroke="#F5F1EA" stroke-width="0.61" stroke-linejoin="round" stroke-linecap="round" />
         </g>
-
-        <!-- Head / Beak -->
-        <path d="M30,-20 L90,-10 L60,0 Z" fill="url(#paperSilver)" stroke="#546E7A" stroke-width="1"/>
-        
-        <!-- Audit Glyphs on Body (Glowing) -->
-        <g opacity="0.9" fill="#00E5FF">
-            <rect x="-30" y="15" width="40" height="2"/>
-            <rect x="-30" y="22" width="50" height="2"/>
-            <rect x="-30" y="29" width="30" height="2"/>
-            <circle cx="0" cy="40" r="3">
-                <animate attributeName="opacity" values="0; 1; 0" dur="2s" repeatCount="indefinite"/>
-            </circle>
-        </g>
-        
-        <!-- Near Wing (Front side) -->
-        <path d="M0,-20 L-70,-110 L25,10 Z" fill="url(#paperSilver)" stroke="#00E5FF" stroke-width="1">
-             <animateTransform attributeName="transform" type="rotate" values="0 0 0; 15 0 0; 0 0 0" dur="1s" repeatCount="indefinite"/>
-        </path>
-        
-        <!-- Trailing Audit Spark (Wingtip) -->
-        <circle cx="-60" cy="-100" r="2" fill="#00E5FF" filter="url(#auditGlow)">
-             <animate attributeName="opacity" values="0; 1; 0" dur="1s" repeatCount="indefinite" begin="0.3s"/>
-             <animateTransform attributeName="transform" type="translate" values="0,0; -10,10" dur="1s" repeatCount="indefinite" begin="0.3s"/>
-        </circle>
-        
-        <!-- Eye (Glowing) -->
-        <circle cx="65" cy="-8" r="3" fill="#00E5FF" filter="url(#auditGlow)">
-             <animate attributeName="opacity" values="0.7; 1; 0.7" dur="2s" repeatCount="indefinite"/>
-        </circle>
+        <path d="M17 25q3-1.5 7 .1 7 2 11 6.7l-3 5.2q-4.5 3.3-11-.7l.3-3.2-3.6-3.1Z" fill="url(#thief-001-pocket-receipt-sparrow-exceptional-primaries)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M19 26.4q4.8 0 11.7 5.5m-11.4-3q1.5 1.3 4.9 2.2m-3 1.1 3.2 1.4m3-.2 3.7 1.4" fill="none" opacity="0.89" stroke="#F5F1EA" stroke-width="0.76" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+      <ellipse cx="44.1" cy="24.9" rx="1.98" ry="1.92" fill="#38234B" />
+      <ellipse cx="44.1" cy="24.9" rx="1.43" ry="1.38" fill="#87FCD0" />
+      <ellipse cx="44.370000000000005" cy="25.02" rx="0.7865" ry="0.9384" fill="#3F1544" />
+      <ellipse cx="43.72" cy="24.25" rx="0.3861" ry="0.3174" fill="#CBFEE7" />
+      <ellipse cx="44.1" cy="24.939999999999998" rx="1.5799999999999998" ry="0" fill="#E0D50F">
+        <animate attributeName="ry" values="0;0;1.58;0;0" keyTimes="0;.88;.9;.93;1" dur="6.8s" repeatCount="indefinite" />
+      </ellipse>
+      <path d="M39.3 23.2q2.2-1.6 4.3-.8" fill="none" opacity="0.91" stroke="#F5F1EA" stroke-width="0.76" stroke-linejoin="round" stroke-linecap="round" />
+      <g>
+        <animateTransform attributeName="transform" values="0 51.8 27.5;7.2 51.8 27.5;-6.2 51.8 27.5;0 51.8 27.5" dur="4.8s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        <path d="M51.8 27.2l5.6 1.7q.1 7.4-2.7 14l-2-.7-1.1.9-1.2-.7-1.6.5q2.6-7.3 3-15.7Z" fill="url(#thief-001-pocket-receipt-sparrow-exceptional-receipt)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M53.2 30.7l2.3.9m-2.6 1.5 2.1 .8m-2.6 1.4 2 .5m-2.5 3.2 .7.2m.5-1.1 .7.3m-2.6 2.2 2.3 .6" fill="none" opacity="0.69" stroke="#D7106C" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+      <path d="M47.2 25.5q2.2-.1 4.4 1.7l.9.8-3.8 1.2-2-1.7Z" fill="#FCF947" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M48.4 27.2l2.3.6" fill="none" opacity="0.94" stroke="#F5F1EA" stroke-width="0.63" stroke-linejoin="round" stroke-linecap="round" />
     </g>
-    
-    <!-- Holographic Verified Stamp -->
-    <g transform="translate(70, 50) rotate(15)">
-        <circle cx="0" cy="0" r="25" fill="none" stroke="#00E5FF" stroke-width="2" filter="url(#auditGlow)">
-             <animate attributeName="r" values="25; 26; 25" dur="3s" repeatCount="indefinite"/>
-        </circle>
-        <path d="M-15,0 L-5,10 L15,-10" fill="none" stroke="#00E5FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#auditGlow)">
-            <animate attributeName="stroke-dasharray" values="0,50; 50,0" dur="1.5s" fill="freeze" repeatCount="indefinite" id="checkAnim"/>
-        </path>
-    </g>
-
   </g>
 </svg>

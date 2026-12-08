@@ -1,354 +1,113 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Royal Mint Level 2 (Animated) - Modern Central Bank -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Royal Mint, level 2</title>
   <defs>
-    <linearGradient id="bankWall" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#ECEFF1"/>
-      <stop offset="30%" style="stop-color:#E0E5E8"/>
-      <stop offset="70%" style="stop-color:#CFD8DC"/>
-      <stop offset="100%" style="stop-color:#B0BEC5"/>
-    </linearGradient>
-    <linearGradient id="steelFrame" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#90A4AE"/>
-      <stop offset="30%" style="stop-color:#78909C"/>
-      <stop offset="70%" style="stop-color:#607D8B"/>
-      <stop offset="100%" style="stop-color:#546E7A"/>
-    </linearGradient>
-    <linearGradient id="bankRoof" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#78909C"/>
-      <stop offset="30%" style="stop-color:#607D8B"/>
-      <stop offset="70%" style="stop-color:#546E7A"/>
-      <stop offset="100%" style="stop-color:#37474F"/>
-    </linearGradient>
-    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4da6ff"/>
-      <stop offset="100%" style="stop-color:#87ceeb"/>
-    </linearGradient>
-    <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#7cb342"/>
-      <stop offset="50%" style="stop-color:#689f38"/>
-      <stop offset="100%" style="stop-color:#558b2f"/>
-    </linearGradient>
-    <linearGradient id="hills" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#9ccc65"/>
-      <stop offset="100%" style="stop-color:#8bc34a"/>
-    </linearGradient>
-    <linearGradient id="vault" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#546E7A"/>
-      <stop offset="30%" style="stop-color:#455A64"/>
-      <stop offset="100%" style="stop-color:#263238"/>
-    </linearGradient>
-    <linearGradient id="plaza" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#F5F5F5"/>
-      <stop offset="50%" style="stop-color:#ECEFF1"/>
-      <stop offset="100%" style="stop-color:#CFD8DC"/>
-    </linearGradient>
-    <!-- Gold coin gradients matching L1 -->
-    <linearGradient id="goldCoinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFEB3B"/>
-      <stop offset="30%" style="stop-color:#FFC107"/>
-      <stop offset="70%" style="stop-color:#FFB300"/>
-      <stop offset="100%" style="stop-color:#FF8F00"/>
-    </linearGradient>
-    <linearGradient id="silverCoinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FAFAFA"/>
-      <stop offset="30%" style="stop-color:#E0E0E0"/>
-      <stop offset="70%" style="stop-color:#BDBDBD"/>
-      <stop offset="100%" style="stop-color:#9E9E9E"/>
-    </linearGradient>
-    <linearGradient id="goldShimmer" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD700">
-        <animate attributeName="offset" values="0;0.5;0" dur="2s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="50%" style="stop-color:#FFF8DC">
-        <animate attributeName="offset" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="100%" style="stop-color:#FFD700"/>
-    </linearGradient>
-    <!-- Glass window gradient -->
-    <linearGradient id="windowGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#E3F2FD"/>
-      <stop offset="50%" style="stop-color:#BBDEFB"/>
-      <stop offset="100%" style="stop-color:#90CAF9"/>
-    </linearGradient>
-    <!-- Truck gradient -->
-    <linearGradient id="truckBody" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#455A64"/>
-      <stop offset="50%" style="stop-color:#37474F"/>
-      <stop offset="100%" style="stop-color:#263238"/>
-    </linearGradient>
-    <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#FFD54F" stop-opacity="0.7"/>
-      <stop offset="100%" style="stop-color:#FFD54F" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="treasureGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#FFD54F" stop-opacity="0.6"/>
-      <stop offset="100%" style="stop-color:#FFC107" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="coinShine" cx="30%" cy="30%" r="70%">
-      <stop offset="0%" style="stop-color:#FFFFFF" stop-opacity="0.6"/>
-      <stop offset="100%" style="stop-color:#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="royal-mint-l2-animated-sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#45426B"/> <stop offset="50%" stop-color="#738AA7"/> <stop offset="100%" stop-color="#B4D3D0"/></linearGradient>
+    <linearGradient id="royal-mint-l2-animated-ground" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#8398A4"/> <stop offset="50%" stop-color="#5A767F"/> <stop offset="100%" stop-color="#343E5D"/></linearGradient>
+    <radialGradient id="royal-mint-l2-animated-light" gradientUnits="userSpaceOnUse" cx="21" cy="21" r="52"><stop stop-color="#C4ECEB" stop-opacity=".45"/><stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/></radialGradient>
+    <linearGradient id="royal-mint-l2-animated-flagstone" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="50%" stop-color="#9E82C9"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="royal-mint-l2-animated-bullion-tower-wall" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF3D2"/> <stop offset="100%" stop-color="#725786"/></linearGradient>
+    <linearGradient id="royal-mint-l2-animated-treasury-stone" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF3D2"/> <stop offset="100%" stop-color="#725786"/></linearGradient>
+    <linearGradient id="royal-mint-l2-animated-treasury-copper" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFD6"/> <stop offset="50%" stop-color="#FFFB00"/> <stop offset="100%" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="finish-royal-mint-l2-animated-lemon" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFFFD6"/><stop offset=".34" stop-color="#FFFB00"/><stop offset=".68" stop-color="#EEA328"/><stop offset="1" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="finish-royal-mint-l2-animated-pink" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFD0E4"/><stop offset=".34" stop-color="#FF006E"/><stop offset=".68" stop-color="#AA176B"/><stop offset="1" stop-color="#742854"/></linearGradient>
+    <linearGradient id="finish-royal-mint-l2-animated-violet" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BA91FF"/><stop offset=".34" stop-color="#754ACD"/><stop offset=".68" stop-color="#403178"/><stop offset="1" stop-color="#240046"/></linearGradient>
   </defs>
-  
-  <!-- Background: Blue sky -->
-  <rect width="128" height="128" fill="url(#sky)"/>
-  
-  <!-- Distant hills with gradient -->
-  <path d="M-10,78 Q30,65 64,72 Q98,79 138,68 L138,88 L-10,88 Z" fill="url(#hills)" opacity="0.7"/>
-  
-  <!-- Main ground -->
-  <path d="M-10,128 L-10,88 Q30,82 64,85 Q98,88 138,82 L138,128 Z" fill="url(#grass)"/>
-  
-  <!-- Concrete plaza with gradient -->
-  <rect x="12" y="90" width="104" height="16" fill="url(#plaza)"/>
-  <rect x="12" y="90" width="104" height="2" fill="#FAFAFA"/>
-  
-  <!-- Building shadow -->
-  <ellipse cx="64" cy="106" rx="50" ry="4" fill="rgba(0,0,0,0.15)">
-    <animate attributeName="rx" values="50;52;50" dur="3s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Main building -->
-  <rect x="16" y="40" width="96" height="52" fill="url(#bankWall)" stroke="url(#steelFrame)" stroke-width="2"/>
-  
-  <!-- Wall detail lines -->
-  <line x1="16" y1="60" x2="112" y2="60" stroke="#B0BEC5" stroke-width="0.5"/>
-  <line x1="16" y1="75" x2="112" y2="75" stroke="#B0BEC5" stroke-width="0.5"/>
-  
-  <!-- Decorative marble columns with caps -->
-  <rect x="20" y="44" width="6" height="44" fill="url(#steelFrame)" rx="1"/>
-  <ellipse cx="23" cy="44" rx="4" ry="2" fill="#90A4AE"/>
-  <rect x="20" y="84" width="6" height="3" fill="#78909C"/>
-  
-  <rect x="102" y="44" width="6" height="44" fill="url(#steelFrame)" rx="1"/>
-  <ellipse cx="105" cy="44" rx="4" ry="2" fill="#90A4AE"/>
-  <rect x="102" y="84" width="6" height="3" fill="#78909C"/>
-  
-  <!-- Glass windows with animated reflection - LEFT -->
-  <rect x="30" y="48" width="18" height="20" fill="#B0BEC5"/>
-  <rect x="32" y="50" width="14" height="16" fill="url(#windowGlass)"/>
-  <polygon points="32,50 40,50 32,60" fill="#FFFFFF">
-    <animate attributeName="opacity" values="0.2;0.6;0.2" dur="3s" repeatCount="indefinite"/>
-  </polygon>
-  <line x1="39" y1="50" x2="39" y2="66" stroke="#90CAF9" stroke-width="0.5"/>
-  
-  <!-- Glass windows with animated reflection - RIGHT -->
-  <rect x="80" y="48" width="18" height="20" fill="#B0BEC5"/>
-  <rect x="82" y="50" width="14" height="16" fill="url(#windowGlass)"/>
-  <polygon points="82,50 90,50 82,60" fill="#FFFFFF">
-    <animate attributeName="opacity" values="0.6;0.2;0.6" dur="3s" repeatCount="indefinite"/>
-  </polygon>
-  <line x1="89" y1="50" x2="89" y2="66" stroke="#90CAF9" stroke-width="0.5"/>
-  
-  <!-- Classical roof with modern twist -->
-  <polygon points="10,40 64,20 118,40" fill="url(#bankRoof)"/>
-  <polygon points="16,40 64,24 112,40" fill="#607D8B"/>
-  <!-- Roof edge highlight -->
-  <line x1="10" y1="40" x2="64" y2="20" stroke="#90A4AE" stroke-width="1"/>
-  <line x1="64" y1="20" x2="118" y2="40" stroke="#455A64" stroke-width="1"/>
-  
-  <!-- Animated roof clock/emblem with glow -->
-  <circle cx="64" cy="32" r="8" fill="url(#goldGlow)">
-    <animate attributeName="r" values="8;10;8" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="64" cy="32" r="6" fill="#37474F"/>
-  <circle cx="64" cy="32" r="5" fill="url(#goldShimmer)">
-    <animate attributeName="r" values="4.5;5.5;4.5" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="64" cy="32" r="5" fill="url(#coinShine)"/>
-  <text x="62" y="35" font-size="6" fill="#FF6F00" font-weight="bold">$</text>
-  
-  <!-- Animated vault door (center) with enhanced detail -->
-  <rect x="50" y="72" width="28" height="18" fill="url(#vault)" rx="2"/>
-  <rect x="50" y="72" width="28" height="3" fill="#607D8B"/>
-  <!-- Vault frame -->
-  <rect x="48" y="70" width="32" height="22" fill="none" stroke="#78909C" stroke-width="1.5"/>
-  <!-- Vault dial -->
-  <circle cx="64" cy="80" r="6" fill="#78909C"/>
-  <circle cx="64" cy="80" r="5" fill="#455A64"/>
-  <g>
-    <animateTransform attributeName="transform" type="rotate" values="0 64 80;360 64 80" dur="8s" repeatCount="indefinite"/>
-    <line x1="64" y1="75" x2="64" y2="85" stroke="#90A4AE" stroke-width="1"/>
-    <line x1="59" y1="80" x2="69" y2="80" stroke="#90A4AE" stroke-width="1"/>
-  </g>
-  <!-- Vault center glow -->
-  <circle cx="64" cy="80" r="2.5" fill="url(#goldShimmer)" filter="url(#glow)">
-    <animate attributeName="r" values="2;3;2" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <!-- Handle -->
-  <circle cx="68" cy="80" r="2" fill="#607D8B"/>
-  <circle cx="68" cy="80" r="1" fill="#455A64"/>
-  
-  <!-- Animated digital display boards with changing numbers -->
-  <rect x="32" y="72" width="14" height="8" fill="#1A1A1A"/>
-  <rect x="33" y="73" width="12" height="6" fill="#4CAF50">
-    <animate attributeName="opacity" values="0.8;1;0.8" dur="1.5s" repeatCount="indefinite"/>
-  </rect>
-  <text x="35" y="78" font-size="4" fill="#1A1A1A">$$$</text>
-  
-  <rect x="82" y="72" width="14" height="8" fill="#1A1A1A"/>
-  <rect x="83" y="73" width="12" height="6">
-    <animate attributeName="fill" values="#FF5722;#4CAF50;#2196F3;#FF5722" dur="4s" repeatCount="indefinite"/>
-  </rect>
-  <text x="84" y="78" font-size="3" fill="#1A1A1A">RATE</text>
-  
-  <!-- Animated security cameras with blinking light -->
-  <rect x="24" y="46" width="4" height="3" fill="#263238"/>
-  <circle cx="26" cy="50" r="1.5" fill="#F44336">
-    <animate attributeName="opacity" values="0.3;1;0.3" dur="1s" repeatCount="indefinite"/>
-  </circle>
-  <rect x="100" y="46" width="4" height="3" fill="#263238"/>
-  <circle cx="102" cy="50" r="1.5" fill="#F44336">
-    <animate attributeName="opacity" values="1;0.3;1" dur="1s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Animated ATM machines with screen glow -->
-  <rect x="16" y="78" width="10" height="12" fill="#455A64" rx="1"/>
-  <rect x="17" y="80" width="8" height="6" fill="#81D4FA">
-    <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
-  </rect>
-  <rect x="17" y="87" width="8" height="2" fill="#66BB6A">
-    <animate attributeName="fill" values="#66BB6A;#FFEB3B;#66BB6A" dur="3s" repeatCount="indefinite"/>
-  </rect>
-  
-  <rect x="102" y="78" width="10" height="12" fill="#455A64" rx="1"/>
-  <rect x="103" y="80" width="8" height="6" fill="#81D4FA">
-    <animate attributeName="opacity" values="1;0.7;1" dur="2s" repeatCount="indefinite"/>
-  </rect>
-  <rect x="103" y="87" width="8" height="2" fill="#66BB6A">
-    <animate attributeName="fill" values="#FFEB3B;#66BB6A;#FFEB3B" dur="3s" repeatCount="indefinite"/>
-  </rect>
-  
-  <!-- Animated flagpoles with waving flags -->
-  <line x1="26" y1="20" x2="26" y2="8" stroke="#455A64" stroke-width="1.5"/>
-  <rect x="26" y="8" width="10" height="6" fill="#FFD54F">
-    <animateTransform attributeName="transform" type="skewX" values="0;3;0;-3;0" dur="2s" repeatCount="indefinite"/>
-  </rect>
-  <text x="28" y="13" font-size="4" fill="#37474F">$</text>
-  
-  <line x1="102" y1="20" x2="102" y2="8" stroke="#455A64" stroke-width="1.5"/>
-  <rect x="92" y="8" width="10" height="6" fill="#FFD54F">
-    <animateTransform attributeName="transform" type="skewX" values="0;-3;0;3;0" dur="2.5s" repeatCount="indefinite"/>
-  </rect>
-  <text x="95" y="13" font-size="4" fill="#37474F">$</text>
-  
-  <!-- Security barriers with blinking lights -->
-  <rect x="38" y="94" width="2" height="8" fill="#78909C"/>
-  <circle cx="39" cy="94" r="1" fill="#F44336">
-    <animate attributeName="opacity" values="0.5;1;0.5" dur="0.8s" repeatCount="indefinite"/>
-  </circle>
-  <rect x="88" y="94" width="2" height="8" fill="#78909C"/>
-  <circle cx="89" cy="94" r="1" fill="#F44336">
-    <animate attributeName="opacity" values="1;0.5;1" dur="0.8s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Animated money delivery truck with dual-instance seamless loop -->
-  <!-- Truck instance 1 -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="-50,0;80,0" dur="10s" repeatCount="indefinite"/>
-    <rect x="18" y="98" width="18" height="10" rx="2" fill="url(#truckBody)"/>
-    <rect x="28" y="98" width="8" height="7" rx="1" fill="#78909C"/>
-    <polygon points="36,98 38,98 38,105 36,105" fill="#455A64"/>
-    <text x="21" y="105" font-size="5" fill="url(#goldCoinGrad)" font-weight="bold">$</text>
-    <!-- Wheels with rotation -->
-    <circle cx="22" cy="108" r="2.5" fill="#1A1A1A"/>
-    <circle cx="22" cy="108" r="1.5" fill="#37474F">
-      <animateTransform attributeName="transform" type="rotate" values="0 22 108;360 22 108" dur="0.4s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="32" cy="108" r="2.5" fill="#1A1A1A"/>
-    <circle cx="32" cy="108" r="1.5" fill="#37474F">
-      <animateTransform attributeName="transform" type="rotate" values="0 32 108;360 32 108" dur="0.4s" repeatCount="indefinite"/>
-    </circle>
-    <!-- Headlight -->
-    <rect x="36" y="101" width="2" height="2" fill="#FFEB3B"/>
-  </g>
-  <!-- Truck instance 2 (offset by half cycle) -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="15,0;145,0" dur="10s" repeatCount="indefinite"/>
-    <rect x="18" y="98" width="18" height="10" rx="2" fill="url(#truckBody)"/>
-    <rect x="28" y="98" width="8" height="7" rx="1" fill="#78909C"/>
-    <polygon points="36,98 38,98 38,105 36,105" fill="#455A64"/>
-    <text x="21" y="105" font-size="5" fill="url(#goldCoinGrad)" font-weight="bold">$</text>
-    <circle cx="22" cy="108" r="2.5" fill="#1A1A1A"/>
-    <circle cx="22" cy="108" r="1.5" fill="#37474F">
-      <animateTransform attributeName="transform" type="rotate" values="0 22 108;360 22 108" dur="0.4s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="32" cy="108" r="2.5" fill="#1A1A1A"/>
-    <circle cx="32" cy="108" r="1.5" fill="#37474F">
-      <animateTransform attributeName="transform" type="rotate" values="0 32 108;360 32 108" dur="0.4s" repeatCount="indefinite"/>
-    </circle>
-    <rect x="36" y="101" width="2" height="2" fill="#FFEB3B"/>
-  </g>
-  
-  <!-- Animated LED accent lines -->
-  <line x1="16" y1="42" x2="112" y2="42" stroke="#FFD54F" stroke-width="1">
-    <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"/>
-  </line>
-  <line x1="16" y1="88" x2="112" y2="88" stroke="#FFD54F" stroke-width="1">
-    <animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite"/>
-  </line>
-  
-  <!-- Guard booth with activity -->
-  <rect x="92" y="96" width="10" height="10" fill="#455A64"/>
-  <rect x="92" y="96" width="10" height="2" fill="#546E7A"/>
-  <rect x="93" y="97" width="8" height="6" fill="#E1F5FE">
-    <animate attributeName="fill" values="#E1F5FE;#BBDEFB;#E1F5FE" dur="2s" repeatCount="indefinite"/>
-  </rect>
-  <!-- Guard head moving -->
-  <circle cx="97" cy="100" r="1.5" fill="#FFCC80">
-    <animate attributeName="cx" values="97;98;97" dur="3s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Coin piles in front of building (like L1) -->
-  <circle cx="64" cy="118" r="12" fill="url(#treasureGlow)">
-    <animate attributeName="r" values="12;15;12" dur="2.5s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Gold coins pile -->
-  <circle cx="60" cy="118" r="4" fill="url(#goldCoinGrad)"/>
-  <circle cx="60" cy="118" r="4" fill="url(#coinShine)"/>
-  <circle cx="66" cy="116" r="3.5" fill="url(#goldCoinGrad)"/>
-  <circle cx="54" cy="116" r="3" fill="url(#goldCoinGrad)"/>
-  <circle cx="70" cy="118" r="3" fill="url(#silverCoinGrad)"/>
-  <circle cx="64" cy="114" r="2.5" fill="url(#goldCoinGrad)"/>
-  <circle cx="58" cy="112" r="2" fill="url(#goldCoinGrad)"/>
-  
-  <!-- Falling coins animation (like L1) -->
-  <g fill="url(#goldShimmer)">
-    <circle cx="24" cy="30" r="3">
-      <animate attributeName="cy" values="30;112" dur="2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0" dur="2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="104" cy="26" r="3">
-      <animate attributeName="cy" values="26;112" dur="2.3s" repeatCount="indefinite" begin="0.6s"/>
-      <animate attributeName="opacity" values="1;0" dur="2.3s" repeatCount="indefinite" begin="0.6s"/>
-    </circle>
-    <circle cx="50" cy="22" r="2.5">
-      <animate attributeName="cy" values="22;112" dur="2.6s" repeatCount="indefinite" begin="1.2s"/>
-      <animate attributeName="opacity" values="1;0" dur="2.6s" repeatCount="indefinite" begin="1.2s"/>
-    </circle>
-    <circle cx="78" cy="18" r="2.5">
-      <animate attributeName="cy" values="18;112" dur="2.8s" repeatCount="indefinite" begin="0.8s"/>
-      <animate attributeName="opacity" values="1;0" dur="2.8s" repeatCount="indefinite" begin="0.8s"/>
-    </circle>
-  </g>
-  
-  <!-- Sparkle effects (like L1) -->
-  <polygon points="42,62 43,65 46,65 44,67 45,70 42,68 39,70 40,67 38,65 41,65" fill="#FFEB3B">
-    <animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite"/>
-  </polygon>
-  <polygon points="86,58 87,60 89,60 88,61.5 88.5,64 86,62 83.5,64 84,61.5 83,60 85,60" fill="#FFF59D">
-    <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite" begin="0.5s"/>
-  </polygon>
-  <polygon points="64,68 65,70 67,70 66,71.5 66.5,74 64,72 61.5,74 62,71.5 61,70 63,70" fill="#FFFFFF">
-    <animate attributeName="opacity" values="0;0.8;0" dur="2s" repeatCount="indefinite" begin="1s"/>
-  </polygon>
+  <!-- Misted hills and the stone approach -->
+  <rect x="0" y="0" width="128" height="128" fill="url(#royal-mint-l2-animated-sky)"/>
+  <rect x="0" y="0" width="128" height="128" fill="url(#royal-mint-l2-animated-light)"/>
+  <path d="M1 43 C18 45 29 44 43 41 C48 40 56 41 59 42 C39 46 16 48 1 46Z" fill="#D1EBEE" opacity=".47"/>
+  <path d="M74 24Q101 29 126 23M88 27Q100 30 117 28" fill="none" stroke="#D3ECED" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" opacity=".44"/>
+  <path d="M0 71 Q13 55 27 61 T55 65 Q75 43 96 53 T128 58V94H0Z" fill="#8DA7B5"/>
+  <path d="M0 68Q22 63 36 70 T66 68 Q80 64 92 70 T128 58V95H0Z" fill="#6B8C9C" opacity=".95"/>
+  <path d="M0 76Q23 70 40 77 Q61 81 79 74 T128 73V95H0Z" fill="#557482"/>
+  <path d="M0 83Q28 76 48 83 T85 80Q102 75 128 79V128H0Z" fill="url(#royal-mint-l2-animated-ground)"/>
+  <path d="M1 95Q25 86 44 91T86 86Q101 81 127 84M0 108Q30 99 57 103T128 94" fill="none" stroke="#BCD2CC" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+  <path d="M0 120Q28 111 53 114T103 108Q111 106 128 107V128H0Z" fill="#3D506C" opacity=".53"/>
+  <ellipse cx="67" cy="109" rx="52" ry="12" fill="#231739" opacity=".20"/>
+  <path d="M17 107L25 100 99 93 118 101 114 109 88 117 39 116Z" fill="#465371" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M17 105L25 98 99 91 118 99 114 106 88 114 39 113Z" fill="url(#royal-mint-l2-animated-flagstone)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 104L26 99 99 92 115 99M40 112L87 113 114 105" fill="none" stroke="#BDC6DB" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>
+  <path d="M34 104L45 111M46 102L58 112M63 101L73 111M76 99L89 110M94 97L104 106M28 105L78 103 110 98M39 110L96 105" fill="none" stroke="#647292" stroke-width="0.62" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <ellipse cx="12.48" cy="99" rx="4.8" ry="1.12" fill="#231739" opacity=".24"/>
+  <path d="M12 99l-0.32 -10.88" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 79.8q-5.76 7.92 -5.44 12.96q3.68 4.64 11.44 0.32q-0.64 -4.8 -6 -13.28Z" fill="#38566A" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 80.92q-1.44 7.2 -4.56 11.36q3.84 -0.32 6 -3.2Z" fill="#6C969F"/>
+  <path d="M8.96 89.96l2.72 -2.96" fill="none" stroke="#A9B6BF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <ellipse cx="115.48" cy="93" rx="4.8" ry="1.12" fill="#231739" opacity=".24"/>
+  <path d="M115 93l-0.32 -10.88" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M115 73.8q-5.76 7.92 -5.44 12.96q3.68 4.64 11.44 0.32q-0.64 -4.8 -6 -13.28Z" fill="#38566A" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M115 74.92q-1.44 7.2 -4.56 11.36q3.84 -0.32 6 -3.2Z" fill="#6C969F"/>
+  <path d="M111.96 83.96l2.72 -2.96" fill="none" stroke="#A9B6BF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <polygon points="102,49 114,42.4 114,90.4 102,97" fill="url(#finish-royal-mint-l2-animated-violet)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="85" y="49" width="17" height="48" fill="url(#royal-mint-l2-animated-bullion-tower-wall)" stroke="#231739" stroke-width="1.03" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M85.9 61H101.3m.9 0l12 -6.6" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M85.9 73.96H101.3m.9 0l12 -6.6" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M85.9 85.96H101.3m.9 0l12 -6.6" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M87 50v47M100 51v46" fill="none" stroke="#fcdfaa" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M85 53h17l12 -6.6" fill="none" stroke="#fbdfb0" stroke-width="1.26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M85 93h17l12 -6.6" fill="none" stroke="#fbdfb0" stroke-width="1.26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M90.27 92v-8.77a3.23 3.23 0 0 1 6.46 0v8.77Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M91.6266 90.4v-7.17a1.8734 1.8734 0 0 1 3.7468 0v7.17Z" fill="#05FFFD" opacity=".78"/>
+  <path d="M93.5 81v11M90.27 86.96h6.46" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M89.27 92h8.46" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M90.27 65v-5.77a3.23 3.23 0 0 1 6.46 0v5.77Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M91.6266 63.4v-4.17a1.8734 1.8734 0 0 1 3.7468 0v4.17Z" fill="#A3FFF0" opacity=".78"/>
+  <path d="M93.5 57v8M90.27 61.22h6.46" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M89.27 65h8.46" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M84 49v-6h4v3h4v-3h4v3h4v-3h3v6Z" fill="url(#finish-royal-mint-l2-animated-lemon)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M102 49v-6l12 -6.6v6Z" fill="url(#finish-royal-mint-l2-animated-lemon)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M84 48h18l12 -6.6" fill="none" stroke="#fcdfaa" stroke-width="0.73" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Copper treasury and a strongroom beneath the hammered coin seal -->
+  <polygon points="84,64 104,53 104,89 84,100" fill="url(#finish-royal-mint-l2-animated-violet)" stroke="#231739" stroke-width="1.02" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="31" y="64" width="53" height="36" fill="url(#royal-mint-l2-animated-treasury-stone)" stroke="#231739" stroke-width="1.04" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M31.9 73H83.3m.9 0l20 -11" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M31.9 82.72H83.3m.9 0l20 -11" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M31.9 91.72H83.3m.9 0l20 -11" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M33 65v35M82 66v34" fill="none" stroke="#fcdfaa" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M29 64l20-11h57l-20 11Z" fill="url(#royal-mint-l2-animated-treasury-copper)" stroke="#231739" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M29 61l20-11h57l-20 11v4H29Z" fill="url(#finish-royal-mint-l2-animated-pink)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M29 61l20-11h57l-20 11Z" fill="url(#royal-mint-l2-animated-treasury-copper)" stroke="#231739" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 61l20-10h54M30 63h54l20-11M32 98h52l20-11" fill="none" stroke="#FFFED9" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M35 94v-9a3 3 0 0 1 6 0v9Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M36.26 92.4v-7.4a1.74 1.74 0 0 1 3.48 0v7.4Z" fill="#b6bc9d" opacity=".78"/>
+  <path d="M38 83v11M35 88.96h6" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M34 94h8" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M75 94v-9a3 3 0 0 1 6 0v9Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M76.26 92.4v-7.4a1.74 1.74 0 0 1 3.48 0v7.4Z" fill="#b6bc9d" opacity=".78"/>
+  <path d="M78 83v11M75 88.96h6" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M74 94h8" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M91 71l5-3v11l-5 3Z" fill="#36444d" stroke="#FFE3F2" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M38 70H78L82 75 78 79H38Z" fill="url(#finish-royal-mint-l2-animated-pink)" stroke="#231739" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M40 83l17.5-8 17.5 8v17H40Z" fill="#baa387" stroke="#231739" stroke-width="0.87" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M37 84l20.5-10L78 84Z" fill="url(#finish-royal-mint-l2-animated-lemon)" stroke="#231739" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M39 84h37M43 85v14m29-14v14" fill="none" stroke="#ffdc9a" stroke-width="1.87" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.5 100V89a6 6 0 0 1 12 0v11Z" fill="#34434a" stroke="#F2A533" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M57.5 86v12m-4-6h8m-7 5h6" fill="none" stroke="#FF99C0" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 100h17l4 4v4h-25v-4Z" fill="#899084" stroke="#231739" stroke-width="0.78" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 100h17l4 4h-25Z" fill="#dcc6a0" stroke="#231739" stroke-width="0.57" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M45 106h25" fill="none" stroke="#dfcba7" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="57.5" cy="70" rx="6.2" ry="6.2" fill="#916344" stroke="#231739" stroke-width="0.84" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="57.5" cy="69" rx="5" ry="5" fill="url(#finish-royal-mint-l2-animated-lemon)" stroke="#f4d392" stroke-width="0.84" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M55.5 67.5l.8 1.5 1.2-2 1.2 2 .8-1.5-.5 3.4h-3Z" fill="#765e4c"/>
+  <path d="M87 65q5 1 10-1v15l-5-3-5 4Z" fill="url(#finish-royal-mint-l2-animated-pink)" stroke="#231739" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"><animate attributeName="d" values="M87 65q5 1 10-1v15l-5-3-5 4Z;M87 65q4-1 10-1v15l-4-4-6 5Z;M87 65q5 1 10-1v15l-5-3-5 4Z" dur="5.6s" repeatCount="indefinite"/></path>
+  <path d="M92 69l2 3-2 3-2-3Z" fill="#FFFB00" opacity=".92"/>
+  <path d="M86 65h12" fill="none" stroke="#FFFB00" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="61.3,64.29 61.7623,65.8377 63.31,66.3 61.7623,66.7623 61.3,68.31 60.8377,66.7623 59.29,66.3 60.8377,65.8377" fill="#ffe7a2" opacity=".76"><animate attributeName="opacity" values=".76;.24;.95;.76" dur="5.4s" repeatCount="indefinite"/></polygon>
+  <!-- Foreground grasses and small glints on the approach -->
+  <path d="M7 111q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M7 109l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 117q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 115l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 119q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 117l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 124q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 122l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 120q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 118l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 113q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 111l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 104q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 102l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 117l5 1-3 1-5-1Zm73 1l4-1 3 1-5 2Zm18-21 4-1 2 1-3 1Z" fill="#98AABC" stroke="#51687A" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M9 115h.6m11 7h.6m83-3h.7m18-8h.6" fill="none" stroke="#efd6a5" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".78"/>
 </svg>

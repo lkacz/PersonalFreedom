@@ -2,38 +2,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothzamuletuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#97aa7f"/>
-      <stop offset="33%" stop-color="#5c755f"/>
-      <stop offset="67%" stop-color="#324d48"/>
-      <stop offset="100%" stop-color="#49594d"/>
+      <stop offset="0%" stop-color="#FFA2CF"/>
+      <stop offset="33%" stop-color="#DA0077"/>
+      <stop offset="67%" stop-color="#490C60"/>
+      <stop offset="100%" stop-color="#950972"/>
     </linearGradient>
     <linearGradient id="ateliermetalzamuletuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#906447"/>
-      <stop offset="25%" stop-color="#d5a361"/>
-      <stop offset="50%" stop-color="#f6d79a"/>
-      <stop offset="75%" stop-color="#af7c4c"/>
-      <stop offset="100%" stop-color="#734f39"/>
+      <stop offset="0%" stop-color="#C00377"/>
+      <stop offset="25%" stop-color="#FF308B"/>
+      <stop offset="50%" stop-color="#FFB4DA"/>
+      <stop offset="75%" stop-color="#E50074"/>
+      <stop offset="100%" stop-color="#9E0873"/>
     </linearGradient>
     <linearGradient id="atelieredgezamuletuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#f5dfb3"/>
-      <stop offset="50%" stop-color="#c8b18a"/>
-      <stop offset="100%" stop-color="#897b66"/>
+      <stop offset="0%" stop-color="#FFB4DA"/>
+      <stop offset="50%" stop-color="#FD006E"/>
+      <stop offset="100%" stop-color="#9E0873"/>
     </linearGradient>
 
     <linearGradient id="atelierleatherzamuletuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#a77b51"/>
-      <stop offset="50%" stop-color="#75533d"/>
-      <stop offset="100%" stop-color="#503e36"/>
+      <stop offset="0%" stop-color="#EC900D"/>
+      <stop offset="50%" stop-color="#903043"/>
+      <stop offset="100%" stop-color="#441346"/>
     </linearGradient>
   </defs>
   <defs>
     <linearGradient id="a_frame_uncommon" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#c69a5c"/>
-      <stop offset="100%" stop-color="#8e6838"/>
+      <stop offset="0%" stop-color="#FFA2CF"/>
+      <stop offset="100%" stop-color="#490C60"/>
     </linearGradient>
     <linearGradient id="a_panel_uncommon" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f1e7d3"/>
-      <stop offset="100%" stop-color="#d8c6a5"/>
+      <stop offset="0%" stop-color="#FFA2CF"/>
+      <stop offset="100%" stop-color="#490C60"/>
     </linearGradient>
   </defs>
   <!-- Zoo Worker amulet (uncommon): Keeper Token -->

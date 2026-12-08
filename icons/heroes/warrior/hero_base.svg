@@ -26,10 +26,10 @@
       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
 <linearGradient id="garment" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#9a6952"/>
-<stop offset="32%" stop-color="#73503e"/>
-<stop offset="74%" stop-color="#343746"/>
-<stop offset="100%" stop-color="#252938"/>
+<stop offset="0%" stop-color="#AE7957"/>
+<stop offset="32%" stop-color="#80503E"/>
+<stop offset="74%" stop-color="#4B3942"/>
+<stop offset="100%" stop-color="#292938"/>
 </linearGradient>
 <linearGradient id="trousers" x1="0%" y1="0%" x2="85%" y2="100%">
 <stop offset="0%" stop-color="#67737a"/>
@@ -42,9 +42,9 @@
 <stop offset="100%" stop-color="#888890"/>
 </linearGradient>
 <linearGradient id="scarf" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#fee0a0"/>
-<stop offset="22%" stop-color="#d87651"/>
-<stop offset="100%" stop-color="#873944"/>
+<stop offset="0%" stop-color="#FFEB84"/>
+<stop offset="22%" stop-color="#F88760"/>
+<stop offset="100%" stop-color="#91394F"/>
 </linearGradient>
 </defs>
 <ellipse cx="88" cy="202" rx="31" ry="3" fill="#141a29"/><g id="hero_body">

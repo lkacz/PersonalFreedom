@@ -4,8 +4,8 @@
     <linearGradient id="celestialSky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#0f172a" />
       <stop offset="40%" stop-color="#1e3a8a" />
-      <stop offset="80%" stop-color="#3b82f6" />
-      <stop offset="100%" stop-color="#60a5fa" />
+      <stop offset="80%" stop-color="#367CDD" />
+      <stop offset="100%" stop-color="#46A9F3" />
     </linearGradient>
 
     <!-- Glass Floor Gradient -->
@@ -90,8 +90,8 @@
      <rect x="150" y="-30" width="5" height="30" fill="url(#metalTech)" />
      
      <!-- Glass Panels -->
-     <rect x="30" y="-28" width="57.5" height="28" fill="#a5f3fc" opacity="0.2" stroke="#fff" stroke-width="0.5"/>
-     <rect x="92.5" y="-28" width="57.5" height="28" fill="#a5f3fc" opacity="0.2" stroke="#fff" stroke-width="0.5"/>
+     <rect x="30" y="-28" width="57.5" height="28" fill="#9DFFFE" opacity="0.2" stroke="#fff" stroke-width="0.5"/>
+     <rect x="92.5" y="-28" width="57.5" height="28" fill="#9DFFFE" opacity="0.2" stroke="#fff" stroke-width="0.5"/>
      
      <!-- Handrail Top -->
      <rect x="20" y="-35" width="140" height="5" fill="url(#metalTech)" rx="2" />
@@ -101,10 +101,10 @@
 
   <!-- Holographic HUD Rings (The "Future" aspect) -->
   <g transform="translate(90, 100)" opacity="0.4">
-     <circle r="60" fill="none" stroke="#60a5fa" stroke-width="0.5" stroke-dasharray="10, 5">
+     <circle r="60" fill="none" stroke="#46A9F3" stroke-width="0.5" stroke-dasharray="10, 5">
          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="30s" repeatCount="indefinite" />
      </circle>
-     <circle r="40" fill="none" stroke="#60a5fa" stroke-width="0.5" stroke-dasharray="4, 4">
+     <circle r="40" fill="none" stroke="#46A9F3" stroke-width="0.5" stroke-dasharray="4, 4">
          <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="20s" repeatCount="indefinite" />
      </circle>
   </g>

@@ -11,23 +11,23 @@
 
     <!-- Legendary Gold Boot Gradients -->
     <linearGradient id="goldBoot" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFECB3"/>
-      <stop offset="30%" style="stop-color:#FFC107"/>
-      <stop offset="80%" style="stop-color:#FF9800"/>
-      <stop offset="100%" style="stop-color:#FF6F00"/>
+      <stop offset="0%" style="stop-color:#FFF7A0"/>
+      <stop offset="30%" style="stop-color:#E9890D"/>
+      <stop offset="80%" style="stop-color:#CD6421"/>
+      <stop offset="100%" style="stop-color:#B54532"/>
     </linearGradient>
 
     <!-- Epic Sock Gradient (Violet) -->
     <linearGradient id="epicSock" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#4a148c"/>
-      <stop offset="50%" style="stop-color:#9c27b0"/>
-      <stop offset="100%" style="stop-color:#4a148c"/>
+      <stop offset="0%" style="stop-color:#20216E"/>
+      <stop offset="50%" style="stop-color:#B0FFFF"/>
+      <stop offset="100%" style="stop-color:#20216E"/>
     </linearGradient>
 
     <!-- Shiny Highlight for Boot -->
     <linearGradient id="bootShine" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.6"/>
-        <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:0"/>
+        <stop offset="0%" style="stop-color:#03E6F4;stop-opacity:0.6"/>
+        <stop offset="100%" style="stop-color:#03E6F4;stop-opacity:0"/>
     </linearGradient>
   </defs>
 
@@ -46,22 +46,22 @@
        
        <!-- Epic Sock (Violet) -->
        <!-- Sock Tube -->
-       <path d="M334,755 C328,765 330,785 336,795 L360,795 C366,785 368,765 362,755 Z" fill="url(#epicSock)" stroke="#4a148c" stroke-width="1"/>
+       <path d="M334,755 C328,765 330,785 336,795 L360,795 C366,785 368,765 362,755 Z" fill="url(#epicSock)" stroke="#8843EF" stroke-width="1"/>
        
        <!-- Sock Ribbing Texture -->
-       <path d="M332,765 C340,768 356,768 364,765" fill="none" stroke="#ba68c8" stroke-width="1" opacity="0.5"/>
-       <path d="M332,775 C340,778 356,778 364,775" fill="none" stroke="#ba68c8" stroke-width="1" opacity="0.5"/>
-       <path d="M334,785 C340,788 356,788 362,785" fill="none" stroke="#ba68c8" stroke-width="1" opacity="0.5"/>
+       <path d="M332,765 C340,768 356,768 364,765" fill="none" stroke="#FF4599" stroke-width="1" opacity="0.5"/>
+       <path d="M332,775 C340,778 356,778 364,775" fill="none" stroke="#FF4599" stroke-width="1" opacity="0.5"/>
+       <path d="M334,785 C340,788 356,788 362,785" fill="none" stroke="#FF4599" stroke-width="1" opacity="0.5"/>
 
        <!-- Legendary Boot (Golden High-Top) -->
        <!-- Ankle/Tongue -->
-       <path d="M336,798 L336,825 L360,825 L360,798 C355,805 341,805 336,798" fill="url(#goldBoot)" stroke="#FF6F00" stroke-width="1.5"/>
+       <path d="M336,798 L336,825 L360,825 L360,798 C355,805 341,805 336,798" fill="url(#goldBoot)" stroke="#FFF6BB" stroke-width="1.5"/>
        
        <!-- Boot Body -->
-       <path d="M336,820 C326,825 322,835 322,845 L374,845 C374,835 370,825 360,820 L336,820" fill="url(#goldBoot)" stroke="#FF6F00" stroke-width="1.5"/>
+       <path d="M336,820 C326,825 322,835 322,845 L374,845 C374,835 370,825 360,820 L336,820" fill="url(#goldBoot)" stroke="#FFF6BB" stroke-width="1.5"/>
 
        <!-- Boot Toe Cap (Shiny Gold) -->
-       <path d="M322,845 L374,845 L370,835 Q348,830 326,835 Z" fill="#FFD54F" stroke="#FF6F00" stroke-width="1"/>
+       <path d="M322,845 L374,845 L370,835 Q348,830 326,835 Z" fill="#FFF6BB" stroke="#FFF6BB" stroke-width="1"/>
        <path d="M328,838 Q348,834 368,838" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/> <!-- Shine -->
 
        <!-- Laces (White/Orange) -->
@@ -72,11 +72,11 @@
        </g>
 
        <!-- Sole (Dark Rubber with Gold Trim) -->
-       <rect x="322" y="845" width="52" height="6" rx="2" fill="#3E2723"/>
-       <line x1="322" y1="848" x2="374" y2="848" stroke="#FFC107" stroke-width="1"/>
+       <rect x="322" y="845" width="52" height="6" rx="2" fill="#2E035A"/>
+       <line x1="322" y1="848" x2="374" y2="848" stroke="#FFF6BB" stroke-width="1"/>
 
        <!-- Ankle Logo Orb (Subtle Legendary Mark) -->
-       <circle cx="362" cy="815" r="4" fill="#FFF" stroke="#FF6F00" stroke-width="1"/>
-       <circle cx="362" cy="815" r="2" fill="#FFC107"/>
+       <circle cx="362" cy="815" r="4" fill="#FFF" stroke="#FFF6BB" stroke-width="1"/>
+       <circle cx="362" cy="815" r="2" fill="#FFF6BB"/>
   </g>
 </svg>

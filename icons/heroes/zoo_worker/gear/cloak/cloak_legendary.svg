@@ -2,35 +2,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothzcloaklegendary" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#a29b67"/>
-      <stop offset="33%" stop-color="#69734e"/>
-      <stop offset="67%" stop-color="#324d48"/>
-      <stop offset="100%" stop-color="#49594d"/>
+      <stop offset="0%" stop-color="#FFC6E4"/>
+      <stop offset="33%" stop-color="#E90073"/>
+      <stop offset="67%" stop-color="#531068"/>
+      <stop offset="100%" stop-color="#A70774"/>
     </linearGradient>
     <linearGradient id="ateliermetalzcloaklegendary" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#906447"/>
-      <stop offset="25%" stop-color="#d5a361"/>
-      <stop offset="50%" stop-color="#f6d79a"/>
-      <stop offset="75%" stop-color="#af7c4c"/>
-      <stop offset="100%" stop-color="#734f39"/>
+      <stop offset="0%" stop-color="#DA7618"/>
+      <stop offset="25%" stop-color="#FFEC0D"/>
+      <stop offset="50%" stop-color="#FFF7A0"/>
+      <stop offset="75%" stop-color="#F5B017"/>
+      <stop offset="100%" stop-color="#B54532"/>
     </linearGradient>
     <linearGradient id="atelieredgezcloaklegendary" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#f5dfb3"/>
-      <stop offset="50%" stop-color="#c8b18a"/>
-      <stop offset="100%" stop-color="#897b66"/>
+      <stop offset="0%" stop-color="#FFD8EF"/>
+      <stop offset="50%" stop-color="#FF147B"/>
+      <stop offset="100%" stop-color="#A90674"/>
     </linearGradient>
     <linearGradient id="atelierliningzcloaklegendary" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#ae7049"/>
-      <stop offset="50%" stop-color="#6b554c"/>
-      <stop offset="100%" stop-color="#4f4944"/>
+      <stop offset="0%" stop-color="#F1A213"/>
+      <stop offset="50%" stop-color="#8A2C46"/>
+      <stop offset="100%" stop-color="#521748"/>
     </linearGradient>
 
   </defs>
   <defs>
     <linearGradient id="cl_leg_gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFD700"/>
-      <stop offset="50%" stop-color="#FF8F00"/>
-      <stop offset="100%" stop-color="#BF360C"/>
+      <stop offset="0%" stop-color="#FFF7A0"/>
+      <stop offset="50%" stop-color="#FFF94B"/>
+      <stop offset="100%" stop-color="#B54532"/>
     </linearGradient>
     <filter id="cl_glow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="1" result="blur"/>
@@ -45,15 +45,15 @@
   <g id="cloak_legendary" transform="translate(90 118) scale(0.92) translate(-90 -118)">
     <!-- Apex field mantle -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 160 L62 156 65 161 69 157 71 159 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloaklegendary)" stroke="#38483f" stroke-width="1.1"/>
+      <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 160 L62 156 65 161 69 157 71 159 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloaklegendary)" stroke="#008C6E" stroke-width="1.1"/>
       <path d="M72 88 Q73 107 61 157 L65 161 68 155 Q76 119 79 94Z" fill="url(#atelierliningzcloaklegendary)"/>
       <path d="M68 92 Q69 114 59 158 M69 155 Q73 136 74 126" fill="none" stroke="url(#atelieredgezcloaklegendary)" stroke-width="0.75"/>
-      <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloaklegendary)" stroke="#38483f" stroke-width="0.8"/>
+      <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloaklegendary)" stroke="#008C6E" stroke-width="0.8"/>
       <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 160 L62 156 65 161 69 157 71 159 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloaklegendary)" stroke="#38483f" stroke-width="1.1"/>
+        <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 160 L62 156 65 161 69 157 71 159 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloaklegendary)" stroke="#008C6E" stroke-width="1.1"/>
         <path d="M72 88 Q73 107 61 157 L65 161 68 155 Q76 119 79 94Z" fill="url(#atelierliningzcloaklegendary)"/>
         <path d="M68 92 Q69 114 59 158 M69 155 Q73 136 74 126" fill="none" stroke="url(#atelieredgezcloaklegendary)" stroke-width="0.75"/>
-        <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloaklegendary)" stroke="#38483f" stroke-width="0.8"/>
+        <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloaklegendary)" stroke="#008C6E" stroke-width="0.8"/>
       </g>
       <path d="M78 80 Q90 90 102 80" fill="none" stroke="url(#ateliermetalzcloaklegendary)" stroke-width="1"/>
       <circle cx="78" cy="81" r="1.6" fill="url(#ateliermetalzcloaklegendary)"/>
@@ -68,8 +68,8 @@
       </g>
     </g>
 
-    <path d="M74 152 Q90 145 106 152" stroke="#FFD700" stroke-width="1" fill="none" filter="url(#cl_glow)">
-      <animate attributeName="stroke" values="#FFD700;#FF5722;#FFD700" dur="3s" repeatCount="indefinite"/>
+    <path d="M74 152 Q90 145 106 152" stroke="#FFF6BB" stroke-width="1" fill="none" filter="url(#cl_glow)">
+      <animate attributeName="stroke" values="#FFF6BB;#FFE1F4;#FFF6BB" dur="3s" repeatCount="indefinite"/>
     </path>
   </g>
   </g>

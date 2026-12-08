@@ -1,98 +1,46 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- EXCEPTIONAL Break Room Coffee Maker - Steampunk brass coffee automaton variant -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Break Room Coffee Maker – exceptional</title>
   <defs>
-    <linearGradient id="brassMetal" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD54F"/>
-      <stop offset="30%" style="stop-color:#FFC107"/>
-      <stop offset="70%" style="stop-color:#FF8F00"/>
-      <stop offset="100%" style="stop-color:#E65100"/>
-    </linearGradient>
-    <linearGradient id="copperAccent" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFAB91"/>
-      <stop offset="100%" style="stop-color:#BF360C"/>
-    </linearGradient>
-    <linearGradient id="glassCarafe" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFF8E1"/>
-      <stop offset="50%" style="stop-color:#FFE082"/>
-      <stop offset="100%" style="stop-color:#FFD54F"/>
-    </linearGradient>
-    <linearGradient id="magicCoffee" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4E342E"/>
-      <stop offset="50%" style="stop-color:#3E2723"/>
-      <stop offset="100%" style="stop-color:#1A0000"/>
-    </linearGradient>
-    <filter id="steamGlow">
-      <feGaussianBlur stdDeviation="2" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="body" x1="0%" y1="0%" x2="84%" y2="100%"><stop stop-color="#C49EF0"/><stop offset=".46" stop-color="#8B51CD"/><stop offset="1" stop-color="#330D50"/></linearGradient>
+    <linearGradient id="accent" x1="0%" y1="8%" x2="76%" y2="100%"><stop stop-color="#8FFDDF"/><stop offset=".5" stop-color="#30F8B5"/><stop offset="1" stop-color="#06F5A3"/></linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#DEF0F5"/><stop offset=".62" stop-color="#BDE4E5"/><stop offset="1" stop-color="#4BB9AE"/></linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#99FDE3" stop-opacity=".85"/><stop offset=".45" stop-color="#1AF6AB" stop-opacity=".48"/><stop offset="1" stop-color="#266F69" stop-opacity=".84"/></linearGradient>
   </defs>
-  
-  <!-- Warm brass glow -->
-  <rect x="6" y="8" width="52" height="52" rx="4" fill="#FFD54F" filter="url(#steamGlow)" opacity="0.18"/>
-  
-  <!-- Main brass body -->
-  <rect x="14" y="10" width="36" height="44" rx="3" fill="url(#brassMetal)" stroke="#E65100" stroke-width="1"/>
-  
-  <!-- Decorative brass rivets -->
-  <g fill="#E65100">
-    <circle cx="18" cy="14" r="1.5"/>
-    <circle cx="46" cy="14" r="1.5"/>
-    <circle cx="18" cy="50" r="1.5"/>
-    <circle cx="46" cy="50" r="1.5"/>
-  </g>
-  
-  <!-- Steampunk gauge panel -->
-  <rect x="18" y="14" width="28" height="12" rx="2" fill="url(#copperAccent)" stroke="#BF360C" stroke-width="0.5"/>
-  
-  <!-- Pressure gauges -->
-  <circle cx="24" cy="20" r="4" fill="#3E2723" stroke="#FFD54F" stroke-width="1"/>
-  <line x1="24" y1="20" x2="26" y2="18" stroke="#FF5722" stroke-width="1"/>
-  <circle cx="40" cy="20" r="4" fill="#3E2723" stroke="#FFD54F" stroke-width="1"/>
-  <line x1="40" y1="20" x2="42" y2="17" stroke="#FF5722" stroke-width="1"/>
-  
-  <!-- Center dial display -->
-  <circle cx="32" cy="20" r="3" fill="#1A0000"/>
-  <text x="32" y="21" font-family="serif" font-size="3" fill="#FFD54F" text-anchor="middle">★</text>
-  
-  <!-- Brass gears (decorative) -->
-  <circle cx="16" cy="32" r="5" fill="none" stroke="#E65100" stroke-width="1.5"/>
-  <circle cx="16" cy="32" r="2" fill="#FFC107"/>
-  <circle cx="48" cy="32" r="5" fill="none" stroke="#E65100" stroke-width="1.5"/>
-  <circle cx="48" cy="32" r="2" fill="#FFC107"/>
-  
-  <!-- Steam pipes -->
-  <rect x="10" y="18" width="4" height="3" rx="1" fill="url(#copperAccent)"/>
-  <rect x="50" y="18" width="4" height="3" rx="1" fill="url(#copperAccent)"/>
-  
-  <!-- Status lights (glowing amber) -->
-  <circle cx="20" cy="30" r="2" fill="#FF5722" filter="url(#steamGlow)">
-    <animate attributeName="opacity" values="1;0.5;1" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="44" cy="30" r="2" fill="#4CAF50" filter="url(#steamGlow)"/>
-  
-  <!-- Drip area (brass) -->
-  <rect x="22" y="34" width="20" height="4" fill="#E65100"/>
-  
-  <!-- Elegant glass carafe -->
-  <path d="M24 38 L24 54 Q24 56, 26 56 L38 56 Q40 56, 40 54 L40 38 Z" fill="url(#glassCarafe)" stroke="#FF8F00" stroke-width="0.5"/>
-  
-  <!-- Magic coffee in carafe (glowing) -->
-  <path d="M26 42 L26 54 Q26 55, 27 55 L37 55 Q38 55, 38 54 L38 42 Z" fill="url(#magicCoffee)"/>
-  <ellipse cx="32" cy="42" rx="6" ry="2" fill="#5D4037" opacity="0.8"/>
-  
-  <!-- Steam (golden wisps) -->
-  <g opacity="0.5" filter="url(#steamGlow)">
-    <path d="M28 34 Q26 28, 30 24" stroke="#FFD54F" stroke-width="1.5" fill="none"/>
-    <path d="M32 34 Q34 26, 30 20" stroke="#FFC107" stroke-width="1.5" fill="none"/>
-    <path d="M36 34 Q38 28, 34 24" stroke="#FFD54F" stroke-width="1.5" fill="none"/>
-  </g>
-  
-  <!-- Sparkles -->
-  <circle cx="8" cy="16" r="1.5" fill="white" opacity="0.8"/>
-  <circle cx="56" cy="12" r="1" fill="#FFD54F" opacity="0.7"/>
-  <circle cx="6" cy="44" r="1.2" fill="white" opacity="0.6"/>
+  <ellipse cx="32" cy="57" rx="21" ry="2.3" fill="#170C32" opacity="0.27"/>
+  <path d="M13 9h32l7 5v38l-5 5H12l-3-4V15Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M47 13l5 3v35l-5 5V24Z" fill="url(#glass)" stroke="#180C34" stroke-width="0.94" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 11h29l5 4v14H12V15Z" fill="url(#accent)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 27h29v23H15Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="18" y="30" width="22" height="17" rx="1.5" fill="#224152" stroke="#180C34" stroke-width="0.8"/>
+  <path d="M20 24h18v5H20Z" fill="url(#shine)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 14h25m-3 1h5m5 16v18m-33 3h31" fill="none" stroke="url(#shine)" stroke-width="1.06" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+  <rect x="16" y="18" width="9" height="4" rx="1.8" fill="url(#accent)" stroke="#180C34" stroke-width="0.65"/>
+  <circle cx="31" cy="20" r="1.5" fill="#7AFCD6" opacity="1" stroke="#180C34" stroke-width="0.52"/>
+  <circle cx="38" cy="20" r="1.5" fill="#9362E3" opacity="1" stroke="#180C34" stroke-width="0.52"/>
+  <path d="M34 36q8-1 7 4-1 4-6 3" fill="none" stroke="url(#shine)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 36h15l-1 9-4 4h-5l-4-3Z" fill="url(#shine)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 36q6-2 12 0-4 3-12 1Z" fill="#3F1476" stroke="#180C34" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 41l1 4m-10 7h8m4 0h11m-21 2h24" fill="none" stroke="#FF74B1" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+  <g opacity="1">
+      <defs><radialGradient id="coffee-status-light"><stop offset="0" stop-color="#78FFFE" stop-opacity="0.51"/><stop offset=".52" stop-color="#78FFFE" stop-opacity="0.214"/><stop offset="1" stop-color="#78FFFE" stop-opacity="0"/></radialGradient></defs>
+      <g opacity="1">
+      <animate attributeName="opacity" values="1;0.67;1" dur="6.4s" repeatCount="indefinite"/>
+      <ellipse cx="31" cy="20" rx="3.3" ry="3.2" fill="url(#coffee-status-light)" opacity="1"/>
+    </g>
+    </g>
+  <g opacity="1">
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 6;0 6" keyTimes="0;.53;.72;1" dur="4.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.58;.74;1" dur="4.3s" repeatCount="indefinite"/>
+      <path d="M28 30l1 2q-1 1-2 0Z" fill="#8A57DE"/>
+    </g>
+  <path d="M25 34q-3-2-1-5m8 5q2-2 0-5" fill="none" stroke="#FF8BBF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.57"><animate attributeName="d" values="M25 34q-3-2-1-5m8 5q2-2 0-5;M25 34q2-2 1-5m5 5q-2-2 1-5;M25 34q-3-2-1-5m8 5q2-2 0-5" dur="5.6s" repeatCount="indefinite"/></path>
+  <g opacity="1">
+      <circle cx="14" cy="15" r="0.78" fill="url(#shine)" opacity="0.86" stroke="#180C34" stroke-width="0.35"/>
+      <circle cx="41" cy="15" r="0.78" fill="url(#shine)" opacity="0.86" stroke="#180C34" stroke-width="0.35"/>
+      <circle cx="44" cy="53" r="0.78" fill="url(#shine)" opacity="0.86" stroke="#180C34" stroke-width="0.35"/>
+    </g>
+  <g opacity="1">
+      <animate attributeName="opacity" values="1;0.44;1" dur="4.5s" repeatCount="indefinite"/>
+      <path d="M22.5 38q1.2 -0.3 1.5 -1.5q0.3 1.2 1.5 1.5q-1.2 0.3 -1.5 1.5q-0.3 -1.2 -1.5 -1.5Z" fill="url(#shine)"/>
+    </g>
 </svg>

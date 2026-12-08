@@ -1,313 +1,167 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Wonder - The Most Magnificent Grand Castle - 128x128 Enhanced Version -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Wonder of the World</title>
   <defs>
-    <linearGradient id="wonderWall" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#E0E0E0"/>
-      <stop offset="20%" style="stop-color:#ECEFF1"/>
-      <stop offset="50%" style="stop-color:#FAFAFA"/>
-      <stop offset="80%" style="stop-color:#ECEFF1"/>
-      <stop offset="100%" style="stop-color:#CFD8DC"/>
-    </linearGradient>
-    <linearGradient id="wonderRoof" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" style="stop-color:#0D47A1"/>
-      <stop offset="30%" style="stop-color:#1565C0"/>
-      <stop offset="60%" style="stop-color:#1976D2"/>
-      <stop offset="100%" style="stop-color:#42A5F5"/>
-    </linearGradient>
-    <linearGradient id="towerRoof" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" style="stop-color:#4A148C"/>
-      <stop offset="30%" style="stop-color:#7B1FA2"/>
-      <stop offset="60%" style="stop-color:#9C27B0"/>
-      <stop offset="100%" style="stop-color:#BA68C8"/>
-    </linearGradient>
-    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFE57F"/>
-      <stop offset="25%" style="stop-color:#FFD54F"/>
-      <stop offset="50%" style="stop-color:#FFC107"/>
-      <stop offset="75%" style="stop-color:#FFB300"/>
-      <stop offset="100%" style="stop-color:#FF8F00"/>
-    </linearGradient>
-    <linearGradient id="redBanner" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#F44336"/>
-      <stop offset="50%" style="stop-color:#E53935"/>
-      <stop offset="100%" style="stop-color:#C62828"/>
-    </linearGradient>
-    <linearGradient id="blueBanner" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#42A5F5"/>
-      <stop offset="50%" style="stop-color:#1976D2"/>
-      <stop offset="100%" style="stop-color:#1565C0"/>
-    </linearGradient>
-    <radialGradient id="magicGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#E1BEE7" stop-opacity="0.9"/>
-      <stop offset="40%" style="stop-color:#CE93D8" stop-opacity="0.5"/>
-      <stop offset="70%" style="stop-color:#BA68C8" stop-opacity="0.2"/>
-      <stop offset="100%" style="stop-color:#9C27B0" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="starburstGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#FFFFFF"/>
-      <stop offset="30%" style="stop-color:#FFF9C4"/>
-      <stop offset="60%" style="stop-color:#FFEB3B" stop-opacity="0.5"/>
-      <stop offset="100%" style="stop-color:#FFF9C4" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#FFF8E1"/>
-      <stop offset="50%" style="stop-color:#FFCC80"/>
-      <stop offset="100%" style="stop-color:#FF8F00"/>
-    </radialGradient>
-    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#BBDEFB"/>
-      <stop offset="40%" style="stop-color:#E3F2FD"/>
-      <stop offset="100%" style="stop-color:#E1F5FE"/>
-    </linearGradient>
-    <linearGradient id="grassGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#66BB6A"/>
-      <stop offset="50%" style="stop-color:#4CAF50"/>
-      <stop offset="100%" style="stop-color:#388E3C"/>
-    </linearGradient>
-    <linearGradient id="pathStone" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#8D6E63"/>
-      <stop offset="50%" style="stop-color:#A1887F"/>
-      <stop offset="100%" style="stop-color:#8D6E63"/>
-    </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="3" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.3"/>
-    </filter>
-      <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4da6ff"/>
-      <stop offset="100%" style="stop-color:#87ceeb"/>
-    </linearGradient>
-    <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#7cb342"/>
-      <stop offset="100%" style="stop-color:#558b2f"/>
-    </linearGradient>
+    <linearGradient id="wonder-sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#45426B"/> <stop offset="50%" stop-color="#738AA7"/> <stop offset="100%" stop-color="#B4D3D0"/></linearGradient>
+    <linearGradient id="wonder-ground" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#8398A4"/> <stop offset="50%" stop-color="#5A767F"/> <stop offset="100%" stop-color="#343E5D"/></linearGradient>
+    <radialGradient id="wonder-light" gradientUnits="userSpaceOnUse" cx="21" cy="21" r="52"><stop stop-color="#C4ECEB" stop-opacity=".45"/><stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wonder-flagstone" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="50%" stop-color="#9E82C9"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="wonder-left-bastion-wall" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="wonder-east-bastion-wall" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="wonder-ring-wall-front" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="wonder-ring-wall-roof" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#BAFFDB"/> <stop offset="50%" stop-color="#00F5A0"/> <stop offset="100%" stop-color="#196764"/></linearGradient>
+    <linearGradient id="wonder-aether" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#B2FFFF"/> <stop offset="50%" stop-color="#05FFFD"/> <stop offset="100%" stop-color="#19638C"/></linearGradient>
+    <linearGradient id="finish-wonder-cyan" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#B2FFFF"/><stop offset=".34" stop-color="#05FFFD"/><stop offset=".68" stop-color="#168CBC"/><stop offset="1" stop-color="#19638C"/></linearGradient>
+    <linearGradient id="finish-wonder-mint" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BAFFDB"/><stop offset=".34" stop-color="#00F5A0"/><stop offset=".68" stop-color="#0E9A76"/><stop offset="1" stop-color="#196764"/></linearGradient>
+    <linearGradient id="finish-wonder-pink" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFD0E4"/><stop offset=".34" stop-color="#FF006E"/><stop offset=".68" stop-color="#AA176B"/><stop offset="1" stop-color="#742854"/></linearGradient>
+    <linearGradient id="finish-wonder-violet" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BA91FF"/><stop offset=".34" stop-color="#754ACD"/><stop offset=".68" stop-color="#403178"/><stop offset="1" stop-color="#240046"/></linearGradient>
   </defs>
-  <!-- Background: Blue sky -->
-  <rect width="128" height="128" fill="url(#sky)"/>
-  
-  <!-- Distant hills -->
-  <path d="M-10,78 Q30,65 64,72 Q98,79 138,68 L138,88 L-10,88 Z" fill="#8bc34a" opacity="0.6"/>
-  
-  <!-- Main ground - green grass -->
-  <path d="M-10,128 L-10,88 Q30,82 64,85 Q98,88 138,82 L138,128 Z" fill="url(#grass)"/>
-
-<!-- Distant clouds -->
-  <ellipse cx="20" cy="20" rx="16" ry="8" fill="#FFFFFF" opacity="0.6"/>
-  <ellipse cx="28" cy="18" rx="10" ry="6" fill="#FFFFFF" opacity="0.7"/>
-  <ellipse cx="100" cy="16" rx="14" ry="7" fill="#FFFFFF" opacity="0.6"/>
-  <ellipse cx="110" cy="18" rx="12" ry="6" fill="#FFFFFF" opacity="0.7"/>
-  <ellipse cx="60" cy="12" rx="18" ry="6" fill="#FFFFFF" opacity="0.5"/>
-  
-  <!-- Magical aura behind castle - multiple layers -->
-  <circle cx="64" cy="80" r="60" fill="url(#magicGlow)"/>
-  <circle cx="64" cy="75" r="45" fill="url(#magicGlow)" opacity="0.6"/>
-  
-  <!-- Ground with grass texture -->
-  <ellipse cx="64" cy="120" rx="62" ry="14" fill="url(#grassGradient)"/>
-  <ellipse cx="64" cy="118" rx="56" ry="10" fill="#81C784"/>
-  <ellipse cx="64" cy="116" rx="48" ry="6" fill="#A5D6A7"/>
-  
-  <!-- Stone pathway to castle -->
-  <path d="M56 128 Q58 120 60 116 L68 116 Q70 120 72 128" fill="url(#pathStone)"/>
-  <ellipse cx="64" cy="122" rx="6" ry="2" fill="#9E9E9E"/>
-  <ellipse cx="64" cy="118" rx="4" ry="1.5" fill="#BDBDBD"/>
-  
-  <!-- Garden flowers - left side -->
-  <circle cx="18" cy="114" r="3" fill="#E91E63"/>
-  <circle cx="24" cy="116" r="2.5" fill="#F44336"/>
-  <circle cx="14" cy="118" r="2" fill="#FF9800"/>
-  <circle cx="28" cy="112" r="2" fill="#9C27B0"/>
-  <circle cx="20" cy="110" r="1.5" fill="#FFEB3B"/>
-  
-  <!-- Garden flowers - right side -->
-  <circle cx="110" cy="114" r="3" fill="#2196F3"/>
-  <circle cx="104" cy="116" r="2.5" fill="#E91E63"/>
-  <circle cx="114" cy="118" r="2" fill="#FFEB3B"/>
-  <circle cx="100" cy="112" r="2" fill="#4CAF50"/>
-  <circle cx="108" cy="110" r="1.5" fill="#FF5722"/>
-  
-  <!-- Main castle body -->
-  <rect x="36" y="64" width="56" height="56" fill="url(#wonderWall)" filter="url(#dropShadow)"/>
-  
-  <!-- Main castle shadow face -->
-  <polygon points="36,64 36,120 28,116 28,68" fill="#B0BEC5"/>
-  
-  <!-- Castle stone texture - detailed blocks -->
-  <g stroke="#CFD8DC" stroke-width="1" opacity="0.8">
-    <line x1="36" y1="76" x2="92" y2="76"/>
-    <line x1="36" y1="88" x2="92" y2="88"/>
-    <line x1="36" y1="100" x2="92" y2="100"/>
-    <line x1="50" y1="64" x2="50" y2="76"/>
-    <line x1="64" y1="64" x2="64" y2="76"/>
-    <line x1="78" y1="64" x2="78" y2="76"/>
-    <line x1="44" y1="76" x2="44" y2="88"/>
-    <line x1="58" y1="76" x2="58" y2="88"/>
-    <line x1="72" y1="76" x2="72" y2="88"/>
-    <line x1="86" y1="76" x2="86" y2="88"/>
-  </g>
-  
-  <!-- Grand entrance with ornate door -->
-  <path d="M52 120 L52 88 Q64 78, 76 88 L76 120" fill="#3E2723"/>
-  <path d="M52 120 L52 88 Q64 78, 76 88 L76 120" fill="none" stroke="#5D4037" stroke-width="2"/>
-  <line x1="64" y1="85" x2="64" y2="120" stroke="#5D4037" stroke-width="1"/>
-  <!-- Door handles -->
-  <circle cx="60" cy="104" r="2.5" fill="url(#goldTrim)"/>
-  <circle cx="68" cy="104" r="2.5" fill="url(#goldTrim)"/>
-  <!-- Door arch decoration -->
-  <path d="M52 88 Q64 78, 76 88" fill="none" stroke="url(#goldTrim)" stroke-width="3"/>
-  
-  <!-- Arched windows on main building -->
-  <rect x="40" y="68" width="8" height="14" fill="#1A237E"/>
-  <path d="M40 68 Q44 62, 48 68" fill="#1A237E"/>
-  <ellipse cx="44" cy="74" rx="3" ry="5" fill="url(#windowGlow)"/>
-  
-  <rect x="80" y="68" width="8" height="14" fill="#1A237E"/>
-  <path d="M80 68 Q84 62, 88 68" fill="#1A237E"/>
-  <ellipse cx="84" cy="74" rx="3" ry="5" fill="url(#windowGlow)"/>
-  
-  <!-- Additional small windows -->
-  <rect x="40" y="90" width="6" height="8" fill="#263238"/>
-  <rect x="82" y="90" width="6" height="8" fill="#263238"/>
-  
-  <!-- Left tower (tall) -->
-  <rect x="16" y="52" width="24" height="68" fill="url(#wonderWall)" filter="url(#dropShadow)"/>
-  <polygon points="16,52 16,120 8,116 8,56" fill="#B0BEC5"/>
-  <polygon points="12,52 44,52 28,24" fill="url(#towerRoof)"/>
-  <polygon points="12,52 28,24 16,52" fill="#6A1B9A"/>
-  
-  <!-- Left tower spire -->
-  <line x1="28" y1="24" x2="28" y2="14" stroke="url(#goldTrim)" stroke-width="3"/>
-  <circle cx="28" cy="12" r="4" fill="url(#goldTrim)" filter="url(#glow)"/>
-  
-  <!-- Left tower flag -->
-  <line x1="28" y1="14" x2="28" y2="4" stroke="#5D4037" stroke-width="2"/>
-  <polygon points="28,4 28,14 42,9" fill="url(#redBanner)"/>
-  <polygon points="28,4 28,14 42,9" fill="none" stroke="#B71C1C" stroke-width="0.5"/>
-  
-  <!-- Left tower windows -->
-  <rect x="22" y="60" width="8" height="12" fill="#1A237E"/>
-  <path d="M22 60 Q26 54, 30 60" fill="#1A237E"/>
-  <ellipse cx="26" cy="65" rx="3" ry="4" fill="url(#windowGlow)"/>
-  
-  <rect x="22" y="80" width="8" height="12" fill="#1A237E"/>
-  <ellipse cx="26" cy="85" rx="3" ry="4" fill="url(#windowGlow)"/>
-  
-  <rect x="22" y="100" width="8" height="10" fill="#263238"/>
-  
-  <!-- Right tower (tall) -->
-  <rect x="88" y="52" width="24" height="68" fill="url(#wonderWall)" filter="url(#dropShadow)"/>
-  <polygon points="84,52 116,52 100,24" fill="url(#towerRoof)"/>
-  <polygon points="84,52 100,24 88,52" fill="#6A1B9A"/>
-  
-  <!-- Right tower spire -->
-  <line x1="100" y1="24" x2="100" y2="14" stroke="url(#goldTrim)" stroke-width="3"/>
-  <circle cx="100" cy="12" r="4" fill="url(#goldTrim)" filter="url(#glow)"/>
-  
-  <!-- Right tower flag -->
-  <line x1="100" y1="14" x2="100" y2="4" stroke="#5D4037" stroke-width="2"/>
-  <polygon points="100,4 100,14 114,9" fill="url(#blueBanner)"/>
-  <polygon points="100,4 100,14 114,9" fill="none" stroke="#0D47A1" stroke-width="0.5"/>
-  
-  <!-- Right tower windows -->
-  <rect x="98" y="60" width="8" height="12" fill="#1A237E"/>
-  <path d="M98 60 Q102 54, 106 60" fill="#1A237E"/>
-  <ellipse cx="102" cy="65" rx="3" ry="4" fill="url(#windowGlow)"/>
-  
-  <rect x="98" y="80" width="8" height="12" fill="#1A237E"/>
-  <ellipse cx="102" cy="85" rx="3" ry="4" fill="url(#windowGlow)"/>
-  
-  <rect x="98" y="100" width="8" height="10" fill="#263238"/>
-  
-  <!-- Center tower (tallest and most magnificent) -->
-  <rect x="52" y="36" width="24" height="28" fill="url(#wonderWall)"/>
-  <polygon points="48,36 80,36 64,8" fill="url(#wonderRoof)"/>
-  <polygon points="48,36 64,8 52,36" fill="#0D47A1"/>
-  
-  <!-- Center tower spire with golden orb -->
-  <line x1="64" y1="8" x2="64" y2="-4" stroke="url(#goldTrim)" stroke-width="4"/>
-  <circle cx="64" cy="-6" r="5" fill="url(#goldTrim)" filter="url(#glow)"/>
-  <circle cx="64" cy="-6" r="8" fill="url(#starburstGlow)" opacity="0.7"/>
-  
-  <!-- Rose window (grand stained glass) -->
-  <circle cx="64" cy="48" r="10" fill="#1A237E"/>
-  <circle cx="64" cy="48" r="10" fill="none" stroke="url(#goldTrim)" stroke-width="2"/>
-  <circle cx="64" cy="48" r="7" fill="none" stroke="#455A64" stroke-width="1"/>
-  <circle cx="64" cy="48" r="4" fill="#4A148C" opacity="0.6"/>
-  <line x1="64" y1="38" x2="64" y2="58" stroke="#455A64" stroke-width="1"/>
-  <line x1="54" y1="48" x2="74" y2="48" stroke="#455A64" stroke-width="1"/>
-  <line x1="57" y1="41" x2="71" y2="55" stroke="#455A64" stroke-width="0.5"/>
-  <line x1="57" y1="55" x2="71" y2="41" stroke="#455A64" stroke-width="0.5"/>
-  <!-- Rose window glow -->
-  <circle cx="64" cy="48" r="5" fill="url(#windowGlow)" opacity="0.5"/>
-  
-  <!-- Golden trim decorations -->
-  <rect x="36" y="60" width="56" height="4" fill="url(#goldTrim)"/>
-  <rect x="16" y="48" width="24" height="4" fill="url(#goldTrim)"/>
-  <rect x="88" y="48" width="24" height="4" fill="url(#goldTrim)"/>
-  <rect x="52" y="32" width="24" height="4" fill="url(#goldTrim)"/>
-  
-  <!-- Battlements on main building -->
-  <rect x="36" y="58" width="6" height="8" fill="url(#wonderWall)"/>
-  <rect x="46" y="58" width="6" height="8" fill="url(#wonderWall)"/>
-  <rect x="76" y="58" width="6" height="8" fill="url(#wonderWall)"/>
-  <rect x="86" y="58" width="6" height="8" fill="url(#wonderWall)"/>
-  
-  <!-- Tower battlements -->
-  <rect x="16" y="46" width="5" height="6" fill="url(#wonderWall)"/>
-  <rect x="24" y="46" width="5" height="6" fill="url(#wonderWall)"/>
-  <rect x="33" y="46" width="5" height="6" fill="url(#wonderWall)"/>
-  <rect x="88" y="46" width="5" height="6" fill="url(#wonderWall)"/>
-  <rect x="96" y="46" width="5" height="6" fill="url(#wonderWall)"/>
-  <rect x="104" y="46" width="5" height="6" fill="url(#wonderWall)"/>
-  
-  <!-- Decorative banners on main wall -->
-  <rect x="56" y="64" width="4" height="12" fill="url(#redBanner)" rx="1"/>
-  <rect x="68" y="64" width="4" height="12" fill="url(#blueBanner)" rx="1"/>
-  
-  <!-- Sparkles around the wonder - many more! -->
-  <circle cx="12" cy="40" r="3" fill="url(#starburstGlow)" filter="url(#glow)"/>
-  <circle cx="116" cy="36" r="2.5" fill="url(#starburstGlow)" filter="url(#glow)"/>
-  <circle cx="20" cy="16" r="2" fill="#FFF9C4"/>
-  <circle cx="108" cy="16" r="1.6" fill="#FFF9C4"/>
-  <circle cx="8" cy="76" r="1.6" fill="#FFF9C4"/>
-  <circle cx="120" cy="72" r="2" fill="#FFF9C4"/>
-  <circle cx="6" cy="56" r="1.4" fill="#FFEB3B"/>
-  <circle cx="122" cy="52" r="1.4" fill="#FFEB3B"/>
-  <circle cx="48" cy="6" r="1.8" fill="#FFF9C4"/>
-  <circle cx="80" cy="4" r="1.6" fill="#FFF9C4"/>
-  
-  <!-- Magical star particles -->
-  <polygon points="48,28 50,32 54,32 51,35 52,40 48,37 44,40 45,35 42,32 46,32" fill="#FFD54F"/>
-  <polygon points="80,32 81,35 84,35 82,37 83,40 80,38 77,40 78,37 76,35 79,35" fill="#FFC107"/>
-  <polygon points="10,30 11,33 14,33 12,35 13,38 10,36 7,38 8,35 6,33 9,33" fill="#FFEB3B" opacity="0.8"/>
-  <polygon points="118,28 119,31 122,31 120,33 121,36 118,34 115,36 116,33 114,31 117,31" fill="#FFC107" opacity="0.8"/>
-  
-  <!-- Large decorative stars -->
-  <polygon points="4,20 6,26 12,26 7,30 9,36 4,32 -1,36 1,30 -4,26 2,26" fill="#FFD54F" opacity="0.7"/>
-  <polygon points="124,24 125.5,29 130,29 126.5,32.5 128,38 124,34.5 120,38 121.5,32.5 118,29 122.5,29" fill="#FFD54F" opacity="0.7"/>
-  
-  <!-- Garden bushes with more detail -->
-  <ellipse cx="20" cy="116" rx="8" ry="5" fill="#2E7D32"/>
-  <ellipse cx="24" cy="114" rx="5" ry="3" fill="#388E3C"/>
-  <ellipse cx="16" cy="114" rx="4" ry="3" fill="#43A047"/>
-  
-  <ellipse cx="108" cy="116" rx="8" ry="5" fill="#2E7D32"/>
-  <ellipse cx="104" cy="114" rx="5" ry="3" fill="#388E3C"/>
-  <ellipse cx="112" cy="114" rx="4" ry="3" fill="#43A047"/>
-  
-  <!-- Small decorative trees -->
-  <rect x="4" y="106" width="4" height="12" fill="#5D4037"/>
-  <ellipse cx="6" cy="100" rx="8" ry="10" fill="#2E7D32"/>
-  <ellipse cx="6" cy="96" rx="6" ry="7" fill="#388E3C"/>
-  
-  <rect x="120" y="106" width="4" height="12" fill="#5D4037"/>
-  <ellipse cx="122" cy="100" rx="8" ry="10" fill="#2E7D32"/>
-  <ellipse cx="122" cy="96" rx="6" ry="7" fill="#388E3C"/>
+  <!-- Misted hills and the stone approach -->
+  <rect x="0" y="0" width="128" height="128" fill="url(#wonder-sky)"/>
+  <rect x="0" y="0" width="128" height="128" fill="url(#wonder-light)"/>
+  <path d="M1 43 C18 45 29 44 43 41 C48 40 56 41 59 42 C39 46 16 48 1 46Z" fill="#D1EBEE" opacity=".47"/>
+  <path d="M74 24Q101 29 126 23M88 27Q100 30 117 28" fill="none" stroke="#D3ECED" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" opacity=".44"/>
+  <path d="M0 71 Q13 55 27 61 T55 65 Q75 43 96 53 T128 58V94H0Z" fill="#8DA7B5"/>
+  <path d="M0 68Q22 63 36 70 T66 68 Q80 64 92 70 T128 58V95H0Z" fill="#6B8C9C" opacity=".95"/>
+  <path d="M0 76Q23 70 40 77 Q61 81 79 74 T128 73V95H0Z" fill="#557482"/>
+  <path d="M0 83Q28 76 48 83 T85 80Q102 75 128 79V128H0Z" fill="url(#wonder-ground)"/>
+  <path d="M1 95Q25 86 44 91T86 86Q101 81 127 84M0 108Q30 99 57 103T128 94" fill="none" stroke="#BCD2CC" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+  <path d="M0 120Q28 111 53 114T103 108Q111 106 128 107V128H0Z" fill="#3D506C" opacity=".53"/>
+  <ellipse cx="67" cy="109" rx="52" ry="12" fill="#231739" opacity=".20"/>
+  <path d="M17 107L25 100 99 93 118 101 114 109 88 117 39 116Z" fill="#465371" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M17 105L25 98 99 91 118 99 114 106 88 114 39 113Z" fill="url(#wonder-flagstone)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 104L26 99 99 92 115 99M40 112L87 113 114 105" fill="none" stroke="#BDC6DB" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>
+  <path d="M34 104L45 111M46 102L58 112M63 101L73 111M76 99L89 110M94 97L104 106M28 105L78 103 110 98M39 110L96 105" fill="none" stroke="#647292" stroke-width="0.62" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <ellipse cx="12.48" cy="100" rx="4.8" ry="1.12" fill="#231739" opacity=".24"/>
+  <path d="M12 100l-0.32 -10.88" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 80.8q-5.76 7.92 -5.44 12.96q3.68 4.64 11.44 0.32q-0.64 -4.8 -6 -13.28Z" fill="#38566A" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 81.92q-1.44 7.2 -4.56 11.36q3.84 -0.32 6 -3.2Z" fill="#6C969F"/>
+  <path d="M8.96 90.96l2.72 -2.96" fill="none" stroke="#A9B6BF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <ellipse cx="115.42" cy="96" rx="4.2" ry="0.9800000000000001" fill="#231739" opacity=".24"/>
+  <path d="M115 96l-0.28 -9.52" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M115 79.2q-5.04 6.93 -4.76 11.34q3.22 4.06 10.01 0.28q-0.56 -4.2 -5.25 -11.62Z" fill="#38566A" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M115 80.18q-1.26 6.3 -3.99 9.94q3.36 -0.28 5.25 -2.8Z" fill="#6C969F"/>
+  <path d="M112.34 88.09l2.38 -2.59" fill="none" stroke="#A9B6BF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <!-- A citadel built around a crystal crown -->
+  <polygon points="39,62 48,57.05 48,99.05 39,104" fill="url(#finish-wonder-violet)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="23" y="62" width="16" height="42" fill="url(#wonder-left-bastion-wall)" stroke="#231739" stroke-width="1.03" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23.9 72.5H38.3m.9 0l9 -4.95" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M23.9 83.84H38.3m.9 0l9 -4.95" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M23.9 94.34H38.3m.9 0l9 -4.95" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M25 63v41M37 64v40" fill="none" stroke="#fcdfaa" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M23 66h16l9 -4.95" fill="none" stroke="#e3d6af" stroke-width="1.26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 100h16l9 -4.95" fill="none" stroke="#e3d6af" stroke-width="1.26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M27.96 99v-8.96a3.04 3.04 0 0 1 6.08 0v8.96Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M29.2368 97.4v-7.36a1.7632 1.7632 0 0 1 3.5264 0v7.36Z" fill="#00F5A0" opacity=".78"/>
+  <path d="M31 88v11M27.96 93.96h6.08" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M26.96 99h8.08" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M27.96 78v-5.96a3.04 3.04 0 0 1 6.08 0v5.96Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M29.2368 76.4v-4.36a1.7632 1.7632 0 0 1 3.5264 0v4.36Z" fill="#BDFEF6" opacity=".78"/>
+  <path d="M31 70v8M27.96 74.22h6.08" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M26.96 78h8.08" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22 62v-6h4v3h4v-3h4v3h4v-3h2v6Z" fill="#FFFB00" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M39 62v-6l9 -4.95v6Z" fill="url(#finish-wonder-pink)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22 61h17l9 -4.95" fill="none" stroke="#fcdfaa" stroke-width="0.73" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="108,55 118,49.5 118,93.5 108,99" fill="url(#finish-wonder-violet)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="92" y="55" width="16" height="44" fill="url(#wonder-east-bastion-wall)" stroke="#231739" stroke-width="1.03" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M92.9 66H107.3m.9 0l10 -5.5" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M92.9 77.88H107.3m.9 0l10 -5.5" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M92.9 88.88H107.3m.9 0l10 -5.5" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M94 56v43M106 57v42" fill="none" stroke="#fcdfaa" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M92 59h16l10 -5.5" fill="none" stroke="#e3d6af" stroke-width="1.26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M92 95h16l10 -5.5" fill="none" stroke="#e3d6af" stroke-width="1.26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M96.96 94v-8.96a3.04 3.04 0 0 1 6.08 0v8.96Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M98.2368 92.4v-7.36a1.7632 1.7632 0 0 1 3.5264 0v7.36Z" fill="#00F5A0" opacity=".78"/>
+  <path d="M100 83v11M96.96 88.96h6.08" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M95.96 94h8.08" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M96.96 71v-5.96a3.04 3.04 0 0 1 6.08 0v5.96Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M98.2368 69.4v-4.36a1.7632 1.7632 0 0 1 3.5264 0v4.36Z" fill="#BDFEF6" opacity=".78"/>
+  <path d="M100 63v8M96.96 67.22h6.08" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M95.96 71h8.08" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M91 55v-6h4v3h4v-3h4v3h4v-3h2v6Z" fill="#FFFB00" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M108 55v-6l10 -5.5v6Z" fill="url(#finish-wonder-pink)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M91 54h17l10 -5.5" fill="none" stroke="#fcdfaa" stroke-width="0.73" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="99,76 113,68.3 113,94.3 99,102" fill="url(#finish-wonder-violet)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="27" y="76" width="72" height="26" fill="url(#wonder-ring-wall-front)" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M27.9 82.5H98.3m.9 0l14 -7.7" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M27.9 89.52H98.3m.9 0l14 -7.7" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M27.9 96.02H98.3m.9 0l14 -7.7" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M29 77v25M97 78v24" fill="none" stroke="#fcdfaa" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M27 99h72l14 -7.7" fill="none" stroke="#534e55" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" opacity=".84"/>
+  <path d="M28 101h71l14 -7.7" fill="none" stroke="#fcdfaa" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+  <path d="M36.3 94v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M37.434 92.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#00F5A0" opacity=".78"/>
+  <path d="M39 83v11M36.3 88.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M35.3 94h7.4" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M48.3 94v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49.434 92.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#00F5A0" opacity=".78"/>
+  <path d="M51 83v11M48.3 88.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M47.3 94h7.4" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M60.3 94v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M61.434 92.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#00F5A0" opacity=".78"/>
+  <path d="M63 83v11M60.3 88.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M59.3 94h7.4" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M72.3 94v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M73.434 92.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#00F5A0" opacity=".78"/>
+  <path d="M75 83v11M72.3 88.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M71.3 94h7.4" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M84.3 94v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#fcdfaa" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M85.434 92.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#00F5A0" opacity=".78"/>
+  <path d="M87 83v11M84.3 88.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M83.3 94h7.4" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M103 78.8l3-1.65v8l-3 1.65Z" fill="#39434f" stroke="#fbdfb0" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M104 79.8l1.2-.66v4l-1.2 .66Z" fill="#05FFFD"/>
+  <polygon points="24,76 63,62 79,54.3 116,68.3 102,76" fill="url(#wonder-ring-wall-roof)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="24,76 63,62 102,76" fill="url(#finish-wonder-mint)" stroke="#231739" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M25 75L63 62l16 -7.7" fill="none" stroke="#fcdfaa" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round" opacity=".86"/>
+  <path d="M31 74.8L63 66l32 8.8" fill="none" stroke="#BAFFDB" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M74.7 66.2l16 -7.7" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M85.62 70.12l16 -7.7" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M94.2 73.2l16 -7.7" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <ellipse cx="63.0" cy="70" rx="3.2" ry="3.2" fill="url(#finish-wonder-violet)" stroke="#fcdfaa" stroke-width="0.77" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M61 70h4" fill="none" stroke="#BAFFDB" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M41 78V67l6-3 6-14h19l9 15 8 2v13Z" fill="url(#finish-wonder-mint)" stroke="#231739" stroke-width="1.03" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M45 77V66l10-17h11l-2 28Z" fill="url(#finish-wonder-pink)"/>
+  <path d="M78 77V65l-10-16h5l11 17v11Z" fill="url(#finish-wonder-violet)"/>
+  <path d="M42 70l12-16 7-5m10 0 13 16 3 4M44 76h41" fill="none" stroke="#fcdfaa" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="55,61 55,40 62,32 70,39 72,62" fill="url(#finish-wonder-violet)" stroke="#231739" stroke-width="1.02" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="55,61 55,40 62,32 63,56" fill="#AA8ED6" stroke="#231739" stroke-width="0.73" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M56 57l6 2 9-4m-15-9 5-2 7 3" fill="none" stroke="#fcdfaa" stroke-width="0.78" stroke-linejoin="round" stroke-linecap="round" opacity=".79"/>
+  <polygon points="49,36 60,14 65,9 73,19 78,36 66,48 60,47" fill="url(#wonder-aether)" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="49,36 60,14 65,9 60,37 60,47" fill="url(#finish-wonder-cyan)" stroke="#F0FFFF" stroke-width="0.69" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="65,9 73,19 78,36 66,48 69,29" fill="url(#finish-wonder-cyan)" stroke="#05FFFD" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M54 33l5-8 6-9m4 13-9 8 6 10" fill="none" stroke="#EBFFFF" stroke-width="0.77" stroke-linejoin="round" stroke-linecap="round" opacity=".86"/>
+  <path d="M40 41Q30 33 53 27m21-2Q99 28 91 36Q88 41 77 44" fill="none" stroke="#d8e9be" stroke-width="0.78" stroke-linejoin="round" stroke-linecap="round" opacity=".72"/>
+  <path d="M46 50Q64 53 91 44" fill="none" stroke="#a4d7c5" stroke-width="0.92" stroke-linejoin="round" stroke-linecap="round" opacity=".78"/>
+  <polygon points="43,23.84 43.4968,25.5032 45.16,26 43.4968,26.4968 43,28.16 42.5032,26.4968 40.84,26 42.5032,25.5032" fill="#D4FFFA" opacity=".76"/>
+  <polygon points="88,15.36 88.6072,17.3928 90.64,18 88.6072,18.6072 88,20.64 87.3928,18.6072 85.36,18 87.3928,17.3928" fill="url(#finish-wonder-cyan)" opacity=".76"/>
+  <polygon points="94,42.38 94.3726,43.6274 95.62,44 94.3726,44.3726 94,45.62 93.6274,44.3726 92.38,44 93.6274,43.6274" fill="#05FFFD" opacity=".76"/>
+  <path d="M54 102V89a9 10 0 0 1 18 0v13Z" fill="#2a4650" stroke="#FFFB00" stroke-width="1.14" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M58 101V89a5 6 0 0 1 10 0v12Z" fill="#677c7a" stroke="#FFD0E4" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M63 85v15m-4-7h8" fill="none" stroke="#fcdfaa" stroke-width="0.76" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M52 101h22l4 4v4h-30v-4Z" fill="#899084" stroke="#231739" stroke-width="0.78" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M52 101h22l4 4h-30Z" fill="#dcc6a0" stroke="#231739" stroke-width="0.57" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M48 107h30" fill="none" stroke="#dfcba7" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M26 77q5 1 10-1v13l-5-3-5 4Z" fill="url(#finish-wonder-pink)" stroke="#231739" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M31 81l2 3-2 3-2-3Z" fill="#FFFB00" opacity=".92"/>
+  <path d="M25 77h12" fill="none" stroke="#FFFB00" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M94 73q5 1 10-1v13l-5-3-5 4Z" fill="url(#finish-wonder-pink)" stroke="#231739" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M99 77l2 3-2 3-2-3Z" fill="#FFFB00" opacity=".92"/>
+  <path d="M93 73h12" fill="none" stroke="#FFFB00" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Foreground grasses and small glints on the approach -->
+  <path d="M7 111q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M7 109l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 117q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 115l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 119q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 117l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 124q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 122l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 120q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 118l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 113q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 111l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 104q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 102l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 117l5 1-3 1-5-1Zm73 1l4-1 3 1-5 2Zm18-21 4-1 2 1-3 1Z" fill="#98AABC" stroke="#51687A" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M9 115h.6m11 7h.6m83-3h.7m18-8h.6" fill="none" stroke="#efd6a5" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".78"/>
 </svg>

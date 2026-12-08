@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220">
     <defs>
         <linearGradient id="magmaBody" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffb74d"/> <!-- Light Legendary -->
-            <stop offset="50%" stop-color="#ff9800"/> <!-- Iconic Legendary -->
-            <stop offset="100%" stop-color="#f57c00"/> <!-- Dark Legendary -->
+            <stop offset="0%" stop-color="#FFF7A0"/> <!-- Light Legendary -->
+            <stop offset="50%" stop-color="#FCC91F"/> <!-- Iconic Legendary -->
+            <stop offset="100%" stop-color="#B54532"/> <!-- Dark Legendary -->
         </linearGradient>
         <radialGradient id="eyeGlow" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0%" stop-color="#fef08a" stop-opacity="1"/>
-            <stop offset="100%" stop-color="#a16207" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#D9FFF1" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#1A1C4E" stop-opacity="0"/>
         </radialGradient>
         <filter id="fireGlow" width="150%" height="150%">
             <feGaussianBlur stdDeviation="2.5" result="blur"/>
-            <feFlood flood-color="#c2410c" result="color"/>
+            <feFlood flood-color="#FF3A92" result="color"/>
             <feComposite in="color" in2="blur" operator="in" result="glow"/>
             <feMerge>
                 <feMergeNode in="glow"/>
@@ -21,8 +21,8 @@
         
         <!-- Celestial Gradient for Halo -->
         <radialGradient id="celestialGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
-            <stop offset="0%" stop-color="#E0FFFF"/>
-            <stop offset="100%" stop-color="#00CED1"/>
+            <stop offset="0%" stop-color="#D9FFF1"/>
+            <stop offset="100%" stop-color="#00C68E"/>
         </radialGradient>
 
         <!-- Wobbly Effect (from Amulet/Cloak) -->
@@ -46,22 +46,22 @@
     <g transform="translate(35, 180) scale(0.45)">
         
         <!-- Lava Pool Shadow -->
-        <ellipse cx="0" cy="55" rx="55" ry="12" fill="#7c2d12" opacity="0.6">
+        <ellipse cx="0" cy="55" rx="55" ry="12" fill="#DD0076" opacity="0.6">
             <animate attributeName="rx" values="55;60;55" dur="2s" repeatCount="indefinite"/>
-            <animate attributeName="fill" values="#7c2d12;#9a3412;#7c2d12" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="fill" values="#DD0076;#F70070;#DD0076" dur="2s" repeatCount="indefinite"/>
         </ellipse>
 
         <!-- Burning Tail -->
-        <path d="M25 -5 L50 -20" stroke="#ff9800" stroke-width="5" fill="none" stroke-linecap="round">
+        <path d="M25 -5 L50 -20" stroke="#FFED0D" stroke-width="5" fill="none" stroke-linecap="round">
              <animateTransform attributeName="transform" type="rotate" values="0 25 -5; 20 25 -5; 0 25 -5" dur="0.3s" repeatCount="indefinite"/>
         </path>
         
         <!-- Back Legs -->
-        <path d="M-25 15 L-32 45 L-38 55 L-20 55 L-12 40 Z" fill="#e65100"/>
-        <path d="M25 15 L32 45 L38 55 L20 55 L12 40 Z" fill="#e65100"/>
+        <path d="M-25 15 L-32 45 L-38 55 L-20 55 L-12 40 Z" fill="#FFA5D1"/>
+        <path d="M25 15 L32 45 L38 55 L20 55 L12 40 Z" fill="#FFA5D1"/>
 
         <!-- Torso (Magma) -->
-        <path d="M-35 -15 L35 -15 L30 35 L-30 35 Z" fill="url(#magmaBody)" stroke="#431407" stroke-width="1" filter="url(#fireGlow)">
+        <path d="M-35 -15 L35 -15 L30 35 L-30 35 Z" fill="url(#magmaBody)" stroke="#AD0675" stroke-width="1" filter="url(#fireGlow)">
              <animate attributeName="fill-opacity" values="1;0.9;1" dur="1s" repeatCount="indefinite"/>
         </path>
         
@@ -75,9 +75,9 @@
         <path d="M25 15 L28 45 L35 55 L15 55 L12 45 L15 15 Z" fill="url(#magmaBody)"/>
 
         <!-- COLLAR - Obsidian/Dark Metal -->
-        <path d="M-18 8 Q0 18 18 8" stroke="#1c1917" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M-18 8 Q0 18 18 8" stroke="#2A0252" stroke-width="6" fill="none" stroke-linecap="round"/>
         <!-- Gemstone changed to Blue for Celestial hint -->
-        <circle cx="0" cy="13" r="4" fill="#00CED1" stroke="#008B8B" stroke-width="1"/> 
+        <circle cx="0" cy="13" r="4" fill="#04F7FA" stroke="#8743EE" stroke-width="1"/>
 
         <!-- Head Group -->
         <g transform="translate(0, -20)">
@@ -103,20 +103,20 @@
             <path d="M-22 -25 L22 -25 L18 10 L-18 10 Z" fill="url(#magmaBody)" filter="url(#fireGlow)"/>
             
             <!-- Ears -->
-            <path d="M-20 -25 L-35 -15 L-20 -10 Z" fill="#e65100"/>
-            <path d="M20 -25 L35 -15 L20 -10 Z" fill="#e65100"/>
+            <path d="M-20 -25 L-35 -15 L-20 -10 Z" fill="#FFA5D1"/>
+            <path d="M20 -25 L35 -15 L20 -10 Z" fill="#FFA5D1"/>
 
             <!-- Snout -->
-            <path d="M-12 -5 Q0 0 12 -5 L10 12 Q0 15 -10 12 Z" fill="#fdba74"/>
-            <path d="M-10 12 Q0 20 10 12" stroke="#431407" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M-12 -5 Q0 0 12 -5 L10 12 Q0 15 -10 12 Z" fill="#FFF6BB"/>
+            <path d="M-10 12 Q0 20 10 12" stroke="#AD0675" stroke-width="1.5" fill="none" stroke-linecap="round"/>
 
             <!-- Tongue -->
-            <path d="M-4 13 Q0 13 4 13 L2 20 Q0 22 -2 20 Z" fill="#ef4444">
+            <path d="M-4 13 Q0 13 4 13 L2 20 Q0 22 -2 20 Z" fill="#FFBEE0">
                 <animate attributeName="d" values="M-4 13 Q0 13 4 13 L2 20 Q0 22 -2 20 Z; M-4 13 Q0 16 4 13 L3 24 Q0 26 -3 24 Z; M-4 13 Q0 13 4 13 L2 20 Q0 22 -2 20 Z" dur="0.8s" repeatCount="indefinite"/>
             </path>
             
             <!-- Nose -->
-            <ellipse cx="0" cy="-2" rx="6" ry="3.5" fill="#431407"/>
+            <ellipse cx="0" cy="-2" rx="6" ry="3.5" fill="#AD0675"/>
             <circle cx="-2" cy="-3" r="1" fill="#fff" opacity="0.4"/>
 
             <!-- Eyes -->
@@ -124,9 +124,9 @@
                 <circle r="4.5" fill="#fff"/> 
                 <g>
                     <animateTransform attributeName="transform" type="translate" values="0 0; 1 0; 0 0; -1 1; 0 0" dur="4s" calcMode="discrete" repeatCount="indefinite"/>
-                    <circle r="3" fill="#4e342e"/> <circle r="1.5" fill="#000"/> <circle cx="1" cy="-1" r="0.8" fill="#fff" opacity="0.6"/> 
+                    <circle r="3" fill="#B60476"/> <circle r="1.5" fill="#000"/> <circle cx="1" cy="-1" r="0.8" fill="#fff" opacity="0.6"/>
                 </g>
-                <path fill="#e65100" d="M-5 -6 L5 -6 L5 -6 L-5 -6 Z">
+                <path fill="#FFA5D1" d="M-5 -6 L5 -6 L5 -6 L-5 -6 Z">
                     <animate attributeName="d" values="M-5 -6 L5 -6 L5 -6 L-5 -6 Z; M-5 -6 L5 -6 L5 6 L-5 6 Z; M-5 -6 L5 -6 L5 -6 L-5 -6 Z; M-5 -6 L5 -6 L5 -6 L-5 -6 Z" keyTimes="0; 0.02; 0.04; 1" dur="4s" repeatCount="indefinite"/>
                 </path>
             </g>
@@ -134,16 +134,16 @@
                 <circle r="4.5" fill="#fff"/> 
                 <g>
                     <animateTransform attributeName="transform" type="translate" values="0 0; 1 0; 0 0; -1 1; 0 0" dur="4s" calcMode="discrete" repeatCount="indefinite"/>
-                    <circle r="3" fill="#4e342e"/> <circle r="1.5" fill="#000"/> <circle cx="1" cy="-1" r="0.8" fill="#fff" opacity="0.6"/> 
+                    <circle r="3" fill="#B60476"/> <circle r="1.5" fill="#000"/> <circle cx="1" cy="-1" r="0.8" fill="#fff" opacity="0.6"/>
                 </g>
-                <path fill="#e65100" d="M-5 -6 L5 -6 L5 -6 L-5 -6 Z">
+                <path fill="#FFA5D1" d="M-5 -6 L5 -6 L5 -6 L-5 -6 Z">
                      <animate attributeName="d" values="M-5 -6 L5 -6 L5 -6 L-5 -6 Z; M-5 -6 L5 -6 L5 6 L-5 6 Z; M-5 -6 L5 -6 L5 -6 L-5 -6 Z; M-5 -6 L5 -6 L5 -6 L-5 -6 Z" keyTimes="0; 0.02; 0.04; 1" dur="4s" repeatCount="indefinite"/>
                 </path>
             </g>
 
             <!-- Brows -->
-            <path d="M-14 -16 Q-10 -20 -6 -16" stroke="#7c2d12" stroke-width="1.5" fill="none"/>
-             <path d="M14 -16 Q10 -20 6 -16" stroke="#7c2d12" stroke-width="1.5" fill="none"/>
+            <path d="M-14 -16 Q-10 -20 -6 -16" stroke="#DD0076" stroke-width="1.5" fill="none"/>
+             <path d="M14 -16 Q10 -20 6 -16" stroke="#DD0076" stroke-width="1.5" fill="none"/>
         </g>
     </g>
 </svg>

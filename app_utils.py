@@ -14,6 +14,7 @@ from uuid import uuid4
 # The hour at which daily counters reset (5 AM = activities can span past midnight)
 DAILY_RESET_HOUR = 5
 BASE_INVENTORY_CAPACITY = 500
+STARTING_COINS = 200
 
 
 def _legacy_gear_match(item: dict, other: dict) -> bool:
@@ -128,7 +129,8 @@ def get_app_data_dir() -> Path:
     """Keep installed app data in the user's profile and source data in the checkout."""
     source_dir = Path(__file__).resolve().parent
     if getattr(sys, "frozen", False) or (source_dir / "personal_liberty_assets").is_dir():
-        return Path(os.environ.get("APPDATA", str(Path.home()))) / "PersonalLiberty"
+        app_data = os.environ.get("APPDATA")
+        return (Path(app_data) if app_data else Path.home()) / "PersonalLiberty"
     return source_dir
 
 

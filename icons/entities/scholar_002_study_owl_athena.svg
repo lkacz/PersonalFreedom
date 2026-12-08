@@ -1,94 +1,76 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Study Owl Athena - Wise little owl, perches on desk, hoots softly -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Study Owl Athena</title>
   <defs>
-    <linearGradient id="owlBody" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#8D6E63"/>
-      <stop offset="100%" style="stop-color:#5D4037"/>
+    <linearGradient id="scholar-002-study-owl-athena-crown" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#FF0E76" />
+      <stop offset="0.5" stop-color="#9E2B6F" />
+      <stop offset="1" stop-color="#5E2F60" />
     </linearGradient>
-    <linearGradient id="owlBelly" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#EFEBE9"/>
-      <stop offset="100%" style="stop-color:#D7CCC8"/>
+    <linearGradient id="scholar-002-study-owl-athena-folded-wing" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#14E499" />
+      <stop offset="0.5" stop-color="#288270" />
+      <stop offset="1" stop-color="#2A565D" />
     </linearGradient>
-    <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#FFEB3B" stop-opacity="0.3"/>
-      <stop offset="100%" style="stop-color:#FFEB3B" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="scholar-002-study-owl-athena-facial-disk" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#F7EDE0" />
+      <stop offset="0.5" stop-color="#D9D4C6" />
+      <stop offset="1" stop-color="#B1ADAD" />
+    </linearGradient>
+    <linearGradient id="scholar-002-study-owl-athena-breast" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#E6DECF" />
+      <stop offset="0.5" stop-color="#CBC9BD" />
+      <stop offset="1" stop-color="#938D97" />
+    </linearGradient>
+    <linearGradient id="scholar-002-study-owl-athena-leather-binding" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#6A5F8E" />
+      <stop offset="0.5" stop-color="#4C386C" />
+      <stop offset="1" stop-color="#392B5B" />
+    </linearGradient>
   </defs>
-  
-  <!-- Body (round, fluffy owl) -->
-  <ellipse cx="32" cy="40" rx="16" ry="18" fill="url(#owlBody)"/>
-  
-  <!-- Belly feathers pattern -->
-  <ellipse cx="32" cy="44" rx="10" ry="12" fill="url(#owlBelly)"/>
-  <path d="M26 38 L28 42 L26 46 M30 36 L32 42 L30 48 M34 38 L36 42 L34 46" 
-        stroke="#A1887F" stroke-width="0.5" fill="none"/>
-  
-  <!-- Head -->
-  <circle cx="32" cy="22" r="14" fill="url(#owlBody)"/>
-  
-  <!-- Ear tufts -->
-  <path d="M20 14 L18 6 L24 12" fill="#6D4C41"/>
-  <path d="M44 14 L46 6 L40 12" fill="#6D4C41"/>
-  
-  <!-- Facial disc (lighter feathers around eyes) -->
-  <ellipse cx="32" cy="24" rx="12" ry="10" fill="#D7CCC8"/>
-  
-  <!-- Eye glow -->
-  <circle cx="26" cy="22" r="8" fill="url(#eyeGlow)"/>
-  <circle cx="38" cy="22" r="8" fill="url(#eyeGlow)"/>
-  
-  <!-- Big wise eyes - with saccadic movement and blinking -->
-  <g>
-    <circle cx="26" cy="22" r="6" fill="#FFF8E1"/>
-    <circle cx="26" cy="22" r="4" fill="#FF8F00"/>
-    <circle cx="26" cy="22" r="2" fill="#1A1A1A">
-      <animate attributeName="cx" values="26;26;27;26;25;26;26" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="22;22;21;22;22;23;22" dur="5.5s" calcMode="discrete" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="27" cy="21" r="1" fill="white">
-      <animate attributeName="cx" values="27;27;28;27;26;27;27" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="21;21;20;21;21;22;21" dur="5.5s" calcMode="discrete" repeatCount="indefinite"/>
-    </circle>
-    <ellipse cx="26" cy="22" rx="7" ry="0" fill="#8D6E63">
-      <animate attributeName="ry" values="0;7;0" keyTimes="0;0.98;1" dur="6.2s" begin="1.3s" calcMode="discrete" repeatCount="indefinite"/>
-    </ellipse>
+  <g transform="translate(2.56 2.56) scale(.92)">
+    <!-- The owl perches on a field notebook. Both wings are folded. -->
+    <path d="M10 55l7-3 33-.2 6 2v3.7l-7 1.6H11Z" fill="url(#scholar-002-study-owl-athena-leather-binding)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M13 55h40l-4 2.6H14Z" fill="#8854D7" />
+    <path d="M13 56.15l35 .1m-31-3 30 .1m-33 4 32 .1" fill="none" opacity="0.83" stroke="#A274E4" stroke-width="0.53" stroke-linejoin="round" stroke-linecap="round" />
+    <g>
+      <animateTransform attributeName="transform" values="0 0;0 -.43;0 0" dur="5.9s" repeatCount="indefinite" type="translate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1" />
+      <path d="M26 44l-.9 10 7.3-.2 2.1-1.7 5.2 1.4-1.4-10.2Z" fill="url(#scholar-002-study-owl-athena-folded-wing)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M27 51v2.2l3-.2m9-2 .4 1.5" fill="none" opacity="0.82" stroke="#A274E4" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M21 33q-1.6-10 4.8-13.4 8-4 14-.2 5.9 4.4 5.1 15.7.7 14-8.6 17.1-7.9 2.7-13.5-2.6-4.3-4.6-1.8-16.6Z" fill="url(#scholar-002-study-owl-athena-breast)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M22 30q-5 1-5.8 8.4-.2 9.6 5.4 13.2l4.8-1.6q-1.9-2.4-2.2-6.1 2.3-3.7 2-6.2-1-5.1-4.2-7.7Z" fill="url(#scholar-002-study-owl-athena-folded-wing)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M42 30q5.4 1.8 5.7 7.7.7 9.2-5.1 14.1l-4.5-1.9q2.4-3.1 2.2-6.8-1.5-3.8-.9-7.1.3-3.7 2.6-6Z" fill="url(#scholar-002-study-owl-athena-folded-wing)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M19.2 36q1.6 1.2 2 4m.3 1.3 .2 3m-.5.3-1.1.7 2.3 2.5m22.5-12-1.2 4m-.5 2.4-.3 2.3m.6.1-1.8 2.6" fill="none" opacity="0.71" stroke="#A274E4" stroke-width="0.56" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M28 34.9l1.5 1 1.2-1m1.7 3.8 1.4 1.1 1.1-1.6m-5.9 3.8 1.2 1.6 1.4-.8m5.2-2.8 1.4 .8 1.1-1.5m-6.4 6.7 1.4 1.1 1.2-1.4m-7.4.3 .8 1.3 1.3-.3" fill="none" opacity="0.83" stroke="#574472" stroke-width="0.71" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+    <path d="M26.5 49.5l-.1 3.2m.1-.1q-2.1 .3-2 2.8m2-2.7q.5.3.8 2.1m.3-2.3q1.6-.4 2.4 1.3" fill="none" opacity="1" stroke="#1A0C36" stroke-width="1.87" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M26.5 50l-.1 2.7m.1 0q-2 .4-2 2.8m2-2.8q.6.6.8 2m.3-2.2q1.7-.4 2.4 1.3" fill="none" opacity="1" stroke="#8752D5" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M37.6 49.5l-.1 3.2m.1-.1q-2.1 .3-2 2.8m2-2.7q.5.3.8 2.1m.3-2.3q1.6-.4 2.4 1.3" fill="none" opacity="1" stroke="#1A0C36" stroke-width="1.87" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M37.6 50l-.1 2.7m.1 0q-2 .4-2 2.8m2-2.8q.6.6.8 2m.3-2.2q1.7-.4 2.4 1.3" fill="none" opacity="1" stroke="#8752D5" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M31 34l2-.5 1.4 1.8-1.9 1.5-1.6-1.3Z" fill="#8D5AD8" stroke="#574472" stroke-width="0.51" stroke-linejoin="round" stroke-linecap="round" />
+    <g>
+      <animateTransform attributeName="transform" values="0 32.5 28;5 32.5 28;-3.3 32.5 28;0 32.5 28" dur="7.3s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+      <!-- A single facial disc sits on the neck, with relaxed ear tufts. -->
+      <path d="M19 18.5q0-5.7 2.4-10.5 2.8 1.8 6.2 5.8 5.2-1.6 9.7.2 3.5-4 6.4-6 2.8 5.3 2.4 11.2.7 10.1-6.7 13.3-6.2 3-13.7-.3-7.4-3-6.7-13.7Z" fill="url(#scholar-002-study-owl-athena-crown)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M32.5 18.2q-5.5-5.1-10.4-1.1-3.3 3.3-.3 9.1 2.8 4.4 8.3 4.9l2.3-1.1 2.8 1.1q7-.7 9.2-6.6 1.4-4.2-1.4-7.1-4.4-4.1-10.5.8Z" fill="url(#scholar-002-study-owl-athena-facial-disk)" />
+      <path d="M21.5 15.6l.1-4.1 3.1 3.1m15.4 .1 3.2-3.2 .3 3.9m-17-.5q3.2-.7 6.8 .8 3.2-1.4 5.1-.8" fill="none" opacity="0.85" stroke="#A274E4" stroke-width="0.78" stroke-linejoin="round" stroke-linecap="round" />
+      <ellipse cx="27.4" cy="22.3" rx="4.05" ry="3.8" fill="#574472" opacity=".37" />
+      <ellipse cx="27.4" cy="22.1" rx="3.1500000000000004" ry="2.98" fill="#342350" />
+      <ellipse cx="27.4" cy="22.1" rx="2.6" ry="2.44" fill="#7E46CF" />
+      <ellipse cx="27.669999999999998" cy="22.220000000000002" rx="1.4300000000000002" ry="1.6592" fill="#1F2E47" />
+      <ellipse cx="27.02" cy="21.450000000000003" rx="0.7020000000000001" ry="0.5612" fill="#FFADD0" />
+      <ellipse cx="27.4" cy="22.14" rx="2.75" ry="0" fill="#834ED5">
+        <animate attributeName="ry" values="0;0;2.64;0;0" keyTimes="0;.88;.9;.93;1" dur="7.5s" repeatCount="indefinite" />
+      </ellipse>
+      <ellipse cx="37.5" cy="22.3" rx="4.05" ry="3.8" fill="#574472" opacity=".37" />
+      <ellipse cx="37.5" cy="22.1" rx="3.1500000000000004" ry="2.98" fill="#342350" />
+      <ellipse cx="37.5" cy="22.1" rx="2.6" ry="2.44" fill="#7E46CF" />
+      <ellipse cx="37.77" cy="22.220000000000002" rx="1.4300000000000002" ry="1.6592" fill="#1F2E47" />
+      <ellipse cx="37.12" cy="21.450000000000003" rx="0.7020000000000001" ry="0.5612" fill="#FFADD0" />
+      <ellipse cx="37.5" cy="22.14" rx="2.75" ry="0" fill="#834ED5">
+        <animate attributeName="ry" values="0;0;2.64;0;0" keyTimes="0;.88;.9;.93;1" dur="7.5s" repeatCount="indefinite" />
+      </ellipse>
+      <path d="M29.7 25.6q2.8-1.7 5.1 0l-2.3 3.1Z" fill="#8751D4" stroke="#310B55" stroke-width="0.61" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M29.3 17.4l2.4 1.6m2.2-.1 1.7-1.7m-11.4 8.3 1 .8m15.6-.2 1-.7" fill="none" opacity="0.93" stroke="#A274E4" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
   </g>
-  <g>
-    <circle cx="38" cy="22" r="6" fill="#FFF8E1"/>
-    <circle cx="38" cy="22" r="4" fill="#FF8F00"/>
-    <circle cx="38" cy="22" r="2" fill="#1A1A1A">
-      <animate attributeName="cx" values="38;38;39;38;37;38;38" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="22;22;21;22;22;23;22" dur="5.5s" calcMode="discrete" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="39" cy="21" r="1" fill="white">
-      <animate attributeName="cx" values="39;39;40;39;38;39;39" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="21;21;20;21;21;22;21" dur="5.5s" calcMode="discrete" repeatCount="indefinite"/>
-    </circle>
-    <ellipse cx="38" cy="22" rx="7" ry="0" fill="#8D6E63">
-      <animate attributeName="ry" values="0;7;0" keyTimes="0;0.98;1" dur="6.2s" begin="1.3s" calcMode="discrete" repeatCount="indefinite"/>
-    </ellipse>
-  </g>
-  
-  <!-- Beak -->
-  <path d="M32 26 L30 30 L32 32 L34 30 Z" fill="#FFB300"/>
-  
-  <!-- Wings (folded at sides) -->
-  <path d="M16 38 Q12 44, 14 52 Q18 50, 20 44" fill="#6D4C41"/>
-  <path d="M48 38 Q52 44, 50 52 Q46 50, 44 44" fill="#6D4C41"/>
-  
-  <!-- Wing feather details -->
-  <path d="M14 46 L16 44 M14 50 L18 48" stroke="#5D4037" stroke-width="1"/>
-  <path d="M50 46 L48 44 M50 50 L46 48" stroke="#5D4037" stroke-width="1"/>
-  
-  <!-- Tiny graduation cap! -->
-  <rect x="24" y="6" width="16" height="2" fill="#1A1A1A"/>
-  <rect x="26" y="4" width="12" height="3" fill="#1A1A1A"/>
-  <circle cx="32" cy="4" r="1" fill="#FFD54F"/>
-  <path d="M32 4 L34 0 L36 2" stroke="#FFD54F" stroke-width="0.5" fill="none"/>
-  
-  <!-- Feet on branch/perch -->
-  <rect x="22" y="56" width="20" height="4" rx="2" fill="#5D4037"/>
-  <path d="M26 56 L24 54 L26 56 L28 54 L26 56" stroke="#FF8F00" stroke-width="1.5"/>
-  <path d="M38 56 L36 54 L38 56 L40 54 L38 56" stroke="#FF8F00" stroke-width="1.5"/>
 </svg>

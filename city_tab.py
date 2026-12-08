@@ -13,12 +13,14 @@ Features:
 import logging
 import time
 from datetime import datetime
+from html import escape
 from pathlib import Path
 from typing import Optional, Callable, Dict, Any
 
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtSvgWidgets import QSvgWidget
 from PySide6.QtSvg import QSvgRenderer
+from app_theme import current_theme
 
 # Try to import QWebEngineView for animated SVG support
 try:
@@ -171,35 +173,25 @@ def _get_building_svg_path(building_id: str, level: int = 1, animated: bool = Tr
     - Level 2: {building_id}_l2.svg / {building_id}_l2_animated.svg
     - Level 3: {building_id}_l3.svg / {building_id}_l3_animated.svg
     
-    Falls back to lower levels if the specific level SVG doesn't exist.
+    Prefer art for the requested level even if only its static variant exists.
     """
-    # Build list of paths to try, from highest to lowest
-    paths_to_try = []
-    
     for try_level in range(level, 0, -1):
-        if try_level == 1:
-            suffix = "_animated.svg" if animated else ".svg"
-            paths_to_try.append(CITY_ICONS_PATH / f"{building_id}{suffix}")
-        else:
-            suffix = f"_l{try_level}_animated.svg" if animated else f"_l{try_level}.svg"
-            paths_to_try.append(CITY_ICONS_PATH / f"{building_id}{suffix}")
-    
-    # Return first existing path, or the level 1 path as fallback
-    for path in paths_to_try:
-        if path.exists():
-            return path
-    
-    # Final fallback: base animated or static
-    if animated:
-        base_path = CITY_ICONS_PATH / f"{building_id}_animated.svg"
-        if base_path.exists():
-            return base_path
+        name = building_id if try_level == 1 else f"{building_id}_l{try_level}"
+        if animated:
+            animated_path = CITY_ICONS_PATH / f"{name}_animated.svg"
+            if animated_path.is_file():
+                return animated_path
+        static_path = CITY_ICONS_PATH / f"{name}.svg"
+        if static_path.is_file():
+            return static_path
     return CITY_ICONS_PATH / f"{building_id}.svg"
 
 
-def _get_svg_pixmap(svg_path: Path, size: int = 48) -> Optional[QtGui.QPixmap]:
-    """Load SVG as pixmap with caching."""
-    cache_key = f"{svg_path}_{size}"
+def _get_svg_pixmap(
+    svg_path: Path, size: int = 48, *, device_pixel_ratio: float = 1.0,
+) -> Optional[QtGui.QPixmap]:
+    """Rasterize at the display's physical resolution and keep the logical size."""
+    cache_key = f"{svg_path}_{size}_{device_pixel_ratio}"
     if cache_key in _svg_pixmap_cache:
         return _svg_pixmap_cache[cache_key]
     
@@ -211,11 +203,16 @@ def _get_svg_pixmap(svg_path: Path, size: int = 48) -> Optional[QtGui.QPixmap]:
         if not renderer.isValid():
             return None
         
-        pixmap = QtGui.QPixmap(size, size)
+        physical_size = round(size * device_pixel_ratio)
+        pixmap = QtGui.QPixmap(physical_size, physical_size)
         pixmap.fill(QtCore.Qt.transparent)
         painter = QtGui.QPainter(pixmap)
-        renderer.render(painter)
-        painter.end()
+        try:
+            painter.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing)
+            renderer.render(painter, QtCore.QRectF(0, 0, physical_size, physical_size))
+        finally:
+            painter.end()
+        pixmap.setDevicePixelRatio(device_pixel_ratio)
         
         _svg_pixmap_cache[cache_key] = pixmap
         return pixmap
@@ -224,7 +221,9 @@ def _get_svg_pixmap(svg_path: Path, size: int = 48) -> Optional[QtGui.QPixmap]:
         return None
 
 
-def _get_construction_composite_pixmap(building_id: str, size: int = 128, level: int = 1) -> Optional[QtGui.QPixmap]:
+def _get_construction_composite_pixmap(
+    building_id: str, size: int = 128, level: int = 1, *, device_pixel_ratio: float = 1.0,
+) -> Optional[QtGui.QPixmap]:
     """
     Create a composite pixmap with building SVG (faded) + construction overlay.
     
@@ -235,25 +234,26 @@ def _get_construction_composite_pixmap(building_id: str, size: int = 128, level:
     
     Uses level-based SVGs to show the building being upgraded to.
     """
-    cache_key = f"construction_{building_id}_l{level}_{size}"
+    cache_key = f"construction_{building_id}_l{level}_{size}_{device_pixel_ratio}"
     if cache_key in _svg_pixmap_cache:
         return _svg_pixmap_cache[cache_key]
     
     # Load base building SVG for the target level
     building_path = _get_building_svg_path(building_id, level, animated=False)
-    building_pixmap = _get_svg_pixmap(building_path, size)
+    building_pixmap = _get_svg_pixmap(building_path, size, device_pixel_ratio=device_pixel_ratio)
     
     # Load construction overlay
     construction_path = CITY_ICONS_PATH / "_construction.svg"
-    construction_pixmap = _get_svg_pixmap(construction_path, size)
+    construction_pixmap = _get_svg_pixmap(construction_path, size, device_pixel_ratio=device_pixel_ratio)
     
     if not building_pixmap:
         # No building SVG, just use construction overlay
         return construction_pixmap
     
     # Create composite
-    composite = QtGui.QPixmap(size, size)
+    composite = QtGui.QPixmap(building_pixmap.size())
     composite.fill(QtCore.Qt.transparent)
+    composite.setDevicePixelRatio(device_pixel_ratio)
     
     painter = QtGui.QPainter(composite)
     painter.setRenderHint(QtGui.QPainter.SmoothPixmapTransform)
@@ -472,15 +472,6 @@ RESOURCE_ICONS = {
     "focus": "🎯",
 }
 
-# Resource colors
-RESOURCE_COLORS = {
-    "water": "#4FC3F7",
-    "materials": "#A1887F",
-    "scrap": "#78909C",  # Blue-grey for scrap/metal
-    "activity": "#FFD54F",
-    "focus": "#BA68C8",
-}
-
 # Landscape SVGs for empty building slots - consistent base with varied elements
 # All share the same seamless rolling hills background, but have unique features
 EMPTY_LANDSCAPE_SVGS = [
@@ -559,7 +550,7 @@ class CityCell(QtWidgets.QFrame):
         self.level_badge.setStyleSheet("""
             QLabel {
                 background: rgba(0, 0, 0, 0.7);
-                color: #FFD700;
+                color: palette(link-visited);
                 font-size: 10px;
                 font-weight: bold;
                 border-radius: 6px;
@@ -583,12 +574,11 @@ class CityCell(QtWidgets.QFrame):
         self.synergy_badge.hide()
         self.level_badge.hide()
         
-        # Progress/level bar at bottom
-        self.progress_bar = QtWidgets.QProgressBar()
-        self.progress_bar.setMaximumHeight(8)
+        # Reserve the bottom margin for progress so it stays clear of the art.
+        self.progress_bar = QtWidgets.QProgressBar(self)
+        self.progress_bar.setGeometry(6, self.height() - 5, self.width() - 12, 4)
         self.progress_bar.setTextVisible(False)
         self.progress_bar.hide()
-        layout.addWidget(self.progress_bar)
     
     def _apply_empty_style(self):
         """Style for empty cell - beautiful animated landscape that can be built on.
@@ -625,14 +615,17 @@ class CityCell(QtWidgets.QFrame):
             # Show animated landscape
             self._show_animated_svg(str(landscape_svg))
         else:
-            # Fallback to static empty icon
+            # Keep each plot's landscape in the native renderer.
             if self._web_view:
                 self._web_view.hide()
             self.icon_label.show()
-            empty_svg = CITY_ICONS_PATH / "_empty.svg"
-            pixmap = _get_svg_pixmap(empty_svg, 128)
+            pixel_ratio = self.icon_label.devicePixelRatioF()
+            pixmap = _get_svg_pixmap(landscape_svg, 128, device_pixel_ratio=pixel_ratio)
+            if pixmap is None:
+                pixmap = _get_svg_pixmap(CITY_ICONS_PATH / "_empty.svg", 128, device_pixel_ratio=pixel_ratio)
             if pixmap:
                 self.icon_label.setPixmap(pixmap)
+                self.icon_label.setStyleSheet("background: transparent;")
             else:
                 self.icon_label.setText("➕")
                 self.icon_label.setStyleSheet("font-size: 32px; color: rgba(120, 160, 120, 0.7); background: transparent;")
@@ -653,9 +646,8 @@ class CityCell(QtWidgets.QFrame):
             CityCell {
                 background: qradialgradient(
                     cx: 0.5, cy: 0.5, radius: 0.7,
-                    stop: 0 rgba(50, 50, 60, 0.4),
-                    stop: 0.6 rgba(40, 40, 50, 0.3),
-                    stop: 1 rgba(30, 30, 40, 0.2)
+                    stop: 0 palette(alternate-base),
+                    stop: 1 palette(window)
                 );
                 border: none;
                 border-radius: 12px;
@@ -663,20 +655,20 @@ class CityCell(QtWidgets.QFrame):
             CityCell:hover {
                 background: qradialgradient(
                     cx: 0.5, cy: 0.5, radius: 0.7,
-                    stop: 0 rgba(70, 70, 90, 0.5),
-                    stop: 0.6 rgba(60, 60, 80, 0.4),
-                    stop: 1 rgba(50, 50, 70, 0.3)
+                    stop: 0 palette(button),
+                    stop: 1 palette(alternate-base)
                 );
             }
         """)
         # Use locked icon - shows padlock - native 128px scale
         locked_svg = CITY_ICONS_PATH / "_locked.svg"
-        pixmap = _get_svg_pixmap(locked_svg, 128)
+        pixmap = _get_svg_pixmap(locked_svg, 128, device_pixel_ratio=self.icon_label.devicePixelRatioF())
         if pixmap:
             self.icon_label.setPixmap(pixmap)
+            self.icon_label.setStyleSheet("background: transparent;")
         else:
             self.icon_label.setText("🔒")
-            self.icon_label.setStyleSheet("font-size: 32px; color: rgba(100, 100, 120, 0.7); background: transparent;")
+            self.icon_label.setStyleSheet("font-size: 32px; color: palette(placeholder-text); background: transparent;")
         self.progress_bar.hide()
         self.level_badge.hide()
     
@@ -828,53 +820,25 @@ class CityCell(QtWidgets.QFrame):
             
             # Handle building display based on status
             if building_id:
+                svg_path = _get_building_svg_path(building_id, level, animated=HAS_WEBENGINE)
+                pixel_ratio = self.icon_label.devicePixelRatioF()
                 if status == CellStatus.BUILDING.value:
-                    # Under construction: show animated building with animated construction overlay
-                    # Use level-based SVG for the building being constructed
-                    svg_path = _get_building_svg_path(building_id, level, animated=True)
                     construction_path = CITY_ICONS_PATH / "_construction.svg"
-                    
-                    if svg_path.exists() and construction_path.exists() and HAS_WEBENGINE:
-                        # Hide static label
+                    if HAS_WEBENGINE and svg_path.is_file() and construction_path.is_file():
                         self.icon_label.hide()
-                        # Load building with construction overlay, both animated
                         self._show_construction_animated_svg(str(svg_path), str(construction_path))
-                    elif svg_path.exists():
-                        # Fallback to static composite if no WebEngine
-                        if self._web_view:
-                            self._web_view.hide()
-                        self.icon_label.show()
-                        pixmap = _get_construction_composite_pixmap(building_id, 128, level)
-                        if pixmap:
-                            self.icon_label.setPixmap(pixmap)
-                            self.icon_label.setStyleSheet("background: transparent;")
-                        else:
-                            self._set_emoji_icon(building_def)
                     else:
-                        self._set_emoji_icon(building_def)
+                        self._display_static_art(
+                            _get_construction_composite_pixmap(building_id, 128, level, device_pixel_ratio=pixel_ratio),
+                            building_def,
+                        )
+                elif HAS_WEBENGINE and svg_path.is_file():
+                    self.icon_label.hide()
+                    self._show_animated_svg(str(svg_path))
                 else:
-                    # COMPLETE or PLACED: use level-based animated SVG via WebEngineView
-                    svg_path = _get_building_svg_path(building_id, level, animated=True)
-                    
-                    if svg_path.exists() and HAS_WEBENGINE:
-                        # Hide static label
-                        self.icon_label.hide()
-                        # Load animated SVG into direct WebEngineView
-                        self._show_animated_svg(str(svg_path))
-                    elif svg_path.exists():
-                        # Fallback to static pixmap if no WebEngine
-                        if self._web_view:
-                            self._web_view.hide()
-                        self.icon_label.show()
-                        pixmap = _get_svg_pixmap(svg_path, 128)
-                        if pixmap:
-                            self.icon_label.setPixmap(pixmap)
-                            self.icon_label.setStyleSheet("background: transparent;")
-                        else:
-                            self._set_emoji_icon(building_def)
-                    else:
-                        # Fallback to emoji
-                        self._set_emoji_icon(building_def)
+                    self._display_static_art(
+                        _get_svg_pixmap(svg_path, 128, device_pixel_ratio=pixel_ratio), building_def,
+                    )
             else:
                 self._set_emoji_icon(building_def)
         
@@ -916,7 +880,7 @@ class CityCell(QtWidgets.QFrame):
                 self.progress_bar.setValue(percent)
                 self.progress_bar.setStyleSheet("""
                     QProgressBar {
-                        background: rgba(255, 255, 255, 0.08);
+                        background: palette(mid);
                         border: none;
                         border-radius: 3px;
                     }
@@ -931,7 +895,7 @@ class CityCell(QtWidgets.QFrame):
             self.progress_bar.setValue(0)
             self.progress_bar.setStyleSheet("""
                 QProgressBar {
-                    background: rgba(255, 255, 255, 0.08);
+                    background: palette(mid);
                     border: none;
                     border-radius: 3px;
                 }
@@ -946,6 +910,13 @@ class CityCell(QtWidgets.QFrame):
         # Update tooltip
         self.setToolTip(self.get_tooltip_text())
     
+    def _display_static_art(self, pixmap: Optional[QtGui.QPixmap], building_def: Optional[Dict]) -> None:
+        if pixmap is None:
+            self._set_emoji_icon(building_def)
+            return
+        self.icon_label.setPixmap(pixmap)
+        self.icon_label.setStyleSheet("background: transparent;")
+
     def _set_emoji_icon(self, building_def: Optional[Dict]):
         """Set emoji fallback icon when SVG not available."""
         if building_def:
@@ -957,171 +928,49 @@ class CityCell(QtWidgets.QFrame):
             self.icon_label.setText("🏛️")
             self.icon_label.setStyleSheet("font-size: 48px; background: transparent;")
     
-    def _show_animated_svg(self, svg_path: str):
-        """Show animated SVG using direct QWebEngineView.
-        
-        This method is called when tab is visible (from _refresh_city via showEvent).
-        Load immediately since visibility is guaranteed.
-        """
-        # Skip if same SVG already loaded
-        if self._current_svg_path == svg_path:
-            if self._web_view:
-                self._web_view.show()
-            return
-        
-        self._current_svg_path = svg_path
-        
-        # Create WebEngineView if it doesn't exist
-        if not self._web_view:
-            self._web_view = QWebEngineView(self)  # Pass parent for proper Qt ownership
+    def _show_animated_svg(self, svg_path: str) -> None:
+        self._show_web_art(svg_path, svg_path)
+
+    def _show_construction_animated_svg(self, building_svg_path: str, construction_svg_path: str) -> None:
+        self._show_web_art(f"{building_svg_path}+construction", building_svg_path, construction_svg_path)
+
+    def _show_web_art(self, key: str, art_path: str, overlay_path: Optional[str] = None) -> None:
+        # Use separate SVG image documents so gradients and animation IDs stay local
+        # to each layer, even when both layers use the same names.
+        if self._web_view is None:
+            self._web_view = QWebEngineView(self)
             self._web_view.setFixedSize(128, 128)
-
-            # Allow mouse clicks to pass through to parent CityCell
             self._web_view.setAttribute(QtCore.Qt.WA_TransparentForMouseEvents, True)
-
-            # Disable scrollbars
-            settings = self._web_view.settings()
-            settings.setAttribute(QWebEngineSettings.ShowScrollBars, False)
-            settings.setAttribute(QWebEngineSettings.JavascriptEnabled, True)
-
-            # Add to layout at same position as icon_label
+            self._web_view.page().setBackgroundColor(QtCore.Qt.transparent)
+            self._web_view.settings().setAttribute(QWebEngineSettings.ShowScrollBars, False)
             self.layout().insertWidget(0, self._web_view, 0, QtCore.Qt.AlignCenter)
-
         self._web_view.show()
+        if self._current_svg_path == key:
+            return
 
-        # Load SVG content immediately
-        svg_content = self._get_cached_svg_content(svg_path)
+        art_url = QtCore.QUrl.fromLocalFile(str(Path(art_path).resolve()))
+        art_src = escape(bytes(art_url.toEncoded()).decode("ascii"))
+        layers = f'<img src="{art_src}" alt="">'
+        if overlay_path is not None:
+            overlay_url = QtCore.QUrl.fromLocalFile(str(Path(overlay_path).resolve()))
+            overlay_src = escape(bytes(overlay_url.toEncoded()).decode("ascii"))
+            layers += f'<img src="{overlay_src}" alt="">'
 
-        # Use dark background to match theme (not transparent)
-        html = f'''<!DOCTYPE html>
-<html>
+        html = f'''<!doctype html>
+<html lang="en">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8">
 <style>
-    * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-    html, body {{ 
-        width: 128px; 
-        height: 128px; 
-        overflow: hidden;
-        background: #2A2A2A;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }}
-    svg {{
-        width: 128px;
-        height: 128px;
-        display: block;
-    }}
+    html, body {{ margin: 0; width: 100%; height: 100%; overflow: hidden; }}
+    img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }}
+    img:first-child:nth-last-child(2) {{ opacity: 0.6; }}
 </style>
 </head>
-<body>
-{svg_content}
-</body>
+<body>{layers}</body>
 </html>'''
-        
-        # Load with file:// base URL to allow relative references (required for SMIL)
-        base_url = QtCore.QUrl.fromLocalFile(str(Path(svg_path).parent) + '/')
-        self._web_view.setHtml(html, base_url)
-    
-    def _show_construction_animated_svg(self, building_svg_path: str, construction_svg_path: str):
-        """Show animated building SVG with animated construction overlay on top.
-        
-        Both SVGs are rendered with SMIL animations via WebEngineView.
-        """
-        # Track combined path for caching
-        combined_path = f"{building_svg_path}+construction"
-        
-        # Skip if same combination already loaded
-        if self._current_svg_path == combined_path:
-            if self._web_view:
-                self._web_view.show()
-            return
-        
-        self._current_svg_path = combined_path
-        
-        # Create WebEngineView if it doesn't exist
-        if not self._web_view:
-            self._web_view = QWebEngineView(self)  # Pass parent for proper Qt ownership
-            self._web_view.setFixedSize(128, 128)
+        self._current_svg_path = key
+        self._web_view.setHtml(html, art_url)
 
-            # Allow mouse clicks to pass through to parent CityCell
-            self._web_view.setAttribute(QtCore.Qt.WA_TransparentForMouseEvents, True)
-
-            settings = self._web_view.settings()
-            settings.setAttribute(QWebEngineSettings.ShowScrollBars, False)
-            settings.setAttribute(QWebEngineSettings.JavascriptEnabled, True)
-
-            self.layout().insertWidget(0, self._web_view, 0, QtCore.Qt.AlignCenter)
-        
-        self._web_view.show()
-        
-        # Load both SVG contents
-        building_svg = self._get_cached_svg_content(building_svg_path)
-        construction_svg = self._get_cached_svg_content(construction_svg_path)
-        
-        # Create HTML with layered SVGs - building at bottom, construction on top
-        html = f'''<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8"/>
-<style>
-    * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-    html, body {{ 
-        width: 128px; 
-        height: 128px; 
-        overflow: hidden;
-        background: #2A2A2A;
-        position: relative;
-    }}
-    .svg-layer {{
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 128px;
-        height: 128px;
-    }}
-    .svg-layer svg {{
-        width: 128px;
-        height: 128px;
-        display: block;
-    }}
-    .building-layer {{
-        z-index: 1;
-    }}
-    .construction-layer {{
-        z-index: 2;
-    }}
-</style>
-</head>
-<body>
-<div class="svg-layer building-layer">
-{building_svg}
-</div>
-<div class="svg-layer construction-layer">
-{construction_svg}
-</div>
-</body>
-</html>'''
-        
-        base_url = QtCore.QUrl.fromLocalFile(str(Path(building_svg_path).parent) + '/')
-        self._web_view.setHtml(html, base_url)
-
-    @staticmethod
-    def _get_cached_svg_content(svg_path: str) -> str:
-        """Get cached SVG file content."""
-        if svg_path in _svg_content_cache:
-            return _svg_content_cache[svg_path]
-        
-        try:
-            with open(svg_path, 'r', encoding='utf-8') as f:
-                content = f.read()
-        except Exception:
-            content = '<svg></svg>'
-        
-        _svg_content_cache[svg_path] = content
-        return content
-    
     def _position_badges(self):
         """Position level and synergy badges at correct locations."""
         # Position level badge at bottom-right
@@ -1139,9 +988,10 @@ class CityCell(QtWidgets.QFrame):
             self.synergy_badge.move(x, y)
     
     def resizeEvent(self, event: QtGui.QResizeEvent):
-        """Reposition badges when cell is resized."""
+        """Reposition the badges and progress bar around the artwork."""
         super().resizeEvent(event)
         self._position_badges()
+        self.progress_bar.setGeometry(6, self.height() - 5, self.width() - 12, 4)
     
     def mousePressEvent(self, event: QtGui.QMouseEvent):
         if event.button() == QtCore.Qt.LeftButton:
@@ -1315,8 +1165,8 @@ class ResourceBar(QtWidgets.QFrame):
         """Create resource display."""
         self.setStyleSheet("""
             ResourceBar {
-                background: #1A1A2A;
-                border: 1px solid #333;
+                background: palette(base);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
                 padding: 5px;
             }
@@ -1328,7 +1178,6 @@ class ResourceBar(QtWidgets.QFrame):
         
         for resource_type in RESOURCE_TYPES if CITY_AVAILABLE else ["water", "materials", "activity", "focus"]:
             icon = RESOURCE_ICONS.get(resource_type, "📦")
-            color = RESOURCE_COLORS.get(resource_type, "#CCC")
             
             # Container for this resource
             container = QtWidgets.QWidget()
@@ -1347,7 +1196,7 @@ class ResourceBar(QtWidgets.QFrame):
             
             # Value
             value_label = QtWidgets.QLabel("0")
-            value_label.setStyleSheet(f"color: {color}; font-weight: bold; font-size: 14px;")
+            value_label.setStyleSheet("color: palette(window-text); font-weight: bold; font-size: 14px;")
             container_layout.addWidget(value_label)
             
             self.resource_labels[resource_type] = value_label
@@ -1405,7 +1254,7 @@ class BuildingPickerDialog(StyledDialog):
         for res_type in STOCKPILE_RESOURCES:
             icon = RESOURCE_ICONS.get(res_type, "📦")
             amt = resources.get(res_type, 0)
-            color = RESOURCE_COLORS.get(res_type, "#CCC")
+            color = current_theme().info
             res_parts.append(f'<span style="color:{color}">{icon}{amt}</span>')
         
         resource_header = QtWidgets.QLabel(f"Your Resources: {' '.join(res_parts)}")
@@ -1422,7 +1271,7 @@ class BuildingPickerDialog(StyledDialog):
         
         # Instruction
         instruction = QtWidgets.QLabel("🔨 Select a building to start construction immediately")
-        instruction.setStyleSheet("color: #AAA; font-size: 11px; margin-bottom: 10px;")
+        instruction.setStyleSheet("color: palette(placeholder-text); font-size: 11px; margin-bottom: 10px;")
         instruction.setToolTip(
             "How to build:\n\n"
             "1. Click a building card to select it\n"
@@ -1501,7 +1350,8 @@ class BuildingPickerDialog(StyledDialog):
         # Info label for selected building
         self.info_label = QtWidgets.QLabel("")
         self.info_label.setWordWrap(True)
-        self.info_label.setStyleSheet("color: #AAA; font-size: 11px; margin-top: 8px;")
+        self.info_label.setProperty("themeRole", "muted")
+        self.info_label.setStyleSheet("font-size: 11px; margin-top: 8px;")
         content_layout.addWidget(self.info_label)
         
         # Buttons
@@ -1513,19 +1363,19 @@ class BuildingPickerDialog(StyledDialog):
         self.build_btn.clicked.connect(self._on_build)
         self.build_btn.setStyleSheet("""
             QPushButton {
-                background: #4CAF50;
-                color: white;
+                background: palette(highlight);
+                color: palette(highlighted-text);
                 padding: 10px 25px;
                 border-radius: 6px;
                 font-weight: bold;
                 font-size: 13px;
             }
             QPushButton:disabled {
-                background: #555;
-                color: #888;
+                background: palette(button);
+                color: palette(placeholder-text);
             }
             QPushButton:hover:!disabled {
-                background: #66BB6A;
+                border: 1px solid palette(highlighted-text);
             }
         """)
         self.build_btn.setToolTip(
@@ -1542,13 +1392,13 @@ class BuildingPickerDialog(StyledDialog):
         cancel_btn.clicked.connect(self.reject)
         cancel_btn.setStyleSheet("""
             QPushButton {
-                background: #555;
-                color: white;
+                background: palette(button);
+                color: palette(button-text);
                 padding: 10px 20px;
                 border-radius: 6px;
             }
             QPushButton:hover {
-                background: #666;
+                background: palette(alternate-base);
             }
         """)
         cancel_btn.setToolTip("Close without building anything.\n\n(Your city will wait patiently.)")
@@ -1567,31 +1417,32 @@ class BuildingPickerDialog(StyledDialog):
     ) -> QtWidgets.QFrame:
         """Create a card for a single building."""
         card = QtWidgets.QFrame()
+        card.setObjectName("buildingChoiceCard")
         card.setProperty("building_id", building_id)
         card.setProperty("can_build", can_build)
         
         # Style based on availability
         if is_placed:
-            bg = "#252530"
-            border = "#444"
+            bg = "palette(base)"
+            border = "palette(mid)"
             opacity = "0.6"
         elif can_build:
-            bg = "#1A3A2A"
-            border = "#4CAF50"
+            bg = "palette(alternate-base)"
+            border = "palette(link)"
             opacity = "1.0"
         elif has_resources:
             # Can't build but has resources (shouldn't happen often)
-            bg = "#2A2A3A"
-            border = "#666"
+            bg = "palette(alternate-base)"
+            border = "palette(mid)"
             opacity = "0.8"
         else:
             # Missing resources
-            bg = "#2A2525"
-            border = "#553333"
+            bg = "palette(base)"
+            border = "palette(mid)"
             opacity = "0.7"
         
         card.setStyleSheet(f"""
-            QFrame {{
+            QFrame#buildingChoiceCard {{
                 background: {bg};
                 border: 1px solid {border};
                 border-radius: 8px;
@@ -1607,8 +1458,8 @@ class BuildingPickerDialog(StyledDialog):
         icon_label.setFixedSize(48, 48)
         icon_label.setAlignment(QtCore.Qt.AlignCenter)
         
-        svg_path = CITY_ICONS_PATH / f"{building_id}.svg"
-        pixmap = _get_svg_pixmap(svg_path, 40)
+        svg_path = _get_building_svg_path(building_id, animated=False)
+        pixmap = _get_svg_pixmap(svg_path, 48, device_pixel_ratio=self.devicePixelRatioF())
         if pixmap:
             icon_label.setPixmap(pixmap)
             icon_label.setStyleSheet("background: transparent;")
@@ -1642,12 +1493,12 @@ class BuildingPickerDialog(StyledDialog):
         effect_desc = effect_tooltips.get(effect_type, "Provides passive bonuses")
         
         name_label = QtWidgets.QLabel(building.get("name", building_id))
-        name_label.setStyleSheet("color: #FFD700; font-size: 14px; font-weight: bold;")
+        name_label.setStyleSheet("color: palette(link-visited); font-size: 14px; font-weight: bold;")
         name_label.setToolTip(f"{building.get('name', building_id)}\n\n{effect_desc}\n\n(Click to select this building)")
         info_layout.addWidget(name_label)
         
         desc_label = QtWidgets.QLabel(building.get("description", "")[:80])
-        desc_label.setStyleSheet("color: #AAA; font-size: 11px;")
+        desc_label.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
         desc_label.setWordWrap(True)
         desc_label.setToolTip(f"{building.get('description', '')}\n\nEffect: {effect_desc}")
         info_layout.addWidget(desc_label)
@@ -1661,9 +1512,9 @@ class BuildingPickerDialog(StyledDialog):
             have = resources.get(res_type, 0)
             icon = RESOURCE_ICONS.get(res_type, "📦")
             if have >= needed:
-                color = "#4CAF50"  # Green - sufficient
+                color = current_theme().success
             else:
-                color = "#F44336"  # Red - insufficient
+                color = current_theme().danger
             req_parts.append(f'<span style="color:{color}">{icon}{needed}</span>')
         
         # Also show effort requirements (activity/focus)
@@ -1671,7 +1522,7 @@ class BuildingPickerDialog(StyledDialog):
             needed = reqs.get(res_type, 0)
             if needed > 0:
                 icon = RESOURCE_ICONS.get(res_type, "📦")
-                req_parts.append(f'<span style="color:#888">{icon}{needed}</span>')
+                req_parts.append(f'<span style="color:{current_theme().muted}">{icon}{needed}</span>')
         
         if req_parts:
             req_label = QtWidgets.QLabel(" ".join(req_parts))
@@ -1703,15 +1554,17 @@ class BuildingPickerDialog(StyledDialog):
         
         if is_placed:
             status_label = QtWidgets.QLabel("✓ Built")
-            status_label.setStyleSheet("color: #666; font-size: 11px;")
+            status_label.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
             status_layout.addWidget(status_label)
         elif can_build:
             status_label = QtWidgets.QLabel("✓ Ready")
-            status_label.setStyleSheet("color: #4CAF50; font-size: 11px; font-weight: bold;")
+            status_label.setProperty("themeRole", "success")
+            status_label.setStyleSheet("font-size: 11px; font-weight: bold;")
             status_layout.addWidget(status_label)
         elif reason:
             status_label = QtWidgets.QLabel(reason[:35])
-            status_label.setStyleSheet("color: #F44336; font-size: 10px;")
+            status_label.setProperty("themeRole", "danger")
+            status_label.setStyleSheet("font-size: 10px;")
             status_layout.addWidget(status_label)
         
         layout.addLayout(status_layout)
@@ -1736,6 +1589,9 @@ class BuildingPickerDialog(StyledDialog):
         effect = building.get("effect", {})
         effect_desc = building.get("description", "")
         self.info_label.setText(f"📋 {effect_desc}")
+        self.info_label.setProperty("themeRole", "muted")
+        self.info_label.style().unpolish(self.info_label)
+        self.info_label.style().polish(self.info_label)
         
         # Update visual selection (highlight selected card)
         for child in self.findChildren(QtWidgets.QFrame):
@@ -1747,19 +1603,19 @@ class BuildingPickerDialog(StyledDialog):
             
             if bid == building_id:
                 child.setStyleSheet("""
-                    QFrame {
-                        background: #2A4A3A;
-                        border: 2px solid #FFD700;
+                    QFrame#buildingChoiceCard {
+                        background: palette(alternate-base);
+                        border: 2px solid palette(highlight);
                         border-radius: 8px;
                         padding: 8px;
                     }
                 """)
             elif bid in get_placed_buildings(self.adhd_buster):
-                child.setStyleSheet("QFrame { background: #252530; border: 1px solid #444; border-radius: 8px; padding: 8px; }")
+                child.setStyleSheet("QFrame#buildingChoiceCard { background: palette(base); border: 1px solid palette(mid); border-radius: 8px; padding: 8px; }")
             elif can_build:
-                child.setStyleSheet("QFrame { background: #1A3A2A; border: 1px solid #4CAF50; border-radius: 8px; padding: 8px; }")
+                child.setStyleSheet("QFrame#buildingChoiceCard { background: palette(alternate-base); border: 1px solid palette(link); border-radius: 8px; padding: 8px; }")
             else:
-                child.setStyleSheet("QFrame { background: #2A2525; border: 1px solid #553333; border-radius: 8px; padding: 8px; }")
+                child.setStyleSheet("QFrame#buildingChoiceCard { background: palette(base); border: 1px solid palette(mid); border-radius: 8px; padding: 8px; }")
     
     def _on_build(self):
         """Start building construction immediately."""
@@ -1792,7 +1648,9 @@ class BuildingPickerDialog(StyledDialog):
                 error = f"Need more resources: {' '.join(parts)}"
             
             self.info_label.setText(f"❌ {error}")
-            self.info_label.setStyleSheet("color: #F44336; font-size: 12px; margin-top: 8px;")
+            self.info_label.setProperty("themeRole", "danger")
+            self.info_label.style().unpolish(self.info_label)
+            self.info_label.style().polish(self.info_label)
     
     def get_result(self) -> Optional[dict]:
         """Get the result info after dialog closes."""
@@ -1860,7 +1718,8 @@ class InitiateConstructionDialog(StyledDialog):
         # Guard against empty building
         if not self.building_id or not self.building:
             error_label = QtWidgets.QLabel("⚠️ Building data not found")
-            error_label.setStyleSheet("color: #F44336; font-size: 14px;")
+            error_label.setProperty("themeRole", "danger")
+            error_label.setStyleSheet("font-size: 14px;")
             content_layout.addWidget(error_label)
             close_btn = QtWidgets.QPushButton("Close")
             close_btn.clicked.connect(self.accept)
@@ -1872,8 +1731,8 @@ class InitiateConstructionDialog(StyledDialog):
         icon_layout = QtWidgets.QHBoxLayout(icon_container)
         icon_layout.setContentsMargins(0, 0, 0, 10)
         
-        svg_path = CITY_ICONS_PATH / f"{self.building_id}.svg"
-        pixmap = _get_svg_pixmap(svg_path, 64)
+        svg_path = _get_building_svg_path(self.building_id, self.cell.get("level", 1), animated=False)
+        pixmap = _get_svg_pixmap(svg_path, 64, device_pixel_ratio=self.devicePixelRatioF())
         icon_label = QtWidgets.QLabel()
         if pixmap:
             icon_label.setPixmap(pixmap)
@@ -1888,7 +1747,7 @@ class InitiateConstructionDialog(StyledDialog):
         # Description
         desc = QtWidgets.QLabel(self.building.get("description", ""))
         desc.setWordWrap(True)
-        desc.setStyleSheet("color: #AAA; margin-bottom: 15px;")
+        desc.setStyleSheet("color: palette(placeholder-text); margin-bottom: 15px;")
         content_layout.addWidget(desc)
         
         level = self.cell.get("level", 1)
@@ -1902,7 +1761,7 @@ class InitiateConstructionDialog(StyledDialog):
         materials_frame = QtWidgets.QFrame()
         materials_frame.setStyleSheet("""
             QFrame {
-                background: #1A2A3A;
+                background: palette(base);
                 border: 1px solid #2196F3;
                 border-radius: 8px;
                 padding: 10px;
@@ -1911,7 +1770,7 @@ class InitiateConstructionDialog(StyledDialog):
         materials_layout = QtWidgets.QVBoxLayout(materials_frame)
         
         materials_title = QtWidgets.QLabel("💰 Step 1: Pay Materials Upfront")
-        materials_title.setStyleSheet("color: #2196F3; font-weight: bold; font-size: 13px;")
+        materials_title.setStyleSheet("color: palette(link); font-weight: bold; font-size: 13px;")
         materials_title.setToolTip(
             "Stockpile resources (paid immediately):\n\n"
             "💧 Water - Earned by logging hydration\n"
@@ -1924,14 +1783,13 @@ class InitiateConstructionDialog(StyledDialog):
         materials_hint = QtWidgets.QLabel(
             "These resources are spent immediately to start building:"
         )
-        materials_hint.setStyleSheet("color: #888; font-size: 10px; margin-bottom: 5px;")
+        materials_hint.setStyleSheet("color: palette(placeholder-text); font-size: 10px; margin-bottom: 5px;")
         materials_layout.addWidget(materials_hint)
         
         for res_type in STOCKPILE_RESOURCES:
             needed = reqs.get(res_type, 0)
             have = resources.get(res_type, 0)
             icon = RESOURCE_ICONS.get(res_type, "📦")
-            color = RESOURCE_COLORS.get(res_type, "#CCC")
             
             # Add how-to-earn hint
             if res_type == "water":
@@ -1941,9 +1799,10 @@ class InitiateConstructionDialog(StyledDialog):
             else:
                 source = ""
             
-            status_color = "#4CAF50" if have >= needed else "#F44336"
+            status_role = "success" if have >= needed else "danger"
             row_label = QtWidgets.QLabel(f"{icon} {res_type.title()}: {have}/{needed} {source}")
-            row_label.setStyleSheet(f"color: {status_color}; font-size: 12px;")
+            row_label.setProperty("themeRole", status_role)
+            row_label.setStyleSheet("font-size: 12px;")
             materials_layout.addWidget(row_label)
         
         # Add detailed materials earning explanation
@@ -1953,7 +1812,7 @@ class InitiateConstructionDialog(StyledDialog):
             "• Underweight → Log higher weight = +2 🧱\n"
             "• Healthy BMI (18.5-25) → Stay stable = +2 🧱"
         )
-        materials_info.setStyleSheet("color: #A1887F; font-size: 10px; margin-top: 8px;")
+        materials_info.setStyleSheet("color: palette(placeholder-text); font-size: 10px; margin-top: 8px;")
         materials_info.setWordWrap(True)
         materials_layout.addWidget(materials_info)
         
@@ -1964,7 +1823,7 @@ class InitiateConstructionDialog(StyledDialog):
         effort_frame = QtWidgets.QFrame()
         effort_frame.setStyleSheet("""
             QFrame {
-                background: #2A1A3A;
+                background: palette(alternate-base);
                 border: 1px solid #BA68C8;
                 border-radius: 8px;
                 padding: 10px;
@@ -1973,7 +1832,7 @@ class InitiateConstructionDialog(StyledDialog):
         effort_layout = QtWidgets.QVBoxLayout(effort_frame)
         
         effort_title = QtWidgets.QLabel("⚡ Effort Required (Earned Over Time)")
-        effort_title.setStyleSheet("color: #BA68C8; font-weight: bold; font-size: 13px;")
+        effort_title.setStyleSheet("color: palette(link); font-weight: bold; font-size: 13px;")
         effort_title.setToolTip(
             "Effort resources (earned automatically over time):\n\n"
             "🏃 Activity - Earned by logging physical activities\n"
@@ -1989,7 +1848,7 @@ class InitiateConstructionDialog(StyledDialog):
             "After starting, your daily habits will\n"
             "automatically contribute to this building:"
         )
-        effort_desc.setStyleSheet("color: #999; font-size: 11px; font-style: italic;")
+        effort_desc.setStyleSheet("color: palette(placeholder-text); font-size: 11px; font-style: italic;")
         effort_layout.addWidget(effort_desc)
         
         for res_type in EFFORT_RESOURCES:
@@ -2003,7 +1862,7 @@ class InitiateConstructionDialog(StyledDialog):
             else:
                 hint = ""
             row_label = QtWidgets.QLabel(f"{icon} {res_type.title()}: {needed} needed {hint}")
-            row_label.setStyleSheet("color: #CCC; font-size: 12px;")
+            row_label.setStyleSheet("color: palette(window-text); font-size: 12px;")
             effort_layout.addWidget(row_label)
         
         content_layout.addWidget(effort_frame)
@@ -2043,20 +1902,20 @@ class InitiateConstructionDialog(StyledDialog):
         else:
             # Show why can't initiate
             reason_label = QtWidgets.QLabel(f"⚠️ {reason}")
-            reason_label.setStyleSheet("color: #FF9800; font-size: 12px;")
+            reason_label.setStyleSheet("color: palette(link-visited); font-size: 12px;")
             content_layout.addWidget(reason_label)
         
         cancel_btn = QtWidgets.QPushButton("Close")
         cancel_btn.clicked.connect(self.reject)
         cancel_btn.setStyleSheet("""
             QPushButton {
-                background: #555;
-                color: white;
+                background: palette(button);
+                color: palette(button-text);
                 padding: 10px 20px;
                 border-radius: 8px;
             }
             QPushButton:hover {
-                background: #666;
+                background: palette(alternate-base);
             }
         """)
         cancel_btn.setToolTip("Close without starting construction.\n\n(The building plot will still be here.)")
@@ -2193,7 +2052,8 @@ class ConstructionProgressDialog(StyledDialog):
         """Build the progress display UI."""
         if not self.building_id or not self.building:
             error_label = QtWidgets.QLabel("⚠️ Building data not found")
-            error_label.setStyleSheet("color: #F44336; font-size: 14px;")
+            error_label.setProperty("themeRole", "danger")
+            error_label.setStyleSheet("font-size: 14px;")
             content_layout.addWidget(error_label)
             close_btn = QtWidgets.QPushButton("Close")
             close_btn.clicked.connect(self.accept)
@@ -2205,8 +2065,9 @@ class ConstructionProgressDialog(StyledDialog):
         icon_layout = QtWidgets.QHBoxLayout(icon_container)
         icon_layout.setContentsMargins(0, 0, 0, 10)
         
-        svg_path = CITY_ICONS_PATH / f"{self.building_id}.svg"
-        pixmap = _get_svg_pixmap(svg_path, 64)
+        pixmap = _get_construction_composite_pixmap(
+            self.building_id, 64, self.cell.get("level", 1), device_pixel_ratio=self.devicePixelRatioF(),
+        )
         icon_label = QtWidgets.QLabel()
         if pixmap:
             icon_label.setPixmap(pixmap)
@@ -2220,7 +2081,7 @@ class ConstructionProgressDialog(StyledDialog):
         
         # Status indicator
         status_label = QtWidgets.QLabel("🔨 Under Construction")
-        status_label.setStyleSheet("color: #FF9800; font-size: 16px; font-weight: bold;")
+        status_label.setStyleSheet("color: palette(link-visited); font-size: 16px; font-weight: bold;")
         status_label.setAlignment(QtCore.Qt.AlignCenter)
         status_label.setToolTip(
             "This building is currently under construction!\n\n"
@@ -2241,8 +2102,8 @@ class ConstructionProgressDialog(StyledDialog):
         effort_frame = QtWidgets.QFrame()
         effort_frame.setStyleSheet("""
             QFrame {
-                background: #2A2A3A;
-                border: 1px solid #555;
+                background: palette(alternate-base);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
                 padding: 12px;
             }
@@ -2250,7 +2111,7 @@ class ConstructionProgressDialog(StyledDialog):
         effort_layout = QtWidgets.QVBoxLayout(effort_frame)
         
         effort_title = QtWidgets.QLabel("⚡ Effort Progress")
-        effort_title.setStyleSheet("color: #FFD700; font-weight: bold; font-size: 14px;")
+        effort_title.setStyleSheet("color: palette(link-visited); font-weight: bold; font-size: 14px;")
         effort_title.setToolTip(
             "Effort progress toward completing this building:\n\n"
             "🏃 Activity - Earned by logging physical activities\n"
@@ -2270,15 +2131,14 @@ class ConstructionProgressDialog(StyledDialog):
         effort_bar.setMaximumHeight(16)
         effort_bar.setStyleSheet("""
             QProgressBar {
-                background: #333;
+                background: palette(base);
                 border-radius: 8px;
                 text-align: center;
                 color: white;
                 font-weight: bold;
             }
             QProgressBar::chunk {
-                background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                    stop:0 #BA68C8, stop:1 #9C27B0);
+                background: palette(highlight);
                 border-radius: 8px;
             }
         """)
@@ -2288,7 +2148,6 @@ class ConstructionProgressDialog(StyledDialog):
             needed = reqs.get(res_type, 0)
             done = progress.get(res_type, 0)
             icon = RESOURCE_ICONS.get(res_type, "📦")
-            color = RESOURCE_COLORS.get(res_type, "#CCC")
             
             # Add how-to-earn action hint
             if res_type == "activity":
@@ -2299,7 +2158,7 @@ class ConstructionProgressDialog(StyledDialog):
                 action = ""
             
             row_label = QtWidgets.QLabel(f"{icon} {res_type.title()}: {done}/{needed}  {action}")
-            row_label.setStyleSheet(f"color: {color}; font-size: 12px;")
+            row_label.setStyleSheet("color: palette(window-text); font-size: 12px;")
             effort_layout.addWidget(row_label)
         
         content_layout.addWidget(effort_frame)
@@ -2309,8 +2168,8 @@ class ConstructionProgressDialog(StyledDialog):
         hint_frame = QtWidgets.QFrame()
         hint_frame.setStyleSheet("""
             QFrame {
-                background: #1A2A2A;
-                border: 1px solid #4CAF50;
+                background: palette(alternate-base);
+                border: 1px solid palette(link);
                 border-radius: 6px;
                 padding: 8px;
             }
@@ -2319,21 +2178,22 @@ class ConstructionProgressDialog(StyledDialog):
         hint_layout.setSpacing(4)
         
         hint_title = QtWidgets.QLabel("💡 How to Earn Effort:")
-        hint_title.setStyleSheet("color: #4CAF50; font-weight: bold; font-size: 12px;")
+        hint_title.setProperty("themeRole", "success")
+        hint_title.setStyleSheet("font-weight: bold; font-size: 12px;")
         hint_layout.addWidget(hint_title)
         
         activity_hint = QtWidgets.QLabel(
             "🏃 <b>Activity</b>: Activities tab → Log physical activities\n"
             "    Longer + more intense activities = more points!"
         )
-        activity_hint.setStyleSheet("color: #CCC; font-size: 11px;")
+        activity_hint.setStyleSheet("color: palette(window-text); font-size: 11px;")
         hint_layout.addWidget(activity_hint)
         
         focus_hint = QtWidgets.QLabel(
             "🎯 <b>Focus</b>: Focus tab → Start a focus session\n"
             "    Each 30-minute block earns +1 Focus"
         )
-        focus_hint.setStyleSheet("color: #CCC; font-size: 11px;")
+        focus_hint.setStyleSheet("color: palette(window-text); font-size: 11px;")
         hint_layout.addWidget(focus_hint)
         
         content_layout.addWidget(hint_frame)
@@ -2374,13 +2234,13 @@ class ConstructionProgressDialog(StyledDialog):
         close_btn.clicked.connect(self.accept)
         close_btn.setStyleSheet("""
             QPushButton {
-                background: #555;
-                color: white;
+                background: palette(button);
+                color: palette(button-text);
                 padding: 10px 30px;
                 border-radius: 8px;
             }
             QPushButton:hover {
-                background: #666;
+                background: palette(alternate-base);
             }
         """)
         close_btn.setToolTip("Close this dialog.\n\nConstruction continues automatically!\n\n(The building will be here when you get back.)")
@@ -2412,21 +2272,21 @@ class ConstructionProgressDialog(StyledDialog):
         # Style the message box
         msg.setStyleSheet("""
             QMessageBox {
-                background: #2A2A3A;
-                color: white;
+                background: palette(alternate-base);
+                color: palette(button-text);
             }
             QMessageBox QLabel {
                 color: white;
             }
             QPushButton {
-                background: #555;
-                color: white;
+                background: palette(button);
+                color: palette(button-text);
                 padding: 8px 20px;
                 border-radius: 6px;
                 min-width: 80px;
             }
             QPushButton:hover {
-                background: #666;
+                background: palette(alternate-base);
             }
         """)
         
@@ -2526,7 +2386,8 @@ class BuildingCompleteDialog(StyledDialog):
         self.header_label.setText(text)
         
         # Color pulse
-        colors = ["#FFD700", "#FFC107", "#FFB74D", "#FFA000"]
+        theme = current_theme()
+        colors = [theme.reward, theme.warning, theme.text, theme.reward]
         color = colors[self._animation_step % len(colors)]
         
         self.header_label.setStyleSheet(f"""
@@ -2560,7 +2421,7 @@ class BuildingCompleteDialog(StyledDialog):
         self.header_label.setStyleSheet("""
             font-size: 20px;
             font-weight: bold;
-            color: #FFD700;
+            color: palette(link-visited);
             margin: 10px;
         """)
         layout.addWidget(self.header_label)
@@ -2573,10 +2434,9 @@ class BuildingCompleteDialog(StyledDialog):
         icon_label = QtWidgets.QLabel()
         # Use level-aware icon selection so upgrade dialogs show the new tier art.
         svg_path = _get_building_svg_path(self.building_id, self.level, animated=False)
-        if svg_path.exists():
-            pixmap = _get_svg_pixmap(svg_path, 96)
-            if pixmap:
-                icon_label.setPixmap(pixmap)
+        pixmap = _get_svg_pixmap(svg_path, 96, device_pixel_ratio=self.devicePixelRatioF())
+        if pixmap:
+            icon_label.setPixmap(pixmap)
         else:
             icon_char = name.split()[0] if name else "🏛️"
             icon_label.setText(icon_char)
@@ -2589,15 +2449,15 @@ class BuildingCompleteDialog(StyledDialog):
         desc_label = QtWidgets.QLabel(description)
         desc_label.setWordWrap(True)
         desc_label.setAlignment(QtCore.Qt.AlignCenter)
-        desc_label.setStyleSheet("color: #CCC; font-size: 13px; margin: 10px;")
+        desc_label.setStyleSheet("color: palette(window-text); font-size: 13px; margin: 10px;")
         layout.addWidget(desc_label)
         
         # Effect explanation box
         effect_frame = QtWidgets.QFrame()
         effect_frame.setStyleSheet("""
             QFrame {
-                background: #2A3A4A;
-                border: 1px solid #4CAF50;
+                background: palette(alternate-base);
+                border: 1px solid palette(link);
                 border-radius: 8px;
                 padding: 15px;
             }
@@ -2605,14 +2465,15 @@ class BuildingCompleteDialog(StyledDialog):
         effect_layout = QtWidgets.QVBoxLayout(effect_frame)
         
         effect_title = QtWidgets.QLabel("🎁 Active Bonus:")
-        effect_title.setStyleSheet("color: #4CAF50; font-weight: bold; font-size: 14px;")
+        effect_title.setProperty("themeRole", "success")
+        effect_title.setStyleSheet("font-weight: bold; font-size: 14px;")
         effect_layout.addWidget(effect_title)
         
         # Calculate and display the active effect
         effect_text = self._get_effect_description(effect_type, effect, self.level)
         effect_label = QtWidgets.QLabel(effect_text)
         effect_label.setWordWrap(True)
-        effect_label.setStyleSheet("color: #FFF; font-size: 13px;")
+        effect_label.setStyleSheet("color: palette(window-text); font-size: 13px;")
         effect_layout.addWidget(effect_label)
         
         layout.addWidget(effect_frame)
@@ -2621,10 +2482,10 @@ class BuildingCompleteDialog(StyledDialog):
         max_level = self.building_def.get("max_level", 3)
         if self.level < max_level:
             level_text = f"Level {self.level}/{max_level} - Keep upgrading for stronger bonuses!"
-            level_style = "color: #FFB74D; font-style: italic; margin: 10px;"
+            level_style = "color: palette(link-visited); font-style: italic; margin: 10px;"
         else:
             level_text = f"⭐ MAX LEVEL {self.level} REACHED! ⭐"
-            level_style = "color: #FFD700; font-weight: bold; margin: 10px;"
+            level_style = "color: palette(link-visited); font-weight: bold; margin: 10px;"
         
         level_label = QtWidgets.QLabel(level_text)
         level_label.setAlignment(QtCore.Qt.AlignCenter)
@@ -2798,23 +2659,21 @@ class BuildingDetailsDialog(StyledDialog):
         # Guard against empty building
         if not self.building_id or not self.building:
             error_label = QtWidgets.QLabel("⚠️ Building data not found")
-            error_label.setStyleSheet("color: #F44336; font-size: 14px;")
+            error_label.setProperty("themeRole", "danger")
+            error_label.setStyleSheet("font-size: 14px;")
             content_layout.addWidget(error_label)
             close_btn = QtWidgets.QPushButton("Close")
             close_btn.clicked.connect(self.accept)
             content_layout.addWidget(close_btn)
             return
         
-        # Building icon header with SVG (use animated for completed buildings)
+        # Building icon header with artwork for the current level.
         icon_container = QtWidgets.QWidget()
         icon_layout = QtWidgets.QHBoxLayout(icon_container)
         icon_layout.setContentsMargins(0, 0, 0, 10)
         
-        # Try animated SVG first for completed buildings
-        svg_path = CITY_ICONS_PATH / f"{self.building_id}_animated.svg"
-        if not svg_path.exists():
-            svg_path = CITY_ICONS_PATH / f"{self.building_id}.svg"
-        pixmap = _get_svg_pixmap(svg_path, 64)
+        svg_path = _get_building_svg_path(self.building_id, self.cell_state.get("level", 1), animated=False)
+        pixmap = _get_svg_pixmap(svg_path, 64, device_pixel_ratio=self.devicePixelRatioF())
         icon_label = QtWidgets.QLabel()
         if pixmap:
             icon_label.setPixmap(pixmap)
@@ -2831,7 +2690,7 @@ class BuildingDetailsDialog(StyledDialog):
         
         # Level display
         level_label = QtWidgets.QLabel(f"Level {level}/{max_level}")
-        level_label.setStyleSheet("color: #FFD700; font-size: 18px; font-weight: bold;")
+        level_label.setStyleSheet("color: palette(link-visited); font-size: 18px; font-weight: bold;")
         level_label.setToolTip(
             f"Building Level: {level} out of {max_level} maximum\n\n"
             "Higher levels = stronger bonuses from this building.\n\n"
@@ -2845,7 +2704,7 @@ class BuildingDetailsDialog(StyledDialog):
         # Description
         desc = QtWidgets.QLabel(self.building.get("description", ""))
         desc.setWordWrap(True)
-        desc.setStyleSheet("color: #AAA; margin: 10px 0;")
+        desc.setStyleSheet("color: palette(placeholder-text); margin: 10px 0;")
         desc.setToolTip(
             f"{self.building.get('description', '')}\n\n"
             f"This building provides passive bonuses 24/7.\n"
@@ -2858,8 +2717,8 @@ class BuildingDetailsDialog(StyledDialog):
         effects_frame = QtWidgets.QFrame()
         effects_frame.setStyleSheet("""
             QFrame {
-                background: #1A2A1A;
-                border: 1px solid #4CAF50;
+                background: palette(alternate-base);
+                border: 1px solid palette(link);
                 border-radius: 8px;
                 padding: 10px;
             }
@@ -2867,7 +2726,8 @@ class BuildingDetailsDialog(StyledDialog):
         effects_layout = QtWidgets.QVBoxLayout(effects_frame)
         
         effects_title = QtWidgets.QLabel("Current Bonuses:")
-        effects_title.setStyleSheet("color: #4CAF50; font-weight: bold;")
+        effects_title.setProperty("themeRole", "success")
+        effects_title.setStyleSheet("font-weight: bold;")
         effects_title.setToolTip(
             "Active bonuses from this building:\n\n"
             "• Base bonus from building level\n"
@@ -2967,7 +2827,7 @@ class BuildingDetailsDialog(StyledDialog):
         else:
             effect_text = f"• {effect_type.replace('_', ' ').title()}: +{current_value:.0f}%"
         effect_label = QtWidgets.QLabel(effect_text)
-        effect_label.setStyleSheet("color: #CCC;")
+        effect_label.setStyleSheet("color: palette(window-text);")
         effect_label.setToolTip(effect_tooltips.get(effect_type, f"Provides +{current_value}% bonus to {effect_type.replace('_', ' ')}."))
         effects_layout.addWidget(effect_label)
         
@@ -2979,7 +2839,7 @@ class BuildingDetailsDialog(StyledDialog):
         if synergy_bonus > 0 or contributors:
             # Add synergy section header
             synergy_header = QtWidgets.QLabel("🔗 Entity Synergies:")
-            synergy_header.setStyleSheet("color: #BA68C8; font-weight: bold; margin-top: 8px;")
+            synergy_header.setStyleSheet("color: palette(link); font-weight: bold; margin-top: 8px;")
             synergy_header.setToolTip(
                 "Entity Synergies boost this building's effects!\n\n"
                 "Entities with matching themes provide bonuses:\n"
@@ -2995,7 +2855,7 @@ class BuildingDetailsDialog(StyledDialog):
                 if synergy_result.get("capped", False):
                     synergy_text += " (max)"
                 synergy_label = QtWidgets.QLabel(synergy_text)
-                synergy_label.setStyleSheet("color: #BA68C8;")
+                synergy_label.setStyleSheet("color: palette(link);")
                 synergy_tooltip = f"Total synergy bonus: +{synergy_bonus*100:.0f}%\n\n"
                 synergy_tooltip += f"This stacks with the building's base effect!\nMore entities = bigger bonus (up to 50% cap)."
                 if synergy_result.get("capped", False):
@@ -3038,7 +2898,7 @@ class BuildingDetailsDialog(StyledDialog):
                     entity_text = f"     {star}{name}: +{bonus*100:.0f}%"
                     entity_label = QtWidgets.QLabel(entity_text)
                     entity_label.setWordWrap(True)  # Allow text wrapping
-                    entity_label.setStyleSheet("color: #9575CD; font-size: 11px;")
+                    entity_label.setStyleSheet("color: palette(link); font-size: 11px;")
                     if is_exceptional:
                         entity_label.setToolTip(f"⭐ {name} (Exceptional)\n\nProvides +10% synergy bonus to this building.\nExceptional entities give double the normal bonus!\n\n(This one takes their job very seriously.)")
                     else:
@@ -3047,14 +2907,14 @@ class BuildingDetailsDialog(StyledDialog):
                 
                 if len(contributors) > 6:
                     more_label = QtWidgets.QLabel(f"     ... and {len(contributors) - 6} more")
-                    more_label.setStyleSheet("color: #7E57C2; font-size: 11px;")
+                    more_label.setStyleSheet("color: palette(link); font-size: 11px;")
                     entity_layout.addWidget(more_label)
                 
                 entity_scroll.setWidget(entity_container)
                 effects_layout.addWidget(entity_scroll)
             else:
                 no_synergy = QtWidgets.QLabel("   No matching entities yet")
-                no_synergy.setStyleSheet("color: #666; font-style: italic;")
+                no_synergy.setStyleSheet("color: palette(placeholder-text); font-style: italic;")
                 effects_layout.addWidget(no_synergy)
         
         # Show final calculated bonus (base + entity synergy) - ADDITIVE
@@ -3066,7 +2926,8 @@ class BuildingDetailsDialog(StyledDialog):
             else:
                 final_text = f"📊 Final Bonus: {current_value:.0f}% + {synergy_percent}% (entity) = {final_value:.0f}%"
             final_label = QtWidgets.QLabel(final_text)
-            final_label.setStyleSheet("color: #4CAF50; font-weight: bold; margin-top: 6px;")
+            final_label.setProperty("themeRole", "success")
+            final_label.setStyleSheet("font-weight: bold; margin-top: 6px;")
             final_label.setWordWrap(True)
             final_label.setToolTip(
                 f"Your total effective bonus from this building:\n\n"
@@ -3091,8 +2952,8 @@ class BuildingDetailsDialog(StyledDialog):
             upgrade_frame = QtWidgets.QFrame()
             upgrade_frame.setStyleSheet("""
                 QFrame {
-                    background: #2A2A3A;
-                    border: 1px solid #555;
+                    background: palette(alternate-base);
+                    border: 1px solid palette(mid);
                     border-radius: 8px;
                     padding: 10px;
                 }
@@ -3100,7 +2961,7 @@ class BuildingDetailsDialog(StyledDialog):
             upgrade_layout = QtWidgets.QVBoxLayout(upgrade_frame)
             
             upgrade_title = QtWidgets.QLabel(f"Upgrade to Level {level + 1}")
-            upgrade_title.setStyleSheet("color: #FFD700; font-weight: bold;")
+            upgrade_title.setStyleSheet("color: palette(link-visited); font-weight: bold;")
             upgrade_title.setToolTip(
                 f"Upgrade this building to Level {level + 1}\n\n"
                 "Upgrading increases the building's bonus effect.\n\n"
@@ -3118,7 +2979,7 @@ class BuildingDetailsDialog(StyledDialog):
                 icon = RESOURCE_ICONS.get(res, "📦")
                 req_parts.append(f"{icon} {amt}")
             req_label = QtWidgets.QLabel("Requires: " + "  ".join(req_parts))
-            req_label.setStyleSheet("color: #888;")
+            req_label.setStyleSheet("color: palette(placeholder-text);")
             
             # Build detailed requirements tooltip
             resource_explanations = {
@@ -3148,14 +3009,14 @@ class BuildingDetailsDialog(StyledDialog):
             upgrade_btn.clicked.connect(self._start_upgrade)
             upgrade_btn.setStyleSheet("""
                 QPushButton {
-                    background: #FF9800;
-                    color: white;
+                    background: palette(highlight);
+                    color: palette(highlighted-text);
                     padding: 8px 15px;
                     border-radius: 6px;
                     font-weight: bold;
                 }
                 QPushButton:hover {
-                    background: #FFB74D;
+                    border: 1px solid palette(highlighted-text);
                 }
             """)
             upgrade_btn.setToolTip(
@@ -3174,8 +3035,8 @@ class BuildingDetailsDialog(StyledDialog):
             upgrade_btn.setEnabled(False)
             upgrade_btn.setStyleSheet("""
                 QPushButton {
-                    background: #555;
-                    color: #888;
+                    background: palette(button);
+                    color: palette(placeholder-text);
                     padding: 8px 15px;
                     border-radius: 6px;
                 }
@@ -3221,8 +3082,8 @@ class BuildingDetailsDialog(StyledDialog):
         close_btn.clicked.connect(self.accept)
         close_btn.setStyleSheet("""
             QPushButton {
-                background: #555;
-                color: white;
+                background: palette(button);
+                color: palette(button-text);
                 padding: 8px 15px;
                 border-radius: 6px;
             }
@@ -3377,7 +3238,7 @@ class CityTab(QtWidgets.QWidget):
         header_layout = QtWidgets.QHBoxLayout()
         
         title = QtWidgets.QLabel("🏰 Your City")
-        title.setStyleSheet("color: #FFD700; font-size: 20px; font-weight: bold;")
+        title.setStyleSheet("color: palette(link-visited); font-size: 20px; font-weight: bold;")
         title.setToolTip(
             "<b>🏰 Your Personal City</b><br><br>"
             "Build and upgrade buildings to earn permanent bonuses!<br><br>"
@@ -3393,7 +3254,7 @@ class CityTab(QtWidgets.QWidget):
         
         # Building slots indicator
         self.slots_label = QtWidgets.QLabel()
-        self.slots_label.setStyleSheet("color: #AAA; font-size: 14px;")
+        self.slots_label.setStyleSheet("color: palette(placeholder-text); font-size: 14px;")
         self.slots_label.setToolTip(
             "<b>🏠 Building Slots</b><br><br>"
             "You unlock more building slots as you level up!<br><br>"
@@ -3413,16 +3274,14 @@ class CityTab(QtWidgets.QWidget):
         self.collect_btn.clicked.connect(self._collect_income)
         self.collect_btn.setStyleSheet("""
             QPushButton {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #FFD700, stop:1 #FFA000);
-                color: #1A1A1A;
+                background: palette(highlight);
+                color: palette(highlighted-text);
                 padding: 8px 15px;
                 border-radius: 8px;
                 font-weight: bold;
             }
             QPushButton:hover {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #FFE44D, stop:1 #FFB300);
+                border: 1px solid palette(highlighted-text);
             }
         """)
         self.collect_btn.setToolTip(
@@ -3446,10 +3305,11 @@ class CityTab(QtWidgets.QWidget):
         
         # 🏙️ City Bonuses Summary (collapsed by default, shows all active bonuses)
         self.bonuses_frame = QtWidgets.QFrame()
+        self.bonuses_frame.setObjectName("cityBonusesPanel")
         self.bonuses_frame.setStyleSheet("""
-            QFrame {
-                background: #1E1E2E;
-                border: 1px solid #333;
+            QFrame#cityBonusesPanel {
+                background: palette(base);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
                 padding: 4px;
             }
@@ -3469,13 +3329,14 @@ class CityTab(QtWidgets.QWidget):
         
         bonuses_header = QtWidgets.QHBoxLayout()
         bonuses_title = QtWidgets.QLabel("✨ Active City Bonuses")
-        bonuses_title.setStyleSheet("color: #4CAF50; font-weight: bold; font-size: 12px;")
+        bonuses_title.setProperty("themeRole", "success")
+        bonuses_title.setStyleSheet("font-weight: bold; font-size: 12px;")
         bonuses_header.addWidget(bonuses_title)
         bonuses_header.addStretch()
         self.bonuses_layout.addLayout(bonuses_header)
         
         self.bonuses_content = QtWidgets.QLabel("No buildings yet")
-        self.bonuses_content.setStyleSheet("color: #888; font-size: 11px;")
+        self.bonuses_content.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
         self.bonuses_content.setWordWrap(True)
         self.bonuses_layout.addWidget(self.bonuses_content)
         
@@ -3497,10 +3358,10 @@ class CityTab(QtWidgets.QWidget):
         
         # Active construction indicator (below buildings, hidden when no active build)
         self.construction_indicator = QtWidgets.QFrame()
+        self.construction_indicator.setObjectName("cityConstructionPanel")
         self.construction_indicator.setStyleSheet("""
-            QFrame {
-                background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                    stop:0 #2A1A3A, stop:0.5 #3A2A4A, stop:1 #2A1A3A);
+            QFrame#cityConstructionPanel {
+                background: palette(alternate-base);
                 border: none;
                 border-radius: 8px;
                 padding: 8px;
@@ -3527,7 +3388,7 @@ class CityTab(QtWidgets.QWidget):
         construction_info.setSpacing(2)
         
         self.construction_name = QtWidgets.QLabel("Building...")
-        self.construction_name.setStyleSheet("color: #FFD700; font-weight: bold; font-size: 13px;")
+        self.construction_name.setStyleSheet("color: palette(link-visited); font-weight: bold; font-size: 13px;")
         construction_info.addWidget(self.construction_name)
         
         self.construction_progress = QtWidgets.QProgressBar()
@@ -3539,29 +3400,28 @@ class CityTab(QtWidgets.QWidget):
         )
         self.construction_progress.setStyleSheet("""
             QProgressBar {
-                background: #222;
+                background: palette(base);
                 border-radius: 5px;
                 text-align: center;
-                color: white;
+                color: palette(text);
                 font-size: 9px;
             }
             QProgressBar::chunk {
-                background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                    stop:0 #BA68C8, stop:1 #9C27B0);
+                background: palette(highlight);
                 border-radius: 5px;
             }
         """)
         construction_info.addWidget(self.construction_progress)
         
         self.construction_status = QtWidgets.QLabel("Effort: 0/100")
-        self.construction_status.setStyleSheet("color: #AAA; font-size: 11px;")
+        self.construction_status.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
         construction_info.addWidget(self.construction_status)
         
         indicator_layout.addLayout(construction_info, 1)
         
         # Add hint about how to contribute
         hint_label = QtWidgets.QLabel("Log activities\n& focus sessions!")
-        hint_label.setStyleSheet("color: #888; font-size: 10px; font-style: italic;")
+        hint_label.setStyleSheet("color: palette(placeholder-text); font-size: 10px; font-style: italic;")
         hint_label.setAlignment(QtCore.Qt.AlignCenter)
         indicator_layout.addWidget(hint_label)
         
@@ -3573,7 +3433,7 @@ class CityTab(QtWidgets.QWidget):
         
         # Bottom info panel
         self.info_panel = QtWidgets.QLabel()
-        self.info_panel.setStyleSheet("color: #888; font-size: 12px;")
+        self.info_panel.setStyleSheet("color: palette(placeholder-text); font-size: 12px;")
         self.info_panel.setAlignment(QtCore.Qt.AlignCenter)
         layout.addWidget(self.info_panel)
         
@@ -3585,9 +3445,10 @@ class CityTab(QtWidgets.QWidget):
     def _show_warning(self, message: str):
         """Show a warning message with visual emphasis."""
         self.info_panel.setText(message)
+        self.info_panel.setProperty("themeRole", "warning")
         self.info_panel.setStyleSheet(
-            "color: #FFB74D; font-size: 13px; font-weight: bold; "
-            "background: rgba(255, 183, 77, 0.15); padding: 6px 12px; "
+            "font-size: 13px; font-weight: bold; "
+            "background: palette(alternate-base); padding: 6px 12px; "
             "border-radius: 4px;"
         )
         # Reset after 4 seconds
@@ -3595,7 +3456,8 @@ class CityTab(QtWidgets.QWidget):
     
     def _reset_info_style(self):
         """Reset info panel to normal style."""
-        self.info_panel.setStyleSheet("color: #888; font-size: 12px;")
+        self.info_panel.setProperty("themeRole", "muted")
+        self.info_panel.setStyleSheet("color: palette(placeholder-text); font-size: 12px;")
     
     def _refresh_city(self):
         """Refresh all city displays from data."""
@@ -3765,15 +3627,15 @@ class CityTab(QtWidgets.QWidget):
             
             if bonus_parts:
                 self.bonuses_content.setText("  •  ".join(bonus_parts))
-                self.bonuses_content.setStyleSheet("color: #b8e994; font-size: 11px;")
+                self.bonuses_content.setStyleSheet("color: palette(link); font-size: 11px;")
             else:
                 self.bonuses_content.setText("Build structures to earn passive bonuses!")
-                self.bonuses_content.setStyleSheet("color: #888; font-size: 11px; font-style: italic;")
+                self.bonuses_content.setStyleSheet("color: palette(placeholder-text); font-size: 11px; font-style: italic;")
             
         except Exception as e:
             _logger.debug(f"Error updating bonuses display: {e}")
             self.bonuses_content.setText("No bonuses yet")
-            self.bonuses_content.setStyleSheet("color: #888; font-size: 11px;")
+            self.bonuses_content.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
     
     def _on_cell_clicked(self, row: int, col: int):
         """Handle cell click."""

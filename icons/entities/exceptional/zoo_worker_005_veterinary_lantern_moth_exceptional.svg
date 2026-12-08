@@ -1,149 +1,107 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Zoo Worker 005: Cathedral Lantern Moth (Exceptional) -->
-  <!-- Concept: A moth constructed of Victorian wrought iron and Tiffany stained glass.
-       Themes: Architectural, Antique, Warm Gaslight, Sanctuary.
-       Replaces the "Aurora" concept with something more grounded in the Zoo theme. -->
-  
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Veterinary Lantern Moth (Exceptional)</title>
   <defs>
-    <!-- Burnished Bronze Body -->
-    <linearGradient id="bronzeBody" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8D6E63"/> <!-- Light Bronze -->
-      <stop offset="50%" stop-color="#5D4037"/> <!-- Medium Bronze -->
-      <stop offset="100%" stop-color="#3E2723"/> <!-- Deep Shadow -->
+    <linearGradient id="zoo-worker-005-veterinary-lantern-moth-exceptional-forewing" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#9CFCDC" />
+      <stop offset="0.5" stop-color="#30EEA5" />
+      <stop offset="1" stop-color="#19CE90" />
     </linearGradient>
-
-    <!-- Wing Glass: Amber Cathedral (Tiffany Style) -->
-    <radialGradient id="glassAmber" cx="30%" cy="30%" r="80%">
-      <stop offset="0%" stop-color="#FFECB3" stop-opacity="0.95"/> <!-- Pale Gold -->
-      <stop offset="60%" stop-color="#FFB74D" stop-opacity="0.9"/> <!-- Amber -->
-      <stop offset="100%" stop-color="#E65100" stop-opacity="0.95"/> <!-- Burnt Orange Edge -->
-    </radialGradient>
-
-    <!-- Wing Glass: Emerald Accent -->
-    <linearGradient id="glassEmerald" x1="0%" y1="0%" x2="0%" y2="100%">
-       <stop offset="0%" stop-color="#69F0AE" stop-opacity="0.9"/>
-       <stop offset="100%" stop-color="#004D40" stop-opacity="0.95"/>
+    <linearGradient id="zoo-worker-005-veterinary-lantern-moth-exceptional-hindwing" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#69F5C5" />
+      <stop offset="0.5" stop-color="#14E89A" />
+      <stop offset="1" stop-color="#219A7B" />
     </linearGradient>
-
-    <!-- Gaslight Core (Warm Fire) -->
-    <radialGradient id="gaslight" cx="50%" cy="50%" r="50%">
-      <stop offset="10%" stop-color="#FFF" stop-opacity="1"/> <!-- Flame Center -->
-      <stop offset="40%" stop-color="#FFD54F" stop-opacity="0.9"/> <!-- Inner Glow -->
-      <stop offset="80%" stop-color="#FF6F00" stop-opacity="0.6"/> <!-- Outer Glow -->
-      <stop offset="100%" stop-color="#BF360C" stop-opacity="0"/> <!-- Fade -->
+    <linearGradient id="zoo-worker-005-veterinary-lantern-moth-exceptional-thorax" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#8E5ABE" />
+      <stop offset="0.5" stop-color="#5F3285" />
+      <stop offset="1" stop-color="#4C3A70" />
+    </linearGradient>
+    <linearGradient id="zoo-worker-005-veterinary-lantern-moth-exceptional-lamp-glass" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#9AFCDA" />
+      <stop offset="0.5" stop-color="#24ED9B" />
+      <stop offset="1" stop-color="#24A57C" />
+    </linearGradient>
+    <radialGradient id="zoo-worker-005-veterinary-lantern-moth-exceptional-lamp-inside-abdomen">
+      <stop offset="0" stop-color="#FF72B0" stop-opacity="0.79" />
+      <stop offset="0.34" stop-color="#FF72B0" stop-opacity="0.47" />
+      <stop offset="0.68" stop-color="#9A64BA" stop-opacity="0.16" />
+      <stop offset="1" stop-color="#9A64BA" stop-opacity="0" />
     </radialGradient>
-
-    <!-- Heavy Iron Shadow -->
-    <filter id="ironShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.5"/>
-    </filter>
   </defs>
-
-  <g transform="translate(256, 256)">
+  <g transform="translate(2.56 2.56) scale(.92)">
     <g>
-    <!-- Hover Animation: Heavy, mechanical drift -->
-    <animateTransform attributeName="transform" type="translate" values="0,-8; 0,8; 0,-8" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95; 0.45 0.05 0.55 0.95"/>
-
-    <!-- WINGS: Stained Glass & Wrought Iron -->
-    <g filter="url(#ironShadow)">
-        
-        <!-- Lower Wings (Emerald Panes) -->
-        <g transform="translate(0, 30)">
-            <!-- Left Lower -->
-            <g>
-                <animateTransform attributeName="transform" type="rotate" values="5 0 0; -5 0 0; 5 0 0" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
-                <path d="M-20,0 Q-80,20 -120,80 Q-60,100 -20,60 Z" fill="url(#glassEmerald)" stroke="#3E2723" stroke-width="4" stroke-linejoin="round"/>
-                <!-- Iron Vein -->
-                <path d="M-20,0 Q-60,40 -80,60" fill="none" stroke="#212121" stroke-width="2"/>
-            </g>
-            <!-- Right Lower -->
-            <g>
-                <animateTransform attributeName="transform" type="rotate" values="-5 0 0; 5 0 0; -5 0 0" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
-                <path d="M20,0 Q80,20 120,80 Q60,100 20,60 Z" fill="url(#glassEmerald)" stroke="#3E2723" stroke-width="4" stroke-linejoin="round"/>
-                <!-- Iron Vein -->
-                <path d="M20,0 Q60,40 80,60" fill="none" stroke="#212121" stroke-width="2"/>
-            </g>
+      <animateTransform attributeName="transform" values="0 0;.12 -1.2;0 0;-.2 .35;0 0" dur="6.2s" repeatCount="indefinite" type="translate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+      <!-- Each side's forewing and hindwing move together from the side of the thorax. -->
+      <g transform="translate(32 27) scale(1 1)">
+        <g>
+          <animateTransform attributeName="transform" values="1 1;.73 .95;1 .99;.85 1;1 1" dur="3.9s" repeatCount="indefinite" type="scale" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+          <g>
+            <animateTransform attributeName="transform" values="0 0 1.5;7 0 1.5;-4.6 0 1.5;0 0 1.5" dur="3.9s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+            <path d="M-1 1.5Q-11 2.2-18 7.1q-6.4 4.9-4.4 8.7 2.4 4.4 9.7 1.7Q-5.2 14 .7 3.2Z" fill="url(#zoo-worker-005-veterinary-lantern-moth-exceptional-hindwing)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+            <path d="M-1 2.4Q-9.4-8.4-20.4-11.4q-4.5-1.3-7.1.1-2.5 3.2 1.8 9.3 8.9 10.7 24.8 7.1Z" fill="url(#zoo-worker-005-veterinary-lantern-moth-exceptional-forewing)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+            <path d="M-2.1 2.5Q-13-5.5-25-10.2m23.1 12.4q-15.1-.4-21.8-4.3m21.7 4.7Q-12 8.7-19.8 14.7" fill="none" opacity="0.82" stroke="#4D1F84" stroke-width="0.67" stroke-linejoin="round" stroke-linecap="round" />
+            <path d="M-6.6.4q-4.6 3-14 3.1m7.7-6.1-2.6-4.3m9.2 11.8q-2.8 5-5.2 9m-1.7-4.1-4.1-.4" fill="none" opacity="0.62" stroke="#4D1F84" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round" />
+            <path d="M-13.3-8.2q-7.6-4-11.4-2.7m2.9 20.7q1.3.7 2.7.3m-3-10.6-1-1.2" fill="none" opacity="0.86" stroke="#FF73B1" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round" />
+            <ellipse cx="-17.2" cy="-3.6" rx="3.03" ry="1.96" fill="#4D1F84" transform="rotate(18 -17.2 -3.6)" opacity=".61" />
+            <ellipse cx="-17.1" cy="-3.76" rx="1.45" ry="0.75" fill="#FF73B1" transform="rotate(18 -17.1 -3.76)" opacity=".85" />
+            <path d="M-24.8-8.3q5.1-.9 9.1 2.8m-3.4 19.2q3.6 1.4 7.1-1" fill="none" opacity="0.7" stroke="#FF73B1" stroke-width="0.76" stroke-linejoin="round" stroke-linecap="round" />
+          </g>
         </g>
-
-        <!-- Upper Wings (Amber Cathedral Glass) -->
-        <g transform="translate(0, -10)">
-            <!-- Left Upper -->
-            <g>
-                <animateTransform attributeName="transform" type="rotate" values="8 0 20; -2 0 20; 8 0 20" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
-                <!-- Main Frame -->
-                <path d="M-20,20 Q-160,-100 -240,-20 Q-180,120 -20,60 Z" fill="url(#glassAmber)" stroke="#3E2723" stroke-width="6" stroke-linejoin="round"/>
-                <!-- Lead Cames (The "Tiffany Lamp" lines) -->
-                <path d="M-20,20 Q-100,-40 -160,-10" fill="none" stroke="#4E342E" stroke-width="3"/>
-                <path d="M-100,-40 Q-140,40 -120,80" fill="none" stroke="#4E342E" stroke-width="3"/>
-                <path d="M-160,-10 Q-180,20 -150,50" fill="none" stroke="#4E342E" stroke-width="2"/>
-                <!-- Iron Scrollwork -->
-                <circle cx="-160" cy="-10" r="4" fill="#3E2723"/>
-            </g>
-
-            <!-- Right Upper -->
-            <g>
-                <animateTransform attributeName="transform" type="rotate" values="-8 0 20; 2 0 20; -8 0 20" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
-                <!-- Main Frame -->
-                <path d="M20,20 Q160,-100 240,-20 Q180,120 20,60 Z" fill="url(#glassAmber)" stroke="#3E2723" stroke-width="6" stroke-linejoin="round"/>
-                <!-- Lead Cames -->
-                <path d="M20,20 Q100,-40 160,-10" fill="none" stroke="#4E342E" stroke-width="3"/>
-                <path d="M100,-40 Q140,40 120,80" fill="none" stroke="#4E342E" stroke-width="3"/>
-                <path d="M160,-10 Q180,20 150,50" fill="none" stroke="#4E342E" stroke-width="2"/>
-                <!-- Iron Scrollwork -->
-                <circle cx="160" cy="-10" r="4" fill="#3E2723"/>
-            </g>
+      </g>
+      <g transform="translate(32 27) scale(-1 1)">
+        <g>
+          <animateTransform attributeName="transform" values="1 1;.73 .95;1 .99;.85 1;1 1" dur="3.9s" repeatCount="indefinite" type="scale" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+          <g>
+            <animateTransform attributeName="transform" values="0 0 1.5;7 0 1.5;-4.6 0 1.5;0 0 1.5" dur="3.9s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+            <path d="M-1 1.5Q-11 2.2-18 7.1q-6.4 4.9-4.4 8.7 2.4 4.4 9.7 1.7Q-5.2 14 .7 3.2Z" fill="url(#zoo-worker-005-veterinary-lantern-moth-exceptional-hindwing)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+            <path d="M-1 2.4Q-9.4-8.4-20.4-11.4q-4.5-1.3-7.1.1-2.5 3.2 1.8 9.3 8.9 10.7 24.8 7.1Z" fill="url(#zoo-worker-005-veterinary-lantern-moth-exceptional-forewing)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+            <path d="M-2.1 2.5Q-13-5.5-25-10.2m23.1 12.4q-15.1-.4-21.8-4.3m21.7 4.7Q-12 8.7-19.8 14.7" fill="none" opacity="0.82" stroke="#4D1F84" stroke-width="0.67" stroke-linejoin="round" stroke-linecap="round" />
+            <path d="M-6.6.4q-4.6 3-14 3.1m7.7-6.1-2.6-4.3m9.2 11.8q-2.8 5-5.2 9m-1.7-4.1-4.1-.4" fill="none" opacity="0.62" stroke="#4D1F84" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round" />
+            <path d="M-13.3-8.2q-7.6-4-11.4-2.7m2.9 20.7q1.3.7 2.7.3m-3-10.6-1-1.2" fill="none" opacity="0.86" stroke="#FF73B1" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round" />
+            <ellipse cx="-17.2" cy="-3.6" rx="3.03" ry="1.96" fill="#4D1F84" transform="rotate(18 -17.2 -3.6)" opacity=".61" />
+            <ellipse cx="-17.1" cy="-3.76" rx="1.45" ry="0.75" fill="#FF73B1" transform="rotate(18 -17.1 -3.76)" opacity=".85" />
+            <path d="M-24.8-8.3q5.1-.9 9.1 2.8m-3.4 19.2q3.6 1.4 7.1-1" fill="none" opacity="0.7" stroke="#FF73B1" stroke-width="0.76" stroke-linejoin="round" stroke-linecap="round" />
+          </g>
         </g>
+      </g>
+      <g transform="translate(32 26.6) scale(-1 1)">
+        <path d="M-2 1.3l-4.5.8-2.1 2.4m6.6-.6-4.1 2.3-1.1 2.5m5-.8-2.7 2.9-.3 2.3" fill="none" opacity="1" stroke="#1A0C36" stroke-width="1.04" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M-2.3 1.5l-4.2.7m4.5 1.8-3.5 2.1m3.1 2-2.5 2.6" fill="none" opacity="0.88" stroke="#8A57D8" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+      <g transform="translate(32 26.6) scale(1 1)">
+        <path d="M-2 1.3l-4.5.8-2.1 2.4m6.6-.6-4.1 2.3-1.1 2.5m5-.8-2.7 2.9-.3 2.3" fill="none" opacity="1" stroke="#1A0C36" stroke-width="1.04" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M-2.3 1.5l-4.2.7m4.5 1.8-3.5 2.1m3.1 2-2.5 2.6" fill="none" opacity="0.88" stroke="#8A57D8" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+      <path d="M27.2 35.1q4.7-4.1 9.4 0 2.6 4.5.8 10.4-1.9 6.1-5.3 8.7-3.2-2.8-5.2-8.7-1.7-5.9.3-10.4Z" fill="url(#zoo-worker-005-veterinary-lantern-moth-exceptional-lamp-glass)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      <ellipse cx="32.1" cy="45" rx="9.4" ry="9.4" fill="url(#zoo-worker-005-veterinary-lantern-moth-exceptional-lamp-inside-abdomen)" opacity="0.64">
+        <animate attributeName="opacity" values="0.64;0.512;0.7296;0.64" dur="5.3s" repeatCount="indefinite" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+      </ellipse>
+      <path d="M28 36q1 7.5 4.2 14.9 3.2-7.6 3.8-15.1" fill="url(#zoo-worker-005-veterinary-lantern-moth-exceptional-lamp-glass)" opacity=".69" stroke="#1A0C36" stroke-width="0.58" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M29.9 37.4q-.6 4.4 1.9 9.8m2 .7 1.9-5m-5.3 8.3 1.5 1.6 1.7-1.8" fill="none" opacity="0.85" stroke="#FF73B1" stroke-width="0.73" stroke-linejoin="round" stroke-linecap="round" />
+      <ellipse cx="32" cy="44.6" rx="1.64" ry="4.1" fill="#FF76B3" opacity=".74">
+        <animate attributeName="opacity" values=".74;.61;.95;.74" dur="4.9s" repeatCount="indefinite" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+      </ellipse>
+      <path d="M27.1 23.1q4.8-5.2 9.8 0L38 30q-1.2 7.5-5.9 9-4.7-1.5-6.2-9Z" fill="url(#zoo-worker-005-veterinary-lantern-moth-exceptional-thorax)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M27.8 30.3q3.5 3.6 8.4.1m-7.6 4 3.5 1.5 3.2-1.4m-4.6-7.2 1.2 1.4 1.4-1.4" fill="none" opacity="0.75" stroke="#FF73B1" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M27.7 19.7q3.9-4.7 8.5.1 2.6 5-1.1 7.6-3.4 2.3-6.3-.2-3.3-2.9-1.1-7.5Z" fill="url(#zoo-worker-005-veterinary-lantern-moth-exceptional-thorax)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      <ellipse cx="29.2" cy="22.6" rx="1.13" ry="1.67" fill="#254D58" />
+      <ellipse cx="29.0" cy="22" rx="0.39" ry="0.43" fill="#FF8EC1" />
+      <ellipse cx="34.9" cy="22.6" rx="1.13" ry="1.67" fill="#254D58" />
+      <ellipse cx="34.699999999999996" cy="22" rx="0.39" ry="0.43" fill="#FF8EC1" />
+      <g transform="translate(32 20) scale(-1 1)">
+        <g>
+          <animateTransform attributeName="transform" values="0 -2 -1;6.5 -2 -1;-3.1 -2 -1;0 -2 -1" dur="4.1s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+          <path d="M-2.2-.6Q-2.2-4.5-6.1-7.3q-3-1.8-4.8-1" fill="none" opacity="1" stroke="#1A0C36" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+          <path d="M-3.5-4.5l-2.8 .1m1.3-1.4-1.4-2.1m-.5.7-2.4.2m.4-1.2-1.5-.8" fill="none" opacity="0.77" stroke="#FF73B1" stroke-width="0.58" stroke-linejoin="round" stroke-linecap="round" />
+        </g>
+      </g>
+      <g transform="translate(32 20) scale(1 1)">
+        <g>
+          <animateTransform attributeName="transform" values="0 -2 -1;6.5 -2 -1;-3.1 -2 -1;0 -2 -1" dur="4.1s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+          <path d="M-2.2-.6Q-2.2-4.5-6.1-7.3q-3-1.8-4.8-1" fill="none" opacity="1" stroke="#1A0C36" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+          <path d="M-3.5-4.5l-2.8 .1m1.3-1.4-1.4-2.1m-.5.7-2.4.2m.4-1.2-1.5-.8" fill="none" opacity="0.77" stroke="#FF73B1" stroke-width="0.58" stroke-linejoin="round" stroke-linecap="round" />
+        </g>
+      </g>
     </g>
-
-    <!-- BODY: Victorian Lantern Mechanism -->
-    <g>
-        <!-- The Lantern Abdomen -->
-        <g transform="translate(0, 40)">
-             <!-- Glass Bulb -->
-            <path d="M-30,0 Q-40,40 -25,90 Q0,110 25,90 Q40,40 30,0 Z" fill="url(#gaslight)"/>
-            
-            <!-- Cage Bars -->
-            <path d="M-30,0 Q-40,40 -25,90" fill="none" stroke="#3E2723" stroke-width="4"/>
-            <path d="M30,0 Q40,40 25,90" fill="none" stroke="#3E2723" stroke-width="4"/>
-            <path d="M0,0 V100" fill="none" stroke="#3E2723" stroke-width="3"/>
-            
-            <!-- Interior Flame Flicker -->
-            <circle cx="0" cy="50" r="20" fill="#FFF" opacity="0.6" filter="url(#ironShadow)">
-                <animate attributeName="r" values="20; 22; 19; 21; 20" dur="0.24s" repeatCount="indefinite"/>
-                <animate attributeName="opacity" values="0.6; 0.8; 0.5; 0.7; 0.6" dur="0.24s" repeatCount="indefinite"/>
-            </circle>
-
-            <!-- Brass Tail Cap -->
-            <path d="M-10,95 L0,110 L10,95 Z" fill="#FFB300" stroke="#3E2723" stroke-width="1"/>
-        </g>
-
-        <!-- Thorax: Riveted Bronze Armor -->
-        <g transform="translate(0, -10)">
-            <path d="M-35,-20 L-25,40 L0,50 L25,40 L35,-20 Q0,-40 -35,-20 Z" fill="url(#bronzeBody)" stroke="#3E2723" stroke-width="3"/>
-            <!-- Rivet Details -->
-            <circle cx="-20" cy="0" r="3" fill="#D7CCC8"/> <!-- Steel Rivet -->
-            <circle cx="20" cy="0" r="3" fill="#D7CCC8"/>
-            <circle cx="0" cy="20" r="4" fill="#FFB300"/> <!-- Brass Center -->
-        </g>
-
-        <!-- Head: Ornate Ironwork -->
-        <g transform="translate(0, -50)">
-            <circle cx="0" cy="0" r="22" fill="url(#bronzeBody)" stroke="#3E2723" stroke-width="3"/>
-            
-            <!-- Eyes: Ruby Glass Facets -->
-            <path d="M-18,-5 L-8,-5 L-8,10 L-18,10 Z" fill="#B71C1C" stroke="#3E2723" stroke-width="1"/>
-            <path d="M18,-5 L8,-5 L8,10 L18,10 Z" fill="#B71C1C" stroke="#3E2723" stroke-width="1"/>
-            
-            <!-- Antennae: Wrought Iron Curlicues -->
-            <path d="M-10,-15 Q-20,-50 -60,-40 Q-80,-35 -70,-20" fill="none" stroke="#3E2723" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="-70" cy="-20" r="5" fill="#FFB300"/> <!-- Brass Finial -->
-
-            <path d="M10,-15 Q20,-50 60,-40 Q80,-35 70,-20" fill="none" stroke="#3E2723" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="70" cy="-20" r="5" fill="#FFB300"/> <!-- Brass Finial -->
-        </g>
-    </g>
-
-    </g>
-
   </g>
 </svg>

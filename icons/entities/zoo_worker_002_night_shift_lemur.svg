@@ -1,160 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Zoo Worker 002: Night Shift Lemur (Normal) - Glossy Fur Edition -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Night Shift Lemur</title>
+  <desc>A seated ring-tailed lemur with long grasping hands, bent primate legs, muzzle, alert ears and anatomically placed eye masks. The tail sways in one continuous curve.</desc>
   <defs>
-    <!-- 1. Rich Deep Fur Gradient -->
-    <radialGradient id="nightFur" cx="50%" cy="50%" r="50%">
-      <stop offset="60%" stop-color="#37474F"/> <!-- Blue-Grey Base -->
-      <stop offset="100%" stop-color="#263238"/> <!-- Darker Edge -->
-    </radialGradient>
-    
-    <!-- 2. Fur Texture (Hair strokes) -->
-    <filter id="furTexture">
-        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise"/>
-        <feColorMatrix type="matrix" values="0.3 0 0 0 0.2  0 0.3 0 0 0.2  0 0 0.3 0 0  0 0 0 1 0" in="noise"/>
-        <feComposite operator="in" in2="SourceGraphic" result="textured"/>
-        <feBlend mode="multiply" in="textured" in2="SourceGraphic"/>
-    </filter>
-
-    <!-- 3. High Visibility Reflective Strip (Glossy) -->
-    <linearGradient id="safetyStrip" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFD600"/>
-      <stop offset="40%" stop-color="#FFFF00"/>
-      <stop offset="50%" stop-color="#FFFFFF"/> <!-- Intense Reflection -->
-      <stop offset="60%" stop-color="#FFFF00"/>
-      <stop offset="100%" stop-color="#FFD600"/>
-    </linearGradient>
-
-    <!-- 4. Eye Lens Reflection (Lens Flare) -->
-    <radialGradient id="eyeLens" cx="30%" cy="30%" r="60%">
-        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8"/>
-        <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.1"/>
-        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-
-    <filter id="eyeGlow">
-      <feGaussianBlur stdDeviation="1.5"/>
-      <feComposite in="SourceGraphic" operator="over"/>
-    </filter>
-
-    <!-- Eye Clips for Blinking -->
-    <clipPath id="leftEyeClip">
-        <circle cx="-35" cy="-10" r="28"/>
-    </clipPath>
-    <clipPath id="rightEyeClip">
-        <circle cx="35" cy="-10" r="28"/>
-    </clipPath>
+    <linearGradient id="coat" x1=".12" x2=".77" y1="0" y2="1"><stop stop-color="#8857C2"/><stop offset=".44" stop-color="#663B9A"/><stop offset="1" stop-color="#30134A"/></linearGradient>
+    <linearGradient id="belly" x1=".12" x2=".52" y1="0" y2="1"><stop stop-color="#E6F3CC"/><stop offset="1" stop-color="#687C83"/></linearGradient>
+    <linearGradient id="trim" x1=".10" x2=".90" y1="0" y2="1"><stop stop-color="#FF2A87"/><stop offset=".45" stop-color="#FF2A87"/><stop offset="1" stop-color="#B6206F"/></linearGradient>
   </defs>
-
-  <!-- Background Space -->
-  <rect x="0" y="0" width="512" height="512" fill="#1A1A1A" rx="32" opacity="0"/> 
-
-  <g transform="translate(256, 256)">
-    <!-- Head Tilt Animation -->
-    <g>
-        <animateTransform attributeName="transform" type="rotate" values="0 0 100; -5 0 100; 5 0 100; 0 0 100" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1; 0.45 0 0.55 1"/>
-
-        <!-- Ears (Detailed) -->
-        <path d="M-70,-50 L-100,-80 L-60,-80 Z" fill="#37474F" stroke="#263238" stroke-width="2"/>
-        <path d="M-85,-70 L-75,-60" stroke="#546E7A" stroke-width="1"/> <!-- Ear fold -->
-        
-        <path d="M70,-50 L100,-80 L60,-80 Z" fill="#37474F" stroke="#263238" stroke-width="2"/>
-        <path d="M85,-70 L75,-60" stroke="#546E7A" stroke-width="1"/>
-
-        <!-- Grouped Tail for swaying animation including stripes -->
-        <g>
-            <animateTransform attributeName="transform" type="rotate" values="0 -60 100; 3 -60 100; 0 -60 100; -2 -60 100; 0 -60 100" dur="5s" repeatCount="indefinite"/>
-            <!-- Tail Base (Fluffy Stroke) -->
-            <path d="M-60,100 S-120,50 -120,-50 S-60,-150 0,-180" fill="none" stroke="#455A64" stroke-width="40" stroke-linecap="round"/>
-            
-            <!-- Tail Stripes (Crisp White/Black) -->
-            <!-- We overlap the stroke with dashed lines for rings or manually defined segments -->
-            <path d="M-110,-20 L-70,-20" stroke="#263238" stroke-width="8" stroke-opacity="0.8"/>
-            <path d="M-115,-60 L-75,-60" stroke="#263238" stroke-width="8" stroke-opacity="0.8"/>
-            <path d="M-100,20 L-60,20" stroke="#263238" stroke-width="8" stroke-opacity="0.8"/>
-            <path d="M-85,60 L-45,60" stroke="#263238" stroke-width="8" stroke-opacity="0.8"/>
-            
-            <!-- Tail Gloss highlights -->
-             <path d="M-60,100 S-120,50 -120,-50 S-60,-150 0,-180" fill="none" stroke="#FFF" stroke-width="2" stroke-opacity="0.1" stroke-dasharray="10,20"/>
-        </g>
-
-        <!-- Body -->
-        <ellipse cx="0" cy="120" rx="70" ry="90" fill="url(#nightFur)"/>
-        <!-- Belly Patch -->
-        <ellipse cx="0" cy="120" rx="35" ry="60" fill="#B0BEC5" opacity="0.9"/>
-        <path d="M-20,90 Q0,150 20,90" fill="none" stroke="#90A4AE" stroke-width="2" opacity="0.5"/> <!-- Fur line -->
-
-        <!-- Safety Armband / Sash (Reflective Gloss) -->
-        <path d="M-40,80 L40,160 L60,150 L-20,70 Z" fill="url(#safetyStrip)"/>
-        <path d="M-40,80 L40,160" stroke="#FFF" stroke-width="1" opacity="0.5"/> <!-- Edge light -->
-
-        <!-- Head Base -->
-        <circle cx="0" cy="0" r="90" fill="url(#nightFur)"/>
-        
-        <!-- Face Mask (Light Fur) -->
-        <path d="M-80,-20 Q0,40 80,-20 Q50,-60 0,-60 Q-50,-60 -80,-20" fill="#F5F5F5"/>
-        <path d="M-80,-20 Q0,40 80,-20" fill="none" stroke="#B0BEC5" stroke-width="1"/> <!-- Outline shadow -->
-
-        <!-- Left Eye Assembly (Highly Detailed) -->
-        <circle cx="-35" cy="-10" r="28" fill="#FF8F00" stroke="#E65100" stroke-width="2"/> <!-- Orange Iris with Dark Rim -->
-        <g clip-path="url(#leftEyeClip)">
-             <!-- Iris Texture -->
-             <circle cx="-35" cy="-10" r="20" stroke="#FF6F00" stroke-width="2" fill="none" opacity="0.5"/>
-             
-             <!-- Pupil: Darting Movement -->
-             <circle cx="-35" cy="-10" r="10" fill="black">
-                 <animate attributeName="r" values="10; 11; 10" dur="3s" repeatCount="indefinite"/>
-                 <animate attributeName="cx" values="-35;-35;-40;-35;-30;-35;-35" dur="4s" calcMode="discrete" repeatCount="indefinite"/>
-                 <animate attributeName="cy" values="-10;-10;-15;-10;-5;-10;-10" dur="5s" calcMode="discrete" repeatCount="indefinite"/>
-             </circle>
-             
-             <!-- Primary Highlight (Gloss) -->
-             <circle cx="-42" cy="-18" r="5" fill="white" opacity="0.9"/>
-             <!-- Secondary Highlight -->
-             <circle cx="-30" cy="-5" r="3" fill="white" opacity="0.3"/>
-             
-             <!-- Eyelid (Fixed Start Position) -->
-             <rect x="-70" y="-40" width="70" height="0" fill="#F5F5F5">
-                <animate attributeName="height" values="0; 70; 70; 0; 0" keyTimes="0; 0.05; 0.08; 0.15; 1" dur="7s" repeatCount="indefinite" />
-             </rect>
-        </g>
-        <circle cx="-35" cy="-10" r="28" fill="none" stroke="#3E2723" stroke-width="2"/>
-
-        <!-- Right Eye Assembly -->
-        <circle cx="35" cy="-10" r="28" fill="#FF8F00" stroke="#E65100" stroke-width="2"/>
-        <g clip-path="url(#rightEyeClip)">
-             <!-- Iris Texture -->
-             <circle cx="35" cy="-10" r="20" stroke="#FF6F00" stroke-width="2" fill="none" opacity="0.5"/>
-
-             <!-- Pupil: Darting Movement (Synced with left) -->
-             <circle cx="35" cy="-10" r="10" fill="black">
-                 <animate attributeName="r" values="10; 11; 10" dur="3s" repeatCount="indefinite"/>
-                 <animate attributeName="cx" values="35;35;30;35;40;35;35" dur="4s" calcMode="discrete" repeatCount="indefinite"/>
-                 <animate attributeName="cy" values="-10;-10;-15;-10;-5;-10;-10" dur="5s" calcMode="discrete" repeatCount="indefinite"/>
-             </circle>
-             
-             <!-- Highlights -->
-             <circle cx="28" cy="-18" r="5" fill="white" opacity="0.9"/>
-             <circle cx="40" cy="-5" r="3" fill="white" opacity="0.3"/>
-             
-             <!-- Eyelid -->
-             <rect x="0" y="-40" width="70" height="0" fill="#F5F5F5">
-                <animate attributeName="height" values="0; 70; 70; 0; 0" keyTimes="0; 0.05; 0.08; 0.15; 1" dur="7s" repeatCount="indefinite" />
-             </rect>
-        </g>
-        <circle cx="35" cy="-10" r="28" fill="none" stroke="#3E2723" stroke-width="2"/>
-
-        <!-- Nose (Glossy Wet Look) -->
-        <path d="M-8,30 Q0,35 8,30 L0,40 Z" fill="#3E2723"/>
-        <path d="M-2,32 Q0,33 2,32" stroke="#6D4C41" stroke-width="1" opacity="0.5"/> <!-- Nostrils -->
-        <circle cx="0" cy="32" r="2" fill="#FFF" opacity="0.4"/> <!-- Wet shine -->
-
-        <!-- Whiskers -->
-        <g stroke="#9E9E9E" stroke-width="0.5" opacity="0.6">
-            <line x1="-10" y1="40" x2="-60" y2="35"/>
-            <line x1="-10" y1="42" x2="-60" y2="45"/>
-            <line x1="10" y1="40" x2="60" y2="35"/>
-            <line x1="10" y1="42" x2="60" y2="45"/>
-        </g>
-    </g>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="0 23 39;7.5 23 39;-3.75 23 39;0 23 39" dur="7.3s" keyTimes="0;.29;.68;1" repeatCount="indefinite"/>
+    <path d="M24 43q-9 5-14-1-7-8-4-17 1.4-5 7.5-9 4.4-2.8 7.1-.5 2.3 2.1 0 4.1-6.9 4.5-7.9 8.2-1.5 5.2 2.6 8 2.8 1.8 5-.9Z" fill="url(#belly)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12.5 17l3.9-2.4 3.8 1.3q3.5 2-.3 4.8l-3.3 2-1.9-2-2.3-1.2Zm-4.7 6 2.3-2.8 1.4 2.3 2.5 1-1.1 3.7-2.3-1.2L7 25.8Zm-1.9 7 .9-2.9 2.5 1.6 3.2.9.8 3-2.8.6-4.2-.9Zm3.3 10-1.5-4 3.5.7 3.1-2 .9 1.2 1.7 1.2-2.8 3.1Z" fill="#4B386D"/>
+    <path d="M19.2 17.4q-3.4.3-6.8 3.1m-4.6 7.2q-1 5 1.7 9" fill="none" stroke="#E3F8C0" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+  </g>
+  <path d="M20 39q-5 3.9-4.9 9.9 3.4 4.4 10.1 2.7l5.4-2.5-2.2-10.2Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37 40.3q4.7-1.5 9.2 3.1 4.1 5.1.4 8l-13.4.8-4-3.7Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 48.8q-1.2 3.2-3.8 4.7.1 1.5 2.7 2l6.9-.3 3.6-3.1-1.4-2.6Z" fill="url(#belly)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46.4 48.6q2.4 2.3 5.2 3.5 1.9 2-1.6 3.2l-7.9-.7-3.7-2.5 1.7-2.6Z" fill="url(#belly)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 53.1l1 1.3m1.3-2.2 1 1.6m26.2-2.9 1.1 2.2m1.2-1.1 1.2 1.3" fill="none" stroke="#1A0C37" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 30q2.2-7.1 7.1-8l9.1.6 5.8 8.1-3.7 6.1q1.7 6.5-1.1 9.5l-7.7 3.7-7.2-2.3-3.8-6.4Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 30.4l9.4-1.9q2.1 1.4 3.9 6.3l-2.3 9.9-6.4 2.7-4.5-2.8-2.3-5.4Z" fill="url(#belly)"/>
+  <path d="M24 30q-5 3.2-4.6 7.1l1.5 4.2q1.9 2 4.2 1l2.4-4.1-2.8-1.6 1.4-4.1Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 30q5.2 2.4 4.7 7l-4.1 5.1-3.2-.4-1.4-3.9 3.3-1.8-1.7-3.6Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22.2 38.8l1.8 1.3m-1-2 2 1.3m14-.3 1.8-1.4m-.8 2.7 2-1.6" fill="none" stroke="#1A0C37" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 34.1l1.9-2.8m18.7 3.1-2.1-3.6" fill="none" stroke="#E3F8C0" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="0 32 26;4.4 32 26;-2.2 32 26;0 32 26" dur="8.0s" keyTimes="0;.29;.68;1" repeatCount="indefinite"/>
+    <ellipse cx="22" cy="18.3" rx="4.9" ry="5.2" fill="url(#belly)" stroke="#180C33" stroke-width="0.8"/>
+    <ellipse cx="43.6" cy="18.0" rx="4.7" ry="5.1" fill="url(#belly)" stroke="#180C33" stroke-width="0.8"/>
+    <ellipse cx="22.5" cy="17.9" rx="2.3" ry="3.0" fill="#4B386D" opacity=".75"/>
+    <ellipse cx="43.0" cy="17.7" rx="2.1" ry="3.0" fill="#4B386D" opacity=".75"/>
+    <path d="M24 13q3.2-4.4 8.5-4.2 7.4.2 10 6.4l.5 6-4.3 5.8-7.5 4-7.3-3.8-3.1-6.9Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M23 18.2q1.2-4.4 6.2-4.7l3.2 2 3.2-2.4q5.3 1.2 6.8 5.8l-2.1 5.5-4.7.8-3.1 3-3.4-3.3-5.3-1.6Z" fill="url(#belly)"/>
+    <ellipse cx="27.8" cy="19.5" rx="4.1" ry="4.6" fill="#463162" transform="rotate(-16 27.8 19.5)"/>
+    <ellipse cx="37.4" cy="19.3" rx="4.0" ry="4.5" fill="#463162" transform="rotate(16 37.4 19.3)"/>
+    <ellipse cx="28.2" cy="19.6" rx="2.3" ry="2.7" fill="#FFFB00"/>
+    <ellipse cx="36.8" cy="19.5" rx="2.3" ry="2.65" fill="#FFFB00"/>
+    <ellipse cx="28.5" cy="19.7" rx="1.08" ry="1.35" fill="#1F2E47"/>
+    <ellipse cx="36.5" cy="19.6" rx="1.08" ry="1.35" fill="#1F2E47"/>
+    <ellipse cx="27.7" cy="18.8" rx="0.61" ry="0.61" fill="#FF8BBF"/>
+    <ellipse cx="36.0" cy="18.7" rx="0.61" ry="0.61" fill="#FF8BBF"/>
+    <path d="M29.4 23.2l3.1-2.3 3 2.1 1.3 2.6-4 2.5-4.3-2Z" fill="#E3F8C0"/>
+    <path d="M30.2 23.1l2.5-1 2.2 1-2.1 1.4Z" fill="#1F2E47"/>
+    <path d="M32.6 24.7l.1 1.4m-1.8.2 1.8-.2 2.0.2" fill="none" stroke="#1A0C37" stroke-width="0.61" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

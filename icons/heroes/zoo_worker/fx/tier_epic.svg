@@ -2,10 +2,10 @@
   <defs>
     <!-- Sunset Sky Gradient -->
     <linearGradient id="skySunset" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3b82f6" />
-      <stop offset="40%" stop-color="#60a5fa" />
-      <stop offset="70%" stop-color="#fbbf24" />
-      <stop offset="100%" stop-color="#f97316" />
+      <stop offset="0%" stop-color="#4297C9" />
+      <stop offset="40%" stop-color="#73C3EA" />
+      <stop offset="70%" stop-color="#FFE671" />
+      <stop offset="100%" stop-color="#F68646" />
     </linearGradient>
 
     <!-- Water Gradients -->
@@ -14,13 +14,13 @@
       <stop offset="100%" stop-color="#1d4ed8" />
     </linearGradient>
     <linearGradient id="waterShallow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.6"/>
+      <stop offset="0%" stop-color="#4297C9" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#73C3EA" stop-opacity="0.6"/>
     </linearGradient>
     
     <!-- Sand Texture Gradient -->
     <radialGradient id="sandTexture" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="0%" stop-color="#FFF385" />
       <stop offset="80%" stop-color="#eab308" />
       <stop offset="100%" stop-color="#ca8a04" />
     </radialGradient>

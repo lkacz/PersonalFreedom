@@ -1,27 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <title>Old Scalebook Oracle</title>
   <defs>
-    <linearGradient id="body" x2=".8" y2="1"><stop stop-color="#c18a5d"/><stop offset=".46" stop-color="#675066"/><stop offset="1" stop-color="#1b2540"/></linearGradient>
-    <linearGradient id="bright" x2=".35" y2="1"><stop stop-color="#fff5df"/><stop offset=".48" stop-color="#f6dab7"/><stop offset="1" stop-color="#c18a5d"/></linearGradient>
-    <linearGradient id="metal" x2=".67" y2="1"><stop stop-color="#f6dab7"/><stop offset=".25" stop-color="#c18a5d"/><stop offset="1" stop-color="#675066"/></linearGradient>
-    <radialGradient id="halo"><stop stop-color="#c18a5d" stop-opacity=".48"/><stop offset="1" stop-color="#675066" stop-opacity="0"/></radialGradient>
-    
+    <linearGradient id="body" x2=".8" y2="1">
+      <stop stop-color="#7E47C3" />
+      <stop offset=".46" stop-color="#300E50" />
+      <stop offset="1" stop-color="#1E0C3E" />
+    </linearGradient>
+    <linearGradient id="bright" x2=".35" y2="1">
+      <stop stop-color="#FFA5CC" />
+      <stop offset=".48" stop-color="#FF6CAD" />
+      <stop offset="1" stop-color="#7E47C3" />
+    </linearGradient>
+    <linearGradient id="metal" x2=".67" y2="1">
+      <stop stop-color="#80FCD8" />
+      <stop offset=".25" stop-color="#00F5A0" />
+      <stop offset="1" stop-color="#266E68" />
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#547DAB" stop-opacity=".48" />
+      <stop offset="1" stop-color="#4E3B83" stop-opacity="0" />
+    </radialGradient>
   </defs>
-  <g transform="translate(0 0) scale(8)">
-    <ellipse cx="32" cy="32" rx="32" ry="31" fill="url(#halo)"/>
-    <ellipse cx="32" cy="58" rx="23" ry="3" fill="#121b2c"/>
-    
-<path d="M10 50V17l7-7 21-4 15 8v34l-20 11Z" fill="url(#body)" stroke="#e5b284" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M16 18l21-5 12 5v25l-19 10-14-6Z" fill="url(#metal)" stroke="#f2c186" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M25 33q4-12 10-10 8 4 1 11l-4 1 4 4-9 1-4-6Z" fill="url(#bright)" stroke="#a45b62" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="35" cy="28" rx="1.5" ry="1.5" fill="#482d55"/>
-<path d="M12 48l15 7m-8-33 10-3m11 1 6 3m-6 17 6-4" fill="none" stroke="url(#bright)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M53 22q.5 3.5 4 4q-3.5 .5 -4 4q-.5 -3.5 -4 -4q3.5 -.5 4 -4Z" fill="url(#bright)"/>
-
-
-    <g opacity=".8">
-      <animate attributeName="opacity" values=".4;.88;.4" dur="5.2s" repeatCount="indefinite"/>
-      <path d="M59 8.45q.5 1.05 1.55 1.55q-1.05 .5 -1.55 1.55q-.5 -1.05 -1.55 -1.55q1.05 -.5 1.55 -1.55Z" fill="url(#bright)"/><path d="M7 20.35q.5 1.15 1.65 1.65q-1.15 .5 -1.65 1.65q-.5 -1.15 -1.65 -1.65q1.15 -.5 1.65 -1.65Z" fill="url(#bright)"/>
+  <g>
+    <animateTransform attributeName="transform" values="0 0;0.65 -1;0 0;-0.65 .4;0 0" dur="7.7s" repeatCount="indefinite" type="translate" calcMode="spline" keySplines=".38 0 .58 1;.38 0 .58 1;.38 0 .58 1;.38 0 .58 1" />
+    <g transform="translate(32 32) scale(0.118125) translate(-256 -256)">
+      <g transform="translate(0 0) scale(8)">
+        <ellipse cx="32" cy="32" rx="32" ry="31" fill="url(#halo)" opacity="0" />
+        <ellipse cx="32" cy="58" rx="23" ry="3" fill="#170C31" opacity=".045" />
+        <path d="M10 50V17l7-7 21-4 15 8v34l-20 11Z" fill="url(#body)" stroke="#8A57DE" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M16 18l21-5 12 5v25l-19 10-14-6Z" fill="url(#metal)" stroke="#915FE2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M25 33q4-12 10-10 8 4 1 11l-4 1 4 4-9 1-4-6Z" fill="url(#bright)" stroke="#5D2AAB" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="35" cy="28" rx="1.5" ry="1.5" fill="#244E59" />
+        <path d="M12 48l15 7m-8-33 10-3m11 1 6 3m-6 17 6-4" fill="none" stroke="url(#bright)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M53 22q.5 3.5 4 4q-3.5 .5 -4 4q-.5 -3.5 -4 -4q3.5 -.5 4 -4Z" fill="url(#bright)" />
+        <g opacity=".8">
+          <animate attributeName="opacity" values=".4;.88;.4" dur="5.2s" repeatCount="indefinite" />
+          <path d="M59 8.45q.5 1.05 1.55 1.55q-1.05 .5 -1.55 1.55q-.5 -1.05 -1.55 -1.55q1.05 -.5 1.55 -1.55Z" fill="url(#bright)" />
+          <path d="M7 20.35q.5 1.15 1.65 1.65q-1.15 .5 -1.65 1.65q-.5 -1.15 -1.65 -1.65q1.15 -.5 1.65 -1.65Z" fill="url(#bright)" />
+        </g>
+        <g>
+          <path d="M10.5 18q3-5 7-6l5 4v31l-4 5-7.5-3.5Z" fill="#471A83" stroke-linejoin="round" opacity="1" stroke="#1A0C37" stroke-width="0.72" stroke-linecap="round" />
+          <path d="M25 51l5-3 6 1-3 13-2.7-4.1-4.4 3.2Z" fill="#5F2CAF" stroke-linejoin="round" opacity="1" stroke="#55437F" stroke-width="0.7" stroke-linecap="round" />
+          <path d="M10.5 47.5l21 8.5 19.5-9v3l-18 8-21-7Z" fill="#8A56DE" stroke-linejoin="round" opacity="1" stroke="#1A0C37" stroke-width="0.6" stroke-linecap="round" />
+          <path d="M12 49l20 8m-18-6 18 7m2-3 17-8m-17 10 15-7" fill="none" stroke="#FF76B3" stroke-width="0.57" stroke-linecap="round" stroke-linejoin="round" opacity="0.91" />
+          <path d="M15 19v27m-1-18 3-1m-3 9 3-1m-3 10 3-1m4-20 8-3m12 .5 4 2m-7 18 8-4" fill="none" stroke="#A87DEE" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+          <g>
+            <animateTransform attributeName="transform" values="0 47 29;9.3 47 29;0 47 29;-4.65 47 29;0 47 29" dur="6.9s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .58 1;.38 0 .58 1;.38 0 .58 1;.38 0 .58 1" />
+            <path d="M47 29l6-2v6l-6 3Z" fill="#804BD9" stroke-linejoin="round" opacity="1" stroke="#1A0C37" stroke-width="0.85" stroke-linecap="round" />
+            <ellipse cx="49.3" cy="31.8" rx="0.85" ry="0.85" fill="#893470" opacity="1" />
+          </g>
+          <path d="M23 36l2-1 1 2m3 4 3-1 1 1m4-3 3-3m-3-11 2 2" fill="none" stroke="#4D1E8E" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.83" />
+          <path d="M18 45l8 3m9-39 4 .3 9 5m-6 21q-4 8-10 9" fill="none" stroke="#FF76B3" stroke-width="0.71" stroke-linecap="round" stroke-linejoin="round" opacity="0.74" />
+        </g>
+      </g>
     </g>
   </g>
 </svg>

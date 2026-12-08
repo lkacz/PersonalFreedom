@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothsamuletepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#526679"/>
-      <stop offset="33%" stop-color="#32455b"/>
-      <stop offset="67%" stop-color="#1d2b3e"/>
-      <stop offset="100%" stop-color="#273647"/>
+      <stop offset="0%" stop-color="#B0FFFF"/>
+      <stop offset="33%" stop-color="#00ACDF"/>
+      <stop offset="67%" stop-color="#20216E"/>
+      <stop offset="100%" stop-color="#1155B2"/>
     </linearGradient>
     <linearGradient id="ateliermetalsamuletepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#714f3e"/>
-      <stop offset="25%" stop-color="#d1ab6f"/>
-      <stop offset="50%" stop-color="#f4ddaa"/>
-      <stop offset="75%" stop-color="#a77754"/>
-      <stop offset="100%" stop-color="#58473f"/>
+      <stop offset="0%" stop-color="#CE6520"/>
+      <stop offset="25%" stop-color="#FFF109"/>
+      <stop offset="50%" stop-color="#FFF7A0"/>
+      <stop offset="75%" stop-color="#F8BC1A"/>
+      <stop offset="100%" stop-color="#B54532"/>
     </linearGradient>
     <linearGradient id="atelieredgesamuletepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#e1e6dd"/>
-      <stop offset="33%" stop-color="#a9c1c8"/>
-      <stop offset="67%" stop-color="#58788b"/>
-      <stop offset="100%" stop-color="#334256"/>
+      <stop offset="0%" stop-color="#CFFFFF"/>
+      <stop offset="33%" stop-color="#05FFFD"/>
+      <stop offset="67%" stop-color="#0097D8"/>
+      <stop offset="100%" stop-color="#1155B2"/>
     </linearGradient>
     <linearGradient id="atelierliningsamuletepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#775988"/>
-      <stop offset="50%" stop-color="#4e414b"/>
-      <stop offset="100%" stop-color="#332f3d"/>
+      <stop offset="0%" stop-color="#E00076"/>
+      <stop offset="50%" stop-color="#5C0F69"/>
+      <stop offset="100%" stop-color="#360653"/>
     </linearGradient>
 
   </defs>
@@ -36,14 +36,14 @@
       <g transform="translate(90 99.5) scale(4.4)" stroke-linejoin="round" stroke-linecap="round">
         <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="url(#ateliermetalsamuletepic)"/>
       </g>
-      <circle cx="90" cy="99.5" r="1.05" fill="#c6a0e7"/>
-      <path d="M81 85 L83 89 M97 89 L99 85" fill="none" stroke="#c6a0e7" stroke-width="0.8"/>
+      <circle cx="90" cy="99.5" r="1.05" fill="#FF8DC3"/>
+      <path d="M81 85 L83 89 M97 89 L99 85" fill="none" stroke="#FF8DC3" stroke-width="0.8"/>
       <circle cx="90" cy="92.9" r="1.3" fill="url(#ateliermetalsamuletepic)"/>
       <path d="M84.5 98 L82 96 82.4 101 85 103 M95.5 98 L98 96 97.6 101 95 103" fill="url(#atelieredgesamuletepic)" stroke="url(#ateliermetalsamuletepic)" stroke-width="0.65"/>
     </g>
 
-    <circle cx="90" cy="100" r="10.4" fill="none" stroke="#9C27B0" stroke-width="0.9" opacity="0.45"><animateTransform attributeName="transform" type="rotate" values="0 90 100;360 90 100" dur="8s" repeatCount="indefinite"/></circle>
-    <circle cx="90" cy="100" r="2.8" fill="#9C27B0" opacity="0.24"><animate attributeName="r" values="2.2;4.6;2.2" dur="2s" repeatCount="indefinite"/></circle>
+    <circle cx="90" cy="100" r="10.4" fill="none" stroke="#AB6EFF" stroke-width="0.9" opacity="0.45"><animateTransform attributeName="transform" type="rotate" values="0 90 100;360 90 100" dur="8s" repeatCount="indefinite"/></circle>
+    <circle cx="90" cy="100" r="2.8" fill="#AB6EFF" opacity="0.24"><animate attributeName="r" values="2.2;4.6;2.2" dur="2s" repeatCount="indefinite"/></circle>
   </g>
 
 </svg>

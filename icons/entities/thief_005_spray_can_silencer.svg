@@ -1,90 +1,30 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Thief 005: Spray Can Silencer (Normal) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Spray Can Silencer</title>
   <defs>
-    <!-- Can Body Gradient -->
-    <linearGradient id="canMetal" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#78909C"/>
-      <stop offset="20%" stop-color="#B0BEC5"/>
-      <stop offset="50%" stop-color="#546E7A"/>
-      <stop offset="100%" stop-color="#37474F"/>
-    </linearGradient>
-    
-    <!-- Duct Tape Gradient -->
-    <linearGradient id="ductTape" x1="0%" y1="0%" x2="0%" y2="100%">
-       <stop offset="0%" stop-color="#BDBDBD"/>
-       <stop offset="20%" stop-color="#E0E0E0"/>
-       <stop offset="50%" stop-color="#9E9E9E"/>
-       <stop offset="100%" stop-color="#757575"/>
-    </linearGradient>
-
-    <!-- Smoke Filter -->
-    <filter id="smokeBlur">
-      <feGaussianBlur stdDeviation="5"/>
-    </filter>
+    <linearGradient id="body" x1="0%" y1="0%" x2="84%" y2="100%"><stop stop-color="#AB87EA"/><stop offset=".46" stop-color="#784BCD"/><stop offset="1" stop-color="#2F1158"/></linearGradient>
+    <linearGradient id="accent" x1="0%" y1="8%" x2="76%" y2="100%"><stop stop-color="#9DFEE5"/><stop offset=".5" stop-color="#22F7AF"/><stop offset="1" stop-color="#13B184"/></linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#DEF0F5"/><stop offset=".62" stop-color="#8ED2CF"/><stop offset="1" stop-color="#34AEA2"/></linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#6CFBD0" stop-opacity=".85"/><stop offset=".45" stop-color="#05F5A2" stop-opacity=".48"/><stop offset="1" stop-color="#24756B" stop-opacity=".84"/></linearGradient>
   </defs>
-
-  <!-- Background Space -->
-  <rect x="0" y="0" width="512" height="512" fill="#1A1A1A" rx="32" opacity="0"/> 
-
-  <g transform="translate(256, 256)">
-    
-    <!-- Passive Floating -->
-    <!-- Fixed: ensure additive logic or simply animate around the base value -->
-    <animateTransform attributeName="transform" type="translate" values="256,256; 256,252; 256,256" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 .55 1; 0.45 0 .55 1"/>
-
-    <!-- Wrap rotation in a stable group to avoid overwrite by inner animation -->
-    <g transform="rotate(-15)">
-      
-        <!-- Recoil / Shake Animation wrapping content -->
-        <g>
-            <animateTransform attributeName="transform" type="translate"
-                values="0,0; -5,2; 0,0"
-                dur="2s"
-                repeatCount="indefinite"
-                begin="1.9s"/> 
-
-            <!-- Smoke Puffs (Emitted from Front/Right) -->
-            <g transform="translate(140, 0)" opacity="0.6">
-                <circle cx="0" cy="0" r="20" fill="#EEE" filter="url(#smokeBlur)">
-                    <animate attributeName="cx" values="0; 100" dur="2s" repeatCount="indefinite"/>
-                    <animate attributeName="r" values="20; 50" dur="2s" repeatCount="indefinite"/>
-                    <animate attributeName="opacity" values="0.6; 0" dur="2s" repeatCount="indefinite"/>
-                </circle>
-                <circle cx="0" cy="0" r="15" fill="#CCC" filter="url(#smokeBlur)">
-                    <animate attributeName="cx" values="0; 80" dur="2s" repeatCount="indefinite" begin="1s"/>
-                    <animate attributeName="r" values="15; 40" dur="2s" repeatCount="indefinite" begin="1s"/>
-                    <animate attributeName="opacity" values="0.6; 0" dur="2s" repeatCount="indefinite" begin="1s"/>
-                </circle>
-            </g>
-
-            <!-- The Can Body -->
-            <rect x="-100" y="-60" width="240" height="120" rx="5" fill="url(#canMetal)"/>
-
-            <!-- Rim details -->
-            <rect x="130" y="-55" width="10" height="110" fill="#333"/> <!-- Front Rim -->
-            <path d="M-100,-58 L140,-58" stroke="#CFD8DC" stroke-width="2" opacity="0.5"/>
-
-            <!-- Label: Peeling Paint -->
-            <path d="M-90,-50 H100 V50 H-90 Z" fill="#FF5722"/>
-            <path d="M-90,50 L-80,40 H0 L10,50 Z" fill="#E64A19"/> <!-- Torn label bottom -->
-            <text x="0" y="20" font-family="Arial Black, sans-serif" font-size="40" fill="white" text-anchor="middle" transform="rotate(2)">SHHH</text>
-
-            <!-- Duct Tape Wrapping (Back End / Left) -->
-            <g transform="translate(-110, -65)">
-                 <path d="M0,0 H60 L55,130 H5 L0,0" fill="url(#ductTape)"/>
-                 <path d="M0,20 H60" stroke="#9E9E9E" stroke-width="1"/>
-                 <path d="M-5,40 H65" stroke="#9E9E9E" stroke-width="1"/>
-                 <path d="M0,60 H60" stroke="#9E9E9E" stroke-width="1"/>
-                 <path d="M-2,80 H62" stroke="#9E9E9E" stroke-width="1"/>
-                 <path d="M0,100 H60" stroke="#9E9E9E" stroke-width="1"/>
-                 
-                 <!-- Loose Tape Step -->
-                 <path d="M30,50 L70,80 L30,90 Z" fill="#E0E0E0" opacity="0.8">
-                     <animateTransform attributeName="transform" type="rotate" values="0 30 50; 5 30 50; 0 30 50" dur="1s" repeatCount="indefinite"/>
-                 </path>
-            </g>
-        </g>
-
+  <ellipse cx="31" cy="56" rx="18" ry="2.3" fill="#170C32" opacity="0.27"/>
+  <g opacity="1" transform="translate(0 3) rotate(25 32 32)">
+      <path d="M23 18h18v33q0 6-9 6t-9-6Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 28h16v16q-7 4-16 0Z" fill="url(#accent)"/>
+      <path d="M22 18q3-6 10-6t10 6q-8 4-20 0Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 8h12v8q-5 3-12 0Z" fill="url(#accent)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="28" y="9" width="7" height="3" rx="1.25" fill="#3F2D63" stroke="#180C34" stroke-width="0.6"/>
+      <path d="M24 21q7 2 15 0m-14 3v23m1 4q4 4 11 1" fill="none" stroke="url(#shine)" stroke-width="1.16" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+      <path d="M27 33q4-3 8-1 2 2-1 4l-3 1 2 3-5-1 1-4-3-1Z" fill="#200541" opacity="0.89"/>
+      <path d="M27 41h8m-8 9 2 1m5 1h3" fill="none" stroke="url(#shine)" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+      <g opacity="1">
+      <animateTransform attributeName="transform" type="translate" values="0 0;-2 1;0 0" dur="4.7s" repeatCount="indefinite"/>
+      <g opacity="1">
+      <animate attributeName="opacity" values="1;0.28;1" dur="4.7s" repeatCount="indefinite"/>
+      <g opacity="1">
+      <path d="M20 9l-3-2m2 6-6 1m4-3-6-1" fill="none" stroke="url(#shine)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+      <circle cx="10" cy="9" r="0.7" fill="url(#accent)" opacity="0.78"/>
     </g>
-  </g>
+    </g>
+    </g>
+    </g>
 </svg>

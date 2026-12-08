@@ -1,217 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Construction overlay - scaffolding with animated workers - 128x128 Enhanced -->
-  
-  <defs>
-    <!-- Metal pole gradient -->
-    <linearGradient id="poleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#5D4037"/>
-      <stop offset="30%" style="stop-color:#8D6E63"/>
-      <stop offset="50%" style="stop-color:#A1887F"/>
-      <stop offset="70%" style="stop-color:#8D6E63"/>
-      <stop offset="100%" style="stop-color:#5D4037"/>
-    </linearGradient>
-    
-    <!-- Wood plank gradient -->
-    <linearGradient id="woodGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#8D6E63"/>
-      <stop offset="20%" style="stop-color:#A1887F"/>
-      <stop offset="50%" style="stop-color:#BCAAA4"/>
-      <stop offset="80%" style="stop-color:#A1887F"/>
-      <stop offset="100%" style="stop-color:#8D6E63"/>
-    </linearGradient>
-    
-    <!-- Hard hat gradient -->
-    <radialGradient id="hatGrad" cx="40%" cy="30%" r="60%">
-      <stop offset="0%" style="stop-color:#FFEB3B"/>
-      <stop offset="60%" style="stop-color:#FFC107"/>
-      <stop offset="100%" style="stop-color:#FF8F00"/>
-    </radialGradient>
-    
-    <!-- Progress bar gradient -->
-    <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#66BB6A"/>
-      <stop offset="50%" style="stop-color:#4CAF50"/>
-      <stop offset="100%" style="stop-color:#43A047"/>
-    </linearGradient>
-    
-    <!-- Warning triangle gradient -->
-    <linearGradient id="warningGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFB300"/>
-      <stop offset="100%" style="stop-color:#FF6F00"/>
-    </linearGradient>
-    
-    <!-- Caution stripe pattern -->
-    <pattern id="cautionStripes" patternUnits="userSpaceOnUse" width="16" height="16" patternTransform="rotate(45)">
-      <rect width="8" height="16" fill="#FFC107"/>
-      <rect x="8" width="8" height="16" fill="#212121"/>
-    </pattern>
-    
-    <!-- Drop shadow -->
-    <filter id="constructShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.4"/>
-    </filter>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Timber scaffold with hoist and lantern</title>
+<defs>
+    <linearGradient id="constructionTimber" x2="100%" y2="26%"><stop stop-color="#DEBDF9"/><stop offset=".45" stop-color="#A17EBE"/><stop offset="1" stop-color="#554277"/></linearGradient>
+    <linearGradient id="constructionCopper" x2="0" y2="100%"><stop stop-color="#FFFFC2"/><stop offset="1" stop-color="#B86534"/></linearGradient>
   </defs>
-  
-  <!-- Semi-transparent background -->
-  <rect x="0" y="0" width="128" height="128" fill="#000000" opacity="0.35"/>
-  
-  <!-- Caution tape at top and bottom -->
-  <rect x="0" y="0" width="128" height="8" fill="url(#cautionStripes)" opacity="0.8"/>
-  <rect x="0" y="120" width="128" height="8" fill="url(#cautionStripes)" opacity="0.8"/>
-  
-  <!-- Scaffolding frame - enhanced metallic -->
-  <g filter="url(#constructShadow)">
-    <!-- Vertical poles with gradient -->
-    <rect x="16" y="16" width="6" height="96" fill="url(#poleGrad)" rx="1"/>
-    <rect x="106" y="16" width="6" height="96" fill="url(#poleGrad)" rx="1"/>
-    <rect x="61" y="32" width="6" height="80" fill="url(#poleGrad)" rx="1"/>
-    
-    <!-- Pole caps -->
-    <rect x="14" y="14" width="10" height="4" fill="#795548" rx="1"/>
-    <rect x="104" y="14" width="10" height="4" fill="#795548" rx="1"/>
-    <rect x="59" y="30" width="10" height="4" fill="#795548" rx="1"/>
+  <!-- Foreground scaffold. The center stays open to show the building. -->
+  <ellipse cx="63" cy="119" rx="56" ry="7" fill="#240046" opacity=".24"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 30v86m12-91v90m76-85v83m12-90v92M12 36l12 23-12 16 12 23m76-64 12 25-12 16 12 22M12 59h13m75 0h12M12 97h13m75 0h12" stroke="#3b3639" stroke-width="4.3"/>
+    <path d="M12 30v86m12-91v90m76-85v83m12-90v92M12 36l12 23-12 16 12 23m76-64 12 25-12 16 12 22M12 59h13m75 0h12M12 97h13m75 0h12" stroke="url(#constructionTimber)" stroke-width="2.4"/>
+    <path d="M14 29 24 25m76 5 12-7M14 70l8-8m79 9 9-8M13 108l10-5m78 4 10-5" stroke="#f1d8a2" stroke-width=".95" opacity=".86"/>
   </g>
-  
-  <!-- Horizontal support rails -->
-  <g stroke="#6D4C41" stroke-width="3" fill="none">
-    <line x1="16" y1="40" x2="112" y2="40"/>
-    <line x1="16" y1="72" x2="112" y2="72"/>
-    <line x1="16" y1="104" x2="112" y2="104"/>
+  <g fill="url(#constructionTimber)" stroke="#3F2B51" stroke-width="1" stroke-linejoin="round">
+    <path d="M9 34l14-6 13 1v4l-13 2-14 5Z"/>
+    <path d="M90 33l20-8 11 2v5l-11-1-20 8Z"/>
+    <path d="M8 110l18-6 18 3 43-2 14-4 18 4v6l-18-2-15 5-42 2-18-5-18 5Z"/>
   </g>
-  
-  <!-- Cross braces - dashed for industrial look -->
-  <g stroke="#8D6E63" stroke-width="2" fill="none" stroke-dasharray="8,4">
-    <line x1="20" y1="40" x2="64" y2="72"/>
-    <line x1="64" y1="40" x2="108" y2="72"/>
-    <line x1="20" y1="72" x2="64" y2="104"/>
-    <line x1="64" y1="72" x2="108" y2="104"/>
-  </g>
-  
-  <!-- Wooden planks with texture -->
+  <path d="M11 111l15-5 18 3 43-2 14-4 16 3m-80 5 5 2m35-3 6-.5" fill="none" stroke="#DBE8FF" stroke-linecap="round" opacity=".82"/>
+  <path d="M27 29l8-10 32-6 19 3-20 4-26 5-13 9Z" fill="url(#constructionTimber)" stroke="#58453c" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M36 21l31-5 15 1m-57 12 18-3" fill="none" stroke="#DBE8FF" stroke-width="1.1" stroke-linecap="round"/>
   <g>
-    <!-- Top platform -->
-    <rect x="14" y="36" width="100" height="6" fill="url(#woodGrad)" rx="1"/>
-    <line x1="40" y1="36" x2="40" y2="42" stroke="#6D4C41" stroke-width="0.5"/>
-    <line x1="64" y1="36" x2="64" y2="42" stroke="#6D4C41" stroke-width="0.5"/>
-    <line x1="88" y1="36" x2="88" y2="42" stroke="#6D4C41" stroke-width="0.5"/>
-    
-    <!-- Middle platform -->
-    <rect x="14" y="68" width="100" height="6" fill="url(#woodGrad)" rx="1"/>
-    <line x1="40" y1="68" x2="40" y2="74" stroke="#6D4C41" stroke-width="0.5"/>
-    <line x1="64" y1="68" x2="64" y2="74" stroke="#6D4C41" stroke-width="0.5"/>
-    <line x1="88" y1="68" x2="88" y2="74" stroke="#6D4C41" stroke-width="0.5"/>
-    
-    <!-- Bottom platform -->
-    <rect x="14" y="100" width="100" height="6" fill="url(#woodGrad)" rx="1"/>
-    <line x1="40" y1="100" x2="40" y2="106" stroke="#6D4C41" stroke-width="0.5"/>
-    <line x1="64" y1="100" x2="64" y2="106" stroke="#6D4C41" stroke-width="0.5"/>
-    <line x1="88" y1="100" x2="88" y2="106" stroke="#6D4C41" stroke-width="0.5"/>
+    <animateTransform attributeName="transform" type="rotate" values="0 66 18;5 66 18;-3 66 18;0 66 18" dur="6.8s" repeatCount="indefinite"/>
+    <path d="M66 18v20q0 3-3 4q-3 0-3-3" fill="none" stroke="#40383a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M65.5 18v18" fill="none" stroke="#f1dcb1" stroke-width=".72"/>
+    <path d="M60 42h6l1 5-7 1Z" fill="url(#constructionCopper)" stroke="#51413e" stroke-width="1"/>
   </g>
-  
-  <!-- Animated worker 1 - hammering -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="0,0;6,0;0,0;-6,0;0,0" dur="2s" repeatCount="indefinite"/>
-    
-    <!-- Hard hat -->
-    <ellipse cx="44" cy="50" rx="10" ry="5" fill="url(#hatGrad)"/>
-    <rect x="34" y="50" width="20" height="4" fill="#FFA000" rx="1"/>
-    
-    <!-- Head -->
-    <circle cx="44" cy="58" r="6" fill="#FFCC80"/>
-    <!-- Face features -->
-    <circle cx="42" cy="57" r="1" fill="#5D4037"/>
-    <circle cx="46" cy="57" r="1" fill="#5D4037"/>
-    <path d="M42,60 Q44,62 46,60" stroke="#8D6E63" stroke-width="1" fill="none"/>
-    
-    <!-- Body - safety vest -->
-    <rect x="38" y="64" width="12" height="14" fill="#FF5722" rx="2"/>
-    <line x1="40" y1="64" x2="40" y2="78" stroke="#FFEB3B" stroke-width="2"/>
-    <line x1="48" y1="64" x2="48" y2="78" stroke="#FFEB3B" stroke-width="2"/>
-    
-    <!-- Legs -->
-    <rect x="39" y="78" width="4" height="10" fill="#3E2723"/>
-    <rect x="45" y="78" width="4" height="10" fill="#3E2723"/>
-    
-    <!-- Arms - hammering animation -->
-    <g>
-      <animateTransform attributeName="transform" type="rotate" values="0 50 68;-40 50 68;0 50 68" dur="0.6s" repeatCount="indefinite"/>
-      <line x1="50" y1="68" x2="66" y2="60" stroke="#FFCC80" stroke-width="4" stroke-linecap="round"/>
-      <!-- Hammer head -->
-      <rect x="62" y="54" width="10" height="8" fill="#616161" rx="1"/>
-      <rect x="64" y="56" width="6" height="4" fill="#9E9E9E"/>
-      <!-- Hammer handle -->
-      <rect x="60" y="60" width="4" height="10" fill="#8D6E63"/>
-    </g>
-  </g>
-  
-  <!-- Animated worker 2 - on middle platform -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="0,0;-4,0;0,0;4,0;0,0" dur="2.5s" repeatCount="indefinite"/>
-    
-    <!-- Hard hat -->
-    <ellipse cx="88" cy="82" rx="8" ry="4" fill="url(#hatGrad)"/>
-    <rect x="80" y="82" width="16" height="3" fill="#FFA000" rx="1"/>
-    
-    <!-- Head -->
-    <circle cx="88" cy="89" r="5" fill="#D7CCC8"/>
-    
-    <!-- Body - safety vest -->
-    <rect x="83" y="94" width="10" height="12" fill="#FF5722" rx="1"/>
-    <line x1="85" y1="94" x2="85" y2="106" stroke="#FFEB3B" stroke-width="1.5"/>
-    <line x1="91" y1="94" x2="91" y2="106" stroke="#FFEB3B" stroke-width="1.5"/>
-    
-    <!-- Holding clipboard -->
-    <rect x="94" y="96" width="8" height="10" fill="#EFEBE9" rx="1"/>
-    <line x1="96" y1="99" x2="100" y2="99" stroke="#9E9E9E" stroke-width="0.5"/>
-    <line x1="96" y1="101" x2="100" y2="101" stroke="#9E9E9E" stroke-width="0.5"/>
-    <line x1="96" y1="103" x2="99" y2="103" stroke="#9E9E9E" stroke-width="0.5"/>
-  </g>
-  
-  <!-- Tools on platform -->
-  <g>
-    <!-- Toolbox -->
-    <rect x="26" y="95" width="14" height="8" fill="#D32F2F" rx="1"/>
-    <rect x="26" y="95" width="14" height="2" fill="#B71C1C"/>
-    <rect x="31" y="94" width="4" height="2" fill="#9E9E9E"/>
-    
-    <!-- Wrench -->
-    <rect x="72" y="66" width="2" height="12" fill="#9E9E9E" transform="rotate(30, 73, 72)"/>
-    <circle cx="73" cy="66" r="3" fill="none" stroke="#9E9E9E" stroke-width="2"/>
-  </g>
-  
-  <!-- Animated construction warning sign -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="0,0;0,-2;0,0" dur="0.8s" repeatCount="indefinite"/>
-    
-    <!-- Triangle base -->
-    <polygon points="64,82 52,106 76,106" fill="url(#warningGrad)" stroke="#212121" stroke-width="2"/>
-    <polygon points="64,86 56,102 72,102" fill="#212121" opacity="0.2"/>
-    
-    <!-- Exclamation mark -->
-    <rect x="62" y="88" width="4" height="10" fill="#212121" rx="1"/>
-    <circle cx="64" cy="102" r="2.5" fill="#212121"/>
-  </g>
-  
-  <!-- Dust particles animation -->
-  <g fill="#A1887F" opacity="0.6">
-    <circle cx="50" cy="92" r="1.5">
-      <animate attributeName="cy" values="92;86;92" dur="1.5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.6;0.2;0.6" dur="1.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="58" cy="88" r="1">
-      <animate attributeName="cy" values="88;82;88" dur="1.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.5;0.1;0.5" dur="1.8s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="54" cy="95" r="0.8">
-      <animate attributeName="cy" values="95;90;95" dur="1.2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.4;0.1;0.4" dur="1.2s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-  
-  <!-- Nails scattered -->
-  <g fill="#9E9E9E">
-    <rect x="30" y="65" width="1" height="4" transform="rotate(20, 30, 67)"/>
-    <rect x="94" y="38" width="1" height="4" transform="rotate(-15, 94, 40)"/>
-    <rect x="36" y="99" width="1" height="3" transform="rotate(45, 36, 100)"/>
-  </g>
+  <!-- Planks, lashings and an amber lantern at the base. -->
+  <path d="M22 116l16-4 15 3-16 5Zm3 4 13-3 8 2-12 4Z" fill="#A27AB0" stroke="#342647" stroke-width=".8"/>
+  <path d="M98 116q-3-7 5-7t5 7" fill="none" stroke="#695347" stroke-width="1.1"/>
+  <path d="M99 115h8l1 8H98Z" fill="#554143" stroke="#362f38" stroke-width="1"/>
+  <path d="M101 117h4v5h-4Z" fill="#05FFFD">
+    <animate attributeName="opacity" values="1;.58;.93;1" dur="3.1s" repeatCount="indefinite"/>
+  </path>
 </svg>

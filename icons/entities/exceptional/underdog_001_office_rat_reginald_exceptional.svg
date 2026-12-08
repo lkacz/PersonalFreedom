@@ -1,109 +1,47 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- EXCEPTIONAL Office Rat Reginald - Golden executive rat variant -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Office Rat Reginald – exceptional</title>
   <defs>
-    <linearGradient id="goldenFur" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD54F"/>
-      <stop offset="50%" style="stop-color:#FFC107"/>
-      <stop offset="100%" style="stop-color:#FF8F00"/>
-    </linearGradient>
-    <linearGradient id="executiveDesk" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#5D4037"/>
-      <stop offset="100%" style="stop-color:#3E2723"/>
-    </linearGradient>
-    <filter id="luxuryGlow">
-      <feGaussianBlur stdDeviation="2" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="body" x1="0%" y1="0%" x2="84%" y2="100%"><stop stop-color="#B58BD7"/><stop offset=".46" stop-color="#733E9A"/><stop offset="1" stop-color="#2E1046"/></linearGradient>
+    <linearGradient id="accent" x1="0%" y1="8%" x2="76%" y2="100%"><stop stop-color="#AAFEE4"/><stop offset=".5" stop-color="#40EFA9"/><stop offset="1" stop-color="#19DA95"/></linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#DEF0F5"/><stop offset=".62" stop-color="#82CEC8"/><stop offset="1" stop-color="#3AB3A6"/></linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#70F6C5" stop-opacity=".85"/><stop offset=".45" stop-color="#1CC88B" stop-opacity=".48"/><stop offset="1" stop-color="#2A505A" stop-opacity=".84"/></linearGradient>
   </defs>
-
-  <!-- Luxury aura -->
-  <ellipse cx="32" cy="38" rx="28" ry="22" fill="#FFD54F" filter="url(#luxuryGlow)" opacity="0.15"/>
-
-  <!-- Executive mahogany drawer (open) -->
-  <rect x="4" y="36" width="56" height="24" rx="2" fill="url(#executiveDesk)" stroke="#8D6E63" stroke-width="1"/>
-  <rect x="6" y="38" width="52" height="20" fill="#1A1A1A"/>
-  <rect x="28" y="34" width="8" height="4" rx="1" fill="#FFD700" filter="url(#luxuryGlow)"/>
-
-  <!-- Gold coins and premium items in drawer -->
-  <circle cx="12" cy="52" r="2.5" fill="#FFD700"/>
-  <circle cx="50" cy="50" r="2" fill="#FFD700"/>
-  <ellipse cx="46" cy="54" rx="3" ry="1.5" fill="#C0C0C0"/>
-  <circle cx="14" cy="48" r="1.5" fill="#FFD700" opacity="0.8"/>
-
-  <!-- Golden rat body (peeking out of drawer) -->
-  <ellipse cx="32" cy="42" rx="12" ry="8" fill="url(#goldenFur)" filter="url(#luxuryGlow)"/>
-
-  <!-- Golden rat head -->
-  <circle cx="38" cy="32" r="10" fill="url(#goldenFur)" filter="url(#luxuryGlow)"/>
-
-  <!-- Big executive ears (gold interior) -->
-  <circle cx="32" cy="22" r="5" fill="#FFC107"/>
-  <circle cx="32" cy="22" r="3" fill="#FFE082"/>
-  <circle cx="46" cy="24" r="5" fill="#FFC107"/>
-  <circle cx="46" cy="24" r="3" fill="#FFE082"/>
-
-  <!-- Confident eyes (golden/amber) with saccadic movement and blinking -->
-  <circle cx="34" cy="30" r="4" fill="#3E2723"/>
-  <circle cx="34" cy="30" r="2.5" fill="#FF8F00">
-    <animate attributeName="cx" values="34;34;35;34;33;34;34;34" dur="4.3s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="30;30;29;30;30;31;30;30" dur="5.6s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="35" cy="29" r="1" fill="white">
-    <animate attributeName="cx" values="35;35;36;35;34;35;35;35" dur="4.3s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="29;29;28;29;29;30;29;29" dur="5.6s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <ellipse cx="34" cy="30" rx="4" ry="0" fill="#5D4037">
-    <animate attributeName="ry" values="0;4;0" keyTimes="0;0.98;1" dur="5.9s" begin="1.7s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  <circle cx="42" cy="30" r="3" fill="#3E2723"/>
-  <circle cx="42" cy="30" r="2" fill="#FF8F00">
-    <animate attributeName="cx" values="42;42;43;42;41;42;42;42" dur="4.3s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="30;30;29;30;30;31;30;30" dur="5.6s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="43" cy="29" r="0.8" fill="white">
-    <animate attributeName="cx" values="43;43;44;43;42;43;43;43" dur="4.3s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="29;29;28;29;29;30;29;29" dur="5.6s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <ellipse cx="42" cy="30" rx="3" ry="0" fill="#5D4037">
-    <animate attributeName="ry" values="0;3;0" keyTimes="0;0.98;1" dur="5.9s" begin="1.7s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-
-  <!-- Pink nose with gold shimmer -->
-  <ellipse cx="46" cy="34" rx="2" ry="1.5" fill="#FFB74D"/>
-
-  <!-- Golden whiskers - static (whiskers don't move independently) -->
-  <line x1="46" y1="32" x2="54" y2="30" stroke="#FFD54F" stroke-width="0.5"/>
-  <line x1="46" y1="34" x2="56" y2="34" stroke="#FFD54F" stroke-width="0.5"/>
-  <line x1="46" y1="36" x2="54" y2="38" stroke="#FFD54F" stroke-width="0.5"/>
-
-  <!-- Front paws on drawer edge (golden) -->
-  <ellipse cx="26" cy="38" rx="3" ry="2" fill="#FFE082"/>
-  <ellipse cx="34" cy="38" rx="3" ry="2" fill="#FFE082"/>
-
-  <!-- Elegant tail curling out - swishing elegantly -->
-  <path d="M20 44 Q12 48, 8 44 Q4 40, 8 36" stroke="#FFC107" stroke-width="2.5" fill="none" stroke-linecap="round">
-    <animate attributeName="d" values="M20 44 Q12 48, 8 44 Q4 40, 8 36;M20 44 Q14 46, 10 42 Q6 38, 10 34;M20 44 Q12 48, 8 44 Q4 40, 8 36" dur="3s" repeatCount="indefinite"/>
-  </path>
-
-  <!-- Tiny gold nugget being held - pulsing with value -->
-  <circle cx="30" cy="36" r="2" fill="#FFD700" filter="url(#luxuryGlow)">
-    <animate attributeName="r" values="2;2.3;2;1.8;2" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;0.8;1;0.9;1" dur="2s" repeatCount="indefinite"/>
-  </circle>
-
-  <!-- Sparkles - glinting with luxury -->
-  <circle cx="8" cy="28" r="1.5" fill="white" opacity="0.8">
-    <animate attributeName="opacity" values="0.8;1;0.8;0.4;0.8" dur="1.5s" repeatCount="indefinite"/>
-    <animate attributeName="r" values="1.5;2;1.5;1.2;1.5" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="56" cy="20" r="1" fill="#FFD54F" opacity="0.7">
-    <animate attributeName="opacity" values="0.7;1;0.7;0.4;0.7" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="52" cy="58" r="1.2" fill="white" opacity="0.6">
-    <animate attributeName="opacity" values="0.6;0.9;0.6;0.3;0.6" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
+  <ellipse cx="32" cy="56" rx="20" ry="2.3" fill="#170C32" opacity="0.27"/>
+  <path d="M46 42q12 4 11 11t-12 1" fill="none" stroke="#180C34" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M46 42q12 4 11 11t-12 1" fill="none" stroke="url(#accent)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M22 33q-7 5-9 13-1 6 8 8l17 1q14-3 12-10-2-8-10-12Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 39q6-3 12 0l3 13-9 3-10-3Z" fill="url(#shine)"/>
+  <circle cx="21" cy="17" r="7.3" fill="url(#body)" opacity="1" stroke="#180C34" stroke-width="1.3"/>
+  <circle cx="44" cy="17" r="7.3" fill="url(#body)" opacity="1" stroke="#180C34" stroke-width="1.3"/>
+  <circle cx="21" cy="17" r="4.2" fill="url(#accent)" opacity="0.87"/>
+  <circle cx="44" cy="17" r="4.2" fill="url(#accent)" opacity="0.87"/>
+  <path d="M16 28q2-9 14-10 15-1 19 9 2 7-5 10l-11 5q-4 0-9-5-7-2-8-9Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 33q3-5 8-3 5-3 9 2-1 6-10 7-6-2-7-6Z" fill="url(#shine)"/>
+  <g opacity="1" transform="translate(0 27)">
+      <g opacity="1">
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .1;1 1;1 1" keyTimes="0;.64;.67;.70;1" dur="6.4s" repeatCount="indefinite"/>
+      <g opacity="1" transform="translate(0 -27)">
+      <circle cx="24.5" cy="27" r="3.2" fill="#FF91C2" opacity="1" stroke="#180C34" stroke-width="0.7"/>
+      <circle cx="39.6" cy="27" r="3.2" fill="#FF91C2" opacity="1" stroke="#180C34" stroke-width="0.7"/>
+      <circle cx="25.0" cy="27.2" r="1.8239999999999998" fill="url(#accent)" opacity="1" stroke="#180C34" stroke-width="0.75"/>
+      <circle cx="40.1" cy="27.2" r="1.8239999999999998" fill="url(#accent)" opacity="1" stroke="#180C34" stroke-width="0.75"/>
+      <circle cx="25.23" cy="27.35" r="0.8320000000000001" fill="#20324A" opacity="1"/>
+      <circle cx="40.33" cy="27.35" r="0.8320000000000001" fill="#20324A" opacity="1"/>
+      <circle cx="24.5" cy="26.2" r="0.512" fill="#FFBCD7" opacity="1"/>
+      <circle cx="39.6" cy="26.2" r="0.512" fill="#FFBCD7" opacity="1"/>
+    </g>
+    </g>
+    </g>
+  <path d="M23 33l-9 -2m9 4-8 1m23 -3 8-2m-8 4 9 2" fill="none" stroke="#FF83BA" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" opacity="0.83"/>
+  <path d="M28 34q4-3 8-1-2 4-5 4Z" fill="url(#accent)" stroke="#180C34" stroke-width="0.73" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 39l4 2 4-2-2 5 2 6-4 3-4-3 2-7Z" fill="url(#accent)" stroke="#180C34" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 45h11l1 7q-1 5-6 5-4-1-5-4Z" fill="url(#accent)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 46q7 2 9 0" fill="none" stroke="#1A0C37" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11 47q-5 0-4 4t5 2m4-4 1 5" fill="none" stroke="url(#shine)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+  <path d="M17 43q-2-2 0-4t0-3" fill="none" stroke="#AE85EC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.62"><animate attributeName="d" values="M17 43q-2-2 0-4t0-3;M17 43q2-2 0-4t1-3;M17 43q-2-2 0-4t0-3" dur="5.9s" repeatCount="indefinite"/></path>
+  <path d="M25 15l4-7 5 3 6-2 2 7q-10 3-17-1Z" fill="url(#accent)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <g opacity="1">
+      <animate attributeName="opacity" values="1;0.35;1" dur="4.8s" repeatCount="indefinite"/>
+      <path d="M15.6 45q1.12 -0.28 1.4 -1.4q0.28 1.12 1.4 1.4q-1.12 0.28 -1.4 1.4q-0.28 -1.12 -1.4 -1.4Z" fill="url(#shine)"/>
+    </g>
 </svg>

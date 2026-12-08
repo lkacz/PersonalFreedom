@@ -1,17 +1,25 @@
 ; Inno Setup Script for Personal Liberty - AI-Powered Focus Blocker
-; Requires Inno Setup 6.0 or later: https://jrsoftware.org/isinfo.php
+; Requires Inno Setup 6.3 or later: https://jrsoftware.org/isinfo.php
 
 #define MyAppName "Personal Liberty"
-#define MyAppVersion "6.0.44"
+#define MyAppVersion "6.0.45"
 #define MyAppPublisher "Personal Liberty"
 #define MyAppURL "https://github.com/lkacz/PersonalLiberty"
 #define MyAppExeName "PersonalLiberty.exe"
+#ifndef MyAppExeSource
+  #define MyAppExeSource "dist\PersonalLiberty.exe"
+#endif
+#if GetFileVersion(MyAppExeSource) != (MyAppVersion + ".0")
+  #error The executable is missing or has the wrong version. Build the matching release first
+#endif
 
 [Setup]
 ; NOTE: The value of AppId uniquely identifies this application
 AppId={{8F3A2B1C-4D5E-6F7A-8B9C-0D1E2F3A4B5C}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
+VersionInfoVersion={#MyAppVersion}.0
+VersionInfoProductVersion={#MyAppVersion}.0
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
@@ -24,6 +32,7 @@ InfoBeforeFile=INSTALLER_INFO.txt
 OutputDir=installer_output
 OutputBaseFilename=PersonalLiberty_Setup_v{#MyAppVersion}
 SetupIconFile=icons\app.ico
+ArchitecturesAllowed=x64compatible
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -49,7 +58,7 @@ Name: "autostart"; Description: "Start with Windows as Administrator (recommende
 
 [Files]
 ; Main executable with AI bundled (includes tray functionality)
-Source: "dist\PersonalLiberty.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#MyAppExeSource}"; DestDir: "{app}"; Flags: ignoreversion
 ; Icons (both .ico and .png for compatibility)
 Source: "icons\app.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "icons\tray_ready.png"; DestDir: "{app}"; Flags: ignoreversion

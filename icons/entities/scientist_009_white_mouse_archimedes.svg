@@ -1,143 +1,41 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- White Mouse Archimedes - Tiny white mouse with ancient knowing eyes (niepozorny!) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>White Mouse Archimedes</title>
   <defs>
-    <linearGradient id="mouseWhite" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFFFFF"/>
-      <stop offset="50%" style="stop-color:#F5F5F5"/>
-      <stop offset="100%" style="stop-color:#E0E0E0"/>
-    </linearGradient>
-    <linearGradient id="legendaryGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD54F"/>
-      <stop offset="50%" style="stop-color:#FF9800"/>
-      <stop offset="100%" style="stop-color:#F57C00"/>
-    </linearGradient>
-    <linearGradient id="ancientEyes" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD54F"/>
-      <stop offset="50%" style="stop-color:#FF9800"/>
-      <stop offset="100%" style="stop-color:#E65100"/>
-    </linearGradient>
-    <filter id="subtleWisdom">
-      <feGaussianBlur stdDeviation="2" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="body" x1="0%" y1="0%" x2="84%" y2="100%"><stop stop-color="#FFF9F2"/><stop offset=".46" stop-color="#E7E1F7"/><stop offset="1" stop-color="#887DAE"/></linearGradient>
+    <linearGradient id="accent" x1="0%" y1="8%" x2="76%" y2="100%"><stop stop-color="#FAB4D8"/><stop offset=".5" stop-color="#F02581"/><stop offset="1" stop-color="#D81172"/></linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#D7F0F1"/><stop offset=".62" stop-color="#D7F0F1"/><stop offset="1" stop-color="#925394"/></linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#FFBDDA" stop-opacity=".85"/><stop offset=".45" stop-color="#FA599D" stop-opacity=".48"/><stop offset="1" stop-color="#CC126A" stop-opacity=".84"/></linearGradient>
   </defs>
-  
-  <!-- Very subtle legendary aura (niepozorny - unassuming!) -->
-  <ellipse cx="32" cy="36" rx="24" ry="22" fill="url(#legendaryGold)" filter="url(#subtleWisdom)" opacity="0.1"/>
-  
-  <!-- Simple surface (sitting on notebook) -->
-  <rect x="8" y="50" width="48" height="10" rx="2" fill="#ECEFF1"/>
-  <line x1="12" y1="54" x2="52" y2="54" stroke="#B0BEC5" stroke-width="0.5"/>
-  <line x1="12" y1="57" x2="48" y2="57" stroke="#B0BEC5" stroke-width="0.5"/>
-  
-  <!-- Tiny body (very small mouse - unassuming) -->
-  <ellipse cx="32" cy="44" rx="10" ry="7" fill="url(#mouseWhite)"/>
-  
-  <!-- Small round head -->
-  <circle cx="32" cy="32" r="12" fill="url(#mouseWhite)"/>
-  
-  <!-- Pink inner ears -->
-  <ellipse cx="22" cy="22" rx="5" ry="6" fill="#F5F5F5"/>
-  <ellipse cx="22" cy="22" rx="3" ry="4" fill="#FFCDD2"/>
-  <ellipse cx="42" cy="22" rx="5" ry="6" fill="#F5F5F5"/>
-  <ellipse cx="42" cy="22" rx="3" ry="4" fill="#FFCDD2"/>
-  
-  <!-- THE ANCIENT KNOWING EYES (the key feature!) with saccadic movement -->
-  <ellipse cx="27" cy="30" rx="4" ry="3.5" fill="#212121"/>
-  <ellipse cx="37" cy="30" rx="4" ry="3.5" fill="#212121"/>
-  
-  <!-- Golden iris (ancient wisdom) -->
-  <circle cx="27" cy="30" r="2.5" fill="url(#ancientEyes)">
-    <animate attributeName="r" values="2.5;2.8;2.5" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="cx" values="27;27;27.5;27;26.5;27;27" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="30;30;29.5;30;30;30.5;30" dur="5.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="37" cy="30" r="2.5" fill="url(#ancientEyes)">
-    <animate attributeName="r" values="2.5;2.8;2.5" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="cx" values="37;37;37.5;37;36.5;37;37" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="30;30;29.5;30;30;30.5;30" dur="5.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Knowing glint in eyes -->
-  <circle cx="28" cy="29" r="1" fill="white" opacity="0.8">
-    <animate attributeName="cx" values="28;28;28.5;28;27.5;28;28" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="29;29;28.5;29;29;29.5;29" dur="5.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="38" cy="29" r="1" fill="white" opacity="0.8">
-    <animate attributeName="cx" values="38;38;38.5;38;37.5;38;38" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="29;29;28.5;29;29;29.5;29" dur="5.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Tiny darker pupils (seen everything) -->
-  <circle cx="27" cy="30" r="1" fill="#3E2723">
-    <animate attributeName="cx" values="27;27;27.5;27;26.5;27;27" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="30;30;29.5;30;30;30.5;30" dur="5.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="37" cy="30" r="1" fill="#3E2723">
-    <animate attributeName="cx" values="37;37;37.5;37;36.5;37;37" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="30;30;29.5;30;30;30.5;30" dur="5.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <!-- Left eye blink -->
-  <ellipse cx="27" cy="30" rx="4" ry="0" fill="#F5F5F5">
-    <animate attributeName="ry" values="0;3.5;0" keyTimes="0;0.98;1" dur="7.1s" begin="0.6s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  <!-- Right eye blink -->
-  <ellipse cx="37" cy="30" rx="4" ry="0" fill="#F5F5F5">
-    <animate attributeName="ry" values="0;3.5;0" keyTimes="0;0.98;1" dur="7.1s" begin="0.6s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Little pink nose -->
-  <ellipse cx="32" cy="36" rx="2" ry="1.5" fill="#F8BBD9"/>
-  
-  <!-- Delicate whiskers -->
-  <g stroke="#BDBDBD" stroke-width="0.5">
-    <line x1="26" y1="35" x2="18" y2="33"/>
-    <line x1="26" y1="36" x2="16" y2="36"/>
-    <line x1="26" y1="37" x2="18" y2="39"/>
-    <line x1="38" y1="35" x2="46" y2="33"/>
-    <line x1="38" y1="36" x2="48" y2="36"/>
-    <line x1="38" y1="37" x2="46" y2="39"/>
-  </g>
-  
-  <!-- Tiny front paws -->
-  <ellipse cx="26" cy="48" rx="3" ry="2" fill="#F5F5F5"/>
-  <ellipse cx="38" cy="48" rx="3" ry="2" fill="#F5F5F5"/>
-  
-  <!-- Pink paw pads (tiny) -->
-  <circle cx="25" cy="49" r="0.5" fill="#FFCDD2"/>
-  <circle cx="27" cy="49" r="0.5" fill="#FFCDD2"/>
-  <circle cx="37" cy="49" r="0.5" fill="#FFCDD2"/>
-  <circle cx="39" cy="49" r="0.5" fill="#FFCDD2"/>
-  
-  <!-- Thin pink tail -->
-  <path d="M42 46 Q52 48, 54 44 Q56 40, 52 38" stroke="#FFCDD2" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-  
-  <!-- Thought projection (solutions into mind) - very subtle -->
-  <g opacity="0.15">
-    <path d="M20 24 Q14 18, 10 20 Q6 22, 8 18" stroke="url(#legendaryGold)" stroke-width="1" fill="none"/>
-    <path d="M44 24 Q50 18, 54 20 Q58 22, 56 18" stroke="url(#legendaryGold)" stroke-width="1" fill="none"/>
-  </g>
-  
-  <!-- Very faint thought symbols (wisdom projection) -->
-  <g font-family="serif" font-size="4" fill="url(#legendaryGold)" opacity="0.2">
-    <text x="6" y="16">∞</text>
-    <text x="54" y="14">Σ</text>
-    <text x="4" y="36">π</text>
-    <text x="56" y="32">∫</text>
-  </g>
-  
-  <!-- Subtle legendary sparkles (only a few, unassuming) -->
-  <g fill="url(#legendaryGold)" opacity="0.35">
-    <circle cx="10" cy="28" r="1"/>
-    <circle cx="54" cy="26" r="1"/>
-    <circle cx="8" cy="46" r="0.8"/>
-    <circle cx="56" cy="44" r="0.8"/>
-  </g>
-  
-  <!-- Gentle glow around eyes (the only obvious sign of power) -->
-  <ellipse cx="32" cy="30" rx="12" ry="6" fill="url(#legendaryGold)" opacity="0.08"/>
+  <ellipse cx="32" cy="56" rx="19" ry="2.3" fill="#170C32" opacity="0.27"/>
+  <path d="M43 48q12 2 15-5t-7-6" fill="none" stroke="#180C34" stroke-width="3.65" stroke-linecap="round" stroke-linejoin="round" opacity="1"><animate attributeName="d" values="M43 48q12 2 15-5t-7-6;M43 48q11 3 14-4t-4-8;M43 48q12 2 15-5t-7-6" dur="5.5s" repeatCount="indefinite"/></path>
+  <path d="M43 48q12 2 15-5t-7-6" fill="none" stroke="url(#accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="1"><animate attributeName="d" values="M43 48q12 2 15-5t-7-6;M43 48q11 3 14-4t-4-8;M43 48q12 2 15-5t-7-6" dur="5.5s" repeatCount="indefinite"/></path>
+  <path d="M20 32q-4 6-5 14t13 9q14 2 19-4 3-5-4-19Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 49q-8-2-6 3t9 1q1 4 7 2t8-5q-5-4-10-2Z" fill="url(#shine)" stroke="#180C34" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="19" cy="17" r="7.5" fill="url(#body)" opacity="1" stroke="#180C34" stroke-width="1.3"/>
+  <circle cx="44" cy="17" r="7.5" fill="url(#body)" opacity="1" stroke="#180C34" stroke-width="1.3"/>
+  <circle cx="19" cy="17" r="4.3" fill="url(#accent)" opacity="0.87"/>
+  <circle cx="44" cy="17" r="4.3" fill="url(#accent)" opacity="0.87"/>
+  <path d="M14 27q2-9 16-10t19 10q2 6-5 10-10 5-13 3-12-2-17-8Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 33q6-5 11-3 6-3 12 2-3 7-12 7-10-1-11-6Z" fill="url(#shine)" opacity="0.89"/>
+  <g opacity="1" transform="translate(0 27)">
+      <g opacity="1">
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .1;1 1;1 1" keyTimes="0;.64;.67;.70;1" dur="6.4s" repeatCount="indefinite"/>
+      <g opacity="1" transform="translate(0 -27)">
+      <circle cx="24.5" cy="27" r="3.4" fill="#F5F5FF" opacity="1" stroke="#180C34" stroke-width="0.7"/>
+      <circle cx="38" cy="27" r="3.4" fill="#F5F5FF" opacity="1" stroke="#180C34" stroke-width="0.7"/>
+      <circle cx="25.0" cy="27.2" r="1.9379999999999997" fill="url(#accent)" opacity="1" stroke="#180C34" stroke-width="0.75"/>
+      <circle cx="38.5" cy="27.2" r="1.9379999999999997" fill="url(#accent)" opacity="1" stroke="#180C34" stroke-width="0.75"/>
+      <circle cx="25.23" cy="27.35" r="0.884" fill="#252959" opacity="1"/>
+      <circle cx="38.73" cy="27.35" r="0.884" fill="#252959" opacity="1"/>
+      <circle cx="24.5" cy="26.2" r="0.544" fill="#FFF9F2" opacity="1"/>
+      <circle cx="38" cy="26.2" r="0.544" fill="#FFF9F2" opacity="1"/>
+    </g>
+    </g>
+    </g>
+  <path d="M23 33l-9 -2m9 4-8 1m23 -3 8-2m-8 4 9 2" fill="none" stroke="#FFFEA1" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" opacity="0.83"/>
+  <path d="M27 33q4-3 8 0l-4 3Z" fill="url(#accent)" stroke="#180C34" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31 36q-1 2-4 1m4-1q1 2 3 1" fill="none" stroke="#180C34" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+  <path d="M26 40h8v3l4 7q1 3-2 3H24q-2-1-1-3l3-7Z" fill="url(#glass)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 48q3-1 5 0t6 0l2 3q0 1-2 1H24Z" fill="url(#accent)"/>
+  <path d="M28 41h4m-4 3-2 5" fill="none" stroke="url(#shine)" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
 </svg>

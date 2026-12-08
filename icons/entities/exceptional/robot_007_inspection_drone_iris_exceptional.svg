@@ -1,101 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <g transform="translate(256 256) scale(1.14) translate(-256 -256)">
-
-  <!-- Robot 007 Exceptional: Inspection Drone Iris (Omni-Eye) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Inspection Drone Iris (Exceptional)</title>
   <defs>
-    <!-- Forensic White Shell -->
-    <linearGradient id="body-white" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="50%" stop-color="#eceff1" />
-      <stop offset="100%" stop-color="#cfd8dc" />
+    <linearGradient id="ent-robot-07-x-b0bec5" x1=".08" y1="0" x2=".84" y2="1">
+      <stop offset="0" stop-color="#9E77E2" />
+      <stop offset=".32" stop-color="#BABBE9" />
+      <stop offset=".61" stop-color="#B4B5E4" />
+      <stop offset="1" stop-color="#827FB6" />
     </linearGradient>
-
-    <!-- Multi-Spectrum Lens -->
-    <radialGradient id="lens-rainbow" cx="40%" cy="40%" r="60%">
-      <stop offset="0%" stop-color="#84ffff" stop-opacity="0.9" /> <!-- Cyan -->
-      <stop offset="50%" stop-color="#b388ff" stop-opacity="0.8" /> <!-- Violet -->
-      <stop offset="100%" stop-color="#ff80ab" stop-opacity="1" /> <!-- Pink -->
+    <linearGradient id="ent-robot-07-x-00e5ff" x1=".08" y1="0" x2=".84" y2="1">
+      <stop offset="0" stop-color="#735DDC" />
+      <stop offset=".32" stop-color="#5E4FCB" />
+      <stop offset=".61" stop-color="#4F46B8" />
+      <stop offset="1" stop-color="#2C216C" />
+    </linearGradient>
+    <radialGradient id="inspection-lens-light" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F4FFFF" stop-opacity="0.410" />
+      <stop offset=".27" stop-color="#6AFFFE" stop-opacity="0.377" />
+      <stop offset=".61" stop-color="#6AFFFE" stop-opacity="0.164" />
+      <stop offset="1" stop-color="#6AFFFE" stop-opacity="0.000" />
     </radialGradient>
-    
-    <!-- Holographic Ring Gradient -->
-    <linearGradient id="holo-ring" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0" />
-      <stop offset="50%" stop-color="#00e5ff" stop-opacity="1" />
-      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0" />
-    </linearGradient>
   </defs>
-
-  <g transform="translate(256, 256)">
-    
-    <!-- Sophisticated Float (Figure 8) -->
-    <animateTransform attributeName="transform" type="translate" values="0,-5; 5,0; 0,5; -5,0; 0,-5" dur="6s" repeatCount="indefinite" additive="sum" />
-
-    <!-- Advanced Propulsion (Dual Rotors) -->
-    <g transform="translate(-140, -50)">
-       <circle cx="0" cy="0" r="45" fill="none" stroke="#fff" stroke-width="1" opacity="0.3" />
-       <path d="M-40,0 L40,0 M0,-40 L0,40" stroke="#00e5ff" stroke-width="2" opacity="0.5">
-          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.2s" repeatCount="indefinite" />
-       </path>
-    </g>
-    <g transform="translate(140, -20)">
-       <circle cx="0" cy="0" r="35" fill="none" stroke="#fff" stroke-width="1" opacity="0.3" />
-       <path d="M-30,0 L30,0 M0,-30 L0,30" stroke="#00e5ff" stroke-width="2" opacity="0.5">
-          <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="0.2s" repeatCount="indefinite" />
-       </path>
-    </g>
-
-    <!-- Main Chassis (Premium Enclosure) -->
-    <!-- Lower Housing -->
-    <path d="M-130,20 Q0,100 130,10 L130,30 Q0,130 -130,50 Z" fill="#b0bec5" />
-    <!-- Upper Housing -->
-    <ellipse cx="0" cy="10" rx="140" ry="70" fill="url(#body-white)" stroke="#fff" stroke-width="3" />
-
-    <!-- Gold Accent Ring -->
-    <ellipse cx="0" cy="10" rx="120" ry="60" fill="none" stroke="#ffd700" stroke-width="1" opacity="0.6" />
-
-    <!-- Eye Assembly -->
-    <ellipse cx="0" cy="20" rx="80" ry="40" fill="#212121" stroke="#fff" stroke-width="1" />
-    
-    <!-- The Omni-Lens -->
-    <g>
-       <clipPath id="omni-clip">
-          <ellipse cx="0" cy="20" rx="70" ry="35" />
-       </clipPath>
-       
-       <!-- Spectrum Glass -->
-       <ellipse cx="0" cy="20" rx="70" ry="35" fill="url(#lens-rainbow)" clip-path="url(#omni-clip)" />
-       
-       <!-- Layered Iris Petals -->
-       <g clip-path="url(#omni-clip)" opacity="0.6">
-           <!-- Inner Ring CW -->
-           <path d="M-70,20 Q0,-50 70,20 Q0,90 -70,20" fill="none" stroke="#fff" stroke-width="2">
+  <g transform="translate(32 32) scale(0.111607) translate(-215.04 -272.64)">
+    <g transform="translate(256 256) scale(1.14) translate(-256 -256)">
+      <!-- Robot 007 Exceptional: Inspection Drone Iris (Omni-Eye) -->
+      <defs>
+        <!-- Forensic White Shell -->
+        <linearGradient id="body-white" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F1E6F7" />
+          <stop offset="50%" stop-color="#D2B6FC" />
+          <stop offset="100%" stop-color="#8F64D9" />
+        </linearGradient>
+        <!-- Multi-Spectrum Lens -->
+        <radialGradient id="lens-rainbow" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#4AFFFE" stop-opacity="0.9" />
+          <!-- Cyan -->
+          <stop offset="50%" stop-color="#4EFFFE" stop-opacity="0.8" />
+          <!-- Violet -->
+          <stop offset="100%" stop-color="#47FFFE" stop-opacity="1" />
+          <!-- Pink -->
+        </radialGradient>
+        <!-- Holographic Ring Gradient -->
+        <linearGradient id="holo-ring" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#6A56DA" stop-opacity="0" />
+          <stop offset="50%" stop-color="#4F46B8" stop-opacity="1" />
+          <stop offset="100%" stop-color="#3A308C" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g transform="translate(256, 256)">
+        <!-- Sophisticated Float (Figure 8) -->
+        <animateTransform attributeName="transform" type="translate" values="0,-5; 5,0; 0,5; -5,0; 0,-5" dur="6s" repeatCount="indefinite" additive="sum" />
+        <!-- Fixed outriggers connect the rotor hubs to the hull. -->
+        <path d="M-144-50l55 36 11 13m218-19-51 26-9 13" fill="none" stroke="#7840D5" stroke-width="13" stroke-linecap="round"/>
+        <!-- Advanced Propulsion (Dual Rotors) -->
+        <g transform="translate(-140 -50) scale(1 .36)">
+          <circle cx="0" cy="0" r="45" fill="none" stroke="#FFF8F2" stroke-width="1" opacity="0.3" />
+          <path d="M-40,0 L40,0 M0,-40 L0,40" stroke="#5D2AAB" stroke-width="2" opacity="0.5">
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="3.42s" repeatCount="indefinite" />
+          </path>
+        </g>
+        <g transform="translate(140 -20) scale(1 .36)">
+          <circle cx="0" cy="0" r="35" fill="none" stroke="#FFF8F2" stroke-width="1" opacity="0.3" />
+          <path d="M-30,0 L30,0 M0,-30 L0,30" stroke="#5D2AAB" stroke-width="2" opacity="0.5">
+            <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="3.42s" repeatCount="indefinite" />
+          </path>
+        </g>
+        <!-- Main Chassis (Premium Enclosure) -->
+        <!-- Lower Housing -->
+        <path d="M-130,20 Q0,100 130,10 L130,30 Q0,130 -130,50 Z" fill="url(#ent-robot-07-x-b0bec5)" />
+        <!-- Upper Housing -->
+        <ellipse cx="0" cy="10" rx="140" ry="70" fill="url(#body-white)" stroke="#FFF8F2" stroke-width="3" />
+        <!-- Gold Accent Ring -->
+        <ellipse cx="0" cy="10" rx="120" ry="60" fill="none" stroke="#0BCD8F" stroke-width="1" opacity="0.6" />
+        <!-- Eye Assembly -->
+        <ellipse cx="0" cy="20" rx="80" ry="40" fill="#170C32" stroke="#FFF8F2" stroke-width="1" />
+        <!-- The Omni-Lens -->
+        <g>
+          <clipPath id="omni-clip">
+            <ellipse cx="0" cy="20" rx="70" ry="35" />
+          </clipPath>
+          <!-- Spectrum Glass -->
+          <ellipse cx="0" cy="20" rx="70" ry="35" fill="url(#lens-rainbow)" clip-path="url(#omni-clip)" />
+          <!-- Layered Iris Petals -->
+          <g clip-path="url(#omni-clip)" opacity="0.6">
+            <!-- Inner Ring CW -->
+            <path d="M-70,20 Q0,-50 70,20 Q0,90 -70,20" fill="none" stroke="#FFF8F2" stroke-width="2">
               <animateTransform attributeName="transform" type="rotate" from="0 0 20" to="360 0 20" dur="8s" repeatCount="indefinite" />
-           </path>
-           <!-- Outer Ring CCW -->
-           <path d="M-60,20 Q0,-40 60,20 Q0,80 -60,20" fill="none" stroke="#00e5ff" stroke-width="2">
+            </path>
+            <!-- Outer Ring CCW -->
+            <path d="M-60,20 Q0,-40 60,20 Q0,80 -60,20" fill="none" stroke="#5D2AAB" stroke-width="2">
               <animateTransform attributeName="transform" type="rotate" from="360 0 20" to="0 0 20" dur="8s" repeatCount="indefinite" />
-           </path>
-       </g>
-
-       <!-- Scanning Rings (Concentric Pulse) -->
-       <ellipse cx="0" cy="20" rx="10" ry="5" fill="none" stroke="#fff" stroke-width="2" clip-path="url(#omni-clip)">
-          <animate attributeName="rx" values="10; 70; 10" dur="2s" repeatCount="indefinite" />
-          <animate attributeName="ry" values="5; 35; 5" dur="2s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="1; 0; 1" dur="2s" repeatCount="indefinite" />
-       </ellipse>
-       
-       <!-- Lens Flare Flash -->
-       <path d="M-100,-80 L100,120" stroke="#fff" stroke-width="15" opacity="0.3" filter="blur(5px)" clip-path="url(#omni-clip)">
-           <animate attributeName="opacity" values="0; 0.5; 0" dur="3s" repeatCount="indefinite" />
-           <animateTransform attributeName="transform" type="translate" values="-50,0; 50,0; -50,0" dur="3s" repeatCount="indefinite" />
-       </path>
+            </path>
+          </g>
+          <!-- Scanning Rings (Concentric Pulse) -->
+          <ellipse cx="0" cy="20" rx="10" ry="5" fill="none" stroke="#FFF8F2" stroke-width="2" clip-path="url(#omni-clip)">
+            <animate attributeName="rx" values="10; 70; 10" dur="4.03s" repeatCount="indefinite" />
+            <animate attributeName="ry" values="5; 35; 5" dur="4.03s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="1; 0; 1" dur="4.03s" repeatCount="indefinite" />
+          </ellipse>
+          <!-- Lens Flare Flash -->
+          <path d="M-100,-80 L100,120" stroke="#FFF8F2" stroke-width="15" opacity="0.3" filter="blur(5px)" clip-path="url(#omni-clip)">
+            <animate attributeName="opacity" values="0; 0.5; 0" dur="3s" repeatCount="indefinite" />
+            <animateTransform attributeName="transform" type="translate" values="-50,0; 50,0; -50,0" dur="3s" repeatCount="indefinite" />
+          </path>
+          <ellipse cx="0" cy="20" rx="75" ry="38" fill="url(#inspection-lens-light)" opacity=".82" pointer-events="none">
+            <animate attributeName="opacity" values=".82;1;.82" dur="6.0s" repeatCount="indefinite" />
+          </ellipse>
+        </g>
+        <!-- Holographic Data Projection -->
+        <path d="M-133,8 L-200,-40" stroke="#5D2AAB" stroke-width="1" stroke-dasharray="2,2" opacity="0.5" />
+        <rect x="-240" y="-60" width="40" height="20" fill="url(#ent-robot-07-x-00e5ff)" fill-opacity="0.2" stroke="#5D2AAB" stroke-width="1" />
+        <text x="-235" y="-45" font-family="monospace" font-size="10" fill="#5D2AAB">SCAN</text>
+        <g transform="matrix(7.85966 0 0 7.85966 -287.439 -236.913)">
+          <circle cx="22" cy="35" r="1" fill="#210342" opacity=".82" />
+          <circle cx="21.8" cy="34.76" r=".46" fill="#FF98C6" />
+          <circle cx="43" cy="38" r="1" fill="#210342" opacity=".82" />
+          <circle cx="42.8" cy="37.76" r=".46" fill="#FF98C6" />
+        </g>
+      </g>
     </g>
-    
-    <!-- Holographic Data Projection -->
-    <path d="M-160,0 L-200,-40" stroke="#00e5ff" stroke-width="1" stroke-dasharray="2,2" opacity="0.5" />
-    <rect x="-240" y="-60" width="40" height="20" fill="#00e5ff" fill-opacity="0.2" stroke="#00e5ff" stroke-width="1" />
-    <text x="-235" y="-45" font-family="monospace" font-size="10" fill="#00e5ff">SCAN</text>
-
-  </g>
   </g>
 </svg>

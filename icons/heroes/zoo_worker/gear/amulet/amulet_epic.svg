@@ -3,32 +3,32 @@
   <defs>
 
     <linearGradient id="ateliermetalzamuletepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#906447"/>
-      <stop offset="25%" stop-color="#d5a361"/>
-      <stop offset="50%" stop-color="#f6d79a"/>
-      <stop offset="75%" stop-color="#af7c4c"/>
-      <stop offset="100%" stop-color="#734f39"/>
+      <stop offset="0%" stop-color="#DA7618"/>
+      <stop offset="25%" stop-color="#FFEC0D"/>
+      <stop offset="50%" stop-color="#FFF7A0"/>
+      <stop offset="75%" stop-color="#F5B017"/>
+      <stop offset="100%" stop-color="#B54532"/>
     </linearGradient>
     <linearGradient id="atelieredgezamuletepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#f5dfb3"/>
-      <stop offset="50%" stop-color="#c8b18a"/>
-      <stop offset="100%" stop-color="#897b66"/>
+      <stop offset="0%" stop-color="#FFD8EF"/>
+      <stop offset="50%" stop-color="#FF147B"/>
+      <stop offset="100%" stop-color="#A90674"/>
     </linearGradient>
 
     <linearGradient id="atelierleatherzamuletepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#a77b51"/>
-      <stop offset="50%" stop-color="#75533d"/>
-      <stop offset="100%" stop-color="#503e36"/>
+      <stop offset="0%" stop-color="#F1A213"/>
+      <stop offset="50%" stop-color="#9E383D"/>
+      <stop offset="100%" stop-color="#521748"/>
     </linearGradient>
   </defs>
   <defs>
     <linearGradient id="a_frame_epic" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#c69a5c"/>
-      <stop offset="100%" stop-color="#8e6838"/>
+      <stop offset="0%" stop-color="#FFC6E4"/>
+      <stop offset="100%" stop-color="#531068"/>
     </linearGradient>
     <linearGradient id="a_panel_epic" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f1e7d3"/>
-      <stop offset="100%" stop-color="#d8c6a5"/>
+      <stop offset="0%" stop-color="#FFC6E4"/>
+      <stop offset="100%" stop-color="#531068"/>
     </linearGradient>
   </defs>
   <!-- Zoo Worker amulet (epic): Aviary Bell -->
@@ -37,8 +37,8 @@
     <g stroke-linejoin="round" stroke-linecap="round">
       <path d="M78 85 Q81 98 90 103 Q99 98 102 85" fill="none" stroke="url(#ateliermetalzamuletepic)" stroke-width="1"/>
       <circle cx="90" cy="103" r="1.65" fill="url(#atelierleatherzamuletepic)" stroke="url(#ateliermetalzamuletepic)" stroke-width="0.6"/>
-      <path d="M85 112 Q87 111 87 108 Q87 104 90 105 Q94 105 93 110 L95 112 Q91 114 85 112Z" fill="url(#ateliermetalzamuletepic)" stroke="#514638" stroke-width="0.8"/>
-      <circle cx="90.5" cy="114" r="1.3" fill="#c6a0e7"/>
+      <path d="M85 112 Q87 111 87 108 Q87 104 90 105 Q94 105 93 110 L95 112 Q91 114 85 112Z" fill="url(#ateliermetalzamuletepic)" stroke="#6629C5" stroke-width="0.8"/>
+      <circle cx="90.5" cy="114" r="1.3" fill="#FFF93E"/>
       <path d="M89 107 L89 110" fill="none" stroke="url(#atelieredgezamuletepic)" stroke-width="0.6"/>
     </g>
 

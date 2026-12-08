@@ -1,9 +1,9 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <!-- Hooligan Scarf Patterns -->
     <pattern id="stripeGrey" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)">
-      <rect width="5" height="10" fill="#303030"/>
-      <rect x="5" width="5" height="10" fill="#606060"/>
+      <rect width="5" height="10" fill="#2C0357"/>
+      <rect x="5" width="5" height="10" fill="#6729C7"/>
     </pattern>
     <filter id="fabricShadow">
       <feDropShadow dx="1" dy="2" stdDeviation="1.5" flood-opacity="0.4"/>
@@ -19,12 +19,12 @@
     
     <!-- Scarf - Tail 1 (Hanging Left) -->
     <!-- Moved inward towards center (was 85, now 88 start) -->
-    <path d="M88 95 Q80 120 70 130 L80 135 Q86 120 90 98" fill="url(#stripeGrey)" stroke="#202020" stroke-width="0.5" filter="url(#fabricShadow)">
+    <path d="M88 95 Q80 120 70 130 L80 135 Q86 120 90 98" fill="url(#stripeGrey)" stroke="#2B0253" stroke-width="0.5" filter="url(#fabricShadow)">
         <animate attributeName="d" values="M88 95 Q80 120 70 130 L80 135 Q86 120 90 98; M88 95 Q75 122 65 132 L75 137 Q84 120 90 98; M88 95 Q80 120 70 130 L80 135 Q86 120 90 98" dur="2s" repeatCount="indefinite"/>
     </path>
 
     <!-- Scarf - Tail 2 (Hanging Right) -->
-    <path d="M92 95 Q100 120 110 125 L100 130 Q94 120 90 98" fill="url(#stripeGrey)" stroke="#202020" stroke-width="0.5" filter="url(#fabricShadow)">
+    <path d="M92 95 Q100 120 110 125 L100 130 Q94 120 90 98" fill="url(#stripeGrey)" stroke="#2B0253" stroke-width="0.5" filter="url(#fabricShadow)">
         <animate attributeName="d" values="M92 95 Q100 120 110 125 L100 130 Q94 120 90 98; M92 95 Q105 118 115 123 L105 128 Q96 120 90 98; M92 95 Q100 120 110 125 L100 130 Q94 120 90 98" dur="2.3s" repeatCount="indefinite"/>
     </path>
     
@@ -32,9 +32,9 @@
     <g transform="translate(70, 130)">
          <animateTransform attributeName="transform" type="translate" values="70 130; 65 132; 70 130" dur="2s" repeatCount="indefinite"/>
          <g transform="rotate(20)">
-              <line y2="4" stroke="#404040" stroke-width="1"/>
-              <line x1="3" y2="4" stroke="#404040" stroke-width="1"/>
-              <line x1="6" y2="4" stroke="#404040" stroke-width="1"/>
+              <line y2="4" stroke="#2E045A" stroke-width="1"/>
+              <line x1="3" y2="4" stroke="#2E045A" stroke-width="1"/>
+              <line x1="6" y2="4" stroke="#2E045A" stroke-width="1"/>
          </g>
     </g>
 
@@ -42,9 +42,9 @@
     <g transform="translate(110, 125)">
          <animateTransform attributeName="transform" type="translate" values="110 125; 115 123; 110 125" dur="2.3s" repeatCount="indefinite"/>
          <g transform="rotate(-20)">
-              <line y2="4" stroke="#404040" stroke-width="1"/>
-              <line x1="-3" y2="4" stroke="#404040" stroke-width="1"/>
-              <line x1="-6" y2="4" stroke="#404040" stroke-width="1"/>
+              <line y2="4" stroke="#2E045A" stroke-width="1"/>
+              <line x1="-3" y2="4" stroke="#2E045A" stroke-width="1"/>
+              <line x1="-6" y2="4" stroke="#2E045A" stroke-width="1"/>
          </g>
     </g>
 
@@ -54,10 +54,10 @@
          Top Edge now sits higher due to group transform translate 0,-6.
          The Indent remains.
     -->
-    <path d="M75 80 Q90 90 105 80 Q112 86 108 92 Q90 98 72 92 Q68 86 75 80 Z" fill="url(#stripeGrey)" stroke="#202020" stroke-width="0.5" filter="url(#fabricShadow)"/>
+    <path d="M75 80 Q90 90 105 80 Q112 86 108 92 Q90 98 72 92 Q68 86 75 80 Z" fill="url(#stripeGrey)" stroke="#2B0253" stroke-width="0.5" filter="url(#fabricShadow)"/>
     
     <!-- Knot / Crossover Bundle -->
-    <path d="M85 88 Q90 94 95 88 Q95 85 85 85 Z" fill="#404040" />
+    <path d="M85 88 Q90 94 95 88 Q95 85 85 85 Z" fill="#2E045A" />
     
   </g>
   </g>

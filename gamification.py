@@ -13,7 +13,7 @@ import math
 from datetime import datetime, timedelta
 from typing import Callable, Iterable, Literal, Optional, Dict, TYPE_CHECKING, TypedDict
 
-from app_utils import BASE_INVENTORY_CAPACITY, trim_inventory
+from app_utils import BASE_INVENTORY_CAPACITY, STARTING_COINS, trim_inventory
 from storybook import AVAILABLE_STORIES, STORY_DATA, STORY_EDITION, STORY_THRESHOLDS
 from emoji_tokens import (
     ACTIVITY_EMOJI,
@@ -8364,6 +8364,43 @@ def _create_empty_hero() -> dict:
     }
 
 
+def fresh_adventure_data(previous: dict) -> dict:
+    """Start over while retaining profile preferences and historical tracking data."""
+    progress_keys = {
+        # All heroes, including legacy flat fields and archived story choices.
+        "active_story", "selected_story", "story_mode", "story_edition", "story_heroes",
+        "free_hero", "previous_story_progress", "unlocked_stories", "next_readable_chapter",
+        # Global progression, economy, collection and bonuses.
+        "hero", "level", "xp", "total_xp", "xp_history", "total_power", "rarity",
+        "coins", "materials", "scrap", "inventory_slots", "city", "shown_style_bonuses",
+        "luck_last_decay", "entity_streak_saves", "sleep_tier_bonus",
+        # Challenges and consumables.
+        "daily_challenges", "daily_challenges_date", "weekly_challenges", "weekly_challenges_start",
+        "active_multiplier", "login_streak", "total_logins", "last_login_date",
+        "streak_freeze_tokens", "frozen_streaks", "streak_freezes_used",
+    }
+    progress_keys.update(_create_empty_hero())
+    fresh = {key: value for key, value in previous.items() if key not in progress_keys}
+    # An older profile can record today's daily gift on a hero rather than globally.
+    today = get_work_day_date()
+    heroes = previous.get("story_heroes")
+    save_records = [previous, previous.get("free_hero")]
+    if isinstance(heroes, dict):
+        save_records.extend(heroes.values())
+    if any(isinstance(record, dict) and record.get("last_daily_reward_date") == today
+           for record in save_records):
+        fresh["last_daily_gear_roll"] = today
+    if previous.get("last_login_date") == today:
+        fresh["last_login_date"] = today
+
+    # The other profile-wide claim markers, including existing health reward claims, are retained.
+    fresh.update(
+        selected_story="underdog", unlocked_stories=["underdog"],
+        coins=STARTING_COINS, total_xp=0, xp_history=[], hero={"level": 1, "xp": 0},
+    )
+    return ensure_hero_structure(fresh)
+
+
 def _migrate_adhd_buster_data(adhd_buster: dict) -> dict:
     """
     Migrate old flat adhd_buster structure to new hero-per-story structure.
@@ -8414,6 +8451,9 @@ def ensure_hero_structure(adhd_buster: dict) -> dict:
     Migrates old data if needed, creates defaults if missing.
     Also ensures flat structure is synced for backward compatibility.
     """
+    # Older saves can have a null collection alongside their intact flat hero fields.
+    if adhd_buster.get("story_heroes") is None:
+        adhd_buster.pop("story_heroes", None)
     if adhd_buster.get("story_edition", 1) == 1:
         # A choice in the old plot cannot answer a question in the new one.
         # Keep the original reading records alongside each save, including inactive heroes.
@@ -8435,7 +8475,7 @@ def ensure_hero_structure(adhd_buster: dict) -> dict:
         adhd_buster["active_story"] = "warrior"
     if "story_heroes" not in adhd_buster:
         adhd_buster["story_heroes"] = {}
-    if "free_hero" not in adhd_buster:
+    if adhd_buster.get("free_hero") is None:
         adhd_buster["free_hero"] = _create_empty_hero()
     
     # Ensure active story has a hero

@@ -1,288 +1,151 @@
-<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-  <!-- Zoo Worker 009: Emberwing Dragon (Deep Jade/Emerald Variant) -->
-  <!-- Variant: Exceptional (Tiny, Darker, More Shaded, Structural Changes) -->
-  <!-- Style: Clean, Concrete, Chibi-esque, Premium Vector -->
-
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Emberwing Eternal Dawn</title>
+  <desc>A long-necked feather dragon folds its wings against its back and grips an aviary branch.</desc>
   <defs>
-    <!-- Deep Body Gradient (Pitch Black Obsidian) -->
-    <linearGradient id="bodyGrad_ex" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#697b8c"/> <!-- Very Dark Gray Highlight -->
-      <stop offset="40%" stop-color="#335d63"/> <!-- Almost Black -->
-      <stop offset="100%" stop-color="#192c47"/> <!-- Pitch Black -->
+    <linearGradient id="emberwing-eternal-dawn-scales" x1="6%" y1="5%" x2="97%" y2="100%">
+      <stop offset="0" stop-color="#F7F45D" />
+      <stop offset="0.333" stop-color="#F1EE18" />
+      <stop offset="0.667" stop-color="#A18C2A" />
+      <stop offset="1" stop-color="#735B31" />
     </linearGradient>
-
-    <!-- Belly Gradient (Dark Polished Steel) -->
-    <linearGradient id="bellyGrad_ex" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#507e7d"/> <!-- Dark Steel -->
-      <stop offset="100%" stop-color="#253752"/> <!-- Charcoal -->
+    <linearGradient id="emberwing-eternal-dawn-belly" x1="6%" y1="5%" x2="97%" y2="100%">
+      <stop offset="0" stop-color="#FFFDC4" />
+      <stop offset="0.333" stop-color="#FBF464" />
+      <stop offset="0.667" stop-color="#F5EF1B" />
+      <stop offset="1" stop-color="#C0AF20" />
     </linearGradient>
-
-    <!-- Horn Gradient (Darker Wood/Bone) -->
-    <linearGradient id="hornGrad_ex" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#a4817a"/>
-      <stop offset="100%" stop-color="#192c47"/>
+    <linearGradient id="emberwing-eternal-dawn-primaries" x1="6%" y1="5%" x2="97%" y2="100%">
+      <stop offset="0" stop-color="#FDF8A5" />
+      <stop offset="0.333" stop-color="#F6EE20" />
+      <stop offset="0.667" stop-color="#D5C91B" />
+      <stop offset="1" stop-color="#99812C" />
     </linearGradient>
-
-    <!-- Molten Glass Gradient (Mystical Violet/Blue Fire) -->
-    <radialGradient id="glassGrad_ex" cx="30%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#E1BEE7"/> <!-- Hot Pink/White -->
-      <stop offset="60%" stop-color="#7B1FA2"/> <!-- Purple -->
-      <stop offset="100%" stop-color="#4A148C"/> <!-- Deep Purple -->
+    <linearGradient id="emberwing-eternal-dawn-coverts" x1="6%" y1="5%" x2="97%" y2="100%">
+      <stop offset="0" stop-color="#FCF787" />
+      <stop offset="0.5" stop-color="#F4EE1D" />
+      <stop offset="1" stop-color="#E5DF15" />
+    </linearGradient>
+    <linearGradient id="emberwing-eternal-dawn-far-feathers" x1="6%" y1="5%" x2="97%" y2="100%">
+      <stop offset="0" stop-color="#F7F243" />
+      <stop offset="0.5" stop-color="#DBD119" />
+      <stop offset="1" stop-color="#98822C" />
+    </linearGradient>
+    <linearGradient id="emberwing-eternal-dawn-horn" x1="6%" y1="5%" x2="97%" y2="100%">
+      <stop offset="0" stop-color="#AAFEDD" />
+      <stop offset="0.5" stop-color="#2EF8B1" />
+      <stop offset="1" stop-color="#09D992" />
+    </linearGradient>
+    <linearGradient id="emberwing-eternal-dawn-perch" x1="6%" y1="5%" x2="97%" y2="100%">
+      <stop offset="0" stop-color="#F8F22D" />
+      <stop offset="0.5" stop-color="#C6B61E" />
+      <stop offset="1" stop-color="#947B2C" />
+    </linearGradient>
+    <radialGradient id="emberwing-eternal-dawn-feather-edge-light">
+      <stop offset="0" stop-color="#93FFFE" stop-opacity="0.7" />
+      <stop offset="0.35" stop-color="#73FFFE" stop-opacity="0.39" />
+      <stop offset="0.67" stop-color="#61FFFE" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#52FFFE" stop-opacity="0" />
     </radialGradient>
-
-    <!-- Eye Iris (Bright Glowing Gold) -->
-    <radialGradient id="eyeIris_ex" cx="50%" cy="50%" r="50%">
-      <stop offset="30%" stop-color="#FFEB3B"/> <!-- Bright Yellow -->
-      <stop offset="100%" stop-color="#F57F17"/> <!-- Dark Gold -->
-    </radialGradient>
-
-    <!-- Intense Shading Gradients (High Gloss - Extreme Specular) -->
-    <radialGradient id="highlightOverlay_ex" cx="30%" cy="30%" r="40%" fx="25%" fy="25%">
-      <stop offset="0%" stop-color="#FFF" stop-opacity="1.0"/> <!-- Pure White Hotspot -->
-      <stop offset="15%" stop-color="#FFF" stop-opacity="0.1"/> <!-- Instant Falloff -->
-      <stop offset="100%" stop-color="#FFF" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="shadowOverlay_ex" cx="80%" cy="80%" r="80%">
-      <stop offset="20%" stop-color="#000" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#000" stop-opacity="0.95"/> <!-- Deepest Black Shadow -->
-    </radialGradient>
-
-    <!-- Scale Pattern (Subtle Texture) -->
-    <pattern id="scalePattern_ex" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
-        <path d="M0,8 Q8,16 16,8" fill="none" stroke="#455A64" stroke-width="1.2" opacity="0.15"/>
-        <path d="M8,0 Q16,8 24,0" fill="none" stroke="#455A64" stroke-width="1.2" opacity="0.15"/>
-    </pattern>
   </defs>
-
-  <!-- Background: Smaller floor shadow for smaller dragon -->
-  <ellipse cx="256" cy="460" rx="100" ry="20" fill="#000" opacity="0.2">
-      <animate attributeName="rx" values="100;90;100" dur="4s" repeatCount="indefinite"/>
-  </ellipse>
-
-  <!-- DRAGON GROUP (Scaled Down to 0.75 and lowered to sit on floor) -->
-  <!-- RE-DOING GROUPING: Top level Translate to center, Scale for size, then Animation on Child -->
-  <g transform="translate(256, 300) scale(0.75)">
+  <g transform="translate(2.56 2.56) scale(.92)">
+    <!-- The tail is rooted at the pelvis and follows the branch under its own weight. -->
     <g>
-        <!-- Bobbing Animation -->
-        <animateTransform attributeName="transform" type="translate"
-            values="0, 0; 0, -15; 0, 0"
-            dur="3s" repeatCount="indefinite" calcMode="easeInOut"/>
-
-      <!-- Tail (Curly/Spiked - Structural Change) -->
-      <path d="M-50,100 Q-90,120 -110,60 Q-130,-10 -60,-40" stroke="#192c47" stroke-width="30" fill="none" stroke-linecap="round"/>
-      <path d="M-50,100 Q-90,120 -110,60 Q-130,-10 -60,-40" stroke="#253752" stroke-width="20" fill="none" stroke-linecap="round"/>
-      <!-- Tail Spikes -->
-      <path d="M-110,60 L-130,50 M-90,100 L-110,100" stroke="#757575" stroke-width="6" stroke-linecap="round" fill="none"/>
-
-      <!-- Wings (Dark Membrane) -->
-      <g stroke="#111111" stroke-width="3" stroke-linejoin="round">
-          <!-- Left Wing (Double Lobe) -->
-          <g>
-            <animateTransform attributeName="transform" type="rotate" values="20 0 0; -10 0 0; 20 0 0" dur="0.24s" repeatCount="indefinite"/>
-            <path d="M-50,-10 Q-120,-90 -150,-40 Q-140,-10 -110,10 Q-130,50 -90,40 Z" fill="#1A1A1A"/>
-            <path d="M-50,-10 Q-120,-90 -150,-40 Q-140,-10 -110,10 Q-130,50 -90,40 Z" fill="url(#shadowOverlay_ex)" opacity="0.4"/>
-          </g>
-          <!-- Right Wing (Double Lobe) -->
-          <g>
-             <animateTransform attributeName="transform" type="rotate" values="-20 0 0; 10 0 0; -20 0 0" dur="0.24s" repeatCount="indefinite"/>
-             <path d="M50,-10 Q120,-90 150,-40 Q140,-10 110,10 Q130,50 90,40 Z" fill="#1A1A1A"/>
-             <path d="M50,-10 Q120,-90 150,-40 Q140,-10 110,10 Q130,50 90,40 Z" fill="url(#shadowOverlay_ex)" opacity="0.4"/>
-          </g>
-      </g>
-
-      <!-- Body / Belly (Rounder, stubbier) -->
+      <animateTransform attributeName="transform" values="0 46 37;2.1 46 37;-1.7 46 37;0 46 37" dur="7.6s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".39 0 .58 1;.39 0 .58 1;.39 0 .58 1" />
+      <path d="M45 37q9.5 2.9 11.6 9.8 1.6 6.7-8.8 9.9-8.3 2.6-14.9.4-7.5-2.7-11-2.1" fill="none" opacity="1" stroke="#1A0C36" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M45 37q9.5 2.9 11.6 9.8 1.6 6.7-8.8 9.9-8.3 2.6-14.9.4-7.5-2.7-11-2.1" fill="none" opacity="1" stroke="url(#emberwing-eternal-dawn-scales)" stroke-width="2.95" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M47 38.2q7.3 3.2 7.5 8.6m-2.4 4.1q-3.1 3-8.6 3.6m-4.8 1.1q-5-.2-8.4-1.4" fill="none" opacity="0.77" stroke="#8EFCD2" stroke-width="0.58" stroke-linejoin="round" stroke-linecap="round" />
       <g>
-         <!-- Main Body Shape: Rounder -->
-         <ellipse cx="0" cy="50" rx="70" ry="90" fill="url(#bodyGrad_ex)"/>
-         <!-- Scales Overlay -->
-         <ellipse cx="0" cy="50" rx="70" ry="90" fill="url(#scalePattern_ex)" opacity="0.6"/>
-         <ellipse cx="0" cy="50" rx="70" ry="90" fill="url(#shadowOverlay_ex)"/>
-         <ellipse cx="0" cy="50" rx="70" ry="90" fill="url(#highlightOverlay_ex)"/>
-
-         <!-- Belly Scales -->
-         <path d="M-40,60 Q0,150 40,60 Q40,0 -40,0 Z" fill="url(#bellyGrad_ex)"/>
-         <!-- Belly Shadow -->
-         <path d="M-40,60 Q0,150 40,60 Q40,0 -40,0 Z" fill="url(#shadowOverlay_ex)" opacity="0.3"/>
+        <animateTransform attributeName="transform" values="0 23 55;3.8 23 55;-3 23 55;0 23 55" dur="7.8s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".39 0 .58 1;.39 0 .58 1;.39 0 .58 1" />
+        <path d="M25 54.4q-5.8-4.2-11-3.6-6.4 1.2-8.5 5.2 4.8-2.4 9.8-.8l-3.4 2.4q6.7 2 12.1-1.9Z" fill="url(#emberwing-eternal-dawn-far-feathers)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M24.1 55q-7.3.2-13.5 2.9-3.4 1.4-4.6-.6.7 4.2 7.7 3.1l6.3-1.8 3.2-2.2Z" fill="url(#emberwing-eternal-dawn-primaries)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M8.8 59q4.7.7 10.3-2.4" fill="none" opacity="0.89" stroke="#8EFCD2" stroke-width="0.56" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M24.7 54.6q-8.1-2.5-14.2 2.1-1.8 1.5-3.3 1.1 1 3.7 7.8 1.8 6.7-1.3 9.7-4.1Z" fill="url(#emberwing-eternal-dawn-primaries)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M9.6 57.7q6.4-.2 10.4-2.8m-8.3 3.1 4.9-.6" fill="none" opacity="0.85" stroke="#8EFCD2" stroke-width="0.62" stroke-linejoin="round" stroke-linecap="round" />
       </g>
-
-      <!-- Feet (Redesigned - Small but Detailed) -->
-      <g transform="translate(0, 130)">
-          <!-- Left Leg -->
-          <g transform="translate(-50, 0)">
-              <!-- Thigh -->
-              <ellipse cx="0" cy="-5" rx="30" ry="25" fill="url(#bodyGrad_ex)"/>
-              <ellipse cx="0" cy="-5" rx="30" ry="25" fill="url(#scalePattern_ex)" opacity="0.4"/>
-              <!-- Foot -->
-              <path d="M-15,10 Q-5,20 15,10 L10,0 Q0,-5 -15,0 Z" fill="#253752"/>
-              <!-- Claws -->
-              <path d="M-15,10 L-20,18 L-10,14" fill="#757575"/>
-              <path d="M-5,12 L-5,20 L5,14" fill="#757575"/>
-              <path d="M10,10 L15,18 L5,14" fill="#757575"/>
-          </g>
-          <!-- Right Leg -->
-          <g transform="translate(50, 0)">
-              <!-- Thigh -->
-              <ellipse cx="0" cy="-5" rx="30" ry="25" fill="url(#bodyGrad_ex)"/>
-              <ellipse cx="0" cy="-5" rx="30" ry="25" fill="url(#scalePattern_ex)" opacity="0.4"/>
-              <!-- Foot -->
-              <path d="M15,10 Q5,20 -15,10 L-10,0 Q0,-5 15,0 Z" fill="#253752"/>
-               <!-- Claws -->
-              <path d="M15,10 L20,18 L10,14" fill="#757575"/>
-              <path d="M5,12 L5,20 L-5,14" fill="#757575"/>
-              <path d="M-10,10 L-15,18 L-5,14" fill="#757575"/>
-          </g>
+    </g>
+    <path d="M41.8 38.7q4 1.3 3.8 4.9l-2.8 4.4-4.3.1.4-2.4 1.5-2.4-.8-3.1Z" fill="url(#emberwing-eternal-dawn-far-feathers)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M33.6 34.1q-1.7-1.5-3.2-.3l-2.2 6.4 1.3 6.5-1.6 2h3.4l1.1-2.7.1-4.1 2.7-5Z" fill="url(#emberwing-eternal-dawn-far-feathers)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+    <!-- An aged aviary branch and binding sit directly under the gripping toes. -->
+    <g>
+      <path d="M6 48.8l4.7-2 12.2-.8 10.3-.7 13.9 1.2 6.5-.2 4.4-2.4 2.3-.1-1.3 3 2.2 1.5-2.9 1.3-8.8 1.3-11-.7-11.9.7-10.9 1.2-8.2-.4Z" fill="url(#emberwing-eternal-dawn-perch)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M6.9 49.2l3.8-1.8 12.3-.7 10.1-1 13.9 1.2 6.8-.3 5.2-2.2-1.3 2.5-4.1 1.4-7.2.6-13.8-1.1-13.8 1.2-6.8.8Z" fill="#8EFCD2" opacity=".34" />
+      <path d="M11 49.9l8.4-.6m1.9-.2 5.2-.8m18.7.5 3.5.4 7.5-.9m-19 1.1 3.5-.3m-17.5 1.5 4-.1" fill="none" opacity="0.86" stroke="#83688F" stroke-width="0.58" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M12.6 47.1q-.8 1.6.1 4.5m1.6-4.6q-.6 2 .3 4.5m1.1-4.65q-.4 2.2.2 4.4" fill="none" opacity="1" stroke="#FEF95B" stroke-width="0.89" stroke-linejoin="round" stroke-linecap="round" />
+      <ellipse cx="15.2" cy="52.4" rx="1.17" ry="1.23" fill="#FDF736" stroke="#583D69" stroke-width=".56" />
+    </g>
+    <!-- Both feathered wings fold back from separate shoulders. The far wing is drawn first. -->
+    <g>
+      <animateTransform attributeName="transform" values="0 39 33;-4.8 39 33;1.8 39 33;0 39 33" dur="6.6s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".39 0 .58 1;.39 0 .58 1;.39 0 .58 1" />
+      <path d="M38 31.7q1.5-8.3 9.1-12.4 4-2.4 9.5-1.8l-3 3.8 4-1.4-3.2 5.2 3.1-1.9-3.8 5-7.4 5.1Z" fill="url(#emberwing-eternal-dawn-far-feathers)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M40.5 31.2q4.7-9.4 12.9-12.5m-8.2 8.6 7.2-5.1m-6.3 8.4 7.2-5.2" fill="none" opacity="0.77" stroke="#8EFCD2" stroke-width="0.63" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+    <path d="M28 34.4q2.6-4.4 9.8-4.8 7.1-1.3 12.3 4.4 6.3 6.4.3 11.2-5.3 4.5-13.4 2.9-9.4-1.6-10.2-8.9Z" fill="url(#emberwing-eternal-dawn-scales)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M27.8 36.1q3-.8 7.1 1.8 3.7 2.7 5.4 8.9-5.6.8-9.4-2.5-3.5-2.2-3.5-6.6Z" fill="url(#emberwing-eternal-dawn-belly)" />
+    <path d="M28.7 39.9q2.6 1.7 5.2.7m-2.8 3q2.8 1.5 5.6.7m8 2.4q3.3-.6 5-2.7m1.2-3 .8-1.6" fill="none" opacity="0.76" stroke="#8EFCD2" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+    <g>
+      <path d="M30.1 34.9q2.2-1.6 5.1.5 0 4.6-3.6 7.1l-1.2 4.3.8 1.5-2.9.8-1.4-2.8.8-5.7Z" fill="url(#emberwing-eternal-dawn-scales)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M29.8 37.5l-.8 3.9m1.8-.1-.9 3.6m-.7 1.2 1.3 1.1" fill="none" opacity="0.73" stroke="#8EFCD2" stroke-width="0.56" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+    <path d="M40.4 39.7q3.8-4.5 7.1-2.3 3.7 3.3.1 7.4l-2.7 1.6.4 2.6-2.5 1.3-1.9-1.9.9-2.6q-2.3-1.7-1.4-6.1Z" fill="url(#emberwing-eternal-dawn-scales)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M42 41.4q1.5-2.4 3.1-2.8m-.1 6 1.9-2.2m-4 4.8 1.3.4" fill="none" opacity="0.77" stroke="#8EFCD2" stroke-width="0.62" stroke-linejoin="round" stroke-linecap="round" />
+    <g>
+      <path d="M39 47.55q-1.65.2-2.0 1.3m1.9-1 1.2 1.8" fill="none" opacity="1" stroke="#1A0C36" stroke-width="1.41" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M39 47.55q-1.65.2-2.0 1.3m1.9-1 1.2 1.8" fill="none" opacity="1" stroke="#14F6A7" stroke-width="0.61" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M30.1 47.6q-2.6-.7-3.9 1.6-.7 1.1.1 2.45m3.6-4.05q-1.2.9-1.4 2.4l.35 1.19m.84-2.92q1.4-.7 2.9.68l.55 1.42" fill="none" opacity="1" stroke="#1A0C36" stroke-width="1.52" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M30.1 47.6q-2.6-.7-3.9 1.6-.7 1.1.1 2.45m3.6-4.05q-1.2.9-1.4 2.4l.35 1.19m.84-2.92q1.4-.7 2.9.68l.55 1.42" fill="none" opacity="1" stroke="#43F9B8" stroke-width="0.73" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M26.3 51.65l.56.35m1.62-.65 .52.39m3.8-.96 .63.12" fill="none" opacity="1" stroke="#8EFCD2" stroke-width="0.63" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M44 48.5q-2.6-.7-3.9 1.6-.7 1.1.1 2.45m3.6-4.05q-1.2.9-1.4 2.4l.35 1.19m.84-2.92q1.4-.7 2.9.68l.55 1.42" fill="none" opacity="1" stroke="#1A0C36" stroke-width="1.52" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M44 48.5q-2.6-.7-3.9 1.6-.7 1.1.1 2.45m3.6-4.05q-1.2.9-1.4 2.4l.35 1.19m.84-2.92q1.4-.7 2.9.68l.55 1.42" fill="none" opacity="1" stroke="#43F9B8" stroke-width="0.73" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M40.2 52.55l.56.35m1.62-.65 .52.39m3.8-.96 .63.12" fill="none" opacity="1" stroke="#8EFCD2" stroke-width="0.63" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+    <!-- The neck is one tapered curve from the breast to the jaw. -->
+    <g transform="rotate(-4.3 34.2 35.6)">
+      <animateTransform attributeName="transform" values="-4.3 34.2 35.6;-7.2 34.2 35.6;-12.1 34.2 35.6;-3.6 34.2 35.6;-1.6 34.2 35.6;-4.3 34.2 35.6" dur="8.6s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".39 0 .58 1;.39 0 .58 1;.39 0 .58 1;.39 0 .58 1;.39 0 .58 1" keyTimes="0;.18;.46;.67;.82;1" />
+      <path d="M28.9 38.3q-2.7-2.2-3.1-7.1-.6-5.4-2.6-7.8-1.6-2.2-4.7-3l1.2-7.5q6.7-.1 10.1 5.8 1.8 3.3 2 7.8.5 4.5 5.3 6.7l-2.2 4.9Z" fill="url(#emberwing-eternal-dawn-scales)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M20.2 20.4q4.7 2 5.3 8.6.5 4.8 2.4 7.3 2 3 6.3 1.8l-.9-3.1q-3.8-1.1-4.5-6.5-.7-4.6-4.1-7.4Z" fill="url(#emberwing-eternal-dawn-belly)" />
+      <path d="M25.2 24.7l2.4.8m-1.6 2.4 2 .6m-1.2 2.5 2.1 1m-1.5 2.1 2 .3m-.3 1.9 2.1.2" fill="none" opacity="0.87" stroke="#83688F" stroke-width="0.62" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M26.6 18.1q2.6.4 4.3 1.9l-1.8-.1q2.8 2.2 3 4.6l-1.3-.9q.9 4.1 4.2 6.2l-3.2.2q-2.6-3.3-3.1-5.8Z" fill="url(#emberwing-eternal-dawn-far-feathers)" />
+      <path d="M25.8 18.2q3.6 1.3 4.2 4.9m1.4 6.3 1.4 1.7" fill="none" opacity="0.88" stroke="#8EFCD2" stroke-width="0.62" stroke-linejoin="round" stroke-linecap="round" />
+      <g>
+        <animateTransform attributeName="transform" values="0 23.5 19;3.8 23.5 19;-3.2 23.5 19;0 23.5 19" dur="7.3s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".39 0 .58 1;.39 0 .58 1;.39 0 .58 1" />
+        <!-- The narrow jaw and rear-swept feather crest turn together. -->
+        <g>
+          <animateTransform attributeName="transform" values="0 23.7 14;-7.2 23.7 14;5.6 23.7 14;0 23.7 14" dur="6.5s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".39 0 .58 1;.39 0 .58 1;.39 0 .58 1" />
+          <path d="M20.1 13.5Q24.3 5.9 36.1 5.1q-4.6 2.2-5.8 4.4 4.3-2.2 8-1.7-5.9 3.2-6 5.1l3.5-.6q-5.4 3.7-10.6 4.6Z" fill="url(#emberwing-eternal-dawn-primaries)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+          <path d="M23.6 13.8q9.5-4 14.3-2.5-1.6.7-4.1 3.1l3-1.1q-4.9 6.1-12.9 3.3Z" fill="url(#emberwing-eternal-dawn-coverts)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+          <path d="M23.9 13.5q4.4-5.8 9.7-7.3m-8.5 8.2 8.2-4.7m-6.9 6.1 7.9-3.4" fill="none" opacity="0.9" stroke="#8EFCD2" stroke-width="0.64" stroke-linejoin="round" stroke-linecap="round" />
+          <ellipse cx="31.7" cy="8.2" rx="4.6" ry="4.6" fill="url(#emberwing-eternal-dawn-feather-edge-light)" opacity="0.53">
+            <animate attributeName="opacity" values="0.53;0.4346;0.5936;0.53" dur="6.7s" repeatCount="indefinite" calcMode="spline" keySplines=".39 0 .58 1;.39 0 .58 1;.39 0 .58 1" />
+          </ellipse>
+        </g>
+        <path d="M13.8 15.1q3.1-4 7.7-3.4 4.9.1 7.1 3.6l-.7 5.2-5.6 2.7-5.9-.7-2-2.6-5.9-.4-1.3-2.4 1.9-1.6Z" fill="url(#emberwing-eternal-dawn-scales)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M8.6 18.6l7.2-.2 3-1.4 4.8.4 2.1 2.8-3.4 2.1-5.5-.4-2.1-2.4-5.7-.2Z" fill="url(#emberwing-eternal-dawn-belly)" />
+        <path d="M8.2 18.4q4.4.2 7 .1 4.3-.4 6.2.4" fill="none" stroke="#1A0C36" stroke-width="0.71" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M11.9 18.6l.54 1.22.63-1.32m1.1.12.51.7.63-.8" fill="#ABFEDD" stroke="#826580" stroke-width="0.33" stroke-linejoin="round" stroke-linecap="round" />
+        <ellipse cx="10.5" cy="16.75" rx="0.65" ry="0.42" fill="#5A4430" />
+        <path d="M15.9 14.9q2.5-1.3 5-1m1.3 6.4 2.4-.6m-8.1 1.1 1.7.4" fill="none" opacity="0.9" stroke="#8EFCD2" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" />
+        <ellipse cx="19.5" cy="15.85" rx="2.03" ry="1.69" fill="#254B4F" />
+        <ellipse cx="19.37" cy="15.89" rx="1.54" ry="1.3" fill="#FEF950" />
+        <ellipse cx="19.22" cy="15.94" rx="0.39" ry="1.06" fill="#574130" />
+        <ellipse cx="18.87" cy="15.38" rx="0.35" ry="0.28" fill="#BCFFE3" />
+        <ellipse cx="19.45" cy="15.85" rx="1.8" ry="0" fill="#99819F">
+          <animate attributeName="ry" values="0;0;1.52;0;0" keyTimes="0;.85;.876;.909;1" dur="7.5s" repeatCount="indefinite" />
+        </ellipse>
       </g>
-
-      <!-- Small Arms/Claws holding the belly/chest area -->
-      <g transform="translate(0, 10)">
-         <!-- Left Arm -->
-         <path d="M-60,40 Q-50,60 -20,50" stroke="#424242" stroke-width="12" stroke-linecap="round" fill="none"/>
-         <g transform="translate(-20, 50)">
-            <circle cx="0" cy="0" r="8" fill="#253752"/>
-            <path d="M-5,0 L5,5 L5,-5 Z" fill="#757575"/>
-         </g>
-         <!-- Right Arm -->
-         <path d="M60,40 Q50,60 20,50" stroke="#424242" stroke-width="12" stroke-linecap="round" fill="none"/>
-         <g transform="translate(20, 50)">
-             <circle cx="0" cy="0" r="8" fill="#253752"/>
-             <path d="M5,0 L-5,5 L-5,-5 Z" fill="#757575"/>
-         </g>
+    </g>
+    <!-- Foreground wing: the shoulder lowers, the elbow overlaps the coverts, and the wrists fan the primaries. -->
+    <g>
+      <animateTransform attributeName="transform" values="0 34.8 32.4;-6.8 34.8 32.4;-4.2 34.8 32.4;1.3 34.8 32.4;0 34.8 32.4" dur="7.5s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".39 0 .58 1;.39 0 .58 1;.39 0 .58 1;.39 0 .58 1" keyTimes="0;.24;.47;.76;1" />
+      <g>
+        <animateTransform attributeName="transform" values="0 45.2 33.5;-4.5 45.2 33.5;4.6 45.2 33.5;0 45.2 33.5" dur="7.5s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".39 0 .58 1;.39 0 .58 1;.39 0 .58 1" />
+        <path d="M43.4 28.5Q51 27.1 58.2 32.7q-.4 2.3-4.2 1.2l3.6 2.2q-.6 2-4.7 1.1l3.1 2.2q-.9 2.1-4.4.8l1.5 2.3-4.9-.4-5.3-4.4Z" fill="url(#emberwing-eternal-dawn-primaries)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M44.6 30.7q6.4-.7 11 2.2m-9-.1q4.9.8 8.1 3.3m-6.8-.7 5.5 3.7m-5.3-1.4 3.4 3.1" fill="none" opacity="0.85" stroke="#8EFCD2" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" />
       </g>
-
-      <!-- HEAD GROUP (Larger relative to body for 'Tiny' look) -->
-      <g transform="translate(0, -60)">
-          <!-- Head Base (Slightly flatter top) -->
-          <rect x="-80" y="-70" width="160" height="110" rx="50" fill="url(#bodyGrad_ex)"/>
-          <rect x="-80" y="-70" width="160" height="110" rx="50" fill="url(#shadowOverlay_ex)"/>
-
-          <!-- Deep Brow Shadow -->
-          <path d="M-80,-20 Q0,0 80,-20 V-70 H-80 Z" fill="#000" opacity="0.1"/>
-
-          <rect x="-80" y="-70" width="160" height="110" rx="50" fill="url(#highlightOverlay_ex)"/>
-
-          <!-- Snout (Darker) -->
-          <ellipse cx="0" cy="15" rx="45" ry="30" fill="#253752" opacity="0.8"/>
-
-          <!-- Nostrils (Breathing Fire) -->
-          <circle cx="-20" cy="15" r="4" fill="#000" opacity="0.6"/>
-          <circle cx="20" cy="15" r="4" fill="#000" opacity="0.6"/>
-
-          <!-- Mystical Puff (Violet/Pink for distinction, Larger Quantity, Faster) -->
-          <g>
-             <!-- Center Massive Puff -->
-             <circle cx="0" cy="30" r="5" fill="#E040FB" opacity="0">
-                <animate attributeName="cy" values="30; -40" dur="1.2s" repeatCount="indefinite" begin="0.2s"/>
-                <animate attributeName="r" values="5; 25" dur="1.2s" repeatCount="indefinite" begin="0.2s"/>
-                <animate attributeName="opacity" values="0; 0.9; 0" dur="1.2s" keyTimes="0; 0.2; 1" repeatCount="indefinite" begin="0.2s"/>
-             </circle>
-             <!-- Left Puff Cluster -->
-             <circle cx="-15" cy="25" r="4" fill="#AB47BC" opacity="0">
-                <animate attributeName="cy" values="25; -20" dur="1.4s" repeatCount="indefinite" begin="0.4s"/>
-                <animate attributeName="r" values="4; 15" dur="1.4s" repeatCount="indefinite" begin="0.4s"/>
-                <animate attributeName="opacity" values="0; 0.8; 0" dur="1.4s" keyTimes="0; 0.2; 1" repeatCount="indefinite" begin="0.4s"/>
-             </circle>
-             <!-- Right Puff Cluster -->
-             <circle cx="15" cy="25" r="4" fill="#AB47BC" opacity="0">
-                <animate attributeName="cy" values="25; -20" dur="1.3s" repeatCount="indefinite" begin="0.5s"/>
-                <animate attributeName="r" values="4; 15" dur="1.3s" repeatCount="indefinite" begin="0.5s"/>
-                <animate attributeName="opacity" values="0; 0.8; 0" dur="1.3s" keyTimes="0; 0.2; 1" repeatCount="indefinite" begin="0.5s"/>
-             </circle>
-             <!-- Background Haze -->
-             <circle cx="0" cy="15" r="10" fill="#7B1FA2" opacity="0">
-                 <animate attributeName="r" values="10; 30" dur="2s" repeatCount="indefinite" begin="0s"/>
-                 <animate attributeName="opacity" values="0; 0.3; 0" dur="2s" repeatCount="indefinite" begin="0s"/>
-                 <animate attributeName="cy" values="15; -10" dur="2s" repeatCount="indefinite" begin="0s"/>
-             </circle>
-             <!-- Fast Sparks -->
-             <circle cx="-10" cy="30" r="2" fill="#FFF" opacity="0">
-                 <animate attributeName="cy" values="30; -30" dur="0.8s" repeatCount="indefinite" begin="0.6s"/>
-                  <animate attributeName="opacity" values="0; 1; 0" dur="0.8s" repeatCount="indefinite" begin="0.6s"/>
-             </circle>
-             <circle cx="10" cy="30" r="2" fill="#FFF" opacity="0">
-                 <animate attributeName="cy" values="30; -30" dur="0.9s" repeatCount="indefinite" begin="0.7s"/>
-                  <animate attributeName="opacity" values="0; 1; 0" dur="0.9s" repeatCount="indefinite" begin="0.7s"/>
-             </circle>
-          </g>
-
-          <!-- Horns (Spiral/Ram-like) -->
-          <path d="M-40,-60 C-60,-90 -90,-60 -80,-30" stroke="url(#hornGrad_ex)" stroke-width="12" fill="none" stroke-linecap="round"/>
-          <path d="M40,-60 C60,-90 90,-60 80,-30" stroke="url(#hornGrad_ex)" stroke-width="12" fill="none" stroke-linecap="round"/>
-
-          <!-- EYES (Larger, more reflective) -->
-          <g transform="translate(0, -20)">
-              <!-- Left Eye -->
-              <g transform="translate(-40, 0)">
-                  <circle cx="0" cy="0" r="26" fill="#FFF"/> <!-- Bigger eye white -->
-                  <g> <!-- Pupil Group -->
-                      <animateTransform attributeName="transform" type="translate"
-                          values="0 0; 6 4; -6 -2; 2 -6; 0 8; 0 0"
-                          dur="3s" repeatCount="indefinite" calcMode="discrete" keyTimes="0; 0.1; 0.3; 0.5; 0.7; 1"/>
-                      <circle cx="0" cy="0" r="14" fill="url(#eyeIris_ex)"/>
-                      <circle cx="0" cy="0" r="6" fill="#000"/> <!-- Slit/Vertical Pupil -->
-                      <rect x="-2" y="-10" width="4" height="20" rx="2" fill="#000"/> <!-- Cat Eye pupil -->
-                  </g>
-                  <!-- Stationary Highlight -->
-                  <circle cx="6" cy="-6" r="5" fill="#FFF" opacity="0.9"/>
-
-                   <!-- Heavy Eyelid (Replaced with Opacity Blink) -->
-                   <!-- Blink duration ~80ms -->
-                   <animate attributeName="opacity" values="1; 1; 0; 0; 1; 1" keyTimes="0; 0.01; 0.012; 0.032; 0.035; 1" dur="4s" repeatCount="indefinite" begin="0.5s"/>
-              </g>
-
-              <!-- Right Eye -->
-              <g transform="translate(40, 0)">
-                  <circle cx="0" cy="0" r="26" fill="#FFF"/>
-                  <g> <!-- Pupil Group -->
-                      <animateTransform attributeName="transform" type="translate"
-                          values="0 0; 6 4; -6 -2; 2 -6; 0 8; 0 0"
-                          dur="3s" repeatCount="indefinite" calcMode="discrete" keyTimes="0; 0.1; 0.3; 0.5; 0.7; 1"/>
-                      <circle cx="0" cy="0" r="14" fill="url(#eyeIris_ex)"/>
-                      <circle cx="0" cy="0" r="6" fill="#000"/>
-                      <rect x="-2" y="-10" width="4" height="20" rx="2" fill="#000"/>
-                  </g>
-                  <!-- Stationary Highlight -->
-                  <circle cx="6" cy="-6" r="5" fill="#FFF" opacity="0.9"/>
-                  
-                   <!-- Heavy Eyelid (Replaced with Opacity Blink) -->
-                   <!-- Blink duration ~80ms -->
-                   <animate attributeName="opacity" values="1; 1; 0; 0; 1; 1" keyTimes="0; 0.01; 0.012; 0.032; 0.035; 1" dur="4s" repeatCount="indefinite" begin="0.5s"/>
-              </g>
-          </g>
-      </g>
-
-      <!-- HANDS & BLOWPIPE (Lowered) -->
-      <g transform="translate(0, 70)">
-          <!-- Arms -->
-          <path d="M-50,0 Q-25,25 0,10" fill="none" stroke="#253752" stroke-width="14" stroke-linecap="round"/>
-          <path d="M50,0 Q25,25 0,10" fill="none" stroke="#253752" stroke-width="14" stroke-linecap="round"/>
-
-          <!-- Blowpipe (Shorter) -->
-          <rect x="-5" y="-5" width="10" height="100" fill="#78909C" rx="2">
-              <animateTransform attributeName="transform" type="rotate" values="-2 0 0; 2 0 0; -2 0 0" dur="1s" repeatCount="indefinite"/>
-          </rect>
-
-          <!-- Hands -->
-          <circle cx="-10" cy="10" r="8" fill="#1A1A1A"/>
-          <circle cx="10" cy="10" r="8" fill="#1A1A1A"/>
-
-          <!-- MOLTEN GLASS BUBBLE (Violet Swirl) -->
-          <g transform="translate(0, 100)">
-              <animateTransform attributeName="transform" type="translate" values="0,100; 0,105; 0,100" dur="1s" repeatCount="indefinite"/>
-
-              <circle cx="0" cy="0" r="25" fill="url(#glassGrad_ex)"/>
-
-               <!-- Swirl effect inside glass -->
-              <path d="M-10,0 Q0,10 10,0" stroke="#FFF" stroke-width="2" fill="none" opacity="0.5"/>
-
-              <!-- Hot Glow Ring -->
-              <circle cx="0" cy="0" r="25" fill="none" stroke="#E040FB" stroke-width="2" opacity="0.6">
-                  <animate attributeName="r" values="25;30;25" dur="1s" repeatCount="indefinite"/>
-                  <animate attributeName="opacity" values="0.6;0;0.6" dur="1s" repeatCount="indefinite"/>
-              </circle>
-          </g>
-      </g>
-
-    </g> <!-- End Inner Group -->
-  </g> <!-- End Outer Scale/Translate Group -->
+      <path d="M33 31.6q2.4-4.6 8.3-5.2 5.5-.65 8.8 4.7l-.3 1.8-2.6 1.9 1.05.8-2.4 1.5.35.72q-4.9 2.5-10.06-.22-3.84-1.84-3.14-6Z" fill="url(#emberwing-eternal-dawn-coverts)" stroke="#1A0C36" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M34 32.4q4.1-4.3 9.2-4.7 3.7.4 5.4 2.4-4.3.1-6.3 2.5-5.2 3.6-8.1 2.5Z" fill="#8EFCD2" opacity=".38" />
+      <path d="M35.7 31.5q4.9-3.1 9.4-2.2m-8.9 4.6 4.8 1.8m-2.7-2.8 4.3 2.3m-2-3.7 4.5 2.6m-1.5-3.5 3.3 1.3" fill="none" opacity="0.88" stroke="#8EFCD2" stroke-width="0.69" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M36.9 36q5.5 2.6 9.1-.3" fill="none" opacity="0.82" stroke="#83688F" stroke-width="0.76" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M40.6 28.8q5.2-.3 7 1.25m-4.5-.4 3.7.75" fill="none" opacity="0.82" stroke="#8CFCD2" stroke-width="0.69" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  </g>
 </svg>

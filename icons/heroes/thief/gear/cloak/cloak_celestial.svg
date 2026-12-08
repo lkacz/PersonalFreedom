@@ -2,8 +2,8 @@
   <defs>
     <!-- Celestial Gradient for the fuzzy body -->
     <linearGradient id="celestialFill" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#E0FFFF"/> <!-- Light Cyan -->
-      <stop offset="100%" stop-color="#00CED1"/> <!-- Dark Turquoise -->
+      <stop offset="0%" stop-color="#E1C7FF"/> <!-- Light Cyan -->
+      <stop offset="100%" stop-color="#3B0873"/> <!-- Dark Turquoise -->
     </linearGradient>
 
     <!-- Fuzzy Dissolve Filter -->
@@ -22,7 +22,7 @@
     <!-- Glow for the core if needed -->
     <filter id="celestialGlow" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/>
-      <feFlood flood-color="#00FFFF" result="color"/>
+      <feFlood flood-color="#DFFFFF" result="color"/>
       <feComposite in="color" in2="blur" operator="in" result="shadow"/>
       <feMerge>
         <feMergeNode in="shadow"/>
@@ -41,22 +41,22 @@
           
           <!-- Neck Loop -->
           <path d="M75 80 Q90 90 105 80 Q112 86 108 92 Q90 98 72 92 Q68 86 75 80 Z" 
-                fill="url(#celestialFill)" stroke="#00FFFF" stroke-width="1"/>
+                fill="url(#celestialFill)" stroke="#DFFFFF" stroke-width="1"/>
 
           <!-- Scarf - Tail 1 (Hanging Left) -->
           <path d="M88 95 Q80 120 70 130 L80 135 Q86 120 90 98" 
-                fill="url(#celestialFill)" stroke="#00FFFF" stroke-width="1">
+                fill="url(#celestialFill)" stroke="#DFFFFF" stroke-width="1">
             <animate attributeName="d" values="M88 95 Q80 120 70 130 L80 135 Q86 120 90 98; M88 95 Q75 122 65 132 L75 137 Q84 120 90 98; M88 95 Q80 120 70 130 L80 135 Q86 120 90 98" dur="2s" repeatCount="indefinite"/>
           </path>
 
           <!-- Scarf - Tail 2 (Hanging Right) -->
           <path d="M92 95 Q100 120 110 125 L100 130 Q94 120 90 98" 
-                fill="url(#celestialFill)" stroke="#00FFFF" stroke-width="1">
+                fill="url(#celestialFill)" stroke="#DFFFFF" stroke-width="1">
             <animate attributeName="d" values="M92 95 Q100 120 110 125 L100 130 Q94 120 90 98; M92 95 Q105 118 115 123 L105 128 Q96 120 90 98; M92 95 Q100 120 110 125 L100 130 Q94 120 90 98" dur="2.3s" repeatCount="indefinite"/>
           </path>
           
           <!-- Knot Center -->
-          <circle cx="90" cy="88" r="6" fill="#00FFFF"/>
+          <circle cx="90" cy="88" r="6" fill="#DFFFFF"/>
 
       </g>
       

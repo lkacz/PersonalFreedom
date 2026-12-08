@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
 <defs>
 <linearGradient id="scholar_chestplate_surface" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#bcb47e"/>
-  <stop offset="50%" stop-color="#776b54"/>
-  <stop offset="100%" stop-color="#423146"/>
+  <stop offset="0%" stop-color="#D3AEFF"/>
+  <stop offset="50%" stop-color="#7835DF"/>
+  <stop offset="100%" stop-color="#360669"/>
 </linearGradient>
 <linearGradient id="scholar_chestplate_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ffdf94"/>
-  <stop offset="50%" stop-color="#a5a780"/>
-  <stop offset="100%" stop-color="#423146"/>
+  <stop offset="0%" stop-color="#6CFAC8"/>
+  <stop offset="50%" stop-color="#00CC92"/>
+  <stop offset="100%" stop-color="#142C52"/>
 </linearGradient>
 <linearGradient id="scholar_chestplate_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#775747"/>
-  <stop offset="50%" stop-color="#423146"/>
-  <stop offset="100%" stop-color="#211d31"/>
+  <stop offset="0%" stop-color="#00B080"/>
+  <stop offset="50%" stop-color="#0E4258"/>
+  <stop offset="100%" stop-color="#210A49"/>
 </linearGradient>
 <radialGradient id="scholar_chestplate_lens" cx="36%" cy="28%" r="77%">
-  <stop offset="0%" stop-color="#f5fff3"/>
-  <stop offset="33%" stop-color="#76cf96"/>
-  <stop offset="67%" stop-color="#423146"/>
-  <stop offset="100%" stop-color="#211d31"/>
+  <stop offset="0%" stop-color="#9BFCDA"/>
+  <stop offset="33%" stop-color="#00D99A"/>
+  <stop offset="67%" stop-color="#142E53"/>
+  <stop offset="100%" stop-color="#1E104A"/>
 </radialGradient>
 <linearGradient id="scholar_chestplate_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#76cf96"/>
-  <stop offset="50%" stop-color="#775747"/>
-  <stop offset="100%" stop-color="#423146"/>
+  <stop offset="0%" stop-color="#6CFAC8"/>
+  <stop offset="50%" stop-color="#00A57A"/>
+  <stop offset="100%" stop-color="#142C52"/>
 </linearGradient>
 <linearGradient id="scholar_chestplate_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ffdf94"/>
-  <stop offset="50%" stop-color="#76cf96"/>
-  <stop offset="100%" stop-color="#423146"/>
+  <stop offset="0%" stop-color="#6CFAC8"/>
+  <stop offset="50%" stop-color="#00E49C"/>
+  <stop offset="100%" stop-color="#142C52"/>
 </linearGradient>
 <linearGradient id="scholar_chestplate_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#7c5656"/>
-  <stop offset="50%" stop-color="#553340"/>
-  <stop offset="100%" stop-color="#312539"/>
+  <stop offset="0%" stop-color="#D3AEFF"/>
+  <stop offset="50%" stop-color="#7734DE"/>
+  <stop offset="100%" stop-color="#360669"/>
 </linearGradient>
 <linearGradient id="scholar_chestplate_paper" x1="0%" y1="0%" x2="95%" y2="65%">
   <stop offset="0%" stop-color="#ffefd0"/>
@@ -43,20 +43,20 @@
 </linearGradient>
 </defs>
 <g id="chestplate_uncommon">
-<path d="M75 76 L84 72 94 76 102 71 111 77 116 86 109 104 110 135 102 145 88 141 75 147 66 139 69 108 61 88Z" fill="url(#scholar_chestplate_cloak)" stroke="#211d31" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M76 77 L87 86 81 102 85 116 73 110 67 88Z" fill="url(#scholar_chestplate_inlay)" stroke="#211d31" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M100 74 l10 5 4 8 -10 7 1 7 -19 20 7 -25Z" fill="url(#scholar_chestplate_shadow)" stroke="#211d31" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M72 114 l9 4 7 16 -12 9 -7 -4Z" fill="url(#scholar_chestplate_surface)" stroke="#211d31" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M94 118 l14 -12 -3 25 -11 8 -3 -7Z" fill="#20374d" stroke="#211d31" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M65 83 L72 77 110 122 108 131 102 128Z" fill="#774638" stroke="#211d31" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M70 80 l36 44" fill="none" stroke="#bf935e" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M87 102 l6 -5 7 8 -6 5Z" fill="url(#scholar_chestplate_inlay)" stroke="#211d31" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M89 102 l4 -3 4 5 -4 3Z" fill="none" stroke="#211d31" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M71 133 l35 -8 2 5 -37 9Z" fill="url(#scholar_chestplate_inlay)" stroke="#211d31" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M75 76 L84 72 94 76 102 71 111 77 116 86 109 104 110 135 102 145 88 141 75 147 66 139 69 108 61 88Z" fill="url(#scholar_chestplate_cloak)" stroke="#2D0357" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M76 77 L87 86 81 102 85 116 73 110 67 88Z" fill="url(#scholar_chestplate_inlay)" stroke="#2D0357" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M100 74 l10 5 4 8 -10 7 1 7 -19 20 7 -25Z" fill="url(#scholar_chestplate_shadow)" stroke="#2D0357" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 114 l9 4 7 16 -12 9 -7 -4Z" fill="url(#scholar_chestplate_surface)" stroke="#2D0357" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94 118 l14 -12 -3 25 -11 8 -3 -7Z" fill="#5E24B9" stroke="#2D0357" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M65 83 L72 77 110 122 108 131 102 128Z" fill="#CE0178" stroke="#2D0357" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70 80 l36 44" fill="none" stroke="#FFE019" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M87 102 l6 -5 7 8 -6 5Z" fill="url(#scholar_chestplate_inlay)" stroke="#2D0357" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M89 102 l4 -3 4 5 -4 3Z" fill="none" stroke="#2D0357" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M71 133 l35 -8 2 5 -37 9Z" fill="url(#scholar_chestplate_inlay)" stroke="#2D0357" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(101 114) scale(0.62)">
-<ellipse cx="0" cy="0" rx="5.3" ry="5.3" fill="none" stroke="#bf935e" stroke-width="0.8"/>
-<path d="M0 -7 L1.6 -1.6 6 0 1.5 1.4 0 6 -1.6 1.4 -6 0 -1.4 -1.6Z" fill="#76cf96" stroke="#211d31" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="0" cy="0" rx="1.25" ry="1.25" fill="#ffdf94" stroke="none" stroke-width="1"/>
+<ellipse cx="0" cy="0" rx="5.3" ry="5.3" fill="none" stroke="#FFE019" stroke-width="0.8"/>
+<path d="M0 -7 L1.6 -1.6 6 0 1.5 1.4 0 6 -1.6 1.4 -6 0 -1.4 -1.6Z" fill="#00E99D" stroke="#2D0357" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="0" cy="0" rx="1.25" ry="1.25" fill="#FFF86B" stroke="none" stroke-width="1"/>
 </g>
 </g>
 </svg>

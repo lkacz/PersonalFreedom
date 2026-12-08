@@ -1,112 +1,33 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Tesla Coil Sparky - Crackling coil that arcs with inspiration -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Tesla Coil Sparky</title>
   <defs>
-    <linearGradient id="coilMetal" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#B0BEC5"/>
-      <stop offset="50%" style="stop-color:#78909C"/>
-      <stop offset="100%" style="stop-color:#546E7A"/>
-    </linearGradient>
-    <linearGradient id="copperCoil" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#FF8A65"/>
-      <stop offset="50%" style="stop-color:#E65100"/>
-      <stop offset="100%" style="stop-color:#BF360C"/>
-    </linearGradient>
-    <linearGradient id="electricPurple" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#E1BEE7"/>
-      <stop offset="50%" style="stop-color:#CE93D8"/>
-      <stop offset="100%" style="stop-color:#9C27B0"/>
-    </linearGradient>
-    <linearGradient id="sparkBlue" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#64B5F6"/>
-      <stop offset="100%" style="stop-color:#E1BEE7"/>
-    </linearGradient>
-    <filter id="electricGlow">
-      <feGaussianBlur stdDeviation="2" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="body" x1="0%" y1="0%" x2="84%" y2="100%"><stop stop-color="#AAFCF6"/><stop offset=".46" stop-color="#18EBE9"/><stop offset="1" stop-color="#354C7F"/></linearGradient>
+    <linearGradient id="accent" x1="0%" y1="8%" x2="76%" y2="100%"><stop stop-color="#FF85BD"/><stop offset=".5" stop-color="#FF157A"/><stop offset="1" stop-color="#CC0865"/></linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#D7F0F1"/><stop offset=".62" stop-color="#D2D6E2"/><stop offset="1" stop-color="#984E92"/></linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#FF9BCA" stop-opacity=".85"/><stop offset=".45" stop-color="#F9016D" stop-opacity=".48"/><stop offset="1" stop-color="#6E1352" stop-opacity=".84"/></linearGradient>
   </defs>
-  
-  <!-- Epic electric aura -->
-  <ellipse cx="32" cy="32" rx="28" ry="28" fill="url(#electricPurple)" filter="url(#electricGlow)" opacity="0.2"/>
-  
-  <!-- Base platform -->
-  <rect x="16" y="54" width="32" height="6" rx="2" fill="url(#coilMetal)"/>
-  <rect x="18" y="52" width="28" height="4" fill="#455A64"/>
-  
-  <!-- Primary coil (bottom, thick copper) -->
-  <g fill="url(#copperCoil)">
-    <ellipse cx="32" cy="50" rx="12" ry="3"/>
-    <ellipse cx="32" cy="47" rx="11" ry="2.5"/>
-    <ellipse cx="32" cy="44" rx="10" ry="2"/>
-  </g>
-  
-  <!-- Secondary coil tower (tall, many windings) -->
-  <rect x="28" y="16" width="8" height="28" fill="#37474F"/>
-  
-  <!-- Copper windings on secondary -->
-  <g stroke="url(#copperCoil)" stroke-width="1.5" fill="none">
-    <ellipse cx="32" cy="42" rx="6" ry="1.5"/>
-    <ellipse cx="32" cy="39" rx="6" ry="1.5"/>
-    <ellipse cx="32" cy="36" rx="6" ry="1.5"/>
-    <ellipse cx="32" cy="33" rx="6" ry="1.5"/>
-    <ellipse cx="32" cy="30" rx="6" ry="1.5"/>
-    <ellipse cx="32" cy="27" rx="6" ry="1.5"/>
-    <ellipse cx="32" cy="24" rx="6" ry="1.5"/>
-    <ellipse cx="32" cy="21" rx="6" ry="1.5"/>
-  </g>
-  
-  <!-- Top terminal (torus/donut shape) -->
-  <ellipse cx="32" cy="14" rx="10" ry="4" fill="url(#coilMetal)"/>
-  <ellipse cx="32" cy="12" rx="8" ry="3" fill="#90A4AE"/>
-  <ellipse cx="32" cy="14" rx="4" ry="1.5" fill="#455A64"/>
-  
-  <!-- ELECTRIC ARCS! (the magic) -->
-  <g filter="url(#electricGlow)">
-    <!-- Main arc 1 -->
-    <path d="M36 10 Q42 4, 50 6 Q54 8, 56 4" stroke="url(#sparkBlue)" stroke-width="2" fill="none" stroke-linecap="round">
-      <animate attributeName="d" values="M36 10 Q42 4, 50 6 Q54 8, 56 4;M36 10 Q44 2, 52 8 Q56 6, 58 2;M36 10 Q42 4, 50 6 Q54 8, 56 4" dur="0.3s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0.5;1" dur="0.24s" repeatCount="indefinite"/>
-    </path>
-    
-    <!-- Main arc 2 -->
-    <path d="M28 10 Q22 6, 16 8 Q10 4, 6 8" stroke="url(#electricPurple)" stroke-width="2" fill="none" stroke-linecap="round">
-      <animate attributeName="d" values="M28 10 Q22 6, 16 8 Q10 4, 6 8;M28 10 Q20 4, 14 6 Q8 8, 4 4;M28 10 Q22 6, 16 8 Q10 4, 6 8" dur="0.25s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.8;1;0.8" dur="0.2s" repeatCount="indefinite"/>
-    </path>
-    
-    <!-- Small crackling arcs -->
-    <path d="M40 12 L44 8 L42 6" stroke="url(#sparkBlue)" stroke-width="1" fill="none">
-      <animate attributeName="opacity" values="1;0;1" dur="0.24s" repeatCount="indefinite"/>
-    </path>
-    <path d="M24 12 L20 10 L22 6" stroke="url(#electricPurple)" stroke-width="1" fill="none">
-      <animate attributeName="opacity" values="0;1;0" dur="0.24s" repeatCount="indefinite"/>
-    </path>
-  </g>
-  
-  <!-- Spark points on terminal -->
-  <g fill="white">
-    <circle cx="38" cy="12" r="1">
-      <animate attributeName="r" values="1;2;1" dur="0.2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="26" cy="12" r="1">
-      <animate attributeName="r" values="1;1.5;1" dur="0.24s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-  
-  <!-- Power indicator light -->
-  <circle cx="24" cy="56" r="2" fill="#F44336">
-    <animate attributeName="fill" values="#F44336;#FF5722;#F44336" dur="0.5s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Epic sparkles -->
-  <g fill="url(#electricPurple)" opacity="0.7">
-    <circle cx="4" cy="20" r="1.5"/>
-    <circle cx="60" cy="16" r="2"/>
-    <circle cx="8" cy="48" r="1"/>
-    <circle cx="56" cy="44" r="1.5"/>
-  </g>
+  <ellipse cx="32" cy="56" rx="21" ry="2.3" fill="#170C32" opacity="0.27"/>
+  <path d="M13 51h38l4 4-4 3H13l-4-3Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 22h12v30H26Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 50h20v3H22Z" fill="url(#accent)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 20q0-5 12-5t12 5q0 5-12 5t-12-5Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="32" cy="19" rx="10.5" ry="3.2" fill="url(#glass)" opacity="1" stroke="#FF71B0" stroke-width="0.7"/>
+  <path d="M29.7 18q1.04 -0.26 1.3 -1.3q0.26 1.04 1.3 1.3q-1.04 0.26 -1.3 1.3q-0.26 -1.04 -1.3 -1.3Z" fill="url(#shine)"/>
+  <path d="M15 54h33m-23-33q5 3 14 0" fill="none" stroke="url(#shine)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+  <path d="M26 27q6 4 12 0" fill="none" stroke="url(#accent)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M26 31q6 4 12 0" fill="none" stroke="url(#accent)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M26 35q6 4 12 0" fill="none" stroke="url(#accent)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M26 39q6 4 12 0" fill="none" stroke="url(#accent)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M26 43q6 4 12 0" fill="none" stroke="url(#accent)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M26 47q6 4 12 0" fill="none" stroke="url(#accent)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <g opacity="1">
+      <defs><radialGradient id="coil-terminal-light"><stop offset="0" stop-color="#4AF8BC" stop-opacity="0.57"/><stop offset=".52" stop-color="#4AF8BC" stop-opacity="0.239"/><stop offset="1" stop-color="#4AF8BC" stop-opacity="0"/></radialGradient></defs>
+      <g opacity="1">
+      <animate attributeName="opacity" values="1;0.67;1" dur="4.2s" repeatCount="indefinite"/>
+      <ellipse cx="32" cy="17" rx="13" ry="8" fill="url(#coil-terminal-light)" opacity="1"/>
+    </g>
+    </g>
+  <path d="M27 16l-3-5-6 1-3-5-6 1m27 6 4-6 6 1 3-5 6 1" fill="none" stroke="#53FFFB" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"><animate attributeName="d" values="M27 16l-3-5-6 1-3-5-6 1m27 6 4-6 6 1 3-5 6 1;M27 16l-2-6-6 2-4-4-6 1m27 5 5-4 6 2 3-6 5 1;M27 16l-3-5-6 1-3-5-6 1m27 6 4-6 6 1 3-5 6 1" dur="3.7s" repeatCount="indefinite"/></path>
+  <path d="M27 16l-3-5-6 1-3-5-6 1m27 6 4-6 6 1 3-5 6 1" fill="none" stroke="#53FFFB" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"><animate attributeName="d" values="M27 16l-3-5-6 1-3-5-6 1m27 6 4-6 6 1 3-5 6 1;M27 16l-2-6-6 2-4-4-6 1m27 5 5-4 6 2 3-6 5 1;M27 16l-3-5-6 1-3-5-6 1m27 6 4-6 6 1 3-5 6 1" dur="3.7s" repeatCount="indefinite"/></path>
+  <path d="M27 16l-3-5-6 1-3-5-6 1m27 6 4-6 6 1 3-5 6 1" fill="none" stroke="#FFFEC1" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"><animate attributeName="d" values="M27 16l-3-5-6 1-3-5-6 1m27 6 4-6 6 1 3-5 6 1;M27 16l-2-6-6 2-4-4-6 1m27 5 5-4 6 2 3-6 5 1;M27 16l-3-5-6 1-3-5-6 1m27 6 4-6 6 1 3-5 6 1" dur="3.7s" repeatCount="indefinite"/></path>
 </svg>

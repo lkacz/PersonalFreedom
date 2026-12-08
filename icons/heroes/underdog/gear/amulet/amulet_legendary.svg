@@ -2,82 +2,82 @@
 <title>Legendary street champion amulet</title>
 <defs>
 <linearGradient id="l_frame" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffb74d"/>
-      <stop offset="55%" stop-color="#ff9800"/>
-      <stop offset="100%" stop-color="#e65100"/>
+      <stop offset="0%" stop-color="#AAFDE0"/>
+      <stop offset="55%" stop-color="#00EC9E"/>
+      <stop offset="100%" stop-color="#103956"/>
     </linearGradient>
     <linearGradient id="l_panel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffe0b2"/>
-      <stop offset="100%" stop-color="#ffb74d"/>
+      <stop offset="0%" stop-color="#AAFDE0"/>
+      <stop offset="100%" stop-color="#103956"/>
     </linearGradient>
     <radialGradient id="l_glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffd79f" stop-opacity="0.93"/>
-      <stop offset="100%" stop-color="#ff9800" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFF6BB" stop-opacity="0.93"/>
+      <stop offset="100%" stop-color="#F6B518" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="l_sheen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffe8bf" stop-opacity="0.57"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#AAFDE0" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#103956" stop-opacity="0.57"/>
+      <stop offset="100%" stop-color="#AAFDE0" stop-opacity="0"/>
     </linearGradient>
 <linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#efd198"/>
-<stop offset="31%" stop-color="#b88047"/>
-<stop offset="54%" stop-color="#705041"/>
-<stop offset="88%" stop-color="#b88047"/>
-<stop offset="100%" stop-color="#392a2e"/>
+<stop offset="0%" stop-color="#AAFDE0"/>
+<stop offset="31%" stop-color="#00E49C"/>
+<stop offset="54%" stop-color="#00A379"/>
+<stop offset="88%" stop-color="#00E49C"/>
+<stop offset="100%" stop-color="#103956"/>
 </linearGradient>
 <linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#fff3c6"/>
-<stop offset="31%" stop-color="#efd198"/>
-<stop offset="54%" stop-color="#b88047"/>
-<stop offset="88%" stop-color="#fff3c6"/>
-<stop offset="100%" stop-color="#705041"/>
+<stop offset="0%" stop-color="#C9FEEB"/>
+<stop offset="31%" stop-color="#45F8BA"/>
+<stop offset="54%" stop-color="#00CD92"/>
+<stop offset="88%" stop-color="#C9FEEB"/>
+<stop offset="100%" stop-color="#008369"/>
 </linearGradient>
 <linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#efd198"/>
-<stop offset="17%" stop-color="#b88047"/>
-<stop offset="47%" stop-color="#705041"/>
-<stop offset="84%" stop-color="#392a2e"/>
-<stop offset="100%" stop-color="#705041"/>
+<stop offset="0%" stop-color="#AAFDE0"/>
+<stop offset="17%" stop-color="#00E49C"/>
+<stop offset="47%" stop-color="#00A379"/>
+<stop offset="84%" stop-color="#103956"/>
+<stop offset="100%" stop-color="#00A379"/>
 </linearGradient>
 <linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#fff0bd"/>
-<stop offset="24%" stop-color="#ffe49d"/>
-<stop offset="57%" stop-color="#813c2e"/>
-<stop offset="75%" stop-color="#ffe49d"/>
-<stop offset="100%" stop-color="#813c2e"/>
+<stop offset="0%" stop-color="#FFF7A0"/>
+<stop offset="24%" stop-color="#FFF786"/>
+<stop offset="57%" stop-color="#B54532"/>
+<stop offset="75%" stop-color="#FFF786"/>
+<stop offset="100%" stop-color="#B54532"/>
 </linearGradient>
 <linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#ffffff"/>
-<stop offset="26%" stop-color="#ffb749"/>
-<stop offset="68%" stop-color="#b88047"/>
-<stop offset="100%" stop-color="#392a2e"/>
+<stop offset="0%" stop-color="#FFF6BB"/>
+<stop offset="26%" stop-color="#FFFA2B"/>
+<stop offset="68%" stop-color="#F3AA15"/>
+<stop offset="100%" stop-color="#591A49"/>
 </linearGradient>
 </defs>
 <g id="qt_anim_driver">
 <animateTransform xmlns="http://www.w3.org/2000/svg" attributeName="transform" type="translate" values="0 0; 0 -0.9; 0 0" dur="2.6s" repeatCount="indefinite" />
 <g id="amulet_legendary">
-<path d="M80 68l2-.9 9 27-1.6 3Zm11 25 11-26 2 .3L92 98Z" fill="#705041" stroke="#191d2c" stroke-width="0.6"/>
-<path d="M81 69l9 25m13-27-11 26" fill="none" stroke="#ffe29f" stroke-width="0.8"/>
-<ellipse cx="91" cy="96" rx="1.5" ry="2" fill="none" stroke="#efd198" stroke-width="0.9"/>
+<path d="M80 68l2-.9 9 27-1.6 3Zm11 25 11-26 2 .3L92 98Z" fill="#D30079" stroke="#2C0356" stroke-width="0.6"/>
+<path d="M81 69l9 25m13-27-11 26" fill="none" stroke="#FFF6BB" stroke-width="0.8"/>
+<ellipse cx="91" cy="96" rx="1.5" ry="2" fill="none" stroke="#FFF787" stroke-width="0.9"/>
 <g transform="translate(91 103) rotate(-7) scale(1 1)">
-<path d="M-4-6l8-.3 1.2 1.2.3 10-1 1.3-8.5.4-1.1-1.3-.1-9.6Z" fill="url(#edgeMetal)" stroke="#191d2c" stroke-width="0.95"/>
-<path d="M-3-4h6v2h-6Z" fill="#705041"/>
-<ellipse cx="-1.6" cy="0.6" rx="1.1" ry="1.1" fill="#b88047"/>
-<path d="M-3 3q.7-2.7 2.7-1.4L.2 3Z" fill="#705041"/>
-<path d="M1.3.2l2 .1m-2 1.6 2-.1m-5.7 3h5.7" fill="none" stroke="#392a2e" stroke-width="0.55"/>
+<path d="M-4-6l8-.3 1.2 1.2.3 10-1 1.3-8.5.4-1.1-1.3-.1-9.6Z" fill="url(#edgeMetal)" stroke="#2C0356" stroke-width="0.95"/>
+<path d="M-3-4h6v2h-6Z" fill="#D30079"/>
+<ellipse cx="-1.6" cy="0.6" rx="1.1" ry="1.1" fill="#FFE415"/>
+<path d="M-3 3q.7-2.7 2.7-1.4L.2 3Z" fill="#D30079"/>
+<path d="M1.3.2l2 .1m-2 1.6 2-.1m-5.7 3h5.7" fill="none" stroke="#2D0359" stroke-width="0.55"/>
 </g>
 <g transform="translate(91 103) rotate(-7) scale(1 1)">
-<path d="M2-5l2 .1v2.6L2-2Z" fill="#ffe29f"/>
-<ellipse cx="3" cy="4" rx="1" ry="1" fill="#ffb749"/>
+<path d="M2-5l2 .1v2.6L2-2Z" fill="#FFF6BB"/>
+<ellipse cx="3" cy="4" rx="1" ry="1" fill="#FFF6BB"/>
 </g>
 <g opacity=".85">
-<path d="M88 109l6-.7" fill="none" stroke="#ffb749" stroke-width="1.2"/>
+<path d="M88 109l6-.7" fill="none" stroke="#FFF6BB" stroke-width="1.2"/>
 <animate attributeName="opacity" values=".65;1;.65" dur="3.7s" repeatCount="indefinite"/>
 </g>
 <g opacity=".85">
 <g >
-<ellipse cx="94" cy="105" rx="0.8" ry="0.8" fill="#ffb749"/>
+<ellipse cx="94" cy="105" rx="0.8" ry="0.8" fill="#FFF6BB"/>
 </g>
 <animate attributeName="opacity" values=".65;1;.65" dur="3.48s" repeatCount="indefinite"/>
 </g>

@@ -1,102 +1,37 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Library Cat Scholar - Orange tabby, guards ancient tomes, purrs when you make progress -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Library Cat Scholar</title>
   <defs>
-    <linearGradient id="orangeFur" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FF9800"/>
-      <stop offset="100%" style="stop-color:#E65100"/>
-    </linearGradient>
-    <linearGradient id="creamFur" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFF8E1"/>
-      <stop offset="100%" style="stop-color:#FFE0B2"/>
-    </linearGradient>
+    <linearGradient id="body" x1="0%" y1="0%" x2="84%" y2="100%"><stop stop-color="#AF83D3"/><stop offset=".46" stop-color="#77429D"/><stop offset="1" stop-color="#39134B"/></linearGradient>
+    <linearGradient id="accent" x1="0%" y1="8%" x2="76%" y2="100%"><stop stop-color="#9CFBDD"/><stop offset=".5" stop-color="#37EEA9"/><stop offset="1" stop-color="#21A981"/></linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#DEF0F5"/><stop offset=".62" stop-color="#72C8C1"/><stop offset="1" stop-color="#33AEA2"/></linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#62F5BF" stop-opacity=".85"/><stop offset=".45" stop-color="#1BCD8D" stop-opacity=".48"/><stop offset="1" stop-color="#2E6A64" stop-opacity=".84"/></linearGradient>
   </defs>
-  
-  <!-- Ancient book beneath cat -->
-  <rect x="8" y="48" width="48" height="10" rx="2" fill="#5D4037"/>
-  <rect x="10" y="49" width="2" height="8" fill="#FFF8E1"/>
-  <text x="18" y="56" font-size="5" fill="#FFD54F" font-family="serif">ARCANUM</text>
-  
-  <!-- Tail curling - animated swish -->
-  <path d="M52 38 Q60 34, 58 28 Q56 22, 52 26" stroke="url(#orangeFur)" stroke-width="5" fill="none" stroke-linecap="round">
-    <animate attributeName="d" values="M52 38 Q60 34, 58 28 Q56 22, 52 26;M52 38 Q58 32, 56 26 Q54 20, 50 24;M52 38 Q60 34, 58 28 Q56 22, 52 26" dur="2s" repeatCount="indefinite"/>
-  </path>
-  <!-- Tail stripes -->
-  <path d="M56 32 Q58 30, 56 28" stroke="#E65100" stroke-width="1.5">
-    <animate attributeName="d" values="M56 32 Q58 30, 56 28;M54 30 Q56 28, 54 26;M56 32 Q58 30, 56 28" dur="2s" repeatCount="indefinite"/>
-  </path>
-  <path d="M54 36 Q56 34, 54 32" stroke="#E65100" stroke-width="1.5">
-    <animate attributeName="d" values="M54 36 Q56 34, 54 32;M52 34 Q54 32, 52 30;M54 36 Q56 34, 54 32" dur="2s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Body (cat loaf position) -->
-  <ellipse cx="32" cy="40" rx="20" ry="12" fill="url(#orangeFur)"/>
-  
-  <!-- Tabby stripes on body -->
-  <path d="M20 36 Q22 40, 20 44" stroke="#E65100" stroke-width="2" fill="none"/>
-  <path d="M28 34 Q30 40, 28 46" stroke="#E65100" stroke-width="2" fill="none"/>
-  <path d="M36 34 Q38 40, 36 46" stroke="#E65100" stroke-width="2" fill="none"/>
-  <path d="M44 36 Q46 40, 44 44" stroke="#E65100" stroke-width="2" fill="none"/>
-  
-  <!-- White chest patch -->
-  <ellipse cx="24" cy="44" rx="6" ry="5" fill="url(#creamFur)"/>
-  
-  <!-- Front paws tucked -->
-  <ellipse cx="18" cy="46" rx="4" ry="3" fill="url(#orangeFur)"/>
-  <ellipse cx="28" cy="46" rx="4" ry="3" fill="url(#orangeFur)"/>
-  
-  <!-- Head -->
-  <circle cx="24" cy="28" r="12" fill="url(#orangeFur)"/>
-  
-  <!-- Tabby M marking on forehead -->
-  <path d="M18 22 L20 18 L24 22 L28 18 L30 22" stroke="#E65100" stroke-width="1.5" fill="none"/>
-  
-  <!-- Ears -->
-  <path d="M14 20 L12 10 L20 18" fill="url(#orangeFur)"/>
-  <path d="M34 20 L36 10 L28 18" fill="url(#orangeFur)"/>
-  <path d="M14 16 L14 12 L18 18" fill="#FFCCBC"/>
-  <path d="M34 16 L34 12 L30 18" fill="#FFCCBC"/>
-  
-  <!-- Wise knowing eyes (half-closed, content) with saccadic movement -->
-  <ellipse cx="20" cy="28" rx="3" ry="2" fill="#4CAF50"/>
-  <ellipse cx="20" cy="28" rx="1.5" ry="1.5" fill="#1A1A1A">
-    <animate attributeName="cx" values="20;20;20.5;20;19.5;20;20" dur="4s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="28;28;27.5;28;28;28.5;28" dur="5s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  <path d="M17 26 L23 26" stroke="#E65100" stroke-width="1"/>
-  <!-- Left eye blink -->
-  <ellipse cx="20" cy="28" rx="3" ry="0" fill="#E65100">
-    <animate attributeName="ry" values="0;2;0" keyTimes="0;0.98;1" dur="6.7s" begin="1.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <ellipse cx="28" cy="28" rx="3" ry="2" fill="#4CAF50"/>
-  <ellipse cx="28" cy="28" rx="1.5" ry="1.5" fill="#1A1A1A">
-    <animate attributeName="cx" values="28;28;28.5;28;27.5;28;28" dur="4s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="28;28;27.5;28;28;28.5;28" dur="5s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  <path d="M25 26 L31 26" stroke="#E65100" stroke-width="1"/>
-  <!-- Right eye blink -->
-  <ellipse cx="28" cy="28" rx="3" ry="0" fill="#E65100">
-    <animate attributeName="ry" values="0;2;0" keyTimes="0;0.98;1" dur="6.7s" begin="1.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Pink nose -->
-  <path d="M24 32 L22 34 L24 35 L26 34 Z" fill="#F48FB1"/>
-  
-  <!-- Whiskers -->
-  <line x1="18" y1="32" x2="10" y2="30" stroke="#FFF8E1" stroke-width="0.5"/>
-  <line x1="18" y1="34" x2="8" y2="34" stroke="#FFF8E1" stroke-width="0.5"/>
-  <line x1="18" y1="36" x2="10" y2="38" stroke="#FFF8E1" stroke-width="0.5"/>
-  <line x1="30" y1="32" x2="38" y2="30" stroke="#FFF8E1" stroke-width="0.5"/>
-  <line x1="30" y1="34" x2="40" y2="34" stroke="#FFF8E1" stroke-width="0.5"/>
-  <line x1="30" y1="36" x2="38" y2="38" stroke="#FFF8E1" stroke-width="0.5"/>
-  
-  <!-- Tiny spectacles (scholar cat!) -->
-  <circle cx="20" cy="28" r="4" fill="none" stroke="#5D4037" stroke-width="0.8"/>
-  <circle cx="28" cy="28" r="4" fill="none" stroke="#5D4037" stroke-width="0.8"/>
-  <line x1="24" y1="28" x2="24" y2="28" stroke="#5D4037" stroke-width="0.8"/>
-  
-  <!-- Purring lines -->
-  <path d="M6 28 Q4 30, 6 32" stroke="#FFE0B2" stroke-width="0.8" fill="none" opacity="0.6"/>
-  <path d="M4 26 Q2 30, 4 34" stroke="#FFE0B2" stroke-width="0.8" fill="none" opacity="0.4"/>
+  <ellipse cx="32" cy="54" rx="23" ry="2.4" fill="#170C32" opacity="0.27"/>
+  <g opacity="1" transform="translate(0 -3)">
+      <g opacity="1">
+            <path d="M8.2 46.8l35.8-3 10.1 3.2-.3 7-35.7 4.4-10.2-3.1Z" fill="url(#accent)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18.5 51.3l34.8-4.1-.1 5.1-34.7 4Z" fill="#AA7EE9" stroke="#180C34" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20.1 52.3l31.1-3.5m-30.5 5.3 29-3.3" fill="none" stroke="#180C34" stroke-width="0.48" stroke-linecap="round" stroke-linejoin="round" opacity="0.57"/>
+            <path d="M10.8 42.8l33.2-3.1 8.5 3.1v4.6l-33.8 4.1-8-3.2Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19.2 46.9l32.8-3.5v3.4l-32.8 4.1Z" fill="#FF71B0" stroke="#180C34" stroke-width="0.62" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12.5 43.1l6.5 3.5 31-3.4m-29.1 6.1 28-3.4" fill="none" stroke="url(#shine)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.87"/>
+            <path d="M42 47.7l2.4-.3v6.8l-1.6-.7-1 .9Z" fill="url(#accent)" stroke="#180C34" stroke-width="0.39" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.2 50.2l3.3 1.1m3.9-5.8 3.2-.3" fill="none" stroke="#FF95C5" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+          </g>
+    </g>
+  <path d="M43 38Q53 38 56.2 29.8Q57.7 24.8 54.3 23" fill="none" stroke="#180C34" stroke-width="4.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"><animate attributeName="d" values="M43 38Q53 38 56.2 29.8Q57.7 24.8 54.3 23;M43 38Q51.8 36.9 56 31.5Q58 27 56.1 24.3;M43 38Q53 38 56.2 29.8Q57.7 24.8 54.3 23" dur="6.5s" repeatCount="indefinite"/></path>
+  <path d="M43 38Q53 38 56.2 29.8Q57.7 24.8 54.3 23" fill="none" stroke="url(#body)" stroke-width="3.48" stroke-linecap="round" stroke-linejoin="round" opacity="1"><animate attributeName="d" values="M43 38Q53 38 56.2 29.8Q57.7 24.8 54.3 23;M43 38Q51.8 36.9 56 31.5Q58 27 56.1 24.3;M43 38Q53 38 56.2 29.8Q57.7 24.8 54.3 23" dur="6.5s" repeatCount="indefinite"/></path>
+  <path d="M18.2 31.2Q25.5 23 38.2 25.9Q49.8 28.1 49 36.5Q48.1 43.7 35.8 45.4Q22 46.6 15.1 42.6q-3.3-5.2 3.1-11.4Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18.6 37.8q9 5.5 20.2 1.5 6.9-2.3 9.9-6.1q1.5 8.7-10.7 11.6-12.5 2-21.7-1.9Z" fill="url(#glass)" opacity="0.83"/>
+  <path d="M37.7 28.4q-5 3-5.6 5.1m10.5-3.9q-5.3 3.3-5.9 6m9.2-3.9q-5.1 3.1-5.1 5.1m-15.5-5.1q2.7-.7 5.2 .1" fill="none" stroke="#180C34" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+  <path d="M32.2 35.6q6.1-4.1 10.8-.9 4.2 3.4.3 6.6-5.4 4-13.2 2.2l-5.4.2q-2.1-1.4-.8-3.1l7.2-.4Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17.4 39.3q4.9-2 7.5.1 2.1 2-.4 3.9l-5.7-.5-6.7 1.6q-3-1.1-1.7-3.6Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8.7 32.5l-.5-10.7 8.1 4.2q2.9-1.1 5.4-.1l5.4-4.6-.5 9.5q2.3 4.2-1.9 8.4-4.3 4.4-10.8 2.5-7.1-3-5.2-9.2Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9.8 28.8l-.5-5.8 5.1 4.1m10.3.5 1.6-4.6-4.2 3.5" fill="url(#accent)" stroke="#180C34" stroke-width="0.54" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11.5 37.6q1.7-4.4 5.5-2.9 3.5-1.3 6.6 2.4-2.6 4.5-7.2 4.6Z" fill="url(#shine)"/>
+  <path d="M11.6 32.6q1.7 1.7 4.1 0m3.1-.2q2.2 1.5 4.2-.3" fill="none" stroke="#180C34" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M14.9 36.1q2.7-1.2 4.6-.1l-2.3 1.4Z" fill="url(#accent)" stroke="#180C34" stroke-width="0.57" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16.8 37.3q-.2 1.3-1.6 1.6m1.7-1.7q.7 1.3 2 1.2" fill="none" stroke="#180C34" stroke-width="0.53" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+  <path d="M13 37.2l-5.1-1.2m5.4 2.2-5.1-.3m12 .3 4.9-.7m-4.7 1.6 4.8.2m4.2-10.1q6.8-1.7 13.2.9m-7.6 7.1q2.9-2.2 6.8-1.5" fill="none" stroke="#FF95C5" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+  <path d="M11.9 42.7l.5 1m1.7-1.4.4.8m13.4-.6.7 1" fill="none" stroke="#180C34" stroke-width="0.51" stroke-linecap="round" stroke-linejoin="round" opacity="0.66"/>
 </svg>

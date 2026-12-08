@@ -31,7 +31,7 @@ except ImportError:
 
 from pathlib import Path
 from datetime import datetime, timedelta
-from app_utils import get_app_data_dir
+from app_utils import STARTING_COINS, get_app_data_dir
 from user_manager import UserManager
 
 if TYPE_CHECKING:
@@ -425,7 +425,7 @@ class BlockerCore:
         self.system_permissions: dict[str, bool] = {}  # Dict of action -> True/False
         
         # ADHD Buster gamification
-        self.adhd_buster: dict[str, Any] = {"inventory": [], "equipped": {}, "coins": 200}
+        self.adhd_buster: dict[str, Any] = {"inventory": [], "equipped": {}, "coins": STARTING_COINS}
         
         # Weight tracking
         self.weight_entries: list[dict[str, Any]] = []  # List of {"date": "YYYY-MM-DD", "weight": float, "note": str}
@@ -471,6 +471,7 @@ class BlockerCore:
         
         # Developer mode (hidden by default)
         self.dev_mode_enabled = False
+        self._unmodeled_config: dict[str, Any] = {}
 
         # Statistics
         self.stats = self._default_stats()
@@ -522,6 +523,10 @@ class BlockerCore:
 
     def load_config(self, *, strict: bool = False) -> None:
         """Load configuration, propagating read failures during backup restore."""
+
+        def tracking_rows(document: dict, key: str) -> list:
+            rows = document.get(key)
+            return rows if isinstance(rows, list) else []
 
         if strict or self.config_path.exists():
             try:
@@ -581,7 +586,7 @@ class BlockerCore:
                     adhd_defaults = {
                         "inventory": [],
                         "equipped": {},
-                        "coins": 200,
+                        "coins": STARTING_COINS,
                         "total_xp": 0,
                         "xp_history": []
                     }
@@ -594,11 +599,11 @@ class BlockerCore:
                     if not isinstance(self.adhd_buster.get("equipped"), dict):
                         self.adhd_buster["equipped"] = {}
                     if not isinstance(self.adhd_buster.get("coins"), (int, float)):
-                        self.adhd_buster["coins"] = 200
+                        self.adhd_buster["coins"] = STARTING_COINS
                     if not isinstance(self.adhd_buster.get("total_xp"), (int, float)):
                         self.adhd_buster["total_xp"] = 0
                     # Weight tracking - validate entries on load
-                    raw_entries = config.get('weight_entries', [])
+                    raw_entries = tracking_rows(config, 'weight_entries')
                     self.weight_entries = [
                         e for e in raw_entries
                         if isinstance(e, dict) 
@@ -621,7 +626,7 @@ class BlockerCore:
                     gender = config.get('user_gender', None)
                     self.user_gender = gender if gender in ("M", "F") else None
                     # Activity tracking - validate entries on load
-                    raw_activity = config.get('activity_entries', [])
+                    raw_activity = tracking_rows(config, 'activity_entries')
                     self.activity_entries = [
                         e for e in raw_activity
                         if isinstance(e, dict)
@@ -634,7 +639,7 @@ class BlockerCore:
                     self.activity_reminder_time = config.get('activity_reminder_time', '18:00')
                     self.activity_last_reminder_date = config.get('activity_last_reminder_date', None)
                     # Sleep tracking - validate entries on load
-                    raw_sleep = config.get('sleep_entries', [])
+                    raw_sleep = tracking_rows(config, 'sleep_entries')
                     self.sleep_entries = [
                         e for e in raw_sleep
                         if isinstance(e, dict)
@@ -652,7 +657,7 @@ class BlockerCore:
                     self.sleep_reminder_time = config.get('sleep_reminder_time', '21:00')
                     self.sleep_last_reminder_date = config.get('sleep_last_reminder_date', None)
                     # Hydration tracking - validate entries on load
-                    raw_water = config.get('water_entries', [])
+                    raw_water = tracking_rows(config, 'water_entries')
                     self.water_entries = [
                         e for e in raw_water
                         if isinstance(e, dict)
@@ -678,6 +683,7 @@ class BlockerCore:
                     # Initialize/migrate hero management structure
                     if HERO_MANAGEMENT_AVAILABLE and _ensure_hero_structure is not None:
                         _ensure_hero_structure(self.adhd_buster)
+                    self._remember_unmodeled_config(config)
             except (ValueError, OSError) as e:
                 if strict:
                     raise
@@ -695,6 +701,7 @@ class BlockerCore:
                 self.blacklist = []
                 self.categories_enabled = {cat: True for cat in SITE_CATEGORIES}
         else:
+            self._unmodeled_config.clear()
             self.blacklist = []
             self.categories_enabled = {cat: True for cat in SITE_CATEGORIES}
             if getattr(sys, "frozen", False):
@@ -731,7 +738,7 @@ class BlockerCore:
                 backup_dir = ensure_backup_dir(self.user_dir)
                 create_auto_backup(self.config_path, backup_dir)
             
-            atomic_write_json(self.config_path, self._config_data())
+            atomic_write_json(self.config_path, self._unmodeled_config | self._config_data())
             return True
         except (IOError, OSError) as e:
             logger.error(f"Could not save config: {e}")
@@ -803,6 +810,11 @@ class BlockerCore:
             'water_reminder_message_index': getattr(self, 'water_reminder_message_index', 0),
             'dev_mode_enabled': self.dev_mode_enabled,
         }
+
+    def _remember_unmodeled_config(self, document: dict[str, Any]) -> None:
+        """Keep older profile records through future settings and gameplay saves."""
+        known_keys = self._config_data().keys() | {"enforcement_mode_set_by_installer"}
+        self._unmodeled_config = {key: value for key, value in document.items() if key not in known_keys}
 
     def load_stats(self):
         """Load statistics from file"""
@@ -922,7 +934,9 @@ class BlockerCore:
 
         restored_stats = self._restored_stats(stats)
 
-        files: dict[Path, object] = {self.config_path: config, self.stats_path: restored_stats}
+        files: dict[Path, object] = {
+            self.config_path: self._unmodeled_config | config, self.stats_path: restored_stats,
+        }
         if "goals" in backup:
             goals = backup["goals"]
             if not isinstance(goals, list) or not all(isinstance(goal, dict) for goal in goals):
@@ -981,6 +995,37 @@ class BlockerCore:
         self.adhd_buster = hero_data
         self.stats = restored_stats
 
+    def reset_adventure(self) -> bool:
+        """Replace only the active profile's game progress and hydration lottery counter."""
+        if self.is_blocking:
+            return False
+
+        from gamification import fresh_adventure_data
+
+        # Edit the saved document in place so even legacy tracker data or settings
+        # that the current config loader does not model survive the reset.
+        try:
+            config = json.loads(self.config_path.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            config = self._unmodeled_config | self._config_data()
+        if not isinstance(config, dict):
+            raise ValueError("Invalid profile settings. Adventure progress was not reset.")
+        saved_game = config.get("adhd_buster")
+        if saved_game is not None and not isinstance(saved_game, dict):
+            raise ValueError("Invalid adventure data. Adventure progress was not reset.")
+
+        hero_data = self.adhd_buster
+        fresh = fresh_adventure_data((saved_game or {}) | hero_data)
+        config.update(adhd_buster=fresh, water_lottery_attempts=0, _last_modified=datetime.now().isoformat())
+        atomic_write_json(self.config_path, config)
+
+        # Live views such as the city tab hold a reference to the existing dictionary.
+        self._remember_unmodeled_config(config)
+        hero_data.clear()
+        hero_data.update(fresh)
+        self.water_lottery_attempts = 0
+        return True
+
     def reset_profile_data(self) -> None:
         """Delete the current profile's data files while retaining the profile name."""
         if self.is_blocking or self._has_active_blocks():
@@ -1004,6 +1049,7 @@ class BlockerCore:
             paths.extend(profile_dir.glob(f"{filename}_*.tmp"))
         for path in paths:
             path.unlink(missing_ok=True)
+        self._unmodeled_config.clear()
 
     def export_all_data(self, export_path: Path) -> dict:
         """
@@ -1867,7 +1913,7 @@ class BlockerCore:
             blacklist = list(dict.fromkeys([*self.blacklist, *imported['blacklist']]))
             whitelist = list(dict.fromkeys([*self.whitelist, *imported['whitelist']]))
             categories_enabled = {**self.categories_enabled, **category_updates}
-            settings = self._config_data()
+            settings = self._unmodeled_config | self._config_data()
             settings.update(blacklist=blacklist, whitelist=whitelist, categories_enabled=categories_enabled)
             atomic_write_json(self.config_path, settings)
             self.blacklist = blacklist

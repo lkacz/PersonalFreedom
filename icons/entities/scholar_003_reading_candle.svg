@@ -1,92 +1,106 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Reading Candle - Brass candlestick, never burns out, wax forms encouraging words -->
   <defs>
     <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD54F"/>
-      <stop offset="50%" style="stop-color:#FFCA28"/>
-      <stop offset="100%" style="stop-color:#FFB300"/>
+      <stop offset="0%" style="stop-color:#1FF7AB" />
+      <stop offset="50%" style="stop-color:#06F5A2" />
+      <stop offset="100%" style="stop-color:#0DD08D" />
     </linearGradient>
     <linearGradient id="candle" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#FFF8E1"/>
-      <stop offset="50%" style="stop-color:#FFFDE7"/>
-      <stop offset="100%" style="stop-color:#FFF8E1"/>
+      <stop offset="0%" style="stop-color:#C9FEE6" />
+      <stop offset="50%" style="stop-color:#D4FDE9" />
+      <stop offset="100%" style="stop-color:#C9FEE6" />
     </linearGradient>
     <radialGradient id="flameGlow" cx="50%" cy="70%" r="50%">
-      <stop offset="0%" style="stop-color:#FFEB3B" stop-opacity="0.8"/>
-      <stop offset="60%" style="stop-color:#FF9800" stop-opacity="0.3"/>
-      <stop offset="100%" style="stop-color:#FF9800" stop-opacity="0"/>
+      <stop offset="0%" style="stop-color:#FFFB07" stop-opacity="0.8" />
+      <stop offset="60%" style="stop-color:#E7DE1A" stop-opacity="0.3" />
+      <stop offset="100%" style="stop-color:#E7DE1A" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="flameCore" cx="50%" cy="80%" r="50%">
-      <stop offset="0%" style="stop-color:#FFFFFF"/>
-      <stop offset="30%" style="stop-color:#FFEB3B"/>
-      <stop offset="70%" style="stop-color:#FF9800"/>
-      <stop offset="100%" style="stop-color:#E65100"/>
+      <stop offset="0%" style="stop-color:#FFFFE9" />
+      <stop offset="30%" style="stop-color:#FFFB07" />
+      <stop offset="70%" style="stop-color:#E7DE1A" />
+      <stop offset="100%" style="stop-color:#DCD027" />
+    </radialGradient>
+    <radialGradient id="scholar-3-ordinary-flame-light" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFFD60" stop-opacity="0.72" />
+      <stop offset="0.29" stop-color="#FFFD60" stop-opacity="0.4" />
+      <stop offset="0.62" stop-color="#FAF506" stop-opacity="0.18" />
+      <stop offset="1" stop-color="#FAF506" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="scholar-3-ordinary-warm-wax" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FEF2DB" stop-opacity="0.72" />
+      <stop offset="0.29" stop-color="#FEF2DB" stop-opacity="0.4" />
+      <stop offset="0.62" stop-color="#F8C99F" stop-opacity="0.18" />
+      <stop offset="1" stop-color="#F8C99F" stop-opacity="0" />
     </radialGradient>
   </defs>
-  
-  <!-- Glow effect -->
-  <ellipse cx="32" cy="24" rx="20" ry="24" fill="url(#flameGlow)"/>
-  
-  <!-- Brass base (wide, ornate) -->
-  <ellipse cx="32" cy="58" rx="14" ry="4" fill="url(#brass)"/>
-  <ellipse cx="32" cy="56" rx="12" ry="3" fill="#FFE082"/>
-  
-  <!-- Brass stem -->
-  <rect x="28" y="48" width="8" height="10" fill="url(#brass)"/>
-  <ellipse cx="32" cy="48" rx="6" ry="2" fill="url(#brass)"/>
-  
-  <!-- Brass decorative ring -->
-  <ellipse cx="32" cy="52" rx="5" ry="1.5" fill="#FFE082"/>
-  
-  <!-- Brass holder/cup -->
-  <path d="M24 44 Q24 48, 28 48 L36 48 Q40 48, 40 44 L38 38 L26 38 Z" fill="url(#brass)"/>
-  <ellipse cx="32" cy="38" rx="6" ry="2" fill="#FFE082"/>
-  
-  <!-- Candle body (cream colored) -->
-  <rect x="28" y="20" width="8" height="20" fill="url(#candle)"/>
-  <ellipse cx="32" cy="20" rx="4" ry="1.5" fill="#FFFDE7"/>
-  
-  <!-- Dripping wax forming letters -->
-  <path d="M28 38 Q26 42, 24 46 Q22 50, 26 52" fill="#FFF8E1" stroke="#FFECB3" stroke-width="0.5"/>
-  <path d="M36 38 Q38 44, 40 48 Q42 52, 38 54" fill="#FFF8E1" stroke="#FFECB3" stroke-width="0.5"/>
-  
-  <!-- Wax "words" (abstract shapes suggesting letters) -->
-  <text x="20" y="52" font-size="4" fill="#FFE082" opacity="0.6" font-family="serif">GO</text>
-  <text x="38" y="54" font-size="4" fill="#FFE082" opacity="0.6" font-family="serif">!</text>
-  
-  <!-- Wick -->
-  <line x1="32" y1="12" x2="32" y2="20" stroke="#3E2723" stroke-width="1"/>
-  
-  <!-- Flame (layered for realism) - flickering -->
-  <path d="M32 4 Q28 10, 30 14 Q32 18, 32 16 Q32 18, 34 14 Q36 10, 32 4" fill="url(#flameCore)">
-    <animate attributeName="d" values="M32 4 Q28 10, 30 14 Q32 18, 32 16 Q32 18, 34 14 Q36 10, 32 4;M32 3 Q27 9, 29 13 Q31 17, 32 15 Q33 17, 35 13 Q37 9, 32 3;M32 5 Q29 11, 31 15 Q32 19, 32 17 Q32 19, 33 15 Q35 11, 32 5;M32 4 Q28 10, 30 14 Q32 18, 32 16 Q32 18, 34 14 Q36 10, 32 4" dur="0.5s" repeatCount="indefinite"/>
-  </path>
-  <path d="M32 6 Q30 10, 31 13 Q32 15, 33 13 Q34 10, 32 6" fill="#FFEB3B">
-    <animate attributeName="d" values="M32 6 Q30 10, 31 13 Q32 15, 33 13 Q34 10, 32 6;M32 5 Q29 9, 30 12 Q31 14, 33 12 Q35 9, 32 5;M32 6 Q30 10, 31 13 Q32 15, 33 13 Q34 10, 32 6" dur="0.4s" repeatCount="indefinite"/>
-  </path>
-  <path d="M32 8 Q31 11, 32 13 Q33 11, 32 8" fill="#FFFFFF">
-    <animate attributeName="d" values="M32 8 Q31 11, 32 13 Q33 11, 32 8;M32 7 Q30 10, 32 12 Q34 10, 32 7;M32 8 Q31 11, 32 13 Q33 11, 32 8" dur="0.3s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Sparkles around flame - twinkling -->
-  <circle cx="26" cy="8" r="0.8" fill="#FFEB3B" opacity="0.7">
-    <animate attributeName="opacity" values="0.7;0.3;0.7;1;0.7" dur="0.8s" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="8;6;8" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="38" cy="10" r="0.6" fill="#FFEB3B" opacity="0.6">
-    <animate attributeName="opacity" values="0.6;1;0.6;0.3;0.6" dur="1s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="28" cy="16" r="0.5" fill="#FFEB3B" opacity="0.5">
-    <animate attributeName="opacity" values="0.5;0.8;0.5;0.2;0.5" dur="0.6s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="36" cy="6" r="0.7" fill="#FFEB3B" opacity="0.7">
-    <animate attributeName="opacity" values="0.7;0.2;0.7" dur="0.9s" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="6;4;6" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Tiny cute face on candle (optional whimsy) -->
-  <circle cx="30" cy="28" r="1" fill="#FFCA28" opacity="0.5"/>
-  <circle cx="34" cy="28" r="1" fill="#FFCA28" opacity="0.5"/>
-  <path d="M30 32 Q32 34, 34 32" stroke="#FFCA28" stroke-width="0.8" fill="none" opacity="0.5"/>
+  <g transform="translate(32 32) scale(0.945) translate(-32 -32)">
+    <ellipse cx="32" cy="12.7" rx="13" ry="12" fill="url(#scholar-3-ordinary-flame-light)" opacity="0.72">
+      <animate attributeName="opacity" values="0.72;0.5472;0.8208;0.72" dur="4.8s" repeatCount="indefinite" calcMode="spline" keySplines=".38 0 .58 1;.38 0 .58 1;.38 0 .58 1" />
+    </ellipse>
+    <!-- Reading Candle - Brass candlestick, never burns out, wax forms encouraging words -->
+    <!-- Glow effect -->
+    <ellipse cx="32" cy="24" rx="20" ry="24" fill="url(#flameGlow)" opacity="0" />
+    <!-- Brass base (wide, ornate) -->
+    <g>
+      <path d="M38 43c11-10 14 3 9 6q-2 2-6 1" fill="none" stroke="#1A0C37" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+      <path d="M38 43c11-10 14 3 9 6q-2 2-6 1" fill="none" stroke="#FE006E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+      <path d="M43 40q5-2 6 2m-4 8-2 1" fill="none" stroke="#92FDD4" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+    </g>
+    <ellipse cx="32" cy="58" rx="14" ry="4" fill="url(#brass)" />
+    <ellipse cx="32" cy="56" rx="12" ry="3" fill="#FF4A9A" />
+    <!-- Brass stem -->
+    <rect x="28" y="48" width="8" height="10" fill="url(#brass)" />
+    <ellipse cx="32" cy="48" rx="6" ry="2" fill="url(#brass)" />
+    <!-- Brass decorative ring -->
+    <ellipse cx="32" cy="52" rx="5" ry="1.5" fill="#FF4A9A" />
+    <!-- Brass holder/cup -->
+    <path d="M24 44 Q24 48, 28 48 L36 48 Q40 48, 40 44 L38 38 L26 38 Z" fill="url(#brass)" stroke="#1A0C36" stroke-width="0.56" stroke-opacity=".77" stroke-linejoin="round" />
+    <ellipse cx="32" cy="38" rx="6" ry="2" fill="#FF4A9A" />
+    <!-- Candle body (cream colored) -->
+    <rect x="28" y="20" width="8" height="20" fill="url(#candle)" />
+    <ellipse cx="32" cy="20" rx="4" ry="1.5" fill="#D4FDE9" />
+    <!-- Dripping wax forming letters -->
+    <path d="M28 38 Q26 42, 24 46 Q22 50, 26 52" fill="#C9FEE6" stroke="#8BFCD2" stroke-width="0.5" />
+    <path d="M36 38 Q38 44, 40 48 Q42 52, 38 54" fill="#C9FEE6" stroke="#8BFCD2" stroke-width="0.5" />
+    <!-- Wax "words" (abstract shapes suggesting letters) -->
+    <text x="20" y="52" font-size="4" fill="#FF4A9A" opacity="0.6" font-family="serif">GO</text>
+    <text x="38" y="54" font-size="4" fill="#FF4A9A" opacity="0.6" font-family="serif">!</text>
+    <!-- Wick -->
+    <line x1="32" y1="12" x2="32" y2="20" stroke="#190C35" stroke-width="1" />
+    <!-- Flame (layered for realism) - flickering -->
+    <path d="M32 4 Q28 10, 30 14 Q32 18, 32 16 Q32 18, 34 14 Q36 10, 32 4" fill="url(#flameCore)">
+      <animate attributeName="d" values="M32 4 Q28 10, 30 14 Q32 18, 32 16 Q32 18, 34 14 Q36 10, 32 4;M32 3 Q27 9, 29 13 Q31 17, 32 15 Q33 17, 35 13 Q37 9, 32 3;M32 5 Q29 11, 31 15 Q32 19, 32 17 Q32 19, 33 15 Q35 11, 32 5;M32 4 Q28 10, 30 14 Q32 18, 32 16 Q32 18, 34 14 Q36 10, 32 4" dur="4.1s" repeatCount="indefinite" />
+    </path>
+    <path d="M32 6 Q30 10, 31 13 Q32 15, 33 13 Q34 10, 32 6" fill="#FF1279">
+      <animate attributeName="d" values="M32 6 Q30 10, 31 13 Q32 15, 33 13 Q34 10, 32 6;M32 5 Q29 9, 30 12 Q31 14, 33 12 Q35 9, 32 5;M32 6 Q30 10, 31 13 Q32 15, 33 13 Q34 10, 32 6" dur="4.1s" repeatCount="indefinite" />
+    </path>
+    <path d="M32 8 Q31 11, 32 13 Q33 11, 32 8" fill="#E9FBED">
+      <animate attributeName="d" values="M32 8 Q31 11, 32 13 Q33 11, 32 8;M32 7 Q30 10, 32 12 Q34 10, 32 7;M32 8 Q31 11, 32 13 Q33 11, 32 8" dur="4.1s" repeatCount="indefinite" />
+    </path>
+    <!-- Sparkles around flame - twinkling -->
+    <circle cx="26" cy="8" r="0.8" fill="#FF1279" opacity="0.7">
+      <animate attributeName="opacity" values="0.693;0.437;0.693;0.885;0.693" dur="3.92s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="8;6;8" dur="4.20s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="38" cy="10" r="0.6" fill="#FF1279" opacity="0.6">
+      <animate attributeName="opacity" values="0.607;0.863;0.607;0.415;0.607" dur="4.00s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="28" cy="16" r="0.5" fill="#FF1279" opacity="0.5">
+      <animate attributeName="opacity" values="0.5;0.692;0.5;0.308;0.5" dur="3.84s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="36" cy="6" r="0.7" fill="#FF1279" opacity="0.7">
+      <animate attributeName="opacity" values="0.7;0.2;0.7" dur="3.96s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="6;4;6" dur="4.40s" repeatCount="indefinite" />
+    </circle>
+    <!-- Tiny cute face on candle (optional whimsy) -->
+    <circle cx="30" cy="28" r="1" fill="#FF0672" opacity="0.5" />
+    <circle cx="34" cy="28" r="1" fill="#FF0672" opacity="0.5" />
+    <path d="M30 32 Q32 34, 34 32" stroke="#06F5A2" stroke-width="0.8" fill="none" opacity="0.5" />
+    <path d="M20 58q12-3 24 0m-16-9q4 1 8 0m-4 5 2-2" fill="none" stroke="#89225E" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.74" />
+    <path d="M29 22v12m2 4 2-1 3 1" fill="none" stroke="#BCFFE3" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.93" />
+    <ellipse cx="32" cy="23" rx="5.6" ry="6" fill="url(#scholar-3-ordinary-warm-wax)" opacity="0.54">
+      <animate attributeName="opacity" values="0.54;0.4104;0.6156;0.54" dur="4.8s" repeatCount="indefinite" calcMode="spline" keySplines=".38 0 .58 1;.38 0 .58 1;.38 0 .58 1" />
+    </ellipse>
+  </g>
 </svg>

@@ -18,13 +18,13 @@
             <g>
                 <animateTransform attributeName="transform" type="rotate" values="0 65 140; 1 65 140; 0 65 140" dur="2s" repeatCount="indefinite"/>
                 <!-- Base Hand -->
-                <path d="M60 136 Q58 140 60 145 Q62 148 66 148 Q70 148 71 144 Q72 140 70 136 Z" fill="#60a5fa"/>
+                <path d="M60 136 Q58 140 60 145 Q62 148 66 148 Q70 148 71 144 Q72 140 70 136 Z" fill="#A8FFFE"/>
                 <!-- Fingers (Wiggling) -->
                 <g>
                    <animateTransform attributeName="transform" type="translate" values="0 0; 0.2 0.3; 0 0" dur="1.5s" repeatCount="indefinite"/>
-                   <path d="M60 145 Q59 150 61 152 Q63 150 62 147" fill="#60a5fa"/>
-                   <path d="M63 147 Q62 152 64 154 Q66 152 65 148" fill="#60a5fa"/>
-                   <path d="M66 147 Q65 151 67 153 Q69 151 68 147" fill="#60a5fa"/>
+                   <path d="M60 145 Q59 150 61 152 Q63 150 62 147" fill="#A8FFFE"/>
+                   <path d="M63 147 Q62 152 64 154 Q66 152 65 148" fill="#A8FFFE"/>
+                   <path d="M66 147 Q65 151 67 153 Q69 151 68 147" fill="#A8FFFE"/>
                 </g>
 
                 <!-- Geometry & Highlights -->
@@ -45,13 +45,13 @@
             <g>
                 <animateTransform attributeName="transform" type="rotate" values="0 115 140; -1 115 140; 0 115 140" dur="2.2s" repeatCount="indefinite"/>
                 <!-- Base Hand -->
-                <path d="M120 136 Q122 140 120 145 Q118 148 114 148 Q110 148 109 144 Q108 140 110 136 Z" fill="#60a5fa"/>
+                <path d="M120 136 Q122 140 120 145 Q118 148 114 148 Q110 148 109 144 Q108 140 110 136 Z" fill="#A8FFFE"/>
                 <!-- Fingers (Wiggling) -->
                 <g>
                    <animateTransform attributeName="transform" type="translate" values="0 0; -0.2 0.3; 0 0" dur="1.6s" repeatCount="indefinite"/>
-                   <path d="M120 145 Q121 150 119 152 Q117 150 118 147" fill="#60a5fa"/>
-                   <path d="M117 147 Q118 152 116 154 Q114 152 115 148" fill="#60a5fa"/>
-                   <path d="M114 147 Q115 151 113 153 Q111 151 112 147" fill="#60a5fa"/>
+                   <path d="M120 145 Q121 150 119 152 Q117 150 118 147" fill="#A8FFFE"/>
+                   <path d="M117 147 Q118 152 116 154 Q114 152 115 148" fill="#A8FFFE"/>
+                   <path d="M114 147 Q115 151 113 153 Q111 151 112 147" fill="#A8FFFE"/>
                 </g>
 
                 <!-- Geometry & Highlights -->

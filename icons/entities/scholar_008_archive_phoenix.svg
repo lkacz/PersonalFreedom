@@ -1,123 +1,74 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Archive Phoenix - Bird made of living parchment, preserves work in flames -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Archive Phoenix</title>
   <defs>
-    <linearGradient id="parchmentBody" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFF8E1"/>
-      <stop offset="50%" style="stop-color:#FFECB3"/>
-      <stop offset="100%" style="stop-color:#FFE082"/>
+    <linearGradient id="scholar-008-archive-phoenix-paper-plume" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#FEF0DB" />
+      <stop offset="0.5" stop-color="#F1D0B2" />
+      <stop offset="1" stop-color="#B48987" />
     </linearGradient>
-    <linearGradient id="inkFeathers" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#5D4037"/>
-      <stop offset="100%" style="stop-color:#3E2723"/>
+    <linearGradient id="scholar-008-archive-phoenix-feather-facets" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#FFFB95" />
+      <stop offset="0.5" stop-color="#FAEF17" />
+      <stop offset="1" stop-color="#B69F20" />
     </linearGradient>
-    <radialGradient id="preserveFlame" cx="50%" cy="80%" r="60%">
-      <stop offset="0%" style="stop-color:#FFEB3B" stop-opacity="0.9"/>
-      <stop offset="50%" style="stop-color:#FF9800" stop-opacity="0.5"/>
-      <stop offset="100%" style="stop-color:#FF5722" stop-opacity="0"/>
+    <radialGradient id="scholar-008-archive-phoenix-ember-reflected-on-tail">
+      <stop offset="0" stop-color="#94FDD5" stop-opacity="0.79" />
+      <stop offset="0.34" stop-color="#94FDD5" stop-opacity="0.47" />
+      <stop offset="0.68" stop-color="#FB3E7A" stop-opacity="0.16" />
+      <stop offset="1" stop-color="#FB3E7A" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="goldInk" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD54F"/>
-      <stop offset="100%" style="stop-color:#FF8F00"/>
-    </linearGradient>
   </defs>
-  
-  <!-- Flame aura behind -->
-  <ellipse cx="32" cy="40" rx="28" ry="24" fill="url(#preserveFlame)"/>
-  
-  <!-- Tail feathers (parchment pages) -->
-  <path d="M20 50 L8 58 L14 48 L4 54 L12 46 L6 50 L16 44" fill="url(#parchmentBody)" stroke="#D7CCC8" stroke-width="0.5"/>
-  <!-- Text lines on tail feathers -->
-  <path d="M10 52 L18 48" stroke="#BDBDBD" stroke-width="0.3"/>
-  <path d="M8 54 L16 50" stroke="#BDBDBD" stroke-width="0.3"/>
-  
-  <!-- Body (made of rolled parchment) -->
-  <ellipse cx="32" cy="38" rx="14" ry="12" fill="url(#parchmentBody)"/>
-  
-  <!-- Text/writing visible on body -->
-  <path d="M22 34 Q28 33, 34 34" stroke="#8D6E63" stroke-width="0.4" fill="none"/>
-  <path d="M24 38 Q30 37, 36 38" stroke="#8D6E63" stroke-width="0.4" fill="none"/>
-  <path d="M22 42 Q28 41, 34 42" stroke="#8D6E63" stroke-width="0.4" fill="none"/>
-  
-  <!-- Wings (spread parchment pages with writing) -->
-  <!-- Left wing -->
-  <path d="M18 34 Q8 28, 4 36 Q6 44, 14 44 Q18 40, 20 36 Z" fill="url(#parchmentBody)" stroke="#D7CCC8" stroke-width="0.5"/>
-  <path d="M6 36 L14 36" stroke="#BDBDBD" stroke-width="0.3"/>
-  <path d="M8 40 L16 40" stroke="#BDBDBD" stroke-width="0.3"/>
-  
-  <!-- Right wing -->
-  <path d="M46 34 Q56 28, 60 36 Q58 44, 50 44 Q46 40, 44 36 Z" fill="url(#parchmentBody)" stroke="#D7CCC8" stroke-width="0.5"/>
-  <path d="M50 36 L58 36" stroke="#BDBDBD" stroke-width="0.3"/>
-  <path d="M48 40 L56 40" stroke="#BDBDBD" stroke-width="0.3"/>
-  
-  <!-- Ink splotch feather tips -->
-  <circle cx="6" cy="38" r="2" fill="url(#inkFeathers)"/>
-  <circle cx="10" cy="44" r="1.5" fill="url(#inkFeathers)"/>
-  <circle cx="58" cy="38" r="2" fill="url(#inkFeathers)"/>
-  <circle cx="54" cy="44" r="1.5" fill="url(#inkFeathers)"/>
-  
-  <!-- Neck -->
-  <path d="M36 32 Q40 26, 38 20" fill="url(#parchmentBody)"/>
-  
-  <!-- Head (parchment scroll) -->
-  <ellipse cx="40" cy="18" rx="8" ry="7" fill="url(#parchmentBody)"/>
-  
-  <!-- Curl at top of head (like rolled parchment) -->
-  <path d="M36 12 Q34 8, 38 6 Q42 4, 44 8 Q46 12, 42 14" fill="url(#parchmentBody)" stroke="#D7CCC8" stroke-width="0.5"/>
-  
-  <!-- Wise eyes with saccadic movement -->
-  <ellipse cx="38" cy="18" rx="2.5" ry="2" fill="#FFF8E1"/>
-  <circle cx="38" cy="18" r="1.5" fill="#FF8F00"/>
-  <circle cx="38" cy="18" r="0.8" fill="#1A1A1A">
-    <animate attributeName="cx" values="38;38;38.5;38;37.5;38;38" dur="3.5s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="18;18;17.5;18;18;18.5;18" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="38.4" cy="17.6" r="0.3" fill="white">
-    <animate attributeName="cx" values="38.4;38.4;38.9;38.4;37.9;38.4;38.4" dur="3.5s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="17.6;17.6;17.1;17.6;17.6;18.1;17.6" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <!-- Left eye blink -->
-  <ellipse cx="38" cy="18" rx="2.5" ry="0" fill="#FFE082">
-    <animate attributeName="ry" values="0;2;0" keyTimes="0;0.98;1" dur="5.9s" begin="0.8s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <ellipse cx="44" cy="18" rx="2.5" ry="2" fill="#FFF8E1"/>
-  <circle cx="44" cy="18" r="1.5" fill="#FF8F00"/>
-  <circle cx="44" cy="18" r="0.8" fill="#1A1A1A">
-    <animate attributeName="cx" values="44;44;44.5;44;43.5;44;44" dur="3.5s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="18;18;17.5;18;18;18.5;18" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="44.4" cy="17.6" r="0.3" fill="white">
-    <animate attributeName="cx" values="44.4;44.4;44.9;44.4;43.9;44.4;44.4" dur="3.5s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="17.6;17.6;17.1;17.6;17.6;18.1;17.6" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <!-- Right eye blink -->
-  <ellipse cx="44" cy="18" rx="2.5" ry="0" fill="#FFE082">
-    <animate attributeName="ry" values="0;2;0" keyTimes="0;0.98;1" dur="5.9s" begin="0.8s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Beak (quill pen tip!) -->
-  <path d="M46 20 L52 22 L46 24 Z" fill="url(#goldInk)"/>
-  <line x1="52" y1="22" x2="56" y2="22" stroke="url(#goldInk)" stroke-width="0.5"/>
-  
-  <!-- Small flames at wing tips - flickering -->
-  <path d="M4 34 Q2 32, 4 30 Q6 32, 4 34" fill="#FF9800">
-    <animate attributeName="d" values="M4 34 Q2 32, 4 30 Q6 32, 4 34;M4 33 Q1 31, 4 29 Q7 31, 4 33;M4 34 Q2 32, 4 30 Q6 32, 4 34" dur="0.4s" repeatCount="indefinite"/>
-  </path>
-  <path d="M60 34 Q62 32, 60 30 Q58 32, 60 34" fill="#FF9800">
-    <animate attributeName="d" values="M60 34 Q62 32, 60 30 Q58 32, 60 34;M60 33 Q63 31, 60 29 Q57 31, 60 33;M60 34 Q62 32, 60 30 Q58 32, 60 34" dur="0.35s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Preservation flames (golden, not destructive) - animated -->
-  <path d="M24 50 Q22 46, 26 44 Q24 48, 28 50" fill="#FFD54F" opacity="0.7">
-    <animate attributeName="d" values="M24 50 Q22 46, 26 44 Q24 48, 28 50;M24 49 Q21 45, 26 43 Q23 47, 29 49;M24 50 Q22 46, 26 44 Q24 48, 28 50" dur="0.5s" repeatCount="indefinite"/>
-  </path>
-  <path d="M40 50 Q42 46, 38 44 Q40 48, 36 50" fill="#FFD54F" opacity="0.7">
-    <animate attributeName="d" values="M40 50 Q42 46, 38 44 Q40 48, 36 50;M40 49 Q43 45, 38 43 Q41 47, 35 49;M40 50 Q42 46, 38 44 Q40 48, 36 50" dur="0.45s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Floating preserved words/letters -->
-  <text x="10" y="28" font-size="4" fill="url(#goldInk)" opacity="0.6" font-family="serif">✦</text>
-  <text x="52" y="30" font-size="3" fill="url(#goldInk)" opacity="0.5" font-family="serif">∞</text>
-  <text x="28" y="56" font-size="4" fill="url(#goldInk)" opacity="0.7" font-family="serif">☆</text>
+  <g transform="translate(2.56 2.56) scale(.92)">
+    <g>
+      <animateTransform attributeName="transform" values="0 0;.48 -1.32;0 0;-.36 .37;0 0" dur="7.2s" repeatCount="indefinite" type="translate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+      <!-- The far wing sits behind the body. Wingtip curls remain attached at the wrist. -->
+      <g>
+        <animateTransform attributeName="transform" values="0 36 32;-8 36 32;2.5 36 32;0 36 32" dur="5.5s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        <g>
+          <animateTransform attributeName="transform" values="0 50 21;-4.1 50 21;3.6 50 21;0 50 21" dur="5.5s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+          <path d="M45 24Q51 17 58 16q-.3 3.7-5 6l5-1q-1.7 3.9-5.2 5l3 .5q-1.8 3.2-7 3.8l-5-3.1Z" fill="url(#scholar-008-archive-phoenix-feather-facets)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        </g>
+        <path d="M34 33Q39 26 45 23q3-1.2 5.7-.8 1.6 3.3-.7 7.1-5.2 4.3-12.1 6.1Z" fill="url(#scholar-008-archive-phoenix-paper-plume)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M38 31q6-1.5 10-5.5m2.5-.3 4.8-3m-4.6 6 3-1.7" fill="none" opacity="0.87" stroke="#94FDD5" stroke-width="0.64" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+      <g>
+        <animateTransform attributeName="transform" values="0 28 37;4.5 28 37;-4 28 37;0 28 37" dur="5.9s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        <path d="M27 36Q21 38 14 44 8 51 6 50q.8 4 5.8 2.9 6.8-2.6 14.8-8.6-4.7 5.2-8.4 9.3-2.2 2.3-4.4 2.4 1.9 2.2 6.5 1.3 6.9-2 11.6-13.2Z" fill="url(#scholar-008-archive-phoenix-feather-facets)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M27.5 37.2Q22.6 44.4 21.7 50q-1 6.1-3 8.9 4.7 1 8.9-3.8 2.9-3.5 5.9-13.6Z" fill="url(#scholar-008-archive-phoenix-paper-plume)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M13.3 50l6-3.8m-.5 3.6 4.3-4.2m.1 6.8 3.4-5.4m-4.4 6.4 2.4-1.7m-2.2 3.5 2-1.9" fill="none" opacity="0.79" stroke="#C41565" stroke-width="0.57" stroke-linejoin="round" stroke-linecap="round" />
+        <ellipse cx="19" cy="49" rx="6.4" ry="6.4" fill="url(#scholar-008-archive-phoenix-ember-reflected-on-tail)" opacity="0.51">
+          <animate attributeName="opacity" values="0.51;0.408;0.5814;0.51" dur="5.3s" repeatCount="indefinite" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        </ellipse>
+      </g>
+      <path d="M21 37Q23 31 31 29q3.6-2.6 4-6.3.2-5.7 5.3-9.2 5.6-3.1 10.2-.8 3.8 2.4 2.1 6.9l-3.6 4-3.9 2.3q.7 6.5-3.1 11.7-4.7 6.4-13.2 6.9-6.3-.3-9-3.7Z" fill="url(#scholar-008-archive-phoenix-paper-plume)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M31 29.5q5-3.2 5.4-7.5 1-5.4 5.4-8.1-1.4 5.1-.8 9.2.1 5.6-5.4 9.4Z" fill="url(#scholar-008-archive-phoenix-feather-facets)" />
+      <path d="M37 24l2.9-2m-5.2 5 3.7-2.3m-3.5 4.6 2.9-1.1" fill="none" opacity="0.79" stroke="#C41565" stroke-width="0.69" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M33 42q5.6-1.4 8.5-4.8m-8.4 6.7-1 1.4 2.5 1.1m3.3-3.8-.3 1.5 2.1.5" fill="none" opacity="0.88" stroke="#C41565" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+      <g>
+        <animateTransform attributeName="transform" values="0 34 34;9.3 34 34;-4.1 34 34;0 34 34" dur="5.5s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        <g>
+          <animateTransform attributeName="transform" values="0 17 29;5.6 17 29;-4.5 17 29;0 17 29" dur="5.5s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+          <path d="M24 28Q18 20 7 20q2.3 4.8 8.2 7.8-5.6-.8-8.1-2.1 1.8 4.4 9.4 7.5L9 32q1.9 4.8 9.2 7.4l-3.1-.2q4 3 8.9 2.3l4.8-6.1Z" fill="url(#scholar-008-archive-phoenix-feather-facets)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+          <path d="M9 22.7q3.5 3.2 8.5 5.3m-8.3-.1 9.9 5.9m-8.1.6 9.6 4m-5.4-8.8 3 .4" fill="none" opacity="0.86" stroke="#94FDD5" stroke-width="0.64" stroke-linejoin="round" stroke-linecap="round" />
+        </g>
+        <path d="M18 27q1.4-2.3 5.1-2.1 6.6 1.2 12.1 7.8l-2.3 5.5q-5.1 4.5-11.3.9l-.2-4.3-2.7-2.2Z" fill="url(#scholar-008-archive-phoenix-paper-plume)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M20.2 27.1q6.3 1 11.6 5.6m-10-2.2 1.6 4.7m.7-2.4 2.1 3.7m.5-1.9 3 3m-4-6.7 2.8 .8" fill="none" opacity="0.91" stroke="#C41565" stroke-width="0.67" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+      <!-- The flexible neck supports the paper crest and bill. -->
+      <g>
+        <animateTransform attributeName="transform" values="0 44 15;-3.8 44 15;2.5 44 15;0 44 15" dur="6.8s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        <path d="M42 15q-.5-3-4-6.3 4.5-.8 7 2.7l-.7-5.4q4.7 2 5.7 7.3l-3.5 2.6Z" fill="url(#scholar-008-archive-phoenix-feather-facets)" stroke="#D51068" stroke-width="0.78" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M41 10.6l2.7 2.2m2-4.8 1.8 4.9" fill="none" opacity="1" stroke="#94FDD5" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+      <path d="M49.7 16.8q2.5-.7 5.2 1.7L58 21l-6 .1-1.7-1.8Z" fill="#FD2A82" stroke="#D51068" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+      <ellipse cx="47.7" cy="16.3" rx="2.13" ry="2.0700000000000003" fill="#38234B" />
+      <ellipse cx="47.7" cy="16.3" rx="1.58" ry="1.53" fill="#FD1B79" />
+      <ellipse cx="47.970000000000006" cy="16.42" rx="0.8690000000000001" ry="1.0404" fill="#433032" />
+      <ellipse cx="47.32" cy="15.65" rx="0.42660000000000003" ry="0.35190000000000005" fill="#CBFEE7" />
+      <ellipse cx="47.7" cy="16.34" rx="1.73" ry="0" fill="#FC207D">
+        <animate attributeName="ry" values="0;0;1.73;0;0" keyTimes="0;.88;.9;.93;1" dur="6.1s" repeatCount="indefinite" />
+      </ellipse>
+      <path d="M43 14.2q2.1-1.5 4.1-1.2m2.7 7.9-2.2 1.1" fill="none" opacity="0.89" stroke="#94FDD5" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  </g>
 </svg>

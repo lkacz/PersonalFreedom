@@ -1,112 +1,104 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Living Bookmark Finn - Magical bookmark, remembers every page, glows near breakthroughs -->
   <defs>
     <linearGradient id="ribbonMain" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#7B1FA2"/>
-      <stop offset="100%" style="stop-color:#4A148C"/>
+      <stop offset="0%" style="stop-color:#237B6E" />
+      <stop offset="100%" style="stop-color:#275E61" />
     </linearGradient>
     <linearGradient id="ribbonShine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#9C27B0"/>
-      <stop offset="50%" style="stop-color:#AB47BC"/>
-      <stop offset="100%" style="stop-color:#9C27B0"/>
+      <stop offset="0%" style="stop-color:#5E4A9B" />
+      <stop offset="50%" style="stop-color:#6465AF" />
+      <stop offset="100%" style="stop-color:#5E4A9B" />
     </linearGradient>
     <radialGradient id="magicGlow" cx="50%" cy="30%" r="50%">
-      <stop offset="0%" style="stop-color:#E1BEE7" stop-opacity="0.8"/>
-      <stop offset="100%" style="stop-color:#9C27B0" stop-opacity="0"/>
+      <stop offset="0%" style="stop-color:#68FFFE" stop-opacity="0.8" />
+      <stop offset="100%" style="stop-color:#22C5D8" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="goldThread" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD54F"/>
-      <stop offset="100%" style="stop-color:#FF8F00"/>
+      <stop offset="0%" style="stop-color:#FF1A7D" />
+      <stop offset="100%" style="stop-color:#D8116F" />
     </linearGradient>
   </defs>
-  
-  <!-- Magic glow aura -->
-  <ellipse cx="32" cy="32" rx="24" ry="28" fill="url(#magicGlow)"/>
-  
-  <!-- Book it's peeking out of -->
-  <rect x="6" y="44" width="52" height="16" rx="2" fill="#3E2723"/>
-  <rect x="8" y="45" width="2" height="14" fill="#FFF8E1"/>
-  <rect x="52" y="45" width="2" height="14" fill="#FFF8E1"/>
-  
-  <!-- Main ribbon body -->
-  <path d="M28 4 L28 44 L24 44 L24 4 Q26 2, 28 4" fill="url(#ribbonMain)"/>
-  <path d="M40 4 L40 44 L36 44 L36 4 Q38 2, 40 4" fill="url(#ribbonMain)"/>
-  
-  <!-- Center ribbon (main body) -->
-  <rect x="28" y="6" width="8" height="40" fill="url(#ribbonMain)"/>
-  
-  <!-- Shine on ribbon -->
-  <rect x="30" y="8" width="2" height="36" fill="url(#ribbonShine)" opacity="0.5"/>
-  
-  <!-- Decorative gold embroidery -->
-  <path d="M30 10 L34 14 L30 18 L34 22 L30 26 L34 30 L30 34 L34 38" 
-        stroke="url(#goldThread)" stroke-width="1" fill="none"/>
-  
-  <!-- Tassel at bottom - swaying -->
-  <rect x="29" y="44" width="6" height="4" fill="url(#goldThread)"/>
-  <line x1="30" y1="48" x2="28" y2="56" stroke="#FFD54F" stroke-width="1">
-    <animate attributeName="x2" values="28;26;28;30;28" dur="2s" repeatCount="indefinite"/>
-  </line>
-  <line x1="32" y1="48" x2="32" y2="58" stroke="#FFD54F" stroke-width="1">
-    <animate attributeName="x2" values="32;30;32;34;32" dur="2s" repeatCount="indefinite"/>
-  </line>
-  <line x1="34" y1="48" x2="36" y2="56" stroke="#FFD54F" stroke-width="1">
-    <animate attributeName="x2" values="36;34;36;38;36" dur="2s" repeatCount="indefinite"/>
-  </line>
-  
-  <!-- Cute face on bookmark! (it's alive!) with saccadic movement -->
-  <circle cx="30" cy="22" r="2" fill="#E1BEE7"/>
-  <circle cx="30" cy="22" r="1" fill="#1A1A1A">
-    <animate attributeName="cx" values="30;30;30.5;30;29.5;30;30" dur="3.5s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="22;22;21.5;22;22;22.5;22" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="30.5" cy="21.5" r="0.4" fill="white">
-    <animate attributeName="cx" values="30.5;30.5;31;30.5;30;30.5;30.5" dur="3.5s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="21.5;21.5;21;21.5;21.5;22;21.5" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <!-- Left eye blink -->
-  <ellipse cx="30" cy="22" rx="2" ry="0" fill="#7B1FA2">
-    <animate attributeName="ry" values="0;2;0" keyTimes="0;0.98;1" dur="5.3s" begin="0.7s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <circle cx="34" cy="22" r="2" fill="#E1BEE7"/>
-  <circle cx="34" cy="22" r="1" fill="#1A1A1A">
-    <animate attributeName="cx" values="34;34;34.5;34;33.5;34;34" dur="3.5s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="22;22;21.5;22;22;22.5;22" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="34.5" cy="21.5" r="0.4" fill="white">
-    <animate attributeName="cx" values="34.5;34.5;35;34.5;34;34.5;34.5" dur="3.5s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="21.5;21.5;21;21.5;21.5;22;21.5" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <!-- Right eye blink -->
-  <ellipse cx="34" cy="22" rx="2" ry="0" fill="#7B1FA2">
-    <animate attributeName="ry" values="0;2;0" keyTimes="0;0.98;1" dur="5.3s" begin="0.7s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Happy smile -->
-  <path d="M30 26 Q32 28, 34 26" stroke="#E1BEE7" stroke-width="1" fill="none"/>
-  
-  <!-- Glowing sparkles (magic!) - twinkling -->
-  <circle cx="22" cy="16" r="1.5" fill="#E1BEE7" opacity="0.8">
-    <animate attributeName="opacity" values="0.8;0.3;0.8" dur="1.5s" repeatCount="indefinite"/>
-    <animate attributeName="r" values="1.5;2;1.5" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="42" cy="20" r="1" fill="#E1BEE7" opacity="0.7">
-    <animate attributeName="opacity" values="0.7;1;0.7;0.4;0.7" dur="1.2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="20" cy="30" r="1" fill="#E1BEE7" opacity="0.6">
-    <animate attributeName="opacity" values="0.6;0.9;0.6;0.2;0.6" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="44" cy="34" r="1.5" fill="#E1BEE7" opacity="0.8">
-    <animate attributeName="opacity" values="0.8;0.4;0.8;1;0.8" dur="1.4s" repeatCount="indefinite"/>
-    <animate attributeName="r" values="1.5;1;1.5;2;1.5" dur="1.4s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="24" cy="40" r="0.8" fill="#E1BEE7" opacity="0.5">
-    <animate attributeName="opacity" values="0.5;0.8;0.5" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Small stars -->
-  <path d="M18 12 L19 14 L21 14 L19.5 15.5 L20 18 L18 16.5 L16 18 L16.5 15.5 L15 14 L17 14 Z" fill="#FFD54F" opacity="0.7"/>
-  <path d="M46 28 L47 30 L49 30 L47.5 31.5 L48 34 L46 32.5 L44 34 L44.5 31.5 L43 30 L45 30 Z" fill="#FFD54F" opacity="0.6"/>
+  <g transform="translate(32 32) scale(0.945) translate(-32 -32)">
+    <!-- Living Bookmark Finn - Magical bookmark, remembers every page, glows near breakthroughs -->
+    <!-- Magic glow aura -->
+    <ellipse cx="32" cy="32" rx="24" ry="28" fill="url(#magicGlow)" opacity="0" />
+    <!-- Book it's peeking out of -->
+    <rect x="6" y="44" width="52" height="16" rx="2" fill="#1F063E" />
+    <rect x="8" y="45" width="2" height="14" fill="#FFAACF" />
+    <rect x="52" y="45" width="2" height="14" fill="#FFAACF" />
+    <!-- Main ribbon body -->
+    <path d="M28 4 L28 44 L24 44 L24 4 Q26 2, 28 4" fill="url(#ribbonMain)" />
+    <path d="M40 4 L40 44 L36 44 L36 4 Q38 2, 40 4" fill="url(#ribbonMain)" />
+    <!-- Center ribbon (main body) -->
+    <rect x="28" y="6" width="8" height="40" fill="url(#ribbonMain)" />
+    <!-- Shine on ribbon -->
+    <rect x="30" y="8" width="2" height="36" fill="url(#ribbonShine)" opacity="0.5" />
+    <!-- Decorative gold embroidery -->
+    <path d="M30 10 L34 14 L30 18 L34 22 L30 26 L34 30 L30 34 L34 38" stroke="url(#goldThread)" stroke-width="1" fill="none" />
+    <!-- Tassel at bottom - swaying -->
+    <rect x="29" y="44" width="6" height="4" fill="url(#goldThread)" />
+    <line x1="30" y1="48" x2="28" y2="56" stroke="#FF1A7D" stroke-width="1">
+      <animate attributeName="x2" values="28;26;28;30;28" dur="4.40s" repeatCount="indefinite" />
+    </line>
+    <line x1="32" y1="48" x2="32" y2="58" stroke="#FF1A7D" stroke-width="1">
+      <animate attributeName="x2" values="32;30;32;34;32" dur="4.40s" repeatCount="indefinite" />
+    </line>
+    <line x1="34" y1="48" x2="36" y2="56" stroke="#FF1A7D" stroke-width="1">
+      <animate attributeName="x2" values="36;34;36;38;36" dur="4.40s" repeatCount="indefinite" />
+    </line>
+    <!-- Cute face on bookmark! (it's alive!) with saccadic movement -->
+    <circle cx="30" cy="22" r="2" fill="#FF63A8" />
+    <circle cx="30" cy="22" r="1" fill="#160C31">
+      <animate attributeName="cx" values="30;30;30.5;30;29.5;30;30" dur="3.5s" calcMode="discrete" repeatCount="indefinite" />
+      <animate attributeName="cy" values="22;22;21.5;22;22;22.5;22" dur="4.5s" calcMode="discrete" repeatCount="indefinite" />
+    </circle>
+    <circle cx="30.5" cy="21.5" r="0.4" fill="white">
+      <animate attributeName="cx" values="30.5;30.5;31;30.5;30;30.5;30.5" dur="3.5s" calcMode="discrete" repeatCount="indefinite" />
+      <animate attributeName="cy" values="21.5;21.5;21;21.5;21.5;22;21.5" dur="4.5s" calcMode="discrete" repeatCount="indefinite" />
+    </circle>
+    <!-- Left eye blink -->
+    <ellipse cx="30" cy="22" rx="2" ry="0" fill="#237B6E">
+      <animate attributeName="ry" values="0;2;0" keyTimes="0;0.98;1" dur="5.3s" begin="0.7s" calcMode="discrete" repeatCount="indefinite" />
+    </ellipse>
+    <circle cx="34" cy="22" r="2" fill="#FF63A8" />
+    <circle cx="34" cy="22" r="1" fill="#160C31">
+      <animate attributeName="cx" values="34;34;34.5;34;33.5;34;34" dur="3.5s" calcMode="discrete" repeatCount="indefinite" />
+      <animate attributeName="cy" values="22;22;21.5;22;22;22.5;22" dur="4.5s" calcMode="discrete" repeatCount="indefinite" />
+    </circle>
+    <circle cx="34.5" cy="21.5" r="0.4" fill="white">
+      <animate attributeName="cx" values="34.5;34.5;35;34.5;34;34.5;34.5" dur="3.5s" calcMode="discrete" repeatCount="indefinite" />
+      <animate attributeName="cy" values="21.5;21.5;21;21.5;21.5;22;21.5" dur="4.5s" calcMode="discrete" repeatCount="indefinite" />
+    </circle>
+    <!-- Right eye blink -->
+    <ellipse cx="34" cy="22" rx="2" ry="0" fill="#237B6E">
+      <animate attributeName="ry" values="0;2;0" keyTimes="0;0.98;1" dur="5.3s" begin="0.7s" calcMode="discrete" repeatCount="indefinite" />
+    </ellipse>
+    <!-- Happy smile -->
+    <path d="M30 26 Q32 28, 34 26" stroke="#FF63A8" stroke-width="1" fill="none" />
+    <!-- Glowing sparkles (magic!) - twinkling -->
+    <circle cx="22" cy="16" r="1.5" fill="#FF63A8" opacity="0.8">
+      <animate attributeName="opacity" values="0.74;0.42;0.74" dur="4.20s" repeatCount="indefinite" />
+      <animate attributeName="r" values="1.5;2;1.5" dur="4.20s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="42" cy="20" r="1" fill="#FF63A8" opacity="0.7">
+      <animate attributeName="opacity" values="0.7;0.892;0.7;0.508;0.7" dur="4.08s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="20" cy="30" r="1" fill="#FF63A8" opacity="0.6">
+      <animate attributeName="opacity" values="0.593;0.785;0.593;0.337;0.593" dur="4.32s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="44" cy="34" r="1.5" fill="#FF63A8" opacity="0.8">
+      <animate attributeName="opacity" values="0.786;0.53;0.786;0.914;0.786" dur="4.16s" repeatCount="indefinite" />
+      <animate attributeName="r" values="1.5;1;1.5;2;1.5" dur="4.16s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="24" cy="40" r="0.8" fill="#76FCD4" opacity="0.5">
+      <animate attributeName="opacity" values="0.5;0.8;0.5" dur="4.40s" repeatCount="indefinite" />
+    </circle>
+    <!-- Small stars -->
+    <path d="M18 12 L19 14 L21 14 L19.5 15.5 L20 18 L18 16.5 L16 18 L16.5 15.5 L15 14 L17 14 Z" fill="#FF1A7D" opacity="0.7" />
+    <path d="M46 28 L47 30 L49 30 L47.5 31.5 L48 34 L46 32.5 L44 34 L44.5 31.5 L43 30 L45 30 Z" fill="#FF1A7D" opacity="0.6" />
+    <path d="M25 8v33m12-32v34m-8 7 1 4m4-4 2 4" fill="none" stroke="#FF76B3" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" opacity="0.76" />
+    <path d="M12 52h38m-38 1.5h35" fill="none" stroke="#4FF9C3" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.51" />
+    <path d="M14 51v3" fill="none" stroke="#4FF9C3" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+    <path d="M47 51v3" fill="none" stroke="#4FF9C3" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+  </g>
 </svg>

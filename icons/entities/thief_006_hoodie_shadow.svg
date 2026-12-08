@@ -1,81 +1,27 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Thief 006: Hoodie Shadow (Normal) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Hoodie Shadow</title>
   <defs>
-    <!-- Hoodie Fabric Gradient -->
-    <linearGradient id="hoodieGrey" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#546E7A"/>
-      <stop offset="100%" stop-color="#536681"/>
-    </linearGradient>
-    
-    <!-- Deep Shadow Gradient -->
-    <radialGradient id="faceShadow" cx="50%" cy="50%" r="50%">
-      <stop offset="70%" stop-color="#000000"/>
-      <stop offset="100%" stop-color="#263238"/>
-    </radialGradient>
-
-    <filter id="fabricGrain" x="0%" y="0%" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise"/>
-      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.1 0"/>
-      <feComposite in="SourceGraphic" operator="in"/>
-    </filter>
+    <linearGradient id="body" x1="0%" y1="0%" x2="84%" y2="100%"><stop stop-color="#BC92EA"/><stop offset=".46" stop-color="#643399"/><stop offset="1" stop-color="#2B0F49"/></linearGradient>
+    <linearGradient id="accent" x1="0%" y1="8%" x2="76%" y2="100%"><stop stop-color="#8DF9D3"/><stop offset=".5" stop-color="#34EEA8"/><stop offset="1" stop-color="#17D594"/></linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#DEF0F5"/><stop offset=".62" stop-color="#9ED8D6"/><stop offset="1" stop-color="#36AAA3"/></linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#87F5D6" stop-opacity=".85"/><stop offset=".45" stop-color="#1EB489" stop-opacity=".48"/><stop offset="1" stop-color="#2A535D" stop-opacity=".84"/></linearGradient>
   </defs>
-
-  <!-- Background Space -->
-  <rect x="0" y="0" width="512" height="512" fill="#394e69" rx="32" opacity="0"/>
-
-  <g transform="translate(256, 256)">
-    
-    <!-- Subtle breathing/hover -->
-    <animateTransform attributeName="transform" type="translate" values="256,256; 256,253; 256,256" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 .55 1; 0.45 0 .55 1"/>
-
-    <!-- Hood Shape -->
-    <!-- Shoulders -->
-    <path d="M-120,80 Q-60,50 0,50 Q60,50 120,80 L120,150 H-120 Z" fill="url(#hoodieGrey)"/>
-    
-    <!-- Main Hood Cowl -->
-    <path d="M0,-150 C-100,-150 -130,-50 -130,0 C-130,80 -80,100 -50,110 C-20,120 20,120 50,110 C80,100 130,80 130,0 C130,-50 100,-150 0,-150 Z" fill="url(#hoodieGrey)">
-        <!-- Fabric Ripple -->
-        <animate attributeName="d" 
-        values="M0,-150 C-100,-150 -130,-50 -130,0 C-130,80 -80,100 -50,110 C-20,120 20,120 50,110 C80,100 130,80 130,0 C130,-50 100,-150 0,-150 Z;
-                M0,-150 C-105,-150 -125,-50 -125,0 C-125,80 -80,105 -50,110 C-20,115 20,115 50,110 C80,105 125,80 125,0 C125,-50 105,-150 0,-150 Z;
-                M0,-150 C-100,-150 -130,-50 -130,0 C-130,80 -80,100 -50,110 C-20,120 20,120 50,110 C80,100 130,80 130,0 C130,-50 100,-150 0,-150 Z"
-        dur="5s" repeatCount="indefinite"/>
-    </path>
-    
-    <!-- Texture Overlay -->
-    <path d="M0,-150 C-100,-150 -130,-50 -130,0 C-130,80 -80,100 -50,110 C-20,120 20,120 50,110 C80,100 130,80 130,0 C130,-50 100,-150 0,-150 Z" fill="black" opacity="0.2" filter="url(#fabricGrain)"/>
-
-    <!-- Face Void -->
-    <ellipse cx="0" cy="10" rx="60" ry="70" fill="url(#faceShadow)"/>
-    
-    <!-- Eyes -->
-    <g transform="translate(0, 10)">
-        <!-- Left Eye -->
-        <path d="M-30,-10 Q-20,-15 -10,-10 Q-20,0 -30,-10 Z" fill="white" opacity="0.9">
-             <animate attributeName="d" values="M-30,-10 Q-20,-15 -10,-10 Q-20,0 -30,-10 Z; M-30,-10 Q-20,-10 -10,-10 Q-20,-10 -30,-10 Z; M-30,-10 Q-20,-15 -10,-10 Q-20,0 -30,-10 Z" dur="0.2s" begin="3s; 8s" fill="freeze"/>
-        </path>
-        
-        <!-- Right Eye -->
-         <path d="M30,-10 Q20,-15 10,-10 Q20,0 30,-10 Z" fill="white" opacity="0.9">
-             <animate attributeName="d" values="M30,-10 Q20,-15 10,-10 Q20,0 30,-10 Z; M30,-10 Q20,-10 10,-10 Q20,-10 30,-10 Z; M30,-10 Q20,-15 10,-10 Q20,0 30,-10 Z" dur="0.2s" begin="3s; 8s" fill="freeze"/>
-         </path>
+  <ellipse cx="32" cy="55" rx="21" ry="2.3" fill="#170C32" opacity="0.27"/>
+  <path d="M19 43 12 50l-5 1 4 4 14 2 21-1 11-2 1-4-9-1-8-6Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 32q-1-9 5-17L31 7q8 2 14 7 7 7 7 17 0 11-7 16-6 4-13 4-18-1-18-19Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 29q3-10 14-16 13 4 17 15l1 7-6 10-11 3-8-3-5-9Z" fill="url(#glass)" stroke="#180C34" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23 29q3-6 9-7 9 2 11 9t-6 11l-5 1-5-1q-7-5-4-13Z" fill="#203149" stroke="#9186B8" stroke-width="0.74" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 29q1-9 13-16m2-3q10 3 15 12m-22 26-9 4m25-6 11 5" fill="none" stroke="url(#shine)" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+  <path d="M22 47l-3 7m24-8 3 7" fill="none" stroke="#180C34" stroke-width="1.52" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <circle cx="19" cy="54" r="1.1" fill="url(#accent)" opacity="1"/>
+  <circle cx="46" cy="53" r="1.12" fill="url(#accent)" opacity="1"/>
+  <g opacity="1" transform="translate(0 33.2)">
+      <g opacity="1">
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .1;1 1;1 1" keyTimes="0;.64;.67;.70;1" dur="6.6s" repeatCount="indefinite"/>
+      <g opacity="1" transform="translate(0 -33.2)">
+      <path d="M25 33q3-2 5 0-2 2-4 1Zm10 0q2-2 5 0l-2 1q-2 1-3-1Z" fill="url(#accent)"/>
     </g>
-
-    <!-- Drawstrings -->
-    <path d="M-40,110 Q-45,130 -40,180" stroke="#CFD8DC" stroke-width="4" fill="none" stroke-linecap="round">
-        <animate attributeName="d" values="M-40,110 Q-45,130 -40,180; M-40,110 Q-35,130 -50,175; M-40,110 Q-45,130 -40,180" dur="2s" repeatCount="indefinite"/>
-    </path>
-    <path d="M40,110 Q45,130 40,180" stroke="#CFD8DC" stroke-width="4" fill="none" stroke-linecap="round">
-        <animate attributeName="d" values="M40,110 Q45,130 40,180; M40,110 Q50,130 30,175; M40,110 Q45,130 40,180" dur="2.5s" repeatCount="indefinite"/>
-    </path>
-    
-    <!-- Plastic Aglets on strings -->
-    <rect x="-43" y="170" width="6" height="15" fill="#FFF">
-         <animateTransform attributeName="transform" type="translate" values="0,0; -5,0; 0,0" dur="2s" repeatCount="indefinite"/>
-    </rect>
-     <rect x="37" y="170" width="6" height="15" fill="#FFF">
-          <animateTransform attributeName="transform" type="translate" values="0,0; -5,0; 0,0" dur="2.5s" repeatCount="indefinite"/>
-     </rect>
-
-  </g>
+    </g>
+    </g>
+  <circle cx="32" cy="39" r="0.63" fill="url(#shine)" opacity="0.7"/>
 </svg>

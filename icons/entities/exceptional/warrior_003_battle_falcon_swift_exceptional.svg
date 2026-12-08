@@ -1,95 +1,70 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- EXCEPTIONAL Battle Falcon Swift - Pink/Magenta phoenix variant -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Battle Falcon Swift (Exceptional)</title>
   <defs>
-    <linearGradient id="phoenixBody" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FF64C8"/>
-      <stop offset="100%" style="stop-color:#C83296"/>
+    <linearGradient id="warrior-003-battle-falcon-swift-exceptional-barring" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#FFFDC4" />
+      <stop offset="0.5" stop-color="#FBF333" />
+      <stop offset="1" stop-color="#F0E40E" />
     </linearGradient>
-    <linearGradient id="phoenixWing" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFB0E0"/>
-      <stop offset="100%" style="stop-color:#FF64C8"/>
+    <linearGradient id="warrior-003-battle-falcon-swift-exceptional-mantle" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#FAF036" />
+      <stop offset="0.5" stop-color="#C2A91E" />
+      <stop offset="1" stop-color="#684F31" />
     </linearGradient>
-    <linearGradient id="phoenixFlame" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" style="stop-color:#FF64C8"/>
-      <stop offset="50%" style="stop-color:#FFB0E0"/>
-      <stop offset="100%" style="stop-color:#FFFFFF"/>
+    <linearGradient id="warrior-003-battle-falcon-swift-exceptional-primaries" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#FBF03B" />
+      <stop offset="0.5" stop-color="#C3AB1E" />
+      <stop offset="1" stop-color="#725732" />
     </linearGradient>
-    <filter id="flameGlow">
-      <feGaussianBlur stdDeviation="2" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="warrior-003-battle-falcon-swift-exceptional-coverts" x1="5%" y1="4%" x2="96%" y2="100%">
+      <stop offset="0" stop-color="#FEF671" />
+      <stop offset="0.5" stop-color="#F8EC1A" />
+      <stop offset="1" stop-color="#94752D" />
+    </linearGradient>
   </defs>
-  
-  <!-- Flame aura -->
-  <ellipse cx="32" cy="32" rx="26" ry="24" fill="#FF64C8" opacity="0.15" filter="url(#flameGlow)"/>
-  
-  <!-- Flame trail - dancing flames behind phoenix -->
-  <path d="M8 44 Q4 38, 8 32 Q6 26, 10 28" fill="url(#phoenixFlame)" opacity="0.6">
-    <animate attributeName="d" values="M8 44 Q4 38, 8 32 Q6 26, 10 28;M8 44 Q2 36, 6 30 Q4 24, 8 26;M8 44 Q6 40, 10 34 Q8 28, 12 30;M8 44 Q4 38, 8 32 Q6 26, 10 28" dur="1.2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.6;0.9;0.5;0.7;0.6" dur="1.2s" repeatCount="indefinite"/>
-  </path>
-  <path d="M12 48 Q8 42, 12 36" fill="url(#phoenixFlame)" opacity="0.4">
-    <animate attributeName="d" values="M12 48 Q8 42, 12 36;M12 48 Q6 40, 10 34;M12 48 Q10 44, 14 38;M12 48 Q8 42, 12 36" dur="1.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.4;0.7;0.3;0.5;0.4" dur="1.5s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Wing (spread wide, flame-like feathers) -->
-  <path d="M10 20 Q2 30, 8 40 Q16 36, 18 30 Q14 24, 10 20" fill="url(#phoenixWing)"/>
-  <path d="M8 24 L4 28 M8 30 L2 34 M10 36 L6 40" stroke="#FFD0F0" stroke-width="1" opacity="0.6"/>
-  
-  <!-- Body (sleek, fierce) -->
-  <ellipse cx="32" cy="34" rx="10" ry="8" fill="url(#phoenixBody)"/>
-  
-  <!-- Flame feathers on back - breathing fire -->
-  <path d="M26 28 Q24 22, 28 26 Q26 20, 30 24 Q28 18, 32 22" fill="url(#phoenixFlame)" opacity="0.7">
-    <animate attributeName="d" values="M26 28 Q24 22, 28 26 Q26 20, 30 24 Q28 18, 32 22;M26 28 Q22 20, 26 24 Q24 18, 28 22 Q26 16, 30 20;M26 28 Q26 24, 30 28 Q28 22, 32 26 Q30 20, 34 24;M26 28 Q24 22, 28 26 Q26 20, 30 24 Q28 18, 32 22" dur="1s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.7;0.9;0.5;0.8;0.7" dur="1s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Head -->
-  <circle cx="42" cy="26" r="8" fill="url(#phoenixBody)"/>
-  
-  <!-- Crest (flame-like) - dancing fire crown -->
-  <path d="M38 18 Q36 12, 40 14 Q38 8, 42 12 Q40 6, 46 10" fill="url(#phoenixFlame)">
-    <animate attributeName="d" values="M38 18 Q36 12, 40 14 Q38 8, 42 12 Q40 6, 46 10;M38 18 Q34 10, 38 12 Q36 6, 44 10 Q42 4, 48 8;M38 18 Q38 14, 42 16 Q40 10, 40 14 Q38 8, 44 12;M38 18 Q36 12, 40 14 Q38 8, 42 12 Q40 6, 46 10" dur="0.8s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Sharp fierce eye with saccadic movement and blinking -->
-  <ellipse cx="44" cy="24" rx="2.5" ry="2" fill="white"/>
-  <ellipse cx="44.5" cy="24" rx="1.5" ry="1.5" fill="#880044">
-    <animate attributeName="cx" values="44.5;44.5;45.5;44.5;43.5;44.5;44.5" dur="3.8s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="24;24;23;24;24;25;24" dur="4.7s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  <circle cx="45" cy="23.5" r="0.5" fill="white">
-    <animate attributeName="cx" values="45;45;46;45;44;45;45" dur="3.8s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="23.5;23.5;22.5;23.5;23.5;24.5;23.5" dur="4.7s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <ellipse cx="44" cy="24" rx="2.5" ry="0" fill="#FFE0E8">
-    <animate attributeName="ry" values="0;2;0" keyTimes="0;0.98;1" dur="4.1s" begin="1.5s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Sharp beak -->
-  <path d="M50 26 L56 28 L50 30 Z" fill="#FFD700"/>
-  <line x1="50" y1="28" x2="54" y2="28" stroke="#FFA000" stroke-width="0.5"/>
-  
-  <!-- Tail (flowing flame) - majestic fire dance -->
-  <path d="M22 38 Q14 42, 10 38 Q6 44, 8 50 Q12 46, 14 50 Q16 44, 20 42" 
-        fill="url(#phoenixFlame)" opacity="0.8">
-    <animate attributeName="d" values="M22 38 Q14 42, 10 38 Q6 44, 8 50 Q12 46, 14 50 Q16 44, 20 42;M22 38 Q12 40, 8 36 Q4 42, 6 48 Q10 44, 12 48 Q14 42, 18 40;M22 38 Q16 44, 12 40 Q8 46, 10 52 Q14 48, 16 52 Q18 46, 22 44;M22 38 Q14 42, 10 38 Q6 44, 8 50 Q12 46, 14 50 Q16 44, 20 42" dur="1.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.8;1;0.6;0.9;0.8" dur="1.5s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Talons -->
-  <path d="M30 42 L28 48 L26 52 M30 42 L30 50 L30 54 M30 42 L32 48 L34 52" 
-        stroke="#880044" stroke-width="1.5" stroke-linecap="round"/>
-  
-  <!-- Sparkles -->
-  <circle cx="6" cy="26" r="1" fill="white" opacity="0.9"/>
-  <circle cx="56" cy="18" r="0.8" fill="#FFD0F0" opacity="0.7"/>
-  <circle cx="18" cy="50" r="1.2" fill="white" opacity="0.6"/>
-  <circle cx="48" cy="10" r="0.6" fill="white" opacity="0.8"/>
+  <g transform="translate(2.56 2.56) scale(.92)">
+    <g>
+      <animateTransform attributeName="transform" values="0 0;.45 -1;0 0;-.38 .32;0 0" dur="6.9s" repeatCount="indefinite" type="translate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+      <!-- Far wing extends from the dorsal shoulder and narrows toward the primary tips. -->
+      <g>
+        <animateTransform attributeName="transform" values="0 35 29;-5.7 35 29;2.1 35 29;0 35 29" dur="4.8s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        <path d="M32 29Q39 23 43 15 48 9 56 7L59 7Q56 12 51 15l4-1q-2 4-6 7l4-1q-2 4-6 6l3 .2q-4 4-10 5Z" fill="url(#warrior-003-battle-falcon-swift-exceptional-primaries)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M35 28Q45 21 51 13m-13 13 10-6m-8 9 6-4" fill="none" opacity="0.76" stroke="#FE7AB3" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+      <path d="M21 33Q17 35 9 44q3 .9 7-.8l-4 4q6-1 9-5l-1 4q5-2 8-8Z" fill="url(#warrior-003-battle-falcon-swift-exceptional-mantle)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M12 43l9-5m-6 7 9-7m-6 3.4 3 .7" fill="none" opacity="0.78" stroke="#FE7AB3" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M13 44Q21 39 24 33 30 25 41 25l4 4q-3 9-11 13-9 5-21 2Z" fill="url(#warrior-003-battle-falcon-swift-exceptional-barring)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M20 40q6-10 15-12l7 1-3 4q-10 1-19 7Z" fill="url(#warrior-003-battle-falcon-swift-exceptional-mantle)" />
+      <path d="M25 42q5 1 12-3m-7 4 2 .3m6-7 3 .5m-9-.2 2 1m1-3.1 2 .8" fill="none" opacity="0.78" stroke="#88245E" stroke-width="0.64" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M31 42l1 2 3-.8m-7 1 2 .1" fill="none" opacity="1" stroke="#C41665" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+      <!-- Near wing shoulder, elbow and wrist remain connected as the primaries articulate. -->
+      <g>
+        <animateTransform attributeName="transform" values="0 34 32;8.2 34 32;-4.3 34 32;0 34 32" dur="4.8s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        <g>
+          <animateTransform attributeName="transform" values="0 17 21;5.4 17 21;-5 17 21;0 17 21" dur="4.8s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+          <path d="M25 24Q17 15 6 13q.4 4 9 8l-8-3q1 3 8 7l-6-2q2 4 8 6l-4-.4q3 4 10 5l4-5Z" fill="url(#warrior-003-battle-falcon-swift-exceptional-primaries)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+          <path d="M7 15l11 6m-10-.6 12 6m-11-3 13 6m-8-.6 9 3" fill="none" opacity="0.65" stroke="#FE7AB3" stroke-width="0.61" stroke-linejoin="round" stroke-linecap="round" />
+        </g>
+        <path d="M18 20q4-2 7 0 8 5 13 11l-4 5q-7 2-15-5l1-4-3-4Z" fill="url(#warrior-003-battle-falcon-swift-exceptional-coverts)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M20 21q7 1 14 9m-15-7q4 5 8 6m-7-4 2 6m1-5 2 5m2-4 3 5m.9-2 3 3" fill="none" opacity="0.78" stroke="#FE7AB3" stroke-width="0.64" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M25 32q4 3 8 2" fill="none" opacity="0.75" stroke="#88245E" stroke-width="0.77" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+      <g>
+        <animateTransform attributeName="transform" values="0 44 31;2 44 31;-1.7 44 31;0 44 31" dur="6.6s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
+        <path d="M39 32q-1-4 1-8 4-5 10-4 4 1 4 5l-1 5-6 6-6-.2Z" fill="url(#warrior-003-battle-falcon-swift-exceptional-mantle)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M48 23q5-.4 5 1l.7 2.7-4.1 2-1.6 3.4-3.7 1.6-2.6-.7q3-2.4 4.7-6Z" fill="url(#warrior-003-battle-falcon-swift-exceptional-barring)" />
+        <path d="M48.2 24.7q-.2 3.1-3.4 5.2l-.4 2.7 2.8-1.3 2.1-4.2Z" fill="#88245E" />
+        <path d="M52 24.9q4-.4 5.6 2.3L54 28l-1.2 2.2-1-1.8Z" fill="#FE2C82" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M41.1 24.2q3.5-2.6 7.3-2.2m4.5 3.7 2.3 .4" fill="none" opacity="0.8" stroke="#FE7AB3" stroke-width="0.69" stroke-linejoin="round" stroke-linecap="round" />
+        <ellipse cx="49.05" cy="24.7" rx="1.9000000000000001" ry="1.77" fill="#38234B" />
+        <ellipse cx="49.05" cy="24.7" rx="1.35" ry="1.23" fill="#23F7AD" />
+        <ellipse cx="49.32" cy="24.82" rx="0.7425000000000002" ry="0.8364" fill="#433032" />
+        <ellipse cx="48.669999999999995" cy="24.05" rx="0.36450000000000005" ry="0.2829" fill="#CBFEE7" />
+        <ellipse cx="49.05" cy="24.74" rx="1.5" ry="0" fill="#88245E">
+          <animate attributeName="ry" values="0;0;1.43;0;0" keyTimes="0;.88;.9;.93;1" dur="6.3s" repeatCount="indefinite" />
+        </ellipse>
+        <path d="M42 25l2.2-.5m-2.8 2.3 2.3-.6" fill="none" opacity="0.97" stroke="#FE64A7" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+    </g>
+  </g>
 </svg>

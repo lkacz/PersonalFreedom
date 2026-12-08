@@ -33,7 +33,7 @@ class UserSelectionDialog(StyledDialog):
     def _build_content(self, layout: QtWidgets.QVBoxLayout):
         # Instruction
         label = QtWidgets.QLabel("Choose your profile:")
-        label.setStyleSheet("font-weight: bold; font-size: 13px; color: #E0E0E0;")
+        label.setStyleSheet("font-weight: bold; font-size: 13px;")
         layout.addWidget(label)
 
         # User List

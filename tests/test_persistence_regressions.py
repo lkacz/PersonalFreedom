@@ -12,7 +12,7 @@ import focus_blocker_qt
 from core_logic import BlockerCore, EnforcementMode, atomic_write_json
 from focus_blocker_qt import FocusBlockerWindow, SettingsTab
 from game_state import GameStateManager
-from gamification import get_bookmark_entity_status
+from gamification import claim_daily_login, get_bookmark_entity_status, get_work_day_date, switch_story
 from productivity_ai import FocusGoals
 
 
@@ -32,6 +32,175 @@ def test_atomic_write_leaves_the_existing_file_when_replace_fails(tmp_path, monk
 
     assert json.loads(target.read_text(encoding="utf-8")) == {"saved": True}
     assert list(tmp_path.iterdir()) == [target]
+
+
+def test_restart_adventure_keeps_tracking_data_and_restarts_all_heroes(temporary_profile, qtbot):
+    profile = temporary_profile
+    config = json.loads(profile.config_path.read_text(encoding="utf-8"))
+    item = {"item_id": "old-helmet", "slot": "Helmet"}
+    old_hero = {
+        "inventory": [item], "equipped": {"Helmet": item}, "story_decisions": {"robot_pl_2": "A"},
+        "chapters_read": [1, 2], "diary": [{"story": "Old adventure"}], "max_power_reached": 1500,
+    }
+    kept = {
+        "enforcement_mode_configured": True, "skip_onboarding": True, "collapsed_sections": {"sets": True},
+        "last_daily_gear_roll": "2026-01-03", "first_launch_complete": True,
+        "sleep_reward_dates": ["2026-01-03"], "sleep_schedule_start": "21:45",
+    }
+    config.update(
+        weight_entries=[{"date": "2026-01-01", "weight": 71.2, "note": "Recorded weight"}],
+        activity_entries=[{"date": "2026-01-02", "duration": 30, "note": "Walk"}],
+        sleep_entries=[{"date": "2026-01-03", "sleep_hours": 7.5, "score": 85, "note": "Slept well"}],
+        water_entries=[{"date": "2026-01-04", "glasses": 2}],
+        weight_milestones=["first_entry"], blacklist=["example.test"], water_lottery_attempts=30,
+        legacy_health_records=[{"date": "2025-11-30", "value": 2}],
+        adhd_buster={
+            **kept, **old_hero, "story_edition": 2, "active_story": "robot", "selected_story": "robot",
+            "story_heroes": {"robot": old_hero, "scientist": old_hero}, "free_hero": old_hero,
+            "previous_story_progress": {"chapters_read": [1, 2, 3]}, "unlocked_stories": ["robot", "scientist"],
+            "hero": {"level": 9, "xp": 480}, "total_xp": 4000, "xp_history": [{"xp": 50}], "coins": 900,
+            "materials": 34, "scrap": 5, "entitidex": {"collected": {"robot_001": True}},
+            "city": {"resources": {"wood": 400}}, "daily_challenges": [{"completed": True, "claimed": True}],
+            "weekly_challenges": [{"progress": 20}], "streak_freeze_tokens": 2,
+        },
+    )
+    atomic_write_json(profile.config_path, config)
+    profile.load_config(strict=True)
+    profile.stats.update(
+        total_focus_time=3000, sessions_completed=2, session_notes=[{"note": "Finished project"}],
+        eye_protection={"history": [{"completed_at": "2026-01-04T10:30:00", "duration": 60}]},
+    )
+    profile.save_stats()
+    FocusGoals(profile.goals_path).add_goal("Read daily", "daily", 1800)
+    bypass_path = profile.config_path.with_name("bypass_attempts.json")
+    atomic_write_json(bypass_path, {"history": [{"site": "example.test", "count": 2}]})
+    sidecar_bytes = {p: p.read_bytes() for p in (profile.stats_path, profile.goals_path, bypass_path)}
+    live_state = profile.adhd_buster
+    manager = GameStateManager(profile)
+
+    with qtbot.waitSignal(manager.full_refresh_required, timeout=1000):
+        assert manager.reset_adventure()
+    assert profile.adhd_buster is live_state
+    assert {p: p.read_bytes() for p in sidecar_bytes} == sidecar_bytes
+
+    saved = json.loads(profile.config_path.read_text(encoding="utf-8"))
+    gameplay_fields = {"adhd_buster", "_last_modified", "water_lottery_attempts"}
+    assert {k: v for k, v in saved.items() if k not in gameplay_fields} == {
+        k: v for k, v in config.items() if k not in gameplay_fields
+    }
+    reloaded = BlockerCore(profile.username)
+    game = reloaded.adhd_buster
+    assert reloaded.water_lottery_attempts == 0
+    assert game["active_story"] == "underdog"
+    assert game["unlocked_stories"] == ["underdog"]
+    assert game["hero"] == {"level": 1, "xp": 0}
+    assert game["coins"] == 200 and game["total_xp"] == 0
+    assert not game["xp_history"] and not game["entitidex"]
+    assert {k: game[k] for k in kept} == kept
+    assert set(game["story_heroes"]) == {"underdog"}
+    assert not game["free_hero"]["inventory"]
+    for field in ("city", "materials", "scrap", "daily_challenges", "weekly_challenges",
+                  "streak_freeze_tokens", "previous_story_progress"):
+        assert field not in game
+    for story in ("underdog", "robot", "scientist"):
+        assert switch_story(game, story)
+        assert not game["inventory"] and not game["equipped"]
+        assert not game["story_decisions"] and not game["diary"] and not game["chapters_read"]
+        assert game["max_power_reached"] == 0
+
+
+def test_restart_adventure_keeps_legacy_records_through_later_writes(temporary_profile):
+    profile = temporary_profile
+    other_profile = BlockerCore("Other Profile")
+    other_profile.adhd_buster["coins"] = 867
+    assert other_profile.save_config()
+    other_config = other_profile.config_path.read_bytes()
+    records = [{"date": "2025-11-30", "dose": 2, "note": "Legacy record"}]
+    config = json.loads(profile.config_path.read_text(encoding="utf-8"))
+    config.update(legacy_health_records=records)
+    atomic_write_json(profile.config_path, config)
+
+    # Reset reads fields that were written after the profile was loaded.
+    assert profile.reset_adventure()
+    profile.adhd_buster["coins"] += 5
+    profile.water_entries.append({"date": "2026-01-05", "glasses": 1})
+    assert profile.save_config()
+    reloaded = BlockerCore(profile.username)
+    reloaded.activity_entries.append({"date": "2026-01-05", "duration": 20})
+    assert reloaded.save_config()
+
+    saved = json.loads(profile.config_path.read_text(encoding="utf-8"))
+    assert saved["legacy_health_records"] == records
+    assert saved["water_entries"] == profile.water_entries
+    assert saved["activity_entries"] == reloaded.activity_entries
+    assert other_profile.config_path.read_bytes() == other_config
+
+
+@pytest.mark.parametrize("legacy_game", [None, {"story_heroes": None, "free_hero": None}])
+def test_restart_adventure_recovers_empty_legacy_sections(temporary_profile, legacy_game):
+    profile = temporary_profile
+    weight_log = [{"date": "2026-01-03", "weight": 67.2}]
+    config = {
+        "_schema_version": 1, "adhd_buster": legacy_game, "weight_entries": weight_log,
+        "activity_entries": None, "sleep_entries": None, "water_entries": None,
+    }
+    atomic_write_json(profile.config_path, config)
+    reloaded = BlockerCore(profile.username)
+    assert reloaded.weight_entries == weight_log
+    assert reloaded.reset_adventure()
+
+    restarted = BlockerCore(profile.username)
+    assert restarted.weight_entries == weight_log
+    assert restarted.adhd_buster["active_story"] == "underdog"
+    assert not restarted.adhd_buster["inventory"]
+
+
+def test_restart_adventure_keeps_same_day_reward_claims_from_legacy_heroes(temporary_profile):
+    profile = temporary_profile
+    today = get_work_day_date()
+    profile.adhd_buster.update(
+        story_heroes={"warrior": {"last_daily_reward_date": today, "inventory": [{"item_id": "old"}]}},
+        last_login_date=today, login_streak=3, total_logins=15, xp=30, coins=900,
+    )
+    assert profile.save_config()
+    assert profile.reset_adventure()
+
+    game = BlockerCore(profile.username).adhd_buster
+    assert game["last_daily_gear_roll"] == today
+    assert claim_daily_login(game)["already_claimed"]
+    assert "login_streak" not in game and "total_logins" not in game and "xp" not in game
+    assert not game["inventory"]
+
+
+def test_restart_adventure_preserves_live_state_when_atomic_save_fails(temporary_profile, monkeypatch):
+    profile = temporary_profile
+    profile.adhd_buster["coins"] = 900
+    profile.water_lottery_attempts = 12
+    assert profile.save_config()
+    original_config = profile.config_path.read_bytes()
+    original_state = profile.adhd_buster.copy()
+    manager = GameStateManager(profile)
+    refresh = Mock()
+    manager.full_refresh_required.connect(refresh)
+    monkeypatch.setattr(core_logic.os, "replace", Mock(side_effect=PermissionError("File locked")))
+
+    with pytest.raises(PermissionError):
+        manager.reset_adventure()
+
+    assert profile.adhd_buster == original_state
+    assert profile.water_lottery_attempts == 12
+    assert profile.config_path.read_bytes() == original_config
+    refresh.assert_not_called()
+
+
+def test_restart_adventure_skips_a_blocking_session_or_reward_batch(temporary_profile):
+    profile = temporary_profile
+    manager = GameStateManager(profile)
+    profile.is_blocking = True
+    assert not manager.reset_adventure()
+    profile.is_blocking = False
+    with manager.batch():
+        assert not manager.reset_adventure()
 
 
 def test_export_sanitizes_config_snapshots(temporary_profile, tmp_path):

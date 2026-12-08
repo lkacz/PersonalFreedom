@@ -1,149 +1,196 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- University Level 3 - Futuristic AI Academy with holograms -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>University, level 3</title>
   <defs>
-    <linearGradient id="techWall" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#263238"/>
-      <stop offset="50%" style="stop-color:#37474F"/>
-      <stop offset="100%" style="stop-color:#263238"/>
-    </linearGradient>
-    <linearGradient id="holoGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#00E5FF" stop-opacity="0.4"/>
-      <stop offset="50%" style="stop-color:#00BCD4" stop-opacity="0.2"/>
-      <stop offset="100%" style="stop-color:#00E5FF" stop-opacity="0.4"/>
-    </linearGradient>
-    <radialGradient id="aiCore" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#E040FB" stop-opacity="0.8"/>
-      <stop offset="100%" style="stop-color:#7C4DFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="quantumDome" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" style="stop-color:#7C4DFF"/>
-      <stop offset="50%" style="stop-color:#9575CD"/>
-      <stop offset="100%" style="stop-color:#B39DDB"/>
-    </linearGradient>
-    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4da6ff"/>
-      <stop offset="100%" style="stop-color:#87ceeb"/>
-    </linearGradient>
-    <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#7cb342"/>
-      <stop offset="100%" style="stop-color:#558b2f"/>
-    </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="2" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.3"/>
-    </filter>
+    <linearGradient id="university-l3-sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#45426B"/> <stop offset="50%" stop-color="#738AA7"/> <stop offset="100%" stop-color="#B4D3D0"/></linearGradient>
+    <linearGradient id="university-l3-ground" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#8398A4"/> <stop offset="50%" stop-color="#5A767F"/> <stop offset="100%" stop-color="#343E5D"/></linearGradient>
+    <radialGradient id="university-l3-light" gradientUnits="userSpaceOnUse" cx="21" cy="21" r="52"><stop stop-color="#C4ECEB" stop-opacity=".45"/><stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/></radialGradient>
+    <linearGradient id="university-l3-flagstone" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="50%" stop-color="#9E82C9"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="university-l3-clocktower-wall" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF3D2"/> <stop offset="100%" stop-color="#725786"/></linearGradient>
+    <linearGradient id="university-l3-right-college-front" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF3D2"/> <stop offset="100%" stop-color="#725786"/></linearGradient>
+    <linearGradient id="university-l3-right-college-roof" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#B2FFFF"/> <stop offset="50%" stop-color="#05FFFD"/> <stop offset="100%" stop-color="#19638C"/></linearGradient>
+    <linearGradient id="university-l3-left-college-front" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF3D2"/> <stop offset="100%" stop-color="#725786"/></linearGradient>
+    <linearGradient id="university-l3-left-college-roof" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#B2FFFF"/> <stop offset="50%" stop-color="#05FFFD"/> <stop offset="100%" stop-color="#19638C"/></linearGradient>
+    <linearGradient id="university-l3-great-hall-front" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF3D2"/> <stop offset="100%" stop-color="#725786"/></linearGradient>
+    <linearGradient id="university-l3-great-hall-roof" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#B2FFFF"/> <stop offset="50%" stop-color="#05FFFD"/> <stop offset="100%" stop-color="#19638C"/></linearGradient>
+    <linearGradient id="finish-university-l3-cyan" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#B2FFFF"/><stop offset=".34" stop-color="#05FFFD"/><stop offset=".68" stop-color="#168CBC"/><stop offset="1" stop-color="#19638C"/></linearGradient>
+    <linearGradient id="finish-university-l3-pink" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFD0E4"/><stop offset=".34" stop-color="#FF006E"/><stop offset=".68" stop-color="#AA176B"/><stop offset="1" stop-color="#742854"/></linearGradient>
+    <linearGradient id="finish-university-l3-violet" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BA91FF"/><stop offset=".34" stop-color="#754ACD"/><stop offset=".68" stop-color="#403178"/><stop offset="1" stop-color="#240046"/></linearGradient>
   </defs>
-  
-  <!-- Background: Blue sky -->
-  <rect width="128" height="128" fill="url(#sky)"/>
-  
-  <!-- Distant hills -->
-  <path d="M-10,78 Q30,65 64,72 Q98,79 138,68 L138,88 L-10,88 Z" fill="#8bc34a" opacity="0.6"/>
-  
-  <!-- Main ground -->
-  <path d="M-10,128 L-10,88 Q30,82 64,85 Q98,88 138,82 L138,128 Z" fill="url(#grass)"/>
-  
-  <!-- Hovering pathway (anti-grav) -->
-  <ellipse cx="64" cy="118" rx="20" ry="4" fill="#00E5FF" opacity="0.3"/>
-  <rect x="52" y="114" width="24" height="6" fill="#37474F" rx="2"/>
-  
-  <!-- Left floating wing -->
-  <rect x="2" y="50" width="28" height="60" fill="url(#techWall)" filter="url(#dropShadow)" rx="4"/>
-  <rect x="4" y="54" width="24" height="52" fill="url(#holoGlass)"/>
-  <line x1="16" y1="54" x2="16" y2="106" stroke="#00E5FF" stroke-width="1" opacity="0.6"/>
-  <ellipse cx="16" cy="46" rx="10" ry="3" fill="#00E5FF" opacity="0.2"/>
-  
-  <!-- Right floating wing -->
-  <rect x="98" y="50" width="28" height="60" fill="url(#techWall)" filter="url(#dropShadow)" rx="4"/>
-  <rect x="100" y="54" width="24" height="52" fill="url(#holoGlass)"/>
-  <line x1="112" y1="54" x2="112" y2="106" stroke="#00E5FF" stroke-width="1" opacity="0.6"/>
-  <ellipse cx="112" cy="46" rx="10" ry="3" fill="#00E5FF" opacity="0.2"/>
-  
-  <!-- Main central building -->
-  <rect x="26" y="36" width="76" height="84" fill="url(#techWall)" filter="url(#dropShadow)" rx="4"/>
-  
-  <!-- Holographic facade -->
-  <rect x="30" y="42" width="68" height="36" fill="url(#holoGlass)"/>
-  <line x1="46" y1="42" x2="46" y2="78" stroke="#00E5FF" stroke-width="1" opacity="0.5"/>
-  <line x1="64" y1="42" x2="64" y2="78" stroke="#00E5FF" stroke-width="1" opacity="0.5"/>
-  <line x1="82" y1="42" x2="82" y2="78" stroke="#00E5FF" stroke-width="1" opacity="0.5"/>
-  <line x1="30" y1="54" x2="98" y2="54" stroke="#00E5FF" stroke-width="1" opacity="0.5"/>
-  <line x1="30" y1="66" x2="98" y2="66" stroke="#00E5FF" stroke-width="1" opacity="0.5"/>
-  
-  <!-- Quantum dome -->
-  <ellipse cx="64" cy="24" rx="28" ry="18" fill="url(#quantumDome)"/>
-  <ellipse cx="64" cy="24" rx="22" ry="12" fill="#B39DDB" opacity="0.5"/>
-  
-  <!-- Central AI core spire -->
-  <rect x="60" y="2" width="8" height="16" fill="#455A64"/>
-  <polygon points="64,0 68,6 60,6" fill="#7C4DFF"/>
-  <circle cx="64" cy="10" r="3" fill="#E040FB" filter="url(#glow)"/>
-  
-  <!-- Neural network pattern on dome -->
-  <line x1="48" y1="20" x2="64" y2="28" stroke="#E040FB" stroke-width="0.5" opacity="0.6"/>
-  <line x1="64" y1="28" x2="80" y2="20" stroke="#E040FB" stroke-width="0.5" opacity="0.6"/>
-  <line x1="52" y1="28" x2="76" y2="28" stroke="#E040FB" stroke-width="0.5" opacity="0.6"/>
-  <circle cx="48" cy="20" r="2" fill="#E040FB" opacity="0.6"/>
-  <circle cx="80" cy="20" r="2" fill="#E040FB" opacity="0.6"/>
-  <circle cx="64" cy="28" r="2" fill="#E040FB" opacity="0.6"/>
-  
-  <!-- AI learning hologram display -->
-  <rect x="38" y="48" width="12" height="20" fill="#E040FB" opacity="0.3"/>
-  <polygon points="42,52 48,58 42,64 36,58" fill="#00E5FF" opacity="0.5"/>
-  
-  <rect x="78" y="48" width="12" height="20" fill="#00E5FF" opacity="0.3"/>
-  <circle cx="84" cy="58" r="6" fill="#E040FB" opacity="0.4"/>
-  
-  <!-- Entrance portal -->
-  <rect x="46" y="82" width="36" height="38" fill="#1A1A1A" rx="3"/>
-  <rect x="48" y="84" width="32" height="34" fill="url(#holoGlass)"/>
-  <ellipse cx="64" cy="100" rx="14" ry="16" fill="url(#aiCore)"/>
-  
-  <!-- Holographic students/data streams visible -->
-  <rect x="52" y="90" width="4" height="16" fill="#00E5FF" opacity="0.4"/>
-  <rect x="62" y="88" width="4" height="18" fill="#E040FB" opacity="0.4"/>
-  <rect x="72" y="92" width="4" height="14" fill="#00E5FF" opacity="0.4"/>
-  
-  <!-- Floating research pods -->
-  <ellipse cx="10" cy="38" rx="8" ry="6" fill="#455A64"/>
-  <ellipse cx="10" cy="38" rx="6" ry="4" fill="url(#holoGlass)"/>
-  <circle cx="10" cy="38" r="2" fill="#E040FB"/>
-  
-  <ellipse cx="118" cy="38" rx="8" ry="6" fill="#455A64"/>
-  <ellipse cx="118" cy="38" rx="6" ry="4" fill="url(#holoGlass)"/>
-  <circle cx="118" cy="38" r="2" fill="#E040FB"/>
-  
-  <!-- LED strips -->
-  <rect x="26" y="36" width="76" height="2" fill="#00E5FF" opacity="0.8"/>
-  <rect x="26" y="78" width="76" height="1" fill="#E040FB" opacity="0.5"/>
-  
-  <!-- Side towers with antennas -->
-  <rect x="6" y="24" width="8" height="20" fill="url(#techWall)"/>
-  <rect x="8" y="28" width="4" height="12" fill="url(#holoGlass)"/>
-  <line x1="10" y1="18" x2="10" y2="26" stroke="#455A64" stroke-width="2"/>
-  <circle cx="10" cy="16" r="2" fill="#00E5FF"/>
-  
-  <rect x="114" y="24" width="8" height="20" fill="url(#techWall)"/>
-  <rect x="116" y="28" width="4" height="12" fill="url(#holoGlass)"/>
-  <line x1="118" y1="18" x2="118" y2="26" stroke="#455A64" stroke-width="2"/>
-  <circle cx="118" cy="16" r="2" fill="#00E5FF"/>
-  
-  <!-- Holographic sign -->
-  <rect x="40" y="30" width="48" height="8" fill="#00E5FF" opacity="0.2" rx="2"/>
-  <text x="64" y="36" font-size="5" fill="#00E5FF" text-anchor="middle" opacity="0.8">AI ACADEMY</text>
-  
-  <!-- Energy particles -->
-  <g fill="#E040FB" opacity="0.6">
-    <circle cx="36" cy="56" r="1"/>
-    <circle cx="92" cy="52" r="1"/>
-    <circle cx="56" cy="70" r="1"/>
-    <circle cx="72" cy="74" r="1"/>
-  </g>
+  <!-- Misted hills and the stone approach -->
+  <rect x="0" y="0" width="128" height="128" fill="url(#university-l3-sky)"/>
+  <rect x="0" y="0" width="128" height="128" fill="url(#university-l3-light)"/>
+  <path d="M1 43 C18 45 29 44 43 41 C48 40 56 41 59 42 C39 46 16 48 1 46Z" fill="#D1EBEE" opacity=".47"/>
+  <path d="M74 24Q101 29 126 23M88 27Q100 30 117 28" fill="none" stroke="#D3ECED" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" opacity=".44"/>
+  <path d="M0 71 Q13 55 27 61 T55 65 Q75 43 96 53 T128 58V94H0Z" fill="#8DA7B5"/>
+  <path d="M0 68Q22 63 36 70 T66 68 Q80 64 92 70 T128 58V95H0Z" fill="#6B8C9C" opacity=".95"/>
+  <path d="M0 76Q23 70 40 77 Q61 81 79 74 T128 73V95H0Z" fill="#557482"/>
+  <path d="M0 83Q28 76 48 83 T85 80Q102 75 128 79V128H0Z" fill="url(#university-l3-ground)"/>
+  <path d="M1 95Q25 86 44 91T86 86Q101 81 127 84M0 108Q30 99 57 103T128 94" fill="none" stroke="#BCD2CC" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+  <path d="M0 120Q28 111 53 114T103 108Q111 106 128 107V128H0Z" fill="#3D506C" opacity=".53"/>
+  <ellipse cx="67" cy="109" rx="52" ry="12" fill="#231739" opacity=".20"/>
+  <path d="M17 107L25 100 99 93 118 101 114 109 88 117 39 116Z" fill="#465371" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M17 105L25 98 99 91 118 99 114 106 88 114 39 113Z" fill="url(#university-l3-flagstone)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 104L26 99 99 92 115 99M40 112L87 113 114 105" fill="none" stroke="#BDC6DB" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>
+  <path d="M34 104L45 111M46 102L58 112M63 101L73 111M76 99L89 110M94 97L104 106M28 105L78 103 110 98M39 110L96 105" fill="none" stroke="#647292" stroke-width="0.62" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <ellipse cx="14.54" cy="99" rx="5.3999999999999995" ry="1.2600000000000002" fill="#231739" opacity=".24"/>
+  <path d="M14 99l-0.36 -12.24" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 77.4q-6.48 8.91 -6.12 14.58q4.14 5.22 12.87 0.36q-0.72 -5.4 -6.75 -14.94Z" fill="#38566A" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 78.66q-1.62 8.1 -5.13 12.78q4.32 -0.36 6.75 -3.6Z" fill="#6C969F"/>
+  <path d="M10.58 88.83l3.06 -3.33" fill="none" stroke="#A9B6BF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <ellipse cx="111.42" cy="92" rx="4.2" ry="0.9800000000000001" fill="#231739" opacity=".24"/>
+  <path d="M111 92l-0.28 -9.52" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M111 75.2q-5.04 6.93 -4.76 11.34q3.22 4.06 10.01 0.28q-0.56 -4.2 -5.25 -11.62Z" fill="#38566A" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M111 76.18q-1.26 6.3 -3.99 9.94q3.36 -0.28 5.25 -2.8Z" fill="#6C969F"/>
+  <path d="M108.34 84.09l2.38 -2.59" fill="none" stroke="#A9B6BF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <polygon points="97,36 107,30.5 107,94.5 97,100" fill="url(#finish-university-l3-violet)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="77" y="36" width="20" height="64" fill="url(#university-l3-clocktower-wall)" stroke="#231739" stroke-width="1.03" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M77.9 52H96.3m.9 0l10 -5.5" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M77.9 69.28H96.3m.9 0l10 -5.5" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M77.9 85.28H96.3m.9 0l10 -5.5" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M79 37v63M95 38v62" fill="none" stroke="#E5EDFF" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M77 40h20l10 -5.5" fill="none" stroke="#FFD7E8" stroke-width="1.26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M77 96h20l10 -5.5" fill="none" stroke="#FFD7E8" stroke-width="1.26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M83.2 95v-8.2a3.8 3.8 0 0 1 7.6 0v8.2Z" fill="#253a47" stroke="#E5EDFF" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M84.796 93.4v-6.6a2.204 2.204 0 0 1 4.408 0v6.6Z" fill="#FFFB00" opacity=".78"/>
+  <path d="M87 84v11M83.2 89.96h7.6" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M82.2 95h9.6" fill="none" stroke="#E5EDFF" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="87.0" cy="46" rx="5.8" ry="6.0" fill="#364858" stroke="#E5EDFF" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M87 43.5v3l3 2" fill="none" stroke="#E5EDFF" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="75,36 88.2,16 98.2,10.5 109,30.5 99,36" fill="url(#finish-university-l3-cyan)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="75,36 88.2,16 99,36" fill="url(#finish-university-l3-cyan)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="88.2,16 98.2,10.5 109,30.5 99,36" fill="url(#finish-university-l3-violet)" stroke="#231739" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M76 35L88.2 16l10 -5.5" fill="none" stroke="#E5EDFF" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M88 15v-5l7 1-7 2" fill="none" stroke="#f6d79d" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="107,74 120,66.85 120,92.85 107,100" fill="url(#finish-university-l3-violet)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="77" y="74" width="30" height="26" fill="url(#university-l3-right-college-front)" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M77.9 80.5H106.3m.9 0l13 -7.15" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M77.9 87.52H106.3m.9 0l13 -7.15" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M77.9 94.02H106.3m.9 0l13 -7.15" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M79 75v25M105 76v24" fill="none" stroke="#E5EDFF" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M77 97h30l13 -7.15" fill="none" stroke="#534e55" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" opacity=".84"/>
+  <path d="M78 99h29l13 -7.15" fill="none" stroke="#E5EDFF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+  <path d="M84.3 92v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#E5EDFF" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M85.434 90.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#FFFB00" opacity=".78"/>
+  <path d="M87 81v11M84.3 86.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M83.3 92h7.4" fill="none" stroke="#E5EDFF" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M94.3 92v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#E5EDFF" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M95.434 90.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#FFFB00" opacity=".78"/>
+  <path d="M97 81v11M94.3 86.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93.3 92h7.4" fill="none" stroke="#E5EDFF" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M111 76.8l3-1.65v8l-3 1.65Z" fill="#39434f" stroke="#FFD7E8" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M112 77.8l1.2-.66v4l-1.2 .66Z" fill="#FFF79F"/>
+  <polygon points="74,74 92,60 107,52.85 123,66.85 110,74" fill="url(#university-l3-right-college-roof)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="74,74 92,60 110,74" fill="url(#finish-university-l3-cyan)" stroke="#231739" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M75 73L92 60l15 -7.15" fill="none" stroke="#E5EDFF" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round" opacity=".86"/>
+  <path d="M81 72.8L92 64l11 8.8" fill="none" stroke="#B2FFFF" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M97.4 64.2l15 -7.15" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M102.44 68.12l15 -7.15" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M106.4 71.2l15 -7.15" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <ellipse cx="92.0" cy="68" rx="3.2" ry="3.2" fill="url(#finish-university-l3-violet)" stroke="#E5EDFF" stroke-width="0.77" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M90 68h4" fill="none" stroke="#B2FFFF" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="41,85 53,78.4 53,99.4 41,106" fill="#617d80" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="15" y="85" width="26" height="21" fill="url(#university-l3-left-college-front)" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M15.9 90.25H40.3m.9 0l12 -6.6" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M15.9 95.92H40.3m.9 0l12 -6.6" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M15.9 101.17H40.3m.9 0l12 -6.6" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M17 86v20M39 87v19" fill="none" stroke="#E5EDFF" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M15 103h26l12 -6.6" fill="none" stroke="#534e55" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" opacity=".84"/>
+  <path d="M16 105h25l12 -6.6" fill="none" stroke="#E5EDFF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+  <path d="M20.9667 103v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#E5EDFF" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22.1007 101.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#FFFB00" opacity=".78"/>
+  <path d="M23.6667 92v11M20.9667 97.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19.9667 103h7.4" fill="none" stroke="#E5EDFF" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M29.6333 103v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#E5EDFF" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30.7673 101.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#FFFB00" opacity=".78"/>
+  <path d="M32.3333 92v11M29.6333 97.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28.6333 103h7.4" fill="none" stroke="#E5EDFF" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M45 87.8l3-1.65v8l-3 1.65Z" fill="#39434f" stroke="#D9E5FA" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M46 88.8l1.2-.66v4l-1.2 .66Z" fill="#FFF79F"/>
+  <polygon points="12,85 28,73 42,66.4 56,78.4 44,85" fill="url(#university-l3-left-college-roof)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="12,85 28,73 44,85" fill="url(#finish-university-l3-cyan)" stroke="#231739" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M13 84L28 73l14 -6.6" fill="none" stroke="#E5EDFF" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round" opacity=".86"/>
+  <path d="M19 83.8L28 77l9 6.8" fill="none" stroke="#B2FFFF" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M32.8 76.6l14 -6.6" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M37.28 79.96l14 -6.6" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M40.8 82.6l14 -6.6" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <rect x="17" y="92" width="22" height="13" fill="#a5b4a1" stroke="#231739" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 105V98.5a3.5 3.5 0 0 1 7 0V105Z" fill="#30234E" stroke="#231739" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19.5 103V98.5a3 3 0 0 1 6 0" fill="none" stroke="#D9E5FA" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 105V98.5a3.5 3.5 0 0 1 7 0V105Z" fill="#30234E" stroke="#231739" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30.5 103V98.5a3 3 0 0 1 6 0" fill="none" stroke="#D9E5FA" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M17 93h22m-22 12h22" fill="none" stroke="#D9E5FA" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Scholars' hall with leaded lancets, tile courses and a carved pediment -->
+  <polygon points="80,67 100,56 100,90 80,101" fill="url(#finish-university-l3-violet)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="38" y="67" width="42" height="34" fill="url(#university-l3-great-hall-front)" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M38.9 75.5H79.3m.9 0l20 -11" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M38.9 84.68H79.3m.9 0l20 -11" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M38.9 93.18H79.3m.9 0l20 -11" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M40 68v33M78 69v32" fill="none" stroke="#E5EDFF" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M38 98h42l20 -11" fill="none" stroke="#534e55" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" opacity=".84"/>
+  <path d="M39 100h41l20 -11" fill="none" stroke="#E5EDFF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+  <path d="M43.7 85v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#E5EDFF" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M44.834 83.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#FFFB00" opacity=".78"/>
+  <path d="M46.4 74v11M43.7 79.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M42.7 85h7.4" fill="none" stroke="#E5EDFF" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M52.1 85v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#E5EDFF" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M53.234 83.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#FFFB00" opacity=".78"/>
+  <path d="M54.8 74v11M52.1 79.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.1 85h7.4" fill="none" stroke="#E5EDFF" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M60.5 85v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#E5EDFF" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M61.634 83.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#FFFB00" opacity=".78"/>
+  <path d="M63.2 74v11M60.5 79.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M59.5 85h7.4" fill="none" stroke="#E5EDFF" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M68.9 85v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#E5EDFF" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M70.034 83.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#FFFB00" opacity=".78"/>
+  <path d="M71.6 74v11M68.9 79.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M67.9 85h7.4" fill="none" stroke="#E5EDFF" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M84 69.8l3-1.65v8l-3 1.65Z" fill="#39434f" stroke="#FFD7E8" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M85 70.8l1.2-.66v4l-1.2 .66Z" fill="#FFF79F"/>
+  <path d="M92 65.4l3-1.65v8l-3 1.65Z" fill="#39434f" stroke="#FFD7E8" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 66.4l1.2-.66v4l-1.2 .66Z" fill="#FFF79F"/>
+  <polygon points="35,67 59,46 81,35 103,56 83,67" fill="url(#university-l3-great-hall-roof)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="35,67 59,46 83,67" fill="url(#finish-university-l3-cyan)" stroke="#231739" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M36 66L59 46l22 -11" fill="none" stroke="#E5EDFF" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round" opacity=".86"/>
+  <path d="M42 65.8L59 50l17 15.8" fill="none" stroke="#B2FFFF" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M66.2 52.3l22 -11" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M72.92 58.18l22 -11" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M78.2 62.8l22 -11" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <ellipse cx="59.0" cy="61" rx="3.2" ry="3.2" fill="url(#finish-university-l3-violet)" stroke="#E5EDFF" stroke-width="0.77" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M57 61h4" fill="none" stroke="#B2FFFF" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="40" y="82" width="38" height="19" fill="#BD8EB8" stroke="#231739" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M42 101V89.3333a4.33333 4.33333 0 0 1 8.66667 0V101Z" fill="#30234E" stroke="#231739" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M42.5 99V89.3333a3.83333 3.83333 0 0 1 7.66667 0" fill="none" stroke="#FFD7E8" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M54.6667 101V89.3333a4.33333 4.33333 0 0 1 8.66667 0V101Z" fill="#30234E" stroke="#231739" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M55.1667 99V89.3333a3.83333 3.83333 0 0 1 7.66667 0" fill="none" stroke="#FFD7E8" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M67.3333 101V89.3333a4.33333 4.33333 0 0 1 8.66667 0V101Z" fill="#30234E" stroke="#231739" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M67.8333 99V89.3333a3.83333 3.83333 0 0 1 7.66667 0" fill="none" stroke="#FFD7E8" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M40 83h38m-38 18h38" fill="none" stroke="#FFD7E8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M53 102h12l4 4v4h-20v-4Z" fill="#899084" stroke="#231739" stroke-width="0.78" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M53 102h12l4 4h-20Z" fill="#dcc6a0" stroke="#231739" stroke-width="0.57" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 108h20" fill="none" stroke="#dfcba7" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M37 81h44v3h-44Z" fill="url(#finish-university-l3-cyan)" stroke="#231739" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M38 81.5h42" fill="none" stroke="#d4d9b3" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M89 78q5 1 10-1v13l-5-3-5 4Z" fill="url(#finish-university-l3-violet)" stroke="#231739" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M94 82l2 3-2 3-2-3Z" fill="#FFFB00" opacity=".92"/>
+  <path d="M88 78h12" fill="none" stroke="#FFFB00" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="104" cy="110" rx="8" ry="3" fill="#231739" opacity=".20"/>
+  <path d="M98 103q6-3 12 0v5q-5 4-12 0Z" fill="url(#finish-university-l3-pink)" stroke="#231739" stroke-width="0.73" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="104" cy="103" rx="6" ry="2.4" fill="url(#finish-university-l3-pink)" stroke="#e0cba0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Foreground grasses and small glints on the approach -->
+  <path d="M7 111q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M7 109l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 117q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 115l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 119q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 117l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 124q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 122l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 120q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 118l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 113q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 111l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 104q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 102l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 117l5 1-3 1-5-1Zm73 1l4-1 3 1-5 2Zm18-21 4-1 2 1-3 1Z" fill="#98AABC" stroke="#51687A" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M9 115h.6m11 7h.6m83-3h.7m18-8h.6" fill="none" stroke="#efd6a5" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".78"/>
 </svg>

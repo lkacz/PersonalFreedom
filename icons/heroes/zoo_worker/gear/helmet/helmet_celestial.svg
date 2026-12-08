@@ -2,12 +2,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="h_top_celestial" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#7f8b62"/>
-      <stop offset="100%" stop-color="#6f7c55"/>
+      <stop offset="0%" stop-color="#FFF793"/>
+      <stop offset="100%" stop-color="#79234E"/>
     </linearGradient>
     <linearGradient id="h_brim_celestial" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#5a4631"/>
-      <stop offset="100%" stop-color="#4a3a2a"/>
+      <stop offset="0%" stop-color="#FFF7A0"/>
+      <stop offset="100%" stop-color="#B54532"/>
     </linearGradient>
   </defs>
 
@@ -18,15 +18,15 @@
   <g id="helmet_celestial" transform="translate(90 52) scale(0.34) translate(-90 -52)">
     <g transform="translate(0 -20)">
 
-    <path d="M69 70 C69 56 78 48 90 48 C102 48 111 56 111 70 L107 72 L73 72 Z" fill="url(#h_top_celestial)" stroke="#415036" stroke-width="0.9"/>
-    <path d="M66 72 L114 72 L112 78 L68 78 Z" fill="url(#h_brim_celestial)" stroke="#33281d" stroke-width="0.9"/>
-    <rect x="74" y="58" width="32" height="5.3" rx="2.2" fill="#8a5f3e" stroke="#5f4028" stroke-width="0.7"/>
-    <circle cx="90" cy="61" r="3.0" fill="#d6ba8a" stroke="#00E5FF" stroke-width="0.9"/>
-    <path d="M84 63.8 L96 63.8" stroke="#00E5FF" stroke-width="1.0" stroke-linecap="round"/>
-    <rect x="74" y="68" width="32" height="8" rx="3.2" fill="#2c3f44" stroke="#00E5FF" stroke-width="0.9" opacity="0.85"/>
-    <path d="M90 47 L94 57 L90 54 L86 57 Z" fill="#00E5FF" opacity="0.9"/>
-    <path d="M72 61 C67 58 66 53 70 50 C74 52 76 56 76 60 Z" fill="#00E5FF" opacity="0.68"/><path d="M108 61 C113 58 114 53 110 50 C106 52 104 56 104 60 Z" fill="#00E5FF" opacity="0.68"/>
-    <circle cx="90" cy="64" r="2.8" fill="#00E5FF" opacity="0.55">
+    <path d="M69 70 C69 56 78 48 90 48 C102 48 111 56 111 70 L107 72 L73 72 Z" fill="url(#h_top_celestial)" stroke="#009271" stroke-width="0.9"/>
+    <path d="M66 72 L114 72 L112 78 L68 78 Z" fill="url(#h_brim_celestial)" stroke="#2D0357" stroke-width="0.9"/>
+    <rect x="74" y="58" width="32" height="5.3" rx="2.2" fill="#E90073" stroke="#6C2DCF" stroke-width="0.7"/>
+    <circle cx="90" cy="61" r="3.0" fill="#FFFA01" stroke="#82FFFE" stroke-width="0.9"/>
+    <path d="M84 63.8 L96 63.8" stroke="#82FFFE" stroke-width="1.0" stroke-linecap="round"/>
+    <rect x="74" y="68" width="32" height="8" rx="3.2" fill="#C55A26" stroke="#82FFFE" stroke-width="0.9" opacity="0.85"/>
+    <path d="M90 47 L94 57 L90 54 L86 57 Z" fill="#82FFFE" opacity="0.9"/>
+    <path d="M72 61 C67 58 66 53 70 50 C74 52 76 56 76 60 Z" fill="#82FFFE" opacity="0.68"/><path d="M108 61 C113 58 114 53 110 50 C106 52 104 56 104 60 Z" fill="#82FFFE" opacity="0.68"/>
+    <circle cx="90" cy="64" r="2.8" fill="#82FFFE" opacity="0.55">
       <animate attributeName="r" values="1.8;3.8;1.8" dur="1.7s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0.2;0.9;0.2" dur="1.7s" repeatCount="indefinite"/>
     </circle>

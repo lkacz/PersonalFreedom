@@ -1,99 +1,98 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- EXCEPTIONAL Journey Journal - Celestial star-bound journal variant -->
   <defs>
     <linearGradient id="celestialCover" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#1E3A5F"/>
-      <stop offset="50%" style="stop-color:#0D1B2A"/>
-      <stop offset="100%" style="stop-color:#1B263B"/>
+      <stop offset="0%" style="stop-color:#2C3C6E" />
+      <stop offset="50%" style="stop-color:#1E1D47" />
+      <stop offset="100%" style="stop-color:#252956" />
     </linearGradient>
     <linearGradient id="starShine" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#FFD700"/>
-      <stop offset="100%" style="stop-color:#FFF8DC"/>
+      <stop offset="0%" style="stop-color:#4E91B5" />
+      <stop offset="100%" style="stop-color:#D7F0F1" />
     </linearGradient>
     <filter id="starGlow">
-      <feGaussianBlur stdDeviation="2" result="glow"/>
+      <feGaussianBlur stdDeviation="2" result="glow" />
       <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
   </defs>
-  
-  <!-- Celestial aura -->
-  <ellipse cx="32" cy="32" rx="28" ry="26" fill="#FFD700" opacity="0.1" filter="url(#starGlow)"/>
-  
-  <!-- Shadow -->
-  <ellipse cx="34" cy="58" rx="16" ry="3" fill="#00000022"/>
-  
-  <!-- Book cover (night sky) -->
-  <rect x="10" y="8" width="44" height="48" rx="3" fill="url(#celestialCover)" stroke="#FFD700" stroke-width="1"/>
-  
-  <!-- Spine -->
-  <rect x="10" y="8" width="6" height="48" fill="#0D1B2A"/>
-  <line x1="13" y1="12" x2="13" y2="52" stroke="#FFD700" stroke-width="0.5" opacity="0.5"/>
-  
-  <!-- Stars on cover - twinkling like the night sky -->
-  <circle cx="28" cy="20" r="1" fill="#FFD700" filter="url(#starGlow)">
-    <animate attributeName="opacity" values="1;0.5;1;0.8;1" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="r" values="1;1.3;1;0.8;1" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="42" cy="16" r="1.5" fill="#FFD700" filter="url(#starGlow)">
-    <animate attributeName="opacity" values="0.8;1;0.8;0.5;0.8" dur="2.3s" repeatCount="indefinite"/>
-    <animate attributeName="r" values="1.5;1.8;1.5;1.3;1.5" dur="2.3s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="36" cy="28" r="1" fill="#FFF8DC" opacity="0.8">
-    <animate attributeName="opacity" values="0.8;1;0.8;0.5;0.8" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="46" cy="32" r="0.8" fill="#FFD700" opacity="0.7">
-    <animate attributeName="opacity" values="0.7;1;0.7;0.4;0.7" dur="2.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="24" cy="44" r="1.2" fill="#FFD700" filter="url(#starGlow)">
-    <animate attributeName="opacity" values="0.9;0.6;0.9;1;0.9" dur="2.1s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="40" cy="48" r="1" fill="#FFF8DC" opacity="0.8">
-    <animate attributeName="opacity" values="0.5;0.8;0.5;1;0.5" dur="1.9s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Constellation lines -->
-  <line x1="28" y1="20" x2="36" y2="28" stroke="#FFD700" stroke-width="0.3" opacity="0.5"/>
-  <line x1="36" y1="28" x2="42" y2="16" stroke="#FFD700" stroke-width="0.3" opacity="0.5"/>
-  
-  <!-- Golden moon emblem -->
-  <circle cx="32" cy="32" r="8" fill="none" stroke="url(#starShine)" stroke-width="1.5" filter="url(#starGlow)"/>
-  <circle cx="32" cy="32" r="6" fill="#1E3A5F"/>
-  <circle cx="34" cy="30" r="5" fill="url(#celestialCover)"/>
-  
-  <!-- Page edges (silvery) -->
-  <rect x="16" y="10" width="36" height="44" rx="1" fill="none" stroke="#C0C0C0" stroke-width="0.5"/>
-  <line x1="52" y1="12" x2="52" y2="52" stroke="#E8E8E8" stroke-width="2"/>
-  
-  <!-- Bookmark ribbon (golden) -->
-  <path d="M44 8 L44 62 L42 58 L40 62 L40 8" fill="url(#starShine)"/>
-  
-  <!-- Floating star particles - drifting celestially -->
-  <circle cx="6" cy="16" r="1.5" fill="#FFD700" opacity="0.5">
-    <animate attributeName="cy" values="16;12;16;20;16" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.5;0.8;0.5;0.3;0.5" dur="4s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="58" cy="12" r="1" fill="#FFF8DC" opacity="0.4">
-    <animate attributeName="cy" values="12;8;12;16;12" dur="3.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.4;0.7;0.4;0.2;0.4" dur="3.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="4" cy="48" r="1" fill="#FFD700" opacity="0.3">
-    <animate attributeName="cy" values="48;44;48;52;48" dur="4.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.3;0.6;0.3;0.2;0.3" dur="4.5s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Sparkles - twinkling with starlight -->
-  <circle cx="20" cy="14" r="1.5" fill="white" opacity="0.9">
-    <animate attributeName="opacity" values="0.9;0.5;0.9;1;0.9" dur="1.5s" repeatCount="indefinite"/>
-    <animate attributeName="r" values="1.5;2;1.5;1.3;1.5" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="50" cy="20" r="1" fill="white" opacity="0.8">
-    <animate attributeName="opacity" values="0.8;1;0.8;0.5;0.8" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="18" cy="50" r="1.2" fill="#FFD700" opacity="0.7">
-    <animate attributeName="opacity" values="0.7;1;0.7;0.4;0.7" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
+  <g>
+    <animateTransform attributeName="transform" values="0 0;0.85 -0.9;0 0;-0.85 .4;0 0" dur="6.8s" repeatCount="indefinite" type="translate" calcMode="spline" keySplines=".38 0 .58 1;.38 0 .58 1;.38 0 .58 1;.38 0 .58 1" />
+    <g transform="translate(32 32) scale(0.945) translate(-32 -32)">
+      <!-- EXCEPTIONAL Journey Journal - Celestial star-bound journal variant -->
+      <!-- Celestial aura -->
+      <ellipse cx="32" cy="32" rx="28" ry="26" fill="#13CDDD" opacity="0" filter="url(#starGlow)" />
+      <!-- Shadow -->
+      <ellipse cx="34" cy="58" rx="16" ry="3" fill="#00000022" />
+      <!-- Book cover (night sky) -->
+      <rect x="10" y="8" width="44" height="48" rx="3" fill="url(#celestialCover)" stroke="#13CDDD" stroke-width="1" />
+      <!-- Spine -->
+      <rect x="10" y="8" width="6" height="48" fill="#170C31" />
+      <line x1="13" y1="12" x2="13" y2="52" stroke="#13CDDD" stroke-width="0.5" opacity="0.5" />
+      <!-- Stars on cover - twinkling like the night sky -->
+      <circle cx="28" cy="20" r="1" fill="#13CDDD" filter="url(#starGlow)">
+        <animate attributeName="opacity" values="0.95;0.63;0.95;0.822;0.95" dur="4.40s" repeatCount="indefinite" />
+        <animate attributeName="r" values="1;1.3;1;0.8;1" dur="4.40s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="42" cy="16" r="1.5" fill="#13CDDD" filter="url(#starGlow)">
+        <animate attributeName="opacity" values="0.793;0.921;0.793;0.601;0.793" dur="4.52s" repeatCount="indefinite" />
+        <animate attributeName="r" values="1.5;1.8;1.5;1.3;1.5" dur="4.52s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="36" cy="28" r="1" fill="#FFFEC0" opacity="0.8">
+        <animate attributeName="opacity" values="0.793;0.921;0.793;0.601;0.793" dur="4.32s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="46" cy="32" r="0.8" fill="#13CDDD" opacity="0.7">
+        <animate attributeName="opacity" values="0.7;0.892;0.7;0.508;0.7" dur="4.60s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="24" cy="44" r="1.2" fill="#13CDDD" filter="url(#starGlow)">
+        <animate attributeName="opacity" values="0.9;0.6;0.9;1;0.9" dur="4.44s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="40" cy="48" r="1" fill="#FFFEC0" opacity="0.8">
+        <animate attributeName="opacity" values="0.558;0.75;0.558;0.878;0.558" dur="4.36s" repeatCount="indefinite" />
+      </circle>
+      <!-- Constellation lines -->
+      <line x1="28" y1="20" x2="36" y2="28" stroke="#13CDDD" stroke-width="0.3" opacity="0.5" />
+      <line x1="36" y1="28" x2="42" y2="16" stroke="#13CDDD" stroke-width="0.3" opacity="0.5" />
+      <!-- Golden moon emblem -->
+      <circle cx="32" cy="32" r="8" fill="none" stroke="url(#starShine)" stroke-width="1.5" filter="url(#starGlow)" />
+      <circle cx="32" cy="32" r="6" fill="#2C3C6E" />
+      <circle cx="34" cy="30" r="5" fill="url(#celestialCover)" />
+      <!-- Page edges (silvery) -->
+      <rect x="16" y="10" width="36" height="44" rx="1" fill="none" stroke="#AFE4E4" stroke-width="0.5" />
+      <line x1="52" y1="12" x2="52" y2="52" stroke="#F2EEE8" stroke-width="2" />
+      <!-- Bookmark ribbon (golden) -->
+      <path d="M44 8 L44 62 L42 58 L40 62 L40 8" fill="url(#starShine)" />
+      <!-- Floating star particles - drifting celestially -->
+      <circle cx="6" cy="16" r="1.5" fill="#13CDDD" opacity="0.5">
+        <animate attributeName="cy" values="16;12;16;20;16" dur="4s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.507;0.699;0.507;0.379;0.507" dur="4s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="58" cy="12" r="1" fill="#FFFEC0" opacity="0.4">
+        <animate attributeName="cy" values="12;8;12;16;12" dur="3.5s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.4;0.7;0.4;0.2;0.4" dur="3.5s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="4" cy="48" r="1" fill="#13CDDD" opacity="0.3">
+        <animate attributeName="cy" values="48;44;48;52;48" dur="4.5s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.3;0.6;0.3;0.2;0.3" dur="4.5s" repeatCount="indefinite" />
+      </circle>
+      <!-- Sparkles - twinkling with starlight -->
+      <circle cx="20" cy="14" r="1.5" fill="white" opacity="0.9">
+        <animate attributeName="opacity" values="0.878;0.622;0.878;0.942;0.878" dur="4.20s" repeatCount="indefinite" />
+        <animate attributeName="r" values="1.5;2;1.5;1.3;1.5" dur="4.20s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="50" cy="20" r="1" fill="white" opacity="0.8">
+        <animate attributeName="opacity" values="0.793;0.921;0.793;0.601;0.793" dur="4.40s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="18" cy="50" r="1.2" fill="#13CDDD" opacity="0.7">
+        <animate attributeName="opacity" values="0.7;0.892;0.7;0.508;0.7" dur="4.32s" repeatCount="indefinite" />
+      </circle>
+      <path d="M14 45v-30h22m-19 31 16 0m-17 2 21 0m-19 3 18 0" fill="none" stroke="#FFFEC0" stroke-width="0.59" stroke-linecap="round" stroke-linejoin="round" opacity="0.54" />
+      <path d="M24 37q5 4 12 1m-14-17q5-3 11-3" fill="none" stroke="#FF2B87" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+      <path d="M24 28.1l0.27 0.63 0.63 0.27 -0.63 0.27 -0.27 0.63 -0.27 -0.63 -0.63 -0.27 0.63 -0.27Z" fill="#50FFFB" stroke-linejoin="round" opacity="0.85" />
+      <path d="M30 23.1l0.27 0.63 0.63 0.27 -0.63 0.27 -0.27 0.63 -0.27 -0.63 -0.63 -0.27 0.63 -0.27Z" fill="#50FFFB" stroke-linejoin="round" opacity="0.85" />
+      <path d="M35 17.1l0.27 0.63 0.63 0.27 -0.63 0.27 -0.27 0.63 -0.27 -0.63 -0.63 -0.27 0.63 -0.27Z" fill="#50FFFB" stroke-linejoin="round" opacity="0.85" />
+      <path d="M38 31.1l0.27 0.63 0.63 0.27 -0.63 0.27 -0.27 0.63 -0.27 -0.63 -0.63 -0.27 0.63 -0.27Z" fill="#50FFFB" stroke-linejoin="round" opacity="0.85" />
+    </g>
+  </g>
 </svg>

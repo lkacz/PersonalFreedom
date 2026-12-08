@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
   <defs>
     <linearGradient id="atelierclothsamuletcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#5d6e71"/>
-      <stop offset="50%" stop-color="#344751"/>
-      <stop offset="100%" stop-color="#263540"/>
+      <stop offset="0%" stop-color="#72FFFE"/>
+      <stop offset="50%" stop-color="#0571C7"/>
+      <stop offset="100%" stop-color="#211A65"/>
     </linearGradient>
     <linearGradient id="ateliermetalsamuletcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#986c4c"/>
-      <stop offset="33%" stop-color="#f0c992"/>
-      <stop offset="67%" stop-color="#b98d63"/>
-      <stop offset="100%" stop-color="#7c5444"/>
+      <stop offset="0%" stop-color="#D36B1D"/>
+      <stop offset="33%" stop-color="#FFF86B"/>
+      <stop offset="67%" stop-color="#F7B619"/>
+      <stop offset="100%" stop-color="#A73D39"/>
     </linearGradient>
     <linearGradient id="atelieredgesamuletcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#cad3dc"/>
-      <stop offset="50%" stop-color="#7c98a9"/>
-      <stop offset="100%" stop-color="#526f78"/>
+      <stop offset="0%" stop-color="#91FFFE"/>
+      <stop offset="50%" stop-color="#00A5DD"/>
+      <stop offset="100%" stop-color="#154AAA"/>
     </linearGradient>
 
     <linearGradient id="atelierleathersamuletcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#716050"/>
-      <stop offset="50%" stop-color="#4d3e37"/>
-      <stop offset="100%" stop-color="#2a2930"/>
+      <stop offset="0%" stop-color="#D50078"/>
+      <stop offset="50%" stop-color="#750C6D"/>
+      <stop offset="100%" stop-color="#2C034C"/>
     </linearGradient>
   </defs>
   <defs>
     <radialGradient id="cyberEyeGlowCommon" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#ff4466;stop-opacity:1"/>
-      <stop offset="70%" style="stop-color:#cc0033;stop-opacity:0.6"/>
-      <stop offset="100%" style="stop-color:#880022;stop-opacity:0"/>
+      <stop offset="0%" style="stop-color:#9BFCDA;stop-opacity:1"/>
+      <stop offset="70%" style="stop-color:#00A87C;stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:#1E104A;stop-opacity:0"/>
     </radialGradient>
     <filter id="glowCommon">
       <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
@@ -43,45 +43,45 @@
     <path d="M102 50 Q109 54 105 60 Q102 64 101 69" fill="none" stroke="url(#ateliermetalsamuletcommon)" stroke-width="0.75"/>
     <path d="M78 77 Q81 88 90 96 Q98 88 102 77" fill="none" stroke="url(#atelierleathersamuletcommon)" stroke-width="1.8"/>
     <path d="M79 78 Q82 89 90 95 Q98 86 101 78" fill="none" stroke="url(#ateliermetalsamuletcommon)" stroke-width="0.85"/>
-    <circle cx="90" cy="95" r="1.9" fill="url(#ateliermetalsamuletcommon)" stroke="#222f3e" stroke-width="0.65"/>
-    <circle cx="90" cy="102" r="7.15" fill="url(#ateliermetalsamuletcommon)" stroke="#222f3e" stroke-width="0.9"/>
+    <circle cx="90" cy="95" r="1.9" fill="url(#ateliermetalsamuletcommon)" stroke="#2E035A" stroke-width="0.65"/>
+    <circle cx="90" cy="102" r="7.15" fill="url(#ateliermetalsamuletcommon)" stroke="#2E035A" stroke-width="0.9"/>
     <circle cx="90" cy="102" r="5.75" fill="url(#atelierclothsamuletcommon)" stroke="url(#ateliermetalsamuletcommon)" stroke-width="0.75"/>
     <g transform="translate(90 102) scale(5)" stroke-linejoin="round" stroke-linecap="round">
       <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="url(#ateliermetalsamuletcommon)"/>
     </g>
-    <circle cx="90" cy="102" r="1.5" fill="#ce6c75"/>
+    <circle cx="90" cy="102" r="1.5" fill="#FF3890"/>
     <path d="M85.2 99 Q85 96.6 88.8 96.3" fill="none" stroke="url(#atelieredgesamuletcommon)" stroke-width="0.65"/>
   </g>
   <g id="amulet_common" filter="url(#glowCommon)">
     <!-- Enhanced Cyber Eye Housing -->
     <!-- Metal rim -->
-    <circle cx="322" cy="205" r="13" fill="#2a2a3e" stroke="#606080" stroke-width="2"/>
+    <circle cx="322" cy="205" r="13" fill="#2E035A" stroke="#0081D1" stroke-width="2"/>
 
     <!-- Inner Mechanism Detail -->
-    <path d="M312,195 L332,195 L332,215 L312,215 Z" fill="none" stroke="#444460" stroke-width="0.5" opacity="0.5"/>
-    <circle cx="322" cy="205" r="9" fill="#1a1a2e" stroke="#505070" stroke-width="1"/>
+    <path d="M312,195 L332,195 L332,215 L312,215 Z" fill="none" stroke="#0A65BE" stroke-width="0.5" opacity="0.5"/>
+    <circle cx="322" cy="205" r="9" fill="#2C0356" stroke="#0472C8" stroke-width="1"/>
 
     <!-- Lens -->
     <circle cx="322" cy="205" r="6" fill="url(#cyberEyeGlowCommon)"/>
-    <circle cx="322" cy="205" r="2.5" fill="#ff7799" opacity="0.9"/>
+    <circle cx="322" cy="205" r="2.5" fill="#FFABD5" opacity="0.9"/>
     <circle cx="322" cy="205" r="1.0" fill="#ffffff" opacity="0.9"/>
 
     <!-- Data Lines / Reticle -->
-    <line x1="316" y1="205" x2="328" y2="205" stroke="#ff4466" stroke-width="0.8" opacity="0.7"/>
-    <line x1="322" y1="199" x2="322" y2="211" stroke="#ff4466" stroke-width="0.8" opacity="0.7"/>
+    <line x1="316" y1="205" x2="328" y2="205" stroke="#FFABD5" stroke-width="0.8" opacity="0.7"/>
+    <line x1="322" y1="199" x2="322" y2="211" stroke="#FFABD5" stroke-width="0.8" opacity="0.7"/>
 
     <!-- Aperture Blades (Decoration) -->
-    <path d="M322,196 L325,200" stroke="#333344" stroke-width="0.5"/>
-    <path d="M331,205 L327,202" stroke="#333344" stroke-width="0.5"/>
-    <path d="M322,214 L319,210" stroke="#333344" stroke-width="0.5"/>
-    <path d="M313,205 L317,208" stroke="#333344" stroke-width="0.5"/>
+    <path d="M322,196 L325,200" stroke="#134FAE" stroke-width="0.5"/>
+    <path d="M331,205 L327,202" stroke="#134FAE" stroke-width="0.5"/>
+    <path d="M322,214 L319,210" stroke="#134FAE" stroke-width="0.5"/>
+    <path d="M313,205 L317,208" stroke="#134FAE" stroke-width="0.5"/>
 
     <!-- Connection Port (connecting to base scar/details) -->
-    <path d="M335,205 L342,205 L345,202" fill="none" stroke="#606080" stroke-width="1.2"/>
-    <rect x="340" y="203" width="4" height="4" fill="#333344"/>
+    <path d="M335,205 L342,205 L345,202" fill="none" stroke="#0081D1" stroke-width="1.2"/>
+    <rect x="340" y="203" width="4" height="4" fill="#134FAE"/>
 
     <!-- Status LED -->
-    <circle cx="330" cy="214" r="1.5" fill="#00ff88" opacity="0.8">
+    <circle cx="330" cy="214" r="1.5" fill="#7CFBCE" opacity="0.8">
          <animate attributeName="opacity" values="0.8;0.2;0.8" dur="1s" repeatCount="indefinite"/>
     </circle>
   </g>

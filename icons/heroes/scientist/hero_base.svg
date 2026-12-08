@@ -6,9 +6,9 @@
   <stop offset="100%" stop-color="#344d60"/>
 </linearGradient>
 <linearGradient id="scientist_base_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#bcfcf4"/>
-  <stop offset="50%" stop-color="#3a9297"/>
-  <stop offset="100%" stop-color="#344d60"/>
+  <stop offset="0%" stop-color="#BFFAF6"/>
+  <stop offset="50%" stop-color="#31BAAC"/>
+  <stop offset="100%" stop-color="#334D70"/>
 </linearGradient>
 <linearGradient id="scientist_base_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
   <stop offset="0%" stop-color="#75889b"/>
@@ -27,15 +27,15 @@
   <stop offset="100%" stop-color="#344d60"/>
 </linearGradient>
 <linearGradient id="coatGrad" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#fff2d6"/>
-  <stop offset="33%" stop-color="#e6e9e3"/>
-  <stop offset="67%" stop-color="#98b3b6"/>
-  <stop offset="100%" stop-color="#4c6676"/>
+  <stop offset="0%" stop-color="#FFF5EA"/>
+  <stop offset="33%" stop-color="#E0EFFF"/>
+  <stop offset="67%" stop-color="#93B9CA"/>
+  <stop offset="100%" stop-color="#4A607D"/>
 </linearGradient>
 <linearGradient id="innerGrad" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#47616a"/>
-  <stop offset="50%" stop-color="#213949"/>
-  <stop offset="100%" stop-color="#142c36"/>
+  <stop offset="0%" stop-color="#377F86"/>
+  <stop offset="50%" stop-color="#2B536F"/>
+  <stop offset="100%" stop-color="#2E2850"/>
 </linearGradient>
 <linearGradient id="pantsGrad" x1="0%" y1="0%" x2="95%" y2="65%">
   <stop offset="0%" stop-color="#566371"/>

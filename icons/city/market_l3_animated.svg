@@ -1,505 +1,145 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Market Level 3 (Animated) - Futuristic Holographic Trading Hub -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Market, level 3</title>
   <defs>
-    <linearGradient id="techWall" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#1A1A2E"/>
-      <stop offset="50%" style="stop-color:#16213E"/>
-      <stop offset="100%" style="stop-color:#1A1A2E"/>
+    <linearGradient id="city-market-sky" x2="0" y2="1">
+      <stop stop-color="#45426B"/>
+      <stop offset=".68" stop-color="#A3C6CB"/>
+      <stop offset="1" stop-color="#ADC9C9"/>
     </linearGradient>
-    <linearGradient id="techFrame" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#37474F"/>
-      <stop offset="100%" style="stop-color:#263238"/>
-    </linearGradient>
-    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4da6ff"/>
-      <stop offset="100%" style="stop-color:#87ceeb"/>
-    </linearGradient>
-    <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#7cb342"/>
-      <stop offset="100%" style="stop-color:#558b2f"/>
-    </linearGradient>
-    <radialGradient id="holoProduct" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#00E5FF" stop-opacity="0.8"/>
-      <stop offset="100%" style="stop-color:#00E5FF" stop-opacity="0"/>
+    <radialGradient id="city-market-dawn" gradientUnits="userSpaceOnUse" cx="26" cy="30" r="32">
+      <stop stop-color="#C4ECEB" stop-opacity=".63"/>
+      <stop offset=".45" stop-color="#D7FBF3" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="energyCore" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#E040FB"/>
-      <stop offset="100%" style="stop-color:#7C4DFF" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <!-- Additional gradients for depth -->
-    <linearGradient id="hills" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#9CCC65"/>
-      <stop offset="100%" style="stop-color:#7CB342"/>
+    <linearGradient id="city-market-grass" x2="0" y2="1">
+      <stop stop-color="#788F98"/>
+      <stop offset="1" stop-color="#42586B"/>
     </linearGradient>
-    <linearGradient id="platform" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#37474F"/>
-      <stop offset="50%" style="stop-color:#263238"/>
-      <stop offset="100%" style="stop-color:#1A1A2E"/>
-    </linearGradient>
-    <linearGradient id="pylon" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#455A64"/>
-      <stop offset="50%" style="stop-color:#37474F"/>
-      <stop offset="100%" style="stop-color:#263238"/>
-    </linearGradient>
-    <radialGradient id="holoCyan" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#80DEEA"/>
-      <stop offset="50%" style="stop-color:#00E5FF"/>
-      <stop offset="100%" style="stop-color:#00B8D4" stop-opacity="0.6"/>
-    </radialGradient>
-    <radialGradient id="holoMagenta" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#EA80FC"/>
-      <stop offset="50%" style="stop-color:#E040FB"/>
-      <stop offset="100%" style="stop-color:#AA00FF" stop-opacity="0.6"/>
-    </radialGradient>
-    <radialGradient id="holoPurple" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#B388FF"/>
-      <stop offset="50%" style="stop-color:#7C4DFF"/>
-      <stop offset="100%" style="stop-color:#651FFF" stop-opacity="0.6"/>
-    </radialGradient>
-    <linearGradient id="droneBody" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#607D8B"/>
-      <stop offset="50%" style="stop-color:#455A64"/>
-      <stop offset="100%" style="stop-color:#37474F"/>
-    </linearGradient>
-    <linearGradient id="portalGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#00E5FF" stop-opacity="0.8"/>
-      <stop offset="100%" style="stop-color:#00838F" stop-opacity="0.2"/>
-    </linearGradient>
-    <linearGradient id="priceTagCyan" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4DD0E1"/>
-      <stop offset="100%" style="stop-color:#00ACC1"/>
-    </linearGradient>
-    <linearGradient id="priceTagMagenta" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#CE93D8"/>
-      <stop offset="100%" style="stop-color:#AB47BC"/>
-    </linearGradient>
-    <linearGradient id="adSign" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#263238"/>
-      <stop offset="100%" style="stop-color:#1A1A2E"/>
-    </linearGradient>
+    <linearGradient id="finish-market-l3-animated-cyan" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#B2FFFF"/><stop offset=".34" stop-color="#05FFFD"/><stop offset=".68" stop-color="#168CBC"/><stop offset="1" stop-color="#19638C"/></linearGradient>
+    <linearGradient id="finish-market-l3-animated-lemon" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFFFD6"/><stop offset=".34" stop-color="#FFFB00"/><stop offset=".68" stop-color="#EEA328"/><stop offset="1" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="finish-market-l3-animated-mint" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BAFFDB"/><stop offset=".34" stop-color="#00F5A0"/><stop offset=".68" stop-color="#0E9A76"/><stop offset="1" stop-color="#196764"/></linearGradient>
+    <linearGradient id="finish-market-l3-animated-pink" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFD0E4"/><stop offset=".34" stop-color="#FF006E"/><stop offset=".68" stop-color="#AA176B"/><stop offset="1" stop-color="#742854"/></linearGradient>
+    <linearGradient id="finish-market-l3-animated-violet" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BA91FF"/><stop offset=".34" stop-color="#754ACD"/><stop offset=".68" stop-color="#403178"/><stop offset="1" stop-color="#240046"/></linearGradient>
   </defs>
-  
-  <!-- Background: Blue sky -->
-  <rect width="128" height="128" fill="url(#sky)"/>
-  
-  <!-- Distant hills -->
-  <path d="M-10,78 Q30,65 64,72 Q98,79 138,68 L138,88 L-10,88 Z" fill="url(#hills)" opacity="0.6"/>
-  
-  <!-- Main ground -->
-  <path d="M-10,128 L-10,88 Q30,82 64,85 Q98,88 138,82 L138,128 Z" fill="url(#grass)"/>
-  
-  <!-- Animated holographic platform with gradient -->
-  <ellipse cx="64" cy="102" rx="54" ry="18" fill="url(#platform)"/>
-  <!-- Inner glow ring -->
-  <ellipse cx="64" cy="102" rx="52" ry="17" fill="none" stroke="#37474F" stroke-width="1" opacity="0.5"/>
-  <ellipse cx="64" cy="102" rx="50" ry="16" fill="none" stroke="#00E5FF" stroke-width="1">
-    <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Main building - curved futuristic design -->
-  <path d="M16,88 L16,44 Q64,28 112,44 L112,88 Z" fill="url(#techWall)" stroke="#00E5FF" stroke-width="1"/>
-  
-  <!-- Animated energy line patterns -->
-  <g stroke="#00E5FF" stroke-width="0.5">
-    <path d="M20,80 Q64,70 108,80" fill="none">
-      <animate attributeName="stroke-dasharray" values="0 200;100 100;0 200" dur="3s" repeatCount="indefinite"/>
-    </path>
-    <path d="M20,68 Q64,58 108,68" fill="none">
-      <animate attributeName="stroke-dasharray" values="100 100;0 200;100 100" dur="3s" repeatCount="indefinite"/>
-    </path>
-    <path d="M24,56 Q64,46 104,56" fill="none">
-      <animate attributeName="stroke-dasharray" values="50 150;150 50;50 150" dur="3s" repeatCount="indefinite"/>
-    </path>
-  </g>
-  
-  <!-- Central dome -->
-  <ellipse cx="64" cy="44" rx="24" ry="12" fill="url(#techFrame)"/>
-  <ellipse cx="64" cy="44" rx="20" ry="10" fill="none" stroke="#E040FB" stroke-width="1">
-    <animate attributeName="stroke-dasharray" values="0 150;75 75;0 150" dur="4s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Floating energy rings around dome -->
-  <ellipse cx="64" cy="44" rx="28" ry="6" fill="none" stroke="#00E5FF" stroke-width="0.5" opacity="0.5">
-    <animate attributeName="ry" values="6;8;6" dur="3s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="3s" repeatCount="indefinite"/>
-  </ellipse>
-  <ellipse cx="64" cy="44" rx="32" ry="4" fill="none" stroke="#7C4DFF" stroke-width="0.5" opacity="0.3">
-    <animate attributeName="ry" values="4;6;4" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.2;0.4;0.2" dur="4s" repeatCount="indefinite"/>
-    <animateTransform attributeName="transform" type="rotate" values="0 64 44;360 64 44" dur="20s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Animated top spire with energy -->
-  <line x1="64" y1="32" x2="64" y2="18" stroke="#455A64" stroke-width="2"/>
-  <circle cx="64" cy="16" r="4" fill="url(#energyCore)" filter="url(#strongGlow)">
-    <animate attributeName="r" values="3;5;3" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <!-- Energy beam shooting upward -->
-  <line x1="64" y1="14" x2="64" y2="4" stroke="#E040FB" stroke-width="1" opacity="0.6">
-    <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="y2" values="6;2;6" dur="2s" repeatCount="indefinite"/>
-  </line>
-  <!-- Orbiting energy particles around spire -->
-  <circle cx="64" cy="16" r="1" fill="#00E5FF">
-    <animateTransform attributeName="transform" type="rotate" values="0 64 16;360 64 16" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="cx" values="58;58" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="64" cy="16" r="0.8" fill="#E040FB">
-    <animateTransform attributeName="transform" type="rotate" values="180 64 16;540 64 16" dur="2.5s" repeatCount="indefinite"/>
-    <animate attributeName="cx" values="70;70" dur="2.5s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Animated holographic product displays - floating with rotation -->
-  <g transform="translate(24, 58)">
-    <ellipse cx="8" cy="12" rx="10" ry="4" fill="#263238" opacity="0.8"/>
-    <rect x="4" y="2" width="8" height="10" fill="#00E5FF">
-      <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="rotate" values="0 8 7;5 8 7;0 8 7;-5 8 7;0 8 7" dur="4s" repeatCount="indefinite"/>
-    </rect>
-    <ellipse cx="8" cy="0" rx="6" ry="2" fill="#00E5FF">
-      <animate attributeName="opacity" values="0.2;0.5;0.2" dur="2s" repeatCount="indefinite"/>
-    </ellipse>
-  </g>
-  
-  <g transform="translate(88, 58)">
-    <ellipse cx="8" cy="12" rx="10" ry="4" fill="#263238" opacity="0.8"/>
-    <circle cx="8" cy="4" r="5" fill="#E040FB">
-      <animate attributeName="opacity" values="0.5;0.3;0.5" dur="2s" repeatCount="indefinite"/>
-      <animate attributeName="r" values="4;6;4" dur="3s" repeatCount="indefinite"/>
-    </circle>
-    <ellipse cx="8" cy="0" rx="6" ry="2" fill="#E040FB">
-      <animate attributeName="opacity" values="0.4;0.2;0.4" dur="2s" repeatCount="indefinite"/>
-    </ellipse>
-  </g>
-  
-  <g transform="translate(56, 52)">
-    <ellipse cx="8" cy="12" rx="10" ry="4" fill="#263238" opacity="0.8"/>
-    <polygon points="8,0 12,8 4,8" fill="#7C4DFF">
-      <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2.5s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="rotate" values="0 8 4;10 8 4;0 8 4;-10 8 4;0 8 4" dur="5s" repeatCount="indefinite"/>
-    </polygon>
-    <ellipse cx="8" cy="0" rx="6" ry="2" fill="#7C4DFF">
-      <animate attributeName="opacity" values="0.2;0.4;0.2" dur="2.5s" repeatCount="indefinite"/>
-    </ellipse>
-  </g>
-  
-  <!-- Animated delivery drones - flying with gradients -->
   <g>
-    <animateTransform attributeName="transform" type="translate" values="0,0;10,5;0,0;-10,-5;0,0" dur="4s" repeatCount="indefinite"/>
-    <g transform="translate(18, 28)">
-      <ellipse cx="8" cy="6" rx="8" ry="3" fill="url(#droneBody)"/>
-      <rect x="4" y="4" width="8" height="4" fill="url(#techFrame)" rx="1"/>
-      <!-- Rotor blur effect -->
-      <ellipse cx="2" cy="3" rx="3" ry="1" fill="#90A4AE" opacity="0.4">
-        <animate attributeName="opacity" values="0.3;0.6;0.3" dur="0.1s" repeatCount="indefinite"/>
-      </ellipse>
-      <ellipse cx="14" cy="3" rx="3" ry="1" fill="#90A4AE" opacity="0.4">
-        <animate attributeName="opacity" values="0.5;0.3;0.5" dur="0.1s" repeatCount="indefinite"/>
-      </ellipse>
-      <line x1="2" y1="4" x2="0" y2="2" stroke="#90A4AE" stroke-width="1"/>
-      <line x1="14" y1="4" x2="16" y2="2" stroke="#90A4AE" stroke-width="1"/>
-      <circle cx="8" cy="6" r="2" fill="url(#holoCyan)" filter="url(#glow)">
-        <animate attributeName="r" values="1.5;2.5;1.5" dur="0.5s" repeatCount="indefinite"/>
-      </circle>
+    <rect width="128" height="128" fill="url(#city-market-sky)"/>
+    <rect width="128" height="75" fill="url(#city-market-dawn)"/>
+    <path d="M0 56Q24 47 42 56t27 3q17-6 28-2t31-5v7q-20 8-33 5t-29 1q-13 3-30-4T0 63Z" fill="#CBEBEC" opacity=".48"/>
+    <path d="M0 75 13 61l16-9 12 7 11 2 17 10 14-8 12-11 13-6 20 13v36H0Z" fill="#8DA7B5"/>
+    <path d="M17 60l12-8 12 7 11 2-11 2-10-4-7 4Zm77-7 14-7 16 11-13-3-7 3Z" fill="#B7D1CF" opacity=".78"/>
+    <path d="M0 84Q15 69 37 75q20 10 37-3t54 4v36H0Z" fill="#678897"/>
+    <path d="M0 95q22-15 41-15t33 1q22-7 54 4v43H0Z" fill="url(#city-market-grass)"/>
+    <path d="M2 93q18-10 34-10m58 0q16-2 30 3" fill="none" stroke="#AEC2C4" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 118q27-13 55-8 21 4 43-1 16-4 30-1v20H0Z" fill="#344260" opacity=".55"/>
+    <path d="M3 108l8-2 6 1m87-4l8-2 12 1M9 115l6-1m83 1l5-1m12 6 6-1" fill="none" stroke="#9BB6BC" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity=".66"/>
+    <g transform="translate(2 65) scale(0.72)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(10 73) scale(0.56)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(111 65) scale(0.8)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(122 75) scale(0.48)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
   </g>
-  
   <g>
-    <animateTransform attributeName="transform" type="translate" values="0,0;-8,3;0,0;8,-3;0,0" dur="5s" repeatCount="indefinite"/>
-    <g transform="translate(100, 34)">
-      <ellipse cx="8" cy="6" rx="8" ry="3" fill="url(#droneBody)"/>
-      <rect x="4" y="4" width="8" height="4" fill="url(#techFrame)" rx="1"/>
-      <!-- Rotor blur effect -->
-      <ellipse cx="2" cy="3" rx="3" ry="1" fill="#90A4AE" opacity="0.4">
-        <animate attributeName="opacity" values="0.4;0.6;0.4" dur="0.1s" repeatCount="indefinite"/>
-      </ellipse>
-      <ellipse cx="14" cy="3" rx="3" ry="1" fill="#90A4AE" opacity="0.4">
-        <animate attributeName="opacity" values="0.6;0.4;0.6" dur="0.1s" repeatCount="indefinite"/>
-      </ellipse>
-      <line x1="2" y1="4" x2="0" y2="2" stroke="#90A4AE" stroke-width="1"/>
-      <line x1="14" y1="4" x2="16" y2="2" stroke="#90A4AE" stroke-width="1"/>
-      <circle cx="8" cy="6" r="2" fill="url(#holoMagenta)" filter="url(#glow)">
-        <animate attributeName="r" values="2.5;1.5;2.5" dur="0.5s" repeatCount="indefinite"/>
-      </circle>
+    <ellipse cx="63" cy="104" rx="51" ry="12" fill="#293f3c" opacity=".48"/>
+    <path d="M9 112l20-22 66-10 22 17-11 16-45 10-29-2Z" fill="#8A85A5"/>
+    <path d="M13 111l20 7 28 3 40-9m-71-15 6 4m38-16 8 6m5 7 14 2m-42 8 11 2" fill="none" stroke="#dfcc9d" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M61 94v-26h34v26Z" fill="url(#finish-market-l3-animated-cyan)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M95 94l13 -9v-26l-13 9Z" fill="url(#finish-market-l3-animated-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M59 68L78.0 57l13 -9l19.0 11l-13 9Z" fill="url(#finish-market-l3-animated-pink)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M78.0 57l13 -9l19.0 11l-13 9Z" fill="url(#finish-market-l3-animated-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M59 68L78.0 57l19.0 11Z" fill="url(#finish-market-l3-animated-cyan)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M59 68L78.0 57l19.0 12" fill="none" stroke="#EBD8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M82.0 58l9 -8M98 71l9 -8" fill="none" stroke="#EBD8FF" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M62 70h32M63 72v19" fill="none" stroke="#EBD8FF" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M69 94v-11.0a7.0 7.0 0 0 1 14 0v11.0Z" fill="#394950" stroke="#CBECFF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M87 87v-8.0a3.0 3.0 0 0 1 6 0v8.0Z" fill="#233d49" stroke="#e4c59a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M88 85v-5h4v5Z" fill="url(#finish-market-l3-animated-lemon)"/>
+    <path d="M90.0 85v-7M88 82h4" fill="none" stroke="#231739" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M28 92v-49h32v49Z" fill="url(#finish-market-l3-animated-cyan)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M60 92l10 -7v-49l-10 7Z" fill="url(#finish-market-l3-animated-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26 43L44.0 33l10 -7l18.0 10l-10 7Z" fill="url(#finish-market-l3-animated-pink)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44.0 33l10 -7l18.0 10l-10 7Z" fill="url(#finish-market-l3-animated-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26 43L44.0 33l18.0 10Z" fill="url(#finish-market-l3-animated-cyan)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26 43L44.0 33l18.0 11" fill="none" stroke="#D4F5FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M48.0 34l6 -6M63 46l6 -6" fill="none" stroke="#D4F5FE" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M29 45h30M30 47v42" fill="none" stroke="#D4F5FE" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26 44l19-24 13 3 11 15-10 9Z" fill="url(#finish-market-l3-animated-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26 44l19-24 13 3-9 17Z" fill="url(#finish-market-l3-animated-pink)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26 44l19-24 14 27" fill="none" stroke="#FFFFD6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38 63v-11.0a6.0 6.0 0 0 1 12 0v11.0Z" fill="#334d58" stroke="#e8c799" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="44" cy="55" r="3.8" fill="url(#finish-market-l3-animated-lemon)"/>
+    <path d="M44 52v3l2 2" fill="none" stroke="#231739" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 69h28v5H30Z" fill="#866275" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31 70h25m-24 10h10m3-2h10" fill="none" stroke="#e7c49c" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M62 88h38v-11H62Z" fill="url(#finish-market-l3-animated-violet)" stroke="#231739" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M63 77h36m-32 3v6m6-6v6m6-6v6m6-6v6m6-6v6" fill="none" stroke="#e8c18c" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M45 38v-20" fill="none" stroke="#2e4650" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="45" cy="18" r="1.35" fill="url(#finish-market-l3-animated-lemon)"/>
+    <g>
+      <path d="M45 19l-15 -1l4 4l-4 4l15 -1Z" fill="url(#finish-market-l3-animated-pink)" stroke="#231739" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+      <animateTransform attributeName="transform" type="skewY" values="0;-.6;0;.6;0" dur="6s" repeatCount="indefinite"/>
     </g>
+    <g transform="translate(17 70) scale(1.4)">
+      <path d="M2 32v-26h3v25Zm28 0V6h3v25Z" fill="#3686B5" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5 26h25v7H5Z" fill="url(#finish-market-l3-animated-cyan)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5 33l-4 3h34l-5-3Z" fill="url(#finish-market-l3-animated-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5 25l2-4h8l2 4Z" fill="#96376D" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="8" cy="21" r="2.1" fill="url(#finish-market-l3-animated-mint)"/>
+      <circle cx="12" cy="21" r="2" fill="url(#finish-market-l3-animated-mint)"/>
+      <circle cx="14" cy="22" r="1.8" fill="#efd794"/>
+      <path d="M19 24q-2-4 1-7h4q4 5 1 7Z" fill="url(#finish-market-l3-animated-cyan)" stroke="#2f494b" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M0 15l4-12 22-4 12 9-5 8Z" fill="url(#finish-market-l3-animated-pink)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5 4l5-1-3 13-5-1Zm13-2 5-1 1 15h-6Z" fill="url(#finish-market-l3-animated-lemon)"/>
+      <path d="M26-1 38 8l-5 8-7-17Z" fill="#304e59" opacity=".47"/>
+      <path d="M0 15h33v3q-3 4-6 0-3 4-6 0-3 4-6 0-3 4-6 0-5 5-9 0Z" fill="url(#finish-market-l3-animated-pink)" stroke="#231739" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M1 15l30 1m-28 4 2 .3m6-.2 2 .5m5-.4 2 .3m5-.3 2 .3" fill="none" stroke="#FFFFD6" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6 28h23m-23 2h13" fill="none" stroke="#CEFFFF" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(75 73) scale(1.04)">
+      <path d="M2 32v-26h3v25Zm28 0V6h3v25Z" fill="#3686B5" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5 26h25v7H5Z" fill="url(#finish-market-l3-animated-cyan)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5 33l-4 3h34l-5-3Z" fill="url(#finish-market-l3-animated-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5 25l2-4h8l2 4Z" fill="#96376D" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="8" cy="21" r="2.1" fill="url(#finish-market-l3-animated-mint)"/>
+      <circle cx="12" cy="21" r="2" fill="url(#finish-market-l3-animated-mint)"/>
+      <circle cx="14" cy="22" r="1.8" fill="#efd794"/>
+      <path d="M19 24q-2-4 1-7h4q4 5 1 7Z" fill="url(#finish-market-l3-animated-cyan)" stroke="#2f494b" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M0 15l4-12 22-4 12 9-5 8Z" fill="url(#finish-market-l3-animated-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5 4l5-1-3 13-5-1Zm13-2 5-1 1 15h-6Z" fill="url(#finish-market-l3-animated-lemon)"/>
+      <path d="M26-1 38 8l-5 8-7-17Z" fill="#304e59" opacity=".47"/>
+      <path d="M0 15h33v3q-3 4-6 0-3 4-6 0-3 4-6 0-3 4-6 0-5 5-9 0Z" fill="url(#finish-market-l3-animated-mint)" stroke="#231739" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M1 15l30 1m-28 4 2 .3m6-.2 2 .5m5-.4 2 .3m5-.3 2 .3" fill="none" stroke="#FFFFD6" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6 28h23m-23 2h13" fill="none" stroke="#CEFFFF" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <path d="M56 59q23 10 54-3" fill="none" stroke="#65534c" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M61 61l7 3-5 5ZM73 65h7l-4 7ZM85 64l7-1-3 8ZM97 62l7-3-2 8Z" fill="url(#finish-market-l3-animated-lemon)" stroke="#723f48" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+      <animateTransform attributeName="transform" type="skewX" values="0;-.4;0;.4;0" dur="6s" repeatCount="indefinite"/>
+    </g>
+    <path d="M62 107h12l-2 8H64Z" fill="#a27a58" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M63 110h10m-9 2h8" fill="none" stroke="#ebbe88" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="65" cy="107" r="1.8" fill="url(#finish-market-l3-animated-mint)"/>
+    <circle cx="70" cy="107" r="2.0" fill="url(#finish-market-l3-animated-mint)"/>
+    <path d="M88 115l7-2m-72-1 7 1m9 6 8 1" fill="none" stroke="#6b6053" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  
-  <!-- Animated entrance portal -->
-  <ellipse cx="64" cy="86" rx="14" ry="8" fill="#16213E"/>
-  <ellipse cx="64" cy="86" rx="12" ry="6" fill="#00E5FF">
-    <animate attributeName="opacity" values="0.1;0.3;0.1" dur="2s" repeatCount="indefinite"/>
-  </ellipse>
-  <ellipse cx="64" cy="86" rx="8" ry="4" fill="#00E5FF">
-    <animate attributeName="opacity" values="0.2;0.5;0.2" dur="2s" repeatCount="indefinite"/>
-  </ellipse>
-  <!-- Portal scan lines -->
-  <line x1="52" y1="86" x2="76" y2="86" stroke="#00E5FF" stroke-width="0.5" opacity="0.5">
-    <animate attributeName="y1" values="80;92;80" dur="1.5s" repeatCount="indefinite"/>
-    <animate attributeName="y2" values="80;92;80" dur="1.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.3;0.7;0.3" dur="1.5s" repeatCount="indefinite"/>
-  </line>
-  <!-- Teleport particles at entrance -->
-  <circle cx="60" cy="86" r="1" fill="#00E5FF">
-    <animate attributeName="cy" values="90;82;90" dur="1s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;1;0" dur="1s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="68" cy="86" r="1" fill="#00E5FF">
-    <animate attributeName="cy" values="90;82;90" dur="1s" repeatCount="indefinite" begin="0.5s"/>
-    <animate attributeName="opacity" values="0;1;0" dur="1s" repeatCount="indefinite" begin="0.5s"/>
-  </circle>
-  
-  <!-- Animated energy pylons with gradients -->
-  <rect x="10" y="70" width="4" height="22" fill="url(#pylon)" rx="0.5"/>
-  <!-- Pylon top light -->
-  <ellipse cx="12" cy="70" rx="2" ry="0.5" fill="#546E7A"/>
-  <circle cx="12" cy="68" r="3" fill="url(#holoMagenta)" filter="url(#glow)">
-    <animate attributeName="r" values="2;4;2" dur="1s" repeatCount="indefinite"/>
-  </circle>
-  <line x1="12" y1="72" x2="12" y2="90" stroke="#E040FB" stroke-width="1">
-    <animate attributeName="stroke-dasharray" values="0 20;10 10;0 20" dur="1.5s" repeatCount="indefinite"/>
-  </line>
-  <!-- Energy field between pylons -->
-  <line x1="12" y1="68" x2="64" y2="68" stroke="#E040FB" stroke-width="0.3" opacity="0.2">
-    <animate attributeName="opacity" values="0.1;0.3;0.1" dur="2s" repeatCount="indefinite"/>
-  </line>
-  
-  <rect x="114" y="70" width="4" height="22" fill="url(#pylon)" rx="0.5"/>
-  <ellipse cx="116" cy="70" rx="2" ry="0.5" fill="#546E7A"/>
-  <circle cx="116" cy="68" r="3" fill="url(#holoMagenta)" filter="url(#glow)">
-    <animate attributeName="r" values="4;2;4" dur="1s" repeatCount="indefinite"/>
-  </circle>
-  <line x1="116" y1="72" x2="116" y2="90" stroke="#E040FB" stroke-width="1">
-    <animate attributeName="stroke-dasharray" values="10 10;0 20;10 10" dur="1.5s" repeatCount="indefinite"/>
-  </line>
-  <line x1="64" y1="68" x2="116" y2="68" stroke="#E040FB" stroke-width="0.3" opacity="0.2">
-    <animate attributeName="opacity" values="0.2;0.1;0.2" dur="2s" repeatCount="indefinite"/>
-  </line>
-  
-  <!-- Animated holographic price tags floating with gradients -->
   <g>
-    <animate attributeName="transform" type="translate" values="0,0;0,-2;0,0" dur="2s" repeatCount="indefinite"/>
-    <rect x="28" y="74" width="10" height="6" fill="url(#priceTagCyan)" rx="1">
-      <animate attributeName="opacity" values="0.4;0.7;0.4" dur="1.5s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="29" y="75" width="8" height="4" fill="#FFFFFF" opacity="0.1" rx="0.5"/>
-    <text x="30" y="79" font-size="3.5" fill="#FFFFFF" font-weight="bold">$99</text>
+    <path d="M4 123l3-2m-1 4 4-2m9 2 4-3m1 3 2-4m87 3 3-4m-1 6 4-2m4 0 2-2" fill="none" stroke="#A2BFC0" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16" cy="123" r="1.05" fill="url(#finish-market-l3-animated-lemon)"/>
+    <circle cx="108" cy="124" r="1.0" fill="#fff0bd"/>
+    <path d="M5 100l1-2m-2 1 4-1M118 96l1-3m-2 2 3-2" fill="none" stroke="#A5B6C5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  
-  <g>
-    <animate attributeName="transform" type="translate" values="0,0;0,-1.5;0,0" dur="2.5s" repeatCount="indefinite"/>
-    <rect x="90" y="74" width="10" height="6" fill="url(#priceTagMagenta)" rx="1">
-      <animate attributeName="opacity" values="0.6;0.4;0.6" dur="1.5s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="91" y="75" width="8" height="4" fill="#FFFFFF" opacity="0.1" rx="0.5"/>
-    <text x="92" y="79" font-size="3.5" fill="#FFFFFF" font-weight="bold">$49</text>
-  </g>
-  
-  <!-- Animated virtual shoppers (holographic) - continuous walking -->
-  <!-- Shopper 1: Cyan hologram walking right -->
-  <g opacity="0.7">
-    <animateTransform attributeName="transform" type="translate" values="-30,0;60,0" dur="10s" repeatCount="indefinite"/>
-    <!-- Body with scanline effect -->
-    <ellipse cx="40" cy="100" rx="3" ry="5" fill="url(#holoCyan)">
-      <animate attributeName="opacity" values="0.6;0.9;0.6" dur="0.5s" repeatCount="indefinite"/>
-    </ellipse>
-    <!-- Head -->
-    <circle cx="40" cy="94" r="2" fill="url(#holoCyan)">
-      <animate attributeName="opacity" values="0.7;1;0.7" dur="0.5s" repeatCount="indefinite"/>
-    </circle>
-    <!-- Holographic glitch lines -->
-    <line x1="37" y1="97" x2="43" y2="97" stroke="#80DEEA" stroke-width="0.5" opacity="0.5">
-      <animate attributeName="opacity" values="0;0.8;0" dur="0.3s" repeatCount="indefinite"/>
-    </line>
-    <!-- Walking legs -->
-    <line x1="39" y1="104" x2="38" y2="108" stroke="#00E5FF" stroke-width="1">
-      <animate attributeName="x2" values="38;40;38" dur="0.4s" repeatCount="indefinite"/>
-    </line>
-    <line x1="41" y1="104" x2="42" y2="108" stroke="#00E5FF" stroke-width="1">
-      <animate attributeName="x2" values="42;40;42" dur="0.4s" repeatCount="indefinite"/>
-    </line>
-    <!-- Floating shopping hologram -->
-    <rect x="43" y="97" width="3" height="4" fill="#00E5FF" rx="0.5" opacity="0.6">
-      <animate attributeName="y" values="97;96;97" dur="0.3s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  <!-- Second instance for seamless loop -->
-  <g opacity="0.7">
-    <animateTransform attributeName="transform" type="translate" values="-120,0;-30,0" dur="10s" repeatCount="indefinite"/>
-    <ellipse cx="40" cy="100" rx="3" ry="5" fill="url(#holoCyan)">
-      <animate attributeName="opacity" values="0.6;0.9;0.6" dur="0.5s" repeatCount="indefinite"/>
-    </ellipse>
-    <circle cx="40" cy="94" r="2" fill="url(#holoCyan)">
-      <animate attributeName="opacity" values="0.7;1;0.7" dur="0.5s" repeatCount="indefinite"/>
-    </circle>
-    <line x1="37" y1="97" x2="43" y2="97" stroke="#80DEEA" stroke-width="0.5" opacity="0.5">
-      <animate attributeName="opacity" values="0;0.8;0" dur="0.3s" repeatCount="indefinite"/>
-    </line>
-    <line x1="39" y1="104" x2="38" y2="108" stroke="#00E5FF" stroke-width="1">
-      <animate attributeName="x2" values="38;40;38" dur="0.4s" repeatCount="indefinite"/>
-    </line>
-    <line x1="41" y1="104" x2="42" y2="108" stroke="#00E5FF" stroke-width="1">
-      <animate attributeName="x2" values="42;40;42" dur="0.4s" repeatCount="indefinite"/>
-    </line>
-    <rect x="43" y="97" width="3" height="4" fill="#00E5FF" rx="0.5" opacity="0.6">
-      <animate attributeName="y" values="97;96;97" dur="0.3s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  
-  <!-- Shopper 2: Magenta hologram walking left -->
-  <g opacity="0.7">
-    <animateTransform attributeName="transform" type="translate" values="50,0;-50,0" dur="12s" repeatCount="indefinite"/>
-    <ellipse cx="88" cy="100" rx="3" ry="5" fill="url(#holoMagenta)">
-      <animate attributeName="opacity" values="0.7;0.5;0.7" dur="0.6s" repeatCount="indefinite"/>
-    </ellipse>
-    <circle cx="88" cy="94" r="2" fill="url(#holoMagenta)">
-      <animate attributeName="opacity" values="0.8;0.6;0.8" dur="0.6s" repeatCount="indefinite"/>
-    </circle>
-    <!-- Holographic glitch lines -->
-    <line x1="85" y1="99" x2="91" y2="99" stroke="#EA80FC" stroke-width="0.5" opacity="0.5">
-      <animate attributeName="opacity" values="0.6;0;0.6" dur="0.4s" repeatCount="indefinite"/>
-    </line>
-    <!-- Walking legs -->
-    <line x1="87" y1="104" x2="88" y2="108" stroke="#E040FB" stroke-width="1">
-      <animate attributeName="x2" values="88;86;88" dur="0.35s" repeatCount="indefinite"/>
-    </line>
-    <line x1="89" y1="104" x2="88" y2="108" stroke="#E040FB" stroke-width="1">
-      <animate attributeName="x2" values="88;90;88" dur="0.35s" repeatCount="indefinite"/>
-    </line>
-  </g>
-  <!-- Second instance for seamless loop -->
-  <g opacity="0.7">
-    <animateTransform attributeName="transform" type="translate" values="150,0;50,0" dur="12s" repeatCount="indefinite"/>
-    <ellipse cx="88" cy="100" rx="3" ry="5" fill="url(#holoMagenta)">
-      <animate attributeName="opacity" values="0.7;0.5;0.7" dur="0.6s" repeatCount="indefinite"/>
-    </ellipse>
-    <circle cx="88" cy="94" r="2" fill="url(#holoMagenta)">
-      <animate attributeName="opacity" values="0.8;0.6;0.8" dur="0.6s" repeatCount="indefinite"/>
-    </circle>
-    <line x1="85" y1="99" x2="91" y2="99" stroke="#EA80FC" stroke-width="0.5" opacity="0.5">
-      <animate attributeName="opacity" values="0.6;0;0.6" dur="0.4s" repeatCount="indefinite"/>
-    </line>
-    <line x1="87" y1="104" x2="88" y2="108" stroke="#E040FB" stroke-width="1">
-      <animate attributeName="x2" values="88;86;88" dur="0.35s" repeatCount="indefinite"/>
-    </line>
-    <line x1="89" y1="104" x2="88" y2="108" stroke="#E040FB" stroke-width="1">
-      <animate attributeName="x2" values="88;90;88" dur="0.35s" repeatCount="indefinite"/>
-    </line>
-  </g>
-  
-  <!-- Animated ground energy lines -->
-  <g stroke="#00E5FF" stroke-width="0.5">
-    <line x1="14" y1="100" x2="54" y2="100">
-      <animate attributeName="stroke-dasharray" values="0 50;25 25;0 50" dur="2s" repeatCount="indefinite"/>
-    </line>
-  </g>
-  <g stroke="#E040FB" stroke-width="0.5">
-    <line x1="74" y1="100" x2="114" y2="100">
-      <animate attributeName="stroke-dasharray" values="25 25;0 50;25 25" dur="2s" repeatCount="indefinite"/>
-    </line>
-  </g>
-  
-  <!-- Animated LED trim -->
-  <ellipse cx="64" cy="102" rx="54" ry="18" fill="none" stroke="#E040FB" stroke-width="1">
-    <animate attributeName="stroke-dasharray" values="0 350;175 175;0 350" dur="6s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Animated ambient particles -->
-  <circle cx="50" cy="48" r="1" fill="#00E5FF">
-    <animate attributeName="cy" values="48;44;48" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="78" cy="52" r="1" fill="#E040FB">
-    <animate attributeName="cy" values="52;48;52" dur="2.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.8;0.4;0.8" dur="2.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="36" cy="42" r="1" fill="#7C4DFF">
-    <animate attributeName="cx" values="36;40;36" dur="3s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="92" cy="46" r="1" fill="#00E5FF">
-    <animate attributeName="cx" values="92;88;92" dur="3s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;0.5;1" dur="3s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Rising data stream particles -->
-  <g opacity="0.6">
-    <circle cx="30" cy="80" r="0.8" fill="#00E5FF">
-      <animate attributeName="cy" values="80;50;20" dur="4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.8;0.4;0" dur="4s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="98" cy="75" r="0.8" fill="#E040FB">
-      <animate attributeName="cy" values="75;45;15" dur="5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.8;0.4;0" dur="5s" repeatCount="indefinite"/>
-    </circle>
-    <rect x="44" y="70" width="1" height="3" fill="#7C4DFF">
-      <animate attributeName="cy" values="70;40;10" dur="3.5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.6;0.3;0" dur="3.5s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="84" y="72" width="1" height="2" fill="#00E5FF">
-      <animate attributeName="cy" values="72;42;12" dur="4.5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.6;0.3;0" dur="4.5s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  
-  <!-- Holographic advertisement signs floating with gradient -->
-  <g>
-    <rect x="20" y="60" width="12" height="8" fill="url(#adSign)" rx="1" opacity="0.9"/>
-    <!-- Screen glow -->
-    <rect x="21" y="61" width="10" height="6" fill="url(#holoCyan)" opacity="0.3">
-      <animate attributeName="opacity" values="0.2;0.5;0.2" dur="2s" repeatCount="indefinite"/>
-    </rect>
-    <!-- Scan line effect -->
-    <line x1="21" y1="62" x2="31" y2="62" stroke="#FFFFFF" stroke-width="0.3" opacity="0.3">
-      <animate attributeName="y1" values="61;67;61" dur="1.5s" repeatCount="indefinite"/>
-      <animate attributeName="y2" values="61;67;61" dur="1.5s" repeatCount="indefinite"/>
-    </line>
-    <text x="22" y="66" font-size="4" fill="#FFFFFF" font-weight="bold">SALE
-      <animate attributeName="opacity" values="0.7;1;0.7" dur="1s" repeatCount="indefinite"/>
-    </text>
-    <animate attributeName="transform" type="translate" values="0,0;0,-2;0,0" dur="3s" repeatCount="indefinite"/>
-  </g>
-  
-  <!-- Second advertisement on other side -->
-  <g>
-    <rect x="96" y="58" width="12" height="8" fill="url(#adSign)" rx="1" opacity="0.9"/>
-    <rect x="97" y="59" width="10" height="6" fill="url(#holoMagenta)" opacity="0.3">
-      <animate attributeName="opacity" values="0.3;0.5;0.3" dur="2.5s" repeatCount="indefinite"/>
-    </rect>
-    <line x1="97" y1="60" x2="107" y2="60" stroke="#FFFFFF" stroke-width="0.3" opacity="0.3">
-      <animate attributeName="y1" values="59;65;59" dur="1.8s" repeatCount="indefinite"/>
-      <animate attributeName="y2" values="59;65;59" dur="1.8s" repeatCount="indefinite"/>
-    </line>
-    <text x="99" y="64" font-size="3" fill="#FFFFFF" font-weight="bold">NEW!
-      <animate attributeName="opacity" values="0.8;1;0.8" dur="0.8s" repeatCount="indefinite"/>
-    </text>
-    <animate attributeName="transform" type="translate" values="0,0;0,-1.5;0,0" dur="3.5s" repeatCount="indefinite"/>
-  </g>
-  
-  <!-- Scanning grid overlay effect on building -->
-  <path d="M20,80 L108,80" stroke="#00E5FF" stroke-width="0.3" opacity="0.2">
-    <animate attributeName="transform" type="translate" values="0,0;0,-40;0,0" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;0.3;0" dur="4s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Pulsing ground energy field -->
-  <ellipse cx="64" cy="102" rx="48" ry="14" fill="none" stroke="#00E5FF" stroke-width="0.5" opacity="0.2">
-    <animate attributeName="rx" values="48;52;48" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.1;0.3;0.1" dur="2s" repeatCount="indefinite"/>
-  </ellipse>
 </svg>
-

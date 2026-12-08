@@ -16,9 +16,9 @@
     
     <!-- Pulsing Veins -->
     <linearGradient id="veinGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-       <stop offset="0%" style="stop-color:#e040fb;stop-opacity:0"/>
-       <stop offset="50%" style="stop-color:#ff80ab;stop-opacity:0.8"/>
-       <stop offset="100%" style="stop-color:#e040fb;stop-opacity:0"/>
+       <stop offset="0%" style="stop-color:#8844EF;stop-opacity:0"/>
+       <stop offset="50%" style="stop-color:#ECD9FF;stop-opacity:0.8"/>
+       <stop offset="100%" style="stop-color:#8844EF;stop-opacity:0"/>
     </linearGradient>
 
     <!-- Aura Filter for Epic Glow -->
@@ -34,10 +34,10 @@
   <g id="boots_epic" filter="url(#epicTissueGlow)">
        <!-- Knee Joint (Cap) -->
        <g id="knee">
-           <path d="M334,680 C334,670 362,670 362,680 C366,695 360,705 348,705 C336,705 330,695 334,680" fill="#3a1a4a" stroke="#1a0a1a" stroke-width="1"/>
+           <path d="M334,680 C334,670 362,670 362,680 C366,695 360,705 348,705 C336,705 330,695 334,680" fill="#6327C0" stroke="#1a0a1a" stroke-width="1"/>
            <!-- Knee Core/Gem -->
-           <ellipse cx="348" cy="690" rx="6" ry="8" fill="#9c27b0" opacity="0.8"/>
-           <ellipse cx="348" cy="690" rx="3" ry="5" fill="#e040fb">
+           <ellipse cx="348" cy="690" rx="6" ry="8" fill="#AB6EFF" opacity="0.8"/>
+           <ellipse cx="348" cy="690" rx="3" ry="5" fill="#FFC4E3">
                <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
            </ellipse>
        </g>
@@ -48,17 +48,17 @@
            <path d="M360,700 C376,720 371,760 358,780 C354,760 354,740 356,700" fill="url(#muscleFiber)" stroke="#1a0a1a" stroke-width="0.5"/>
            
            <!-- Striations / Fiber texture -->
-           <path d="M332,720 C336,730 338,740 338,750" fill="none" stroke="#5a2a5a" stroke-width="0.5" opacity="0.5"/>
-           <path d="M364,720 C360,730 358,740 358,750" fill="none" stroke="#5a2a5a" stroke-width="0.5" opacity="0.5"/>
+           <path d="M332,720 C336,730 338,740 338,750" fill="none" stroke="#C00377" stroke-width="0.5" opacity="0.5"/>
+           <path d="M364,720 C360,730 358,740 358,750" fill="none" stroke="#C00377" stroke-width="0.5" opacity="0.5"/>
        </g>
 
        <!-- Shin Bone/Plate (Tibialis Anterior - Armored) -->
-       <path d="M342,705 L346,801 L350,801 L354,705" fill="#4a1a4a" stroke="#2a0a2a" stroke-width="1"/>
-       <path d="M344,705 L346,801 L350,801 L352,705" fill="#e040fb" opacity="0.1"/> <!-- Glow overlay -->
+       <path d="M342,705 L346,801 L350,801 L354,705" fill="#B30575" stroke="#2C0355" stroke-width="1"/>
+       <path d="M344,705 L346,801 L350,801 L352,705" fill="#FFC4E3" opacity="0.1"/> <!-- Glow overlay -->
 
        <!-- Achilles Tendon (Exposed Tech) -->
        <path d="M346,780 L344,821 L352,821 L350,780" fill="url(#tendonGrad)" stroke="#1a0a1a" stroke-width="0.5"/>
-       <rect x="345" y="791" width="6" height="25" fill="none" stroke="#e040fb" stroke-width="0.5" opacity="0.4" stroke-dasharray="2,1"/>
+       <rect x="345" y="791" width="6" height="25" fill="none" stroke="#FFC4E3" stroke-width="0.5" opacity="0.4" stroke-dasharray="2,1"/>
 
        <!-- Energy Veins (Pulsing) -->
        <path d="M334,710 C328,730 330,750 336,770" fill="none" stroke="url(#veinGlow)" stroke-width="1.5" opacity="0.8">
@@ -69,21 +69,21 @@
        </path>
 
        <!-- Floating Ankle Orbs (Biotech Sensors) -->
-       <circle cx="334" cy="811" r="3" fill="#9c27b0">
+       <circle cx="334" cy="811" r="3" fill="#AB6EFF">
           <animate attributeName="cy" values="811;809;811" dur="3s" repeatCount="indefinite"/>
        </circle>
-       <circle cx="362" cy="811" r="3" fill="#9c27b0">
+       <circle cx="362" cy="811" r="3" fill="#AB6EFF">
           <animate attributeName="cy" values="811;813;811" dur="3s" repeatCount="indefinite"/>
        </circle>
 
        <!-- Foot (Biomechanical) -->
-       <path d="M336,821 C326,831 322,841 322,844 L374,844 C374,841 370,831 360,821 L336,821" fill="#2a0a2a" stroke="#1a0a1a" stroke-width="1"/>
+       <path d="M336,821 C326,831 322,841 322,844 L374,844 C374,841 370,831 360,821 L336,821" fill="#2C0355" stroke="#1a0a1a" stroke-width="1"/>
        
        <!-- Toe Armor -->
-       <path d="M322,844 L374,844 L372,836 L324,836 Z" fill="#4a1a4a"/>
+       <path d="M322,844 L374,844 L372,836 L324,836 Z" fill="#B30575"/>
        
        <!-- Energy Sole -->
-       <path d="M322,844 L374,844" stroke="#e040fb" stroke-width="2" opacity="0.8" filter="url(#epicTissueGlow)"/>
+       <path d="M322,844 L374,844" stroke="#FFC4E3" stroke-width="2" opacity="0.8" filter="url(#epicTissueGlow)"/>
        
        <!-- Sole shadow -->
        <path d="M336,844 L340,848 L356,848 L360,844" fill="#1a0a1a" opacity="0.8"/>

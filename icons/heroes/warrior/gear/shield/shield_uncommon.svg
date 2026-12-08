@@ -2,65 +2,65 @@
 <title>Uncommon vanguard shield</title>
 <defs>
 <linearGradient id="wShield1Plate" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#8b99ac"/>
-      <stop offset="45%" stop-color="#56657a"/>
-      <stop offset="100%" stop-color="#3a4658"/>
+      <stop offset="0%" stop-color="#72FFFE"/>
+      <stop offset="45%" stop-color="#007FD0"/>
+      <stop offset="100%" stop-color="#211A65"/>
     </linearGradient>
     <linearGradient id="wShield1Deep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#56657a"/>
-      <stop offset="100%" stop-color="#26313f"/>
+      <stop offset="0%" stop-color="#D50078"/>
+      <stop offset="100%" stop-color="#2C034C"/>
     </linearGradient>
 <linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#afceab"/>
-<stop offset="31%" stop-color="#619188"/>
-<stop offset="54%" stop-color="#32595b"/>
-<stop offset="88%" stop-color="#619188"/>
-<stop offset="100%" stop-color="#173132"/>
+<stop offset="0%" stop-color="#72FFFE"/>
+<stop offset="31%" stop-color="#00C1E7"/>
+<stop offset="54%" stop-color="#0B62BB"/>
+<stop offset="88%" stop-color="#00C1E7"/>
+<stop offset="100%" stop-color="#211A65"/>
 </linearGradient>
 <linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#e6f4c9"/>
-<stop offset="31%" stop-color="#afceab"/>
-<stop offset="54%" stop-color="#619188"/>
-<stop offset="88%" stop-color="#e6f4c9"/>
-<stop offset="100%" stop-color="#32595b"/>
+<stop offset="0%" stop-color="#91FFFE"/>
+<stop offset="31%" stop-color="#03E8F5"/>
+<stop offset="54%" stop-color="#0084D2"/>
+<stop offset="88%" stop-color="#91FFFE"/>
+<stop offset="100%" stop-color="#154AAA"/>
 </linearGradient>
 <linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#afceab"/>
-<stop offset="17%" stop-color="#619188"/>
-<stop offset="47%" stop-color="#32595b"/>
-<stop offset="84%" stop-color="#173132"/>
-<stop offset="100%" stop-color="#32595b"/>
+<stop offset="0%" stop-color="#72FFFE"/>
+<stop offset="17%" stop-color="#00C1E7"/>
+<stop offset="47%" stop-color="#0B62BB"/>
+<stop offset="84%" stop-color="#211A65"/>
+<stop offset="100%" stop-color="#0B62BB"/>
 </linearGradient>
 <linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#fff0bd"/>
-<stop offset="24%" stop-color="#d9c18c"/>
-<stop offset="57%" stop-color="#776147"/>
-<stop offset="75%" stop-color="#d9c18c"/>
-<stop offset="100%" stop-color="#776147"/>
+<stop offset="0%" stop-color="#FFF86B"/>
+<stop offset="24%" stop-color="#FFE217"/>
+<stop offset="57%" stop-color="#A73D39"/>
+<stop offset="75%" stop-color="#FFE217"/>
+<stop offset="100%" stop-color="#A73D39"/>
 </linearGradient>
 <linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#ffffff"/>
-<stop offset="26%" stop-color="#62c38a"/>
-<stop offset="68%" stop-color="#619188"/>
-<stop offset="100%" stop-color="#173132"/>
+<stop offset="0%" stop-color="#9BFCDA"/>
+<stop offset="26%" stop-color="#00C78E"/>
+<stop offset="68%" stop-color="#009572"/>
+<stop offset="100%" stop-color="#1E104A"/>
 </linearGradient>
 </defs>
 <g id="shield_uncommon">
 <g transform="translate(51 122) rotate(-9) scale(1 1)">
-<path d="M-14 -15Q-7 -15 -2 -21Q6 -16 13 -19L14 -1Q14 13 -2 26Q-19 12 -14 -15Z" fill="url(#brass)" stroke="#191d2c" stroke-width="1.8"/>
-<path d="M-12 -13Q-6 -13 -2 -18Q5 -14 11 -16L12 -1Q12 12 -2 23Q-16 11 -12 -13Z" fill="url(#forged)" stroke="#191d2c" stroke-width="0.8"/>
-<path d="M-2 -17V22Q-14 11 -12 -13Q-6 -13-2 -17Z" fill="#32595b"/>
+<path d="M-14 -15Q-7 -15 -2 -21Q6 -16 13 -19L14 -1Q14 13 -2 26Q-19 12 -14 -15Z" fill="url(#brass)" stroke="#2C0356" stroke-width="1.8"/>
+<path d="M-12 -13Q-6 -13 -2 -18Q5 -14 11 -16L12 -1Q12 12 -2 23Q-16 11 -12 -13Z" fill="url(#forged)" stroke="#2C0356" stroke-width="0.8"/>
+<path d="M-2 -17V22Q-14 11 -12 -13Q-6 -13-2 -17Z" fill="#0B61BB"/>
 <g transform="translate(0 -2) scale(1.03)">
-<path d="M-8 -7L-3 -4 -1 -9 1 -7 6 -8 3 -5 8 -4 5 -1 1 0 -2 -1 -3 2 0 4 4 3 2 6 -1 8 -5 5 -5 2 -2 -3 -5 -4Z" fill="url(#brass)" stroke="#191d2c" stroke-width="0.45"/>
-<path d="M-1 -5l3 -.3-1.6 1.6Z" fill="#62c38a"/>
+<path d="M-8 -7L-3 -4 -1 -9 1 -7 6 -8 3 -5 8 -4 5 -1 1 0 -2 -1 -3 2 0 4 4 3 2 6 -1 8 -5 5 -5 2 -2 -3 -5 -4Z" fill="url(#brass)" stroke="#2C0356" stroke-width="0.45"/>
+<path d="M-1 -5l3 -.3-1.6 1.6Z" fill="#00E39C"/>
 </g>
-<path d="M-8 10l5 8 7-7" fill="none" stroke="#afceab" stroke-width="1"/>
-<ellipse cx="-10" cy="-10" rx="1.2" ry="1.2" fill="#d9c18c"/>
-<ellipse cx="9" cy="-12" rx="1.2" ry="1.2" fill="#d9c18c"/>
+<path d="M-8 10l5 8 7-7" fill="none" stroke="#03E6F4" stroke-width="1"/>
+<ellipse cx="-10" cy="-10" rx="1.2" ry="1.2" fill="#FFF208"/>
+<ellipse cx="9" cy="-12" rx="1.2" ry="1.2" fill="#FFF208"/>
 </g>
 <g transform="translate(51 122) rotate(-9) scale(1 1)">
-<path d="M-8-11l4-3m-6 6 3-3m10 22 4-4m-1 4 3-4" fill="none" stroke="#afceab" stroke-width="0.7"/>
-<path d="M-8 9l2 3m-1-6 2 2" fill="none" stroke="#32595b" stroke-width="1"/>
+<path d="M-8-11l4-3m-6 6 3-3m10 22 4-4m-1 4 3-4" fill="none" stroke="#03E6F4" stroke-width="0.7"/>
+<path d="M-8 9l2 3m-1-6 2 2" fill="none" stroke="#0B61BB" stroke-width="1"/>
 </g>
 </g>
 </svg>

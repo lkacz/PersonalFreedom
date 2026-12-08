@@ -1,98 +1,34 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Old Bunsen Burner - Dented brass burner with blue flame -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Old Bunsen Burner</title>
   <defs>
-    <linearGradient id="brassGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD54F"/>
-      <stop offset="30%" style="stop-color:#FFC107"/>
-      <stop offset="70%" style="stop-color:#FF8F00"/>
-      <stop offset="100%" style="stop-color:#E65100"/>
-    </linearGradient>
-    <linearGradient id="flameBlue" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" style="stop-color:#1565C0"/>
-      <stop offset="40%" style="stop-color:#42A5F5"/>
-      <stop offset="70%" style="stop-color:#90CAF9"/>
-      <stop offset="100%" style="stop-color:#E3F2FD"/>
-    </linearGradient>
-    <linearGradient id="flameInner" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" style="stop-color:#1976D2"/>
-      <stop offset="50%" style="stop-color:#64B5F6"/>
-      <stop offset="100%" style="stop-color:white"/>
-    </linearGradient>
-    <filter id="flameGlow">
-      <feGaussianBlur stdDeviation="2" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="body" x1="0%" y1="0%" x2="84%" y2="100%"><stop stop-color="#AD82DE"/><stop offset=".46" stop-color="#6C37A2"/><stop offset="1" stop-color="#290B44"/></linearGradient>
+    <linearGradient id="accent" x1="0%" y1="8%" x2="76%" y2="100%"><stop stop-color="#A0FEE7"/><stop offset=".5" stop-color="#28F7B2"/><stop offset="1" stop-color="#03EB9C"/></linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#DEF0F5"/><stop offset=".62" stop-color="#82CEC8"/><stop offset="1" stop-color="#3AB3A6"/></linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#60FACA" stop-opacity=".85"/><stop offset=".45" stop-color="#0AD292" stop-opacity=".48"/><stop offset="1" stop-color="#25535B" stop-opacity=".84"/></linearGradient>
   </defs>
-  
-  <!-- Shadow -->
-  <ellipse cx="32" cy="60" rx="14" ry="3" fill="#00000022"/>
-  
-  <!-- Base (wide, sturdy) -->
-  <ellipse cx="32" cy="56" rx="14" ry="4" fill="url(#brassGold)"/>
-  <ellipse cx="32" cy="54" rx="12" ry="3" fill="#FFC107"/>
-  
-  <!-- Main barrel (vertical tube) -->
-  <rect x="26" y="32" width="12" height="22" fill="url(#brassGold)"/>
-  
-  <!-- Air holes (classic bunsen design) -->
-  <rect x="24" y="44" width="4" height="6" rx="1" fill="#424242"/>
-  <rect x="36" y="44" width="4" height="6" rx="1" fill="#424242"/>
-  
-  <!-- Adjustment collar -->
-  <rect x="24" y="40" width="16" height="4" rx="1" fill="#E65100"/>
-  <rect x="25" y="41" width="14" height="2" fill="#FF8F00"/>
-  
-  <!-- Gas inlet (side tube) -->
-  <rect x="38" y="48" width="10" height="4" rx="1" fill="url(#brassGold)"/>
-  <ellipse cx="48" cy="50" rx="2" ry="2" fill="#FF8F00"/>
-  
-  <!-- Rubber hose connector -->
-  <rect x="48" y="47" width="6" height="6" rx="2" fill="#424242"/>
-  
-  <!-- DENT (character!) -->
-  <ellipse cx="28" cy="38" rx="3" ry="4" fill="#E65100" opacity="0.5"/>
-  
-  <!-- Burner top (where flame comes out) -->
-  <ellipse cx="32" cy="32" rx="6" ry="2" fill="#424242"/>
-  <ellipse cx="32" cy="31" rx="4" ry="1.5" fill="#212121"/>
-  
-  <!-- THE BLUE FLAME (animated) -->
-  <g filter="url(#flameGlow)">
-    <!-- Outer flame -->
-    <path d="M32 30 Q26 20, 28 12 Q30 6, 32 4 Q34 6, 36 12 Q38 20, 32 30" 
-          fill="url(#flameBlue)" opacity="0.8">
-      <animate attributeName="d" 
-               values="M32 30 Q26 20, 28 12 Q30 6, 32 4 Q34 6, 36 12 Q38 20, 32 30;
-                       M32 30 Q24 18, 27 10 Q30 4, 32 2 Q34 4, 37 10 Q40 18, 32 30;
-                       M32 30 Q26 20, 28 12 Q30 6, 32 4 Q34 6, 36 12 Q38 20, 32 30" 
-               dur="0.5s" repeatCount="indefinite"/>
-    </path>
-    
-    <!-- Inner flame (hotter) -->
-    <path d="M32 30 Q28 22, 30 16 Q31 10, 32 8 Q33 10, 34 16 Q36 22, 32 30" 
-          fill="url(#flameInner)" opacity="0.9">
-      <animate attributeName="d" 
-               values="M32 30 Q28 22, 30 16 Q31 10, 32 8 Q33 10, 34 16 Q36 22, 32 30;
-                       M32 30 Q27 20, 29 14 Q31 8, 32 6 Q33 8, 35 14 Q37 20, 32 30;
-                       M32 30 Q28 22, 30 16 Q31 10, 32 8 Q33 10, 34 16 Q36 22, 32 30" 
-               dur="0.4s" repeatCount="indefinite"/>
-    </path>
-  </g>
-  
-  <!-- Heat shimmer lines -->
-  <g stroke="#90CAF9" stroke-width="0.5" fill="none" opacity="0.3">
-    <path d="M24 8 Q22 4, 24 0">
-      <animate attributeName="opacity" values="0.3;0.1;0.3" dur="1s" repeatCount="indefinite"/>
-    </path>
-    <path d="M40 10 Q42 6, 40 2">
-      <animate attributeName="opacity" values="0.1;0.3;0.1" dur="1.2s" repeatCount="indefinite"/>
-    </path>
-  </g>
-  
-  <!-- Shine on brass -->
-  <path d="M28 34 L28 52" stroke="white" stroke-width="1" opacity="0.3"/>
+  <ellipse cx="33" cy="55" rx="17" ry="2.3" fill="#170C32" opacity="0.27"/>
+  <path d="M19 48h25l5 4-2 4H17l-2-4Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 27h8v23h-8Z" fill="url(#accent)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 27h14v4H25Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 43h10l4 4-3 3-4-3h-7Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 53h29l-1 2H18Z" fill="#20334B" opacity="0.39"/>
+  <path d="M18 51h27m-17-21h8m-5 3v14m6-2h6" fill="none" stroke="url(#shine)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+  <path d="M31 38h3m-3 3h3m-3 3h3" fill="none" stroke="#942F70" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <g opacity="1">
+      <circle cx="22" cy="53" r="0.8" fill="url(#shine)" opacity="0.86" stroke="#180C34" stroke-width="0.35"/>
+      <circle cx="41" cy="53" r="0.8" fill="url(#shine)" opacity="0.86" stroke="#180C34" stroke-width="0.35"/>
+    </g>
+  <g opacity="1">
+      <defs><radialGradient id="burner-flame-light"><stop offset="0" stop-color="#38FFFD" stop-opacity="0.66"/><stop offset=".52" stop-color="#38FFFD" stop-opacity="0.277"/><stop offset="1" stop-color="#38FFFD" stop-opacity="0"/></radialGradient></defs>
+      <g opacity="1">
+      <animate attributeName="opacity" values="1;0.67;1" dur="3.8s" repeatCount="indefinite"/>
+      <ellipse cx="32" cy="20" rx="13" ry="14" fill="url(#burner-flame-light)" opacity="1"/>
+    </g>
+    </g>
+  <g opacity="1">
+      <animateTransform attributeName="transform" type="rotate" values="0 32 28;4 32 28;-3 32 28;0 32 28" dur="3.3s" repeatCount="indefinite"/>
+      <path d="M31.8 29c-8.5-2.5-11.2-8-7.7-14.4q2.4-5.5 8-11.3c.4 7 8.6 10.6 8.2 17.1q-.3 6.7-8.5 8.6Z" fill="url(#accent)" stroke="#180C34" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32.1 26.4q-5.8-1.6-5.2-6.8.4-4 5-9.5.8 5 4 8.3 2.8 4.2-3.8 8Z" fill="url(#shine)"/>
+      <path d="M31.5 25q-2.4-2 .5-5.8 2.8 4.1-.5 5.8Z" fill="#FF8BBF"/>
+    </g>
 </svg>

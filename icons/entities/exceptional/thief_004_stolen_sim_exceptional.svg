@@ -1,106 +1,29 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Thief 004: Stolen SIM Card (Exceptional) - Root Access Black Card -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Stolen SIM – exceptional</title>
   <defs>
-    <!-- Black Matte Plastic -->
-    <linearGradient id="blackSim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#212121"/>
-      <stop offset="100%" stop-color="#000000"/>
-    </linearGradient>
-    
-    <!-- Data Flow Gradient -->
-    <linearGradient id="dataFlow" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#D500F9"/>
-      <stop offset="50%" stop-color="#651FFF"/>
-      <stop offset="100%" stop-color="#00E5FF"/>
-      <animate attributeName="y1" values="0%; 100%; 0%" dur="2s" repeatCount="indefinite"/>
-      <animate attributeName="y2" values="100%; 0%; 100%" dur="2s" repeatCount="indefinite"/>
-    </linearGradient>
-
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="2" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
+    <linearGradient id="body" x1="0%" y1="0%" x2="84%" y2="100%"><stop stop-color="#FBD4E7"/><stop offset=".46" stop-color="#E8227F"/><stop offset="1" stop-color="#74295E"/></linearGradient>
+    <linearGradient id="accent" x1="0%" y1="8%" x2="76%" y2="100%"><stop stop-color="#FFFD73"/><stop offset=".5" stop-color="#D3C510"/><stop offset="1" stop-color="#75592C"/></linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#FAE4E0"/><stop offset=".62" stop-color="#FAE4E0"/><stop offset="1" stop-color="#A34783"/></linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#FFFCD6" stop-opacity=".85"/><stop offset=".45" stop-color="#FFFB09" stop-opacity=".48"/><stop offset="1" stop-color="#886A2A" stop-opacity=".84"/></linearGradient>
   </defs>
-
-  <!-- Background Space -->
-  <rect x="0" y="0" width="512" height="512" fill="#1A1A1A" rx="32" opacity="0"/> 
-
-  <g transform="translate(256, 256)">
-    <!-- Levitating -->
-    <animateTransform attributeName="transform" type="translate" values="256,256; 256,245; 256,256" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 .55 1; 0.45 0 .55 1"/>
-    
-    <g transform="rotate(15)">
-        <!-- Aura -->
-        <path d="M-130,-140 H80 L130,-90 V140 H-130 Z" fill="none" stroke="#651FFF" stroke-width="4" opacity="0.5" filter="url(#glow)">
-             <animate attributeName="stroke-opacity" values="0.2; 0.8; 0.2" dur="1.5s" repeatCount="indefinite"/>
-        </path>
-
-        <!-- SIM Body (Cut Corner) -->
-        <path d="M-130,-140 H80 L130,-90 V140 H-130 Z" fill="url(#blackSim)" stroke="#333" stroke-width="2"/>
-        
-        <!-- Glowing Contacts Layout -->
-        <g transform="translate(0, 10)">
-            <!-- Circuit Traces -->
-            <path d="M-80,-70 H-10 V0 H-80 Z" fill="none" stroke="url(#dataFlow)" stroke-width="2"/>
-            <path d="M10,-70 H80 V0 H10 Z" fill="none" stroke="url(#dataFlow)" stroke-width="2"/>
-            <path d="M-80,20 H-10 V90 H-80 Z" fill="none" stroke="url(#dataFlow)" stroke-width="2"/>
-            <path d="M10,20 H80 V90 H10 Z" fill="none" stroke="url(#dataFlow)" stroke-width="2"/>
-            
-            <!-- Nodes -->
-            <circle cx="-45" cy="-35" r="5" fill="#00E5FF" filter="url(#glow)">
-                <animate attributeName="opacity" values="0.5; 1; 0.5" dur="0.5s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="45" cy="-35" r="5" fill="#D500F9" filter="url(#glow)">
-                 <animate attributeName="opacity" values="0.5; 1; 0.5" dur="0.7s" repeatCount="indefinite"/>
-            </circle>
-             <circle cx="-45" cy="55" r="5" fill="#651FFF" filter="url(#glow)">
-                 <animate attributeName="opacity" values="0.5; 1; 0.5" dur="0.6s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="45" cy="55" r="5" fill="#00E5FF" filter="url(#glow)">
-                 <animate attributeName="opacity" values="0.5; 1; 0.5" dur="0.8s" repeatCount="indefinite"/>
-            </circle>
-            
-            <!-- Center Processing Unit -->
-            <g>
-                <circle cx="0" cy="10" r="18" fill="none" stroke="#00E5FF" stroke-width="2"/>
-                <circle cx="0" cy="10" r="8" fill="#FFF"/>
-                <animateTransform attributeName="transform" type="rotate" values="0 0 10; 360 0 10" dur="4s" repeatCount="indefinite"/>
-            </g>
-        </g>
+  <ellipse cx="31" cy="56" rx="17" ry="2.3" fill="#170C32" opacity="0.27"/>
+  <g opacity="1" transform="rotate(14 32 32)">
+      <path d="M15 10h26l8 9v32q0 3-3 3H15q-4 0-4-4V14q0-4 4-4Z" fill="url(#body)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15 13h24l7 8v29H15Z" fill="url(#glass)"/>
+      <path d="M18 23h21v21H18Z" fill="url(#accent)" stroke="#180C34" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 26h5v5h6v-5h6m-17 8h7v8m5 0v-8h5m-17 4h4m10 0h3" fill="none" stroke="#180C34" stroke-width="0.96" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"/>
+      <path d="M19 24h18m-18 2v16m21 0V25" fill="none" stroke="url(#shine)" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+      <path d="M39 10v9h10Z" fill="url(#shine)" stroke="#180C34" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15 17h17m6 31h5m-21 0h11m7-27h5m-31-5v27" fill="none" stroke="url(#shine)" stroke-width="0.89" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/>
+      <g opacity="1">
+      <circle cx="17" cy="19" r="0.73" fill="url(#shine)" opacity="0.86" stroke="#180C34" stroke-width="0.35"/>
+      <circle cx="43" cy="46" r="0.73" fill="url(#shine)" opacity="0.86" stroke="#180C34" stroke-width="0.35"/>
     </g>
-
-    <!-- Holographic Signal Overlay -->
-    <g transform="translate(100, -100)">
-        <!-- Full Strength Signal Fan -->
-        <path d="M0,50 L50,0 A 70 70 0 0 0 -50 0 Z" fill="url(#dataFlow)" opacity="0.8" filter="url(#glow)">
-             <animate attributeName="opacity" values="0.6; 1; 0.6" dur="2s" repeatCount="indefinite"/>
-        </path>
-         <path d="M0,40 L30,10 A 42 42 0 0 0 -30 10 Z" fill="#1A1A1A"/> <!-- Masking inner stripes by layering -->
-         
-         <!-- Redraw as concentric arcs for better clarity -->
-         <!-- Arc 1 (Small) -->
-         <path d="M-10,30 A 14 14 0 0 1 10 30" stroke="#00E5FF" stroke-width="5" fill="none" stroke-linecap="round"/>
-         <!-- Arc 2 (Med) -->
-          <path d="M-25,15 A 35 35 0 0 1 25 15" stroke="#651FFF" stroke-width="5" fill="none" stroke-linecap="round">
-               <animate attributeName="stroke-opacity" values="0.5; 1; 0.5" dur="0.5s" repeatCount="indefinite"/>
-          </path>
-         <!-- Arc 3 (Max) -->
-          <path d="M-40,0 A 56 56 0 0 1 40 0" stroke="#D500F9" stroke-width="5" fill="none" stroke-linecap="round">
-               <animate attributeName="stroke-opacity" values="0.5; 1; 0.5" dur="1s" repeatCount="indefinite"/>
-          </path>
+      <path d="M21 25l5 4 3 3 4 3 4 4" fill="none" stroke="#C7FEE6" stroke-width="1.12" stroke-linecap="round" stroke-dasharray="3.7 72" stroke-dashoffset="-2" opacity=".58"><animate attributeName="stroke-dashoffset" values="6;-45;-67" dur="6.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.72;0;0" keyTimes="0;.24;.68;1" dur="6.7s" repeatCount="indefinite"/></path>
+      <g opacity="1">
+      <animate attributeName="opacity" values="1;0.34;1" dur="4.1s" repeatCount="indefinite"/>
+      <path d="M27 34q1.6 -0.4 2 -2q0.4 1.6 2 2q-1.6 0.4 -2 2q-0.4 -1.6 -2 -2Z" fill="url(#shine)"/>
     </g>
-
-    <!-- Matrix Binary Rain (Subtle) -->
-    <g transform="translate(-160, -100)" font-family="monospace" font-size="14" fill="#00E5FF" opacity="0.8">
-        <text x="0" y="0">1</text>
-        <text x="10" y="20">0</text>
-        <text x="-5" y="40">1</text>
-        <clipPath id="rainClip">
-            <rect x="-20" y="-10" width="50" height="70"/>
-        </clipPath>
-        <animateTransform attributeName="transform" type="translate" values="-160,-100; -160, -120" dur="2s" repeatCount="indefinite"/> 
-        <animate attributeName="opacity" values="0; 1; 0" dur="2s" repeatCount="indefinite"/>
+      <path d="M31 15h5m-2 2h2m4 8h4m-3 3h3" fill="none" stroke="#A7FEDC" stroke-width="0.82" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
     </g>
-
-  </g>
 </svg>

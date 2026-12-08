@@ -1,234 +1,137 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Library Level 2 (Animated) - Modern Digital Library -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Library, level 2</title>
   <defs>
-    <linearGradient id="glassWall" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#B3E5FC"/>
-      <stop offset="50%" style="stop-color:#E1F5FE"/>
-      <stop offset="100%" style="stop-color:#B3E5FC"/>
-    </linearGradient>
-    <linearGradient id="steelFrame" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#78909C"/>
-      <stop offset="50%" style="stop-color:#90A4AE"/>
-      <stop offset="100%" style="stop-color:#607D8B"/>
-    </linearGradient>
-    <linearGradient id="modernRoof" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#455A64"/>
-      <stop offset="100%" style="stop-color:#37474F"/>
-    </linearGradient>
-    <linearGradient id="screenGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#E3F2FD"/>
-      <stop offset="100%" style="stop-color:#BBDEFB"/>
-    </linearGradient>
-    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4da6ff"/>
-      <stop offset="100%" style="stop-color:#87ceeb"/>
-    </linearGradient>
-    <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#7cb342"/>
-      <stop offset="100%" style="stop-color:#558b2f"/>
-    </linearGradient>
-    <linearGradient id="digitalShelf" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#ECEFF1"/>
-      <stop offset="100%" style="stop-color:#CFD8DC"/>
-    </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="1" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="library-l2-animated-sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#45426B"/> <stop offset="50%" stop-color="#738AA7"/> <stop offset="100%" stop-color="#B4D3D0"/></linearGradient>
+    <linearGradient id="library-l2-animated-ground" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#8398A4"/> <stop offset="50%" stop-color="#5A767F"/> <stop offset="100%" stop-color="#343E5D"/></linearGradient>
+    <radialGradient id="library-l2-animated-light" gradientUnits="userSpaceOnUse" cx="21" cy="21" r="52"><stop stop-color="#C4ECEB" stop-opacity=".45"/><stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/></radialGradient>
+    <linearGradient id="library-l2-animated-flagstone" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="50%" stop-color="#9E82C9"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="library-l2-animated-manuscript-annex-front" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="library-l2-animated-manuscript-annex-roof" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#BAFFDB"/> <stop offset="50%" stop-color="#00F5A0"/> <stop offset="100%" stop-color="#196764"/></linearGradient>
+    <linearGradient id="library-l2-animated-reading-room-front" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="library-l2-animated-reading-room-roof" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#BAFFDB"/> <stop offset="50%" stop-color="#00F5A0"/> <stop offset="100%" stop-color="#196764"/></linearGradient>
+    <linearGradient id="finish-library-l2-animated-mint" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BAFFDB"/><stop offset=".34" stop-color="#00F5A0"/><stop offset=".68" stop-color="#0E9A76"/><stop offset="1" stop-color="#196764"/></linearGradient>
+    <linearGradient id="finish-library-l2-animated-pink" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFD0E4"/><stop offset=".34" stop-color="#FF006E"/><stop offset=".68" stop-color="#AA176B"/><stop offset="1" stop-color="#742854"/></linearGradient>
+    <linearGradient id="finish-library-l2-animated-violet" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BA91FF"/><stop offset=".34" stop-color="#754ACD"/><stop offset=".68" stop-color="#403178"/><stop offset="1" stop-color="#240046"/></linearGradient>
   </defs>
-  
-  <!-- Background: Blue sky -->
-  <rect width="128" height="128" fill="url(#sky)"/>
-  
-  <!-- Distant hills -->
-  <path d="M-10,78 Q30,65 64,72 Q98,79 138,68 L138,88 L-10,88 Z" fill="#8bc34a" opacity="0.6"/>
-  
-  <!-- Main ground -->
-  <path d="M-10,128 L-10,88 Q30,82 64,85 Q98,88 138,82 L138,128 Z" fill="url(#grass)"/>
-  
-  <!-- Concrete plaza -->
-  <ellipse cx="64" cy="104" rx="50" ry="16" fill="#ECEFF1"/>
-  
-  <!-- Building foundation -->
-  <rect x="14" y="88" width="100" height="6" fill="#90A4AE"/>
-  
-  <!-- Main building structure - modern glass facade -->
-  <rect x="18" y="38" width="92" height="52" fill="url(#glassWall)" stroke="url(#steelFrame)" stroke-width="2" rx="2"/>
-  
-  <!-- Steel frame grid -->
-  <g stroke="#607D8B" stroke-width="1.5">
-    <line x1="41" y1="38" x2="41" y2="90"/>
-    <line x1="64" y1="38" x2="64" y2="90"/>
-    <line x1="87" y1="38" x2="87" y2="90"/>
-    <line x1="18" y1="55" x2="110" y2="55"/>
-    <line x1="18" y1="72" x2="110" y2="72"/>
-  </g>
-  
-  <!-- Animated glass reflections -->
-  <g fill="#FFFFFF">
-    <polygon points="22,42 28,42 22,52">
-      <animate attributeName="opacity" values="0.2;0.5;0.2" dur="3s" repeatCount="indefinite"/>
-    </polygon>
-    <polygon points="45,42 51,42 45,52">
-      <animate attributeName="opacity" values="0.3;0.6;0.3" dur="3.5s" repeatCount="indefinite"/>
-    </polygon>
-    <polygon points="68,42 74,42 68,52">
-      <animate attributeName="opacity" values="0.4;0.2;0.4" dur="3s" repeatCount="indefinite"/>
-    </polygon>
-    <polygon points="91,42 97,42 91,52">
-      <animate attributeName="opacity" values="0.2;0.4;0.2" dur="4s" repeatCount="indefinite"/>
-    </polygon>
-  </g>
-  
-  <!-- Modern flat roof with solar panels -->
-  <rect x="14" y="32" width="100" height="8" fill="url(#modernRoof)" rx="1"/>
-  <g fill="#1565C0">
-    <rect x="20" y="34" width="12" height="4" rx="0.5"/>
-    <rect x="35" y="34" width="12" height="4" rx="0.5"/>
-    <rect x="50" y="34" width="12" height="4" rx="0.5"/>
-    <rect x="65" y="34" width="12" height="4" rx="0.5"/>
-    <rect x="80" y="34" width="12" height="4" rx="0.5"/>
-    <rect x="95" y="34" width="12" height="4" rx="0.5"/>
-  </g>
-  
-  <!-- Animated rooftop antenna/wifi -->
-  <rect x="62" y="24" width="4" height="10" fill="#455A64"/>
-  <circle cx="64" cy="22" r="3" fill="#2196F3">
-    <animate attributeName="r" values="2.5;3.5;2.5" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <!-- Wifi waves -->
-  <g stroke="#2196F3" fill="none" opacity="0.5">
-    <path d="M58,18 Q64,14 70,18">
-      <animate attributeName="opacity" values="0;0.6;0" dur="2s" repeatCount="indefinite"/>
-    </path>
-    <path d="M56,14 Q64,8 72,14">
-      <animate attributeName="opacity" values="0;0.4;0" dur="2s" begin="0.5s" repeatCount="indefinite"/>
-    </path>
-  </g>
-  
-  <!-- Entrance - animated automatic glass doors -->
-  <rect x="54" y="76" width="20" height="14" fill="#E1F5FE" stroke="#78909C" stroke-width="1"/>
-  <rect x="56" y="78" width="6" height="8" fill="#BBDEFB">
-    <animate attributeName="x" values="56;54;56" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="width" values="6;4;6" dur="4s" repeatCount="indefinite"/>
-  </rect>
-  <rect x="66" y="78" width="6" height="8" fill="#BBDEFB">
-    <animate attributeName="x" values="66;70;66" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="width" values="6;4;6" dur="4s" repeatCount="indefinite"/>
-  </rect>
-  
-  <!-- Animated digital sign above entrance -->
-  <rect x="50" y="68" width="28" height="6" fill="#1A1A1A" rx="1"/>
-  <text x="52" y="73" font-size="4" fill="#4FC3F7">LIBRARY</text>
-  <rect x="50" y="68" width="28" height="6" fill="#4FC3F7" opacity="0.1" rx="1">
-    <animate attributeName="opacity" values="0.05;0.15;0.05" dur="2s" repeatCount="indefinite"/>
-  </rect>
-  
-  <!-- Animated computer terminals - left section -->
-  <g transform="translate(22, 58)">
-    <rect x="0" y="0" width="14" height="10" fill="#37474F"/>
-    <rect x="1" y="1" width="12" height="7" fill="url(#screenGlow)">
-      <animate attributeName="opacity" values="0.8;1;0.8" dur="1.5s" repeatCount="indefinite"/>
-    </rect>
-    <!-- Scrolling content -->
-    <rect x="2" y="2" width="8" height="1" fill="#1976D2" opacity="0.5">
-      <animate attributeName="y" values="2;6;2" dur="3s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="5" y="9" width="4" height="2" fill="#455A64"/>
-  </g>
-  
-  <!-- Animated computer terminals - right section -->
-  <g transform="translate(92, 58)">
-    <rect x="0" y="0" width="14" height="10" fill="#37474F"/>
-    <rect x="1" y="1" width="12" height="7" fill="url(#screenGlow)">
-      <animate attributeName="opacity" values="1;0.8;1" dur="1.5s" repeatCount="indefinite"/>
-    </rect>
-    <!-- Scrolling content -->
-    <rect x="2" y="2" width="10" height="1" fill="#388E3C" opacity="0.5">
-      <animate attributeName="y" values="6;2;6" dur="3s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="5" y="9" width="4" height="2" fill="#455A64"/>
-  </g>
-  
-  <!-- Digital bookshelves -->
-  <g transform="translate(24, 42)">
-    <rect x="0" y="0" width="14" height="10" fill="url(#digitalShelf)"/>
-    <rect x="2" y="2" width="2" height="6" fill="#1976D2"/>
-    <rect x="5" y="2" width="2" height="6" fill="#388E3C"/>
-    <rect x="8" y="2" width="2" height="6" fill="#E53935"/>
-    <rect x="11" y="2" width="2" height="6" fill="#7B1FA2"/>
-  </g>
-  <g transform="translate(90, 42)">
-    <rect x="0" y="0" width="14" height="10" fill="url(#digitalShelf)"/>
-    <rect x="2" y="2" width="2" height="6" fill="#F57C00"/>
-    <rect x="5" y="2" width="2" height="6" fill="#0097A7"/>
-    <rect x="8" y="2" width="2" height="6" fill="#C2185B"/>
-    <rect x="11" y="2" width="2" height="6" fill="#303F9F"/>
-  </g>
-  
-  <!-- Animated center reading area with tablet stations -->
-  <g transform="translate(48, 44)">
-    <rect x="0" y="0" width="32" height="8" fill="#ECEFF1" rx="1"/>
-    <rect x="4" y="1" width="6" height="5" fill="#455A64"/>
-    <rect x="5" y="2" width="4" height="3" fill="#81D4FA">
-      <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="13" y="1" width="6" height="5" fill="#455A64"/>
-    <rect x="14" y="2" width="4" height="3" fill="#81D4FA">
-      <animate attributeName="opacity" values="1;0.7;1" dur="2.5s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="22" y="1" width="6" height="5" fill="#455A64"/>
-    <rect x="23" y="2" width="4" height="3" fill="#81D4FA">
-      <animate attributeName="opacity" values="0.8;1;0.8" dur="1.8s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  
-  <!-- Animated LED strips on building -->
-  <line x1="18" y1="40" x2="110" y2="40" stroke="#4FC3F7" stroke-width="1">
-    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite"/>
-  </line>
-  <line x1="18" y1="88" x2="110" y2="88" stroke="#4FC3F7" stroke-width="1">
-    <animate attributeName="opacity" values="0.8;0.4;0.8" dur="2s" repeatCount="indefinite"/>
-  </line>
-  
-  <!-- Animated outdoor wifi access point -->
-  <circle cx="24" cy="96" r="4" fill="#CFD8DC"/>
-  <circle cx="24" cy="96" r="2" fill="#2196F3">
-    <animate attributeName="r" values="1.5;2.5;1.5" dur="1s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Modern landscaping -->
-  <ellipse cx="18" cy="98" rx="6" ry="3" fill="#66BB6A"/>
-  <ellipse cx="110" cy="98" rx="6" ry="3" fill="#66BB6A"/>
-  
-  <!-- Animated bench with person reading tablet -->
-  <rect x="90" y="98" width="16" height="4" fill="#8D6E63"/>
-  <ellipse cx="96" cy="94" rx="3" ry="4" fill="#FFCC80"/>
-  <circle cx="96" cy="88" r="2.5" fill="#FFCC80"/>
-  <!-- Animated tablet with glowing screen -->
-  <rect x="94" y="92" width="4" height="3" fill="#455A64"/>
-  <rect x="94.5" y="92.5" width="3" height="2" fill="#81D4FA">
-    <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
-  </rect>
-  
-  <!-- Animated flags -->
-  <line x1="20" y1="32" x2="20" y2="20" stroke="#78909C" stroke-width="1"/>
-  <rect x="20" y="20" width="8" height="5" fill="#2196F3">
-    <animateTransform attributeName="transform" type="skewX" values="0;3;0;-3;0" dur="2s" repeatCount="indefinite"/>
-  </rect>
-  <line x1="108" y1="32" x2="108" y2="20" stroke="#78909C" stroke-width="1"/>
-  <rect x="100" y="20" width="8" height="5" fill="#4CAF50">
-    <animateTransform attributeName="transform" type="skewX" values="0;-3;0;3;0" dur="2.5s" repeatCount="indefinite"/>
-  </rect>
-  
-  <!-- Animated person walking in -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="-20,0;0,0" dur="6s" repeatCount="indefinite"/>
-    <ellipse cx="50" cy="102" rx="2" ry="3" fill="#8D6E63" opacity="0.8"/>
-    <circle cx="50" cy="98" r="1.5" fill="#FFCC80" opacity="0.8"/>
-  </g>
+  <!-- Misted hills and the stone approach -->
+  <rect x="0" y="0" width="128" height="128" fill="url(#library-l2-animated-sky)"/>
+  <rect x="0" y="0" width="128" height="128" fill="url(#library-l2-animated-light)"/>
+  <path d="M1 43 C18 45 29 44 43 41 C48 40 56 41 59 42 C39 46 16 48 1 46Z" fill="#D1EBEE" opacity=".47"/>
+  <path d="M74 24Q101 29 126 23M88 27Q100 30 117 28" fill="none" stroke="#D3ECED" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" opacity=".44"/>
+  <path d="M0 71 Q13 55 27 61 T55 65 Q75 43 96 53 T128 58V94H0Z" fill="#8DA7B5"/>
+  <path d="M0 68Q22 63 36 70 T66 68 Q80 64 92 70 T128 58V95H0Z" fill="#6B8C9C" opacity=".95"/>
+  <path d="M0 76Q23 70 40 77 Q61 81 79 74 T128 73V95H0Z" fill="#557482"/>
+  <path d="M0 83Q28 76 48 83 T85 80Q102 75 128 79V128H0Z" fill="url(#library-l2-animated-ground)"/>
+  <path d="M1 95Q25 86 44 91T86 86Q101 81 127 84M0 108Q30 99 57 103T128 94" fill="none" stroke="#BCD2CC" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+  <path d="M0 120Q28 111 53 114T103 108Q111 106 128 107V128H0Z" fill="#3D506C" opacity=".53"/>
+  <ellipse cx="67" cy="109" rx="52" ry="12" fill="#231739" opacity=".20"/>
+  <path d="M17 107L25 100 99 93 118 101 114 109 88 117 39 116Z" fill="#465371" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M17 105L25 98 99 91 118 99 114 106 88 114 39 113Z" fill="url(#library-l2-animated-flagstone)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 104L26 99 99 92 115 99M40 112L87 113 114 105" fill="none" stroke="#BDC6DB" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>
+  <path d="M34 104L45 111M46 102L58 112M63 101L73 111M76 99L89 110M94 97L104 106M28 105L78 103 110 98M39 110L96 105" fill="none" stroke="#647292" stroke-width="0.62" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <ellipse cx="14.48" cy="98" rx="4.8" ry="1.12" fill="#231739" opacity=".24"/>
+  <path d="M14 98l-0.32 -10.88" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 78.8q-5.76 7.92 -5.44 12.96q3.68 4.64 11.44 0.32q-0.64 -4.8 -6 -13.28Z" fill="#4F6176" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 79.92q-1.44 7.2 -4.56 11.36q3.84 -0.32 6 -3.2Z" fill="#809FA5"/>
+  <path d="M10.96 88.96l2.72 -2.96" fill="none" stroke="#c1ac72" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <ellipse cx="111.48" cy="95" rx="4.8" ry="1.12" fill="#231739" opacity=".24"/>
+  <path d="M111 95l-0.32 -10.88" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M111 75.8q-5.76 7.92 -5.44 12.96q3.68 4.64 11.44 0.32q-0.64 -4.8 -6 -13.28Z" fill="#4F6176" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M111 76.92q-1.44 7.2 -4.56 11.36q3.84 -0.32 6 -3.2Z" fill="#809FA5"/>
+  <path d="M107.96 85.96l2.72 -2.96" fill="none" stroke="#c1ac72" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <polygon points="97,63 110,55.85 110,87.85 97,95" fill="url(#finish-library-l2-animated-violet)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="73" y="63" width="24" height="32" fill="url(#library-l2-animated-manuscript-annex-front)" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M73.9 71H96.3m.9 0l13 -7.15" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M73.9 79.64H96.3m.9 0l13 -7.15" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M73.9 87.64H96.3m.9 0l13 -7.15" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M75 64v31M95 65v30" fill="none" stroke="#EBC4F2" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M73 92h24l13 -7.15" fill="none" stroke="#534e55" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" opacity=".84"/>
+  <path d="M74 94h23l13 -7.15" fill="none" stroke="#EBC4F2" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+  <path d="M78.3 81v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#EBC4F2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M79.434 79.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#05FFFD" opacity=".78"/>
+  <path d="M81 70v11M78.3 75.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M77.3 81h7.4" fill="none" stroke="#EBC4F2" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M86.3 81v-9.3a2.7 2.7 0 0 1 5.4 0v9.3Z" fill="#253a47" stroke="#EBC4F2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M87.434 79.4v-7.7a1.566 1.566 0 0 1 3.132 0v7.7Z" fill="#05FFFD" opacity=".78"/>
+  <path d="M89 70v11M86.3 75.96h5.4" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M85.3 81h7.4" fill="none" stroke="#EBC4F2" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M101 65.8l3-1.65v8l-3 1.65Z" fill="#39434f" stroke="#FFB4DE" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M102 66.8l1.2-.66v4l-1.2 .66Z" fill="#42DDE1"/>
+  <polygon points="70,63 85,46 100,38.85 113,55.85 100,63" fill="url(#library-l2-animated-manuscript-annex-roof)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="70,63 85,46 100,63" fill="url(#finish-library-l2-animated-mint)" stroke="#231739" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M71 62L85 46l15 -7.15" fill="none" stroke="#EBC4F2" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round" opacity=".86"/>
+  <path d="M77 61.8L85 50l8 11.8" fill="none" stroke="#BAFFDB" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M89.5 51.1l15 -7.15" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M93.7 55.86l15 -7.15" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M97 59.6l15 -7.15" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <ellipse cx="85.0" cy="57" rx="3.2" ry="3.2" fill="url(#finish-library-l2-animated-violet)" stroke="#EBC4F2" stroke-width="0.77" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M83 57h4" fill="none" stroke="#BAFFDB" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Reading room with plum roof tiles, copper lamps and an open-book crest -->
+  <polygon points="78,67 97,56.55 97,88.55 78,99" fill="url(#finish-library-l2-animated-violet)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="22" y="67" width="56" height="32" fill="url(#library-l2-animated-reading-room-front)" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22.9 75H77.3m.9 0l19 -10.45" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M22.9 83.64H77.3m.9 0l19 -10.45" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M22.9 91.64H77.3m.9 0l19 -10.45" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M24 68v31M76 69v30" fill="none" stroke="#EBC4F2" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M22 96h56l19 -10.45" fill="none" stroke="#534e55" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" opacity=".84"/>
+  <path d="M23 98h55l19 -10.45" fill="none" stroke="#EBC4F2" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+  <path d="M82 69.8l3-1.65v8l-3 1.65Z" fill="#39434f" stroke="#FFB4DE" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M83 70.8l1.2-.66v4l-1.2 .66Z" fill="#42DDE1"/>
+  <path d="M90 65.4l3-1.65v8l-3 1.65Z" fill="#39434f" stroke="#FFB4DE" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M91 66.4l1.2-.66v4l-1.2 .66Z" fill="#42DDE1"/>
+  <polygon points="19,67 50,49 71,38.55 100,56.55 81,67" fill="url(#library-l2-animated-reading-room-roof)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="19,67 50,49 81,67" fill="url(#finish-library-l2-animated-mint)" stroke="#231739" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M20 66L50 49l21 -10.45" fill="none" stroke="#EBC4F2" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round" opacity=".86"/>
+  <path d="M26 65.8L50 53l24 12.8" fill="none" stroke="#BAFFDB" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M59.3 54.4l21 -10.45" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M67.98 59.44l21 -10.45" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M74.8 63.4l21 -10.45" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <ellipse cx="50.0" cy="61" rx="3.2" ry="3.2" fill="url(#finish-library-l2-animated-violet)" stroke="#EBC4F2" stroke-width="0.77" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M48 61h4" fill="none" stroke="#BAFFDB" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M45 99v-9a5 5 0 0 1 10 0v9Z" fill="#263846" stroke="#FFB4DE" stroke-width="1.13" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M47 98v-8a3 3 0 0 1 6 0v8Z" fill="#666064"/>
+  <path d="M50 89v9" fill="none" stroke="#374956" stroke-width="0.64" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M43 99h14l4 4v4h-22v-4Z" fill="#899084" stroke="#231739" stroke-width="0.78" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M43 99h14l4 4h-22Z" fill="#dcc6a0" stroke="#231739" stroke-width="0.57" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M39 105h22" fill="none" stroke="#dfcba7" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28 93v-13.75a5.25 5.25 0 0 1 10.5 0v13.75Z" fill="#253a47" stroke="#EBC4F2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30.205 91.4v-12.15a3.045 3.045 0 0 1 6.09 0v12.15Z" fill="#dc9b7c" opacity=".78"/>
+  <path d="M33.25 75v18M28 85.02h10.5" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M27 93h12.5" fill="none" stroke="#EBC4F2" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="30" y="86" width="1.6" height="5" fill="#f0ce99"/>
+  <rect x="32" y="85" width="1.6" height="6" fill="url(#finish-library-l2-animated-pink)"/>
+  <rect x="34" y="86" width="1.6" height="5" fill="#a2b9a2"/>
+  <path d="M61 93v-13.75a5.25 5.25 0 0 1 10.5 0v13.75Z" fill="#253a47" stroke="#EBC4F2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M63.205 91.4v-12.15a3.045 3.045 0 0 1 6.09 0v12.15Z" fill="#dc9b7c" opacity=".78"/>
+  <path d="M66.25 75v18M61 85.02h10.5" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M60 93h12.5" fill="none" stroke="#EBC4F2" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="63" y="86" width="1.6" height="5" fill="#f0ce99"/>
+  <rect x="65" y="85" width="1.6" height="6" fill="url(#finish-library-l2-animated-pink)"/>
+  <rect x="67" y="86" width="1.6" height="5" fill="#a2b9a2"/>
+  <path d="M22 95h56l19-10.45" fill="none" stroke="#f4d0a8" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="42.0" y="68" width="16" height="11" fill="url(#finish-library-l2-animated-violet)" stroke="#EBC4F2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" rx="2"/>
+  <path d="M44.5 70q3-1 5.5 1q2.5-2 5.5-1v5.5q-3-1-5.5 1q-2.5-2-5.5-1Z" fill="#FFFFB1" stroke="#231739" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 71v5.5m-4-3h2m4 0h2" fill="none" stroke="#ae7769" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M41 83h3v7h-3Z" fill="url(#finish-library-l2-animated-pink)" stroke="#231739" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M40.4 83l2.1-2 2.1 2m-2.1 2v3" fill="none" stroke="#ffdfa1" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M59 83h3v7h-3Z" fill="url(#finish-library-l2-animated-pink)" stroke="#231739" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M58.4 83l2.1-2 2.1 2m-2.1 2v3" fill="none" stroke="#ffdfa1" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="59,79.56 59.3312,80.6688 60.44,81 59.3312,81.3312 59,82.44 58.6688,81.3312 57.56,81 58.6688,80.6688" fill="#ffe7a2" opacity=".76"><animate attributeName="opacity" values=".76;.24;.95;.76" dur="6.2s" repeatCount="indefinite"/></polygon>
+  <!-- Foreground grasses and small glints on the approach -->
+  <path d="M7 111q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M7 109l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 117q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 115l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 119q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 117l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 124q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 122l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 120q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 118l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 113q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 111l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 104q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 102l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 117l5 1-3 1-5-1Zm73 1l4-1 3 1-5 2Zm18-21 4-1 2 1-3 1Z" fill="#98AABC" stroke="#51687A" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M9 115h.6m11 7h.6m83-3h.7m18-8h.6" fill="none" stroke="#efd6a5" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".78"/>
 </svg>

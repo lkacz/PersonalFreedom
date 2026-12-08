@@ -1,53 +1,83 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Space Pirate 002: Laughing Airlock Seal (Normal) - Fixed Transform -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Laughing Airlock Seal</title>
   <defs>
     <linearGradient id="rubberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#37474F" /> 
-      <stop offset="40%" stop-color="#455A64" />
-      <stop offset="100%" stop-color="#102027" />
+      <stop offset="0%" stop-color="#975CE0" />
+      <stop offset="40%" stop-color="#6745BD" />
+      <stop offset="100%" stop-color="#240046" />
     </linearGradient>
     <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#64FFDA" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#1DE9B6" stop-opacity="0.2" />
+      <stop offset="0%" stop-color="#E6FFFD" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#05FFFD" stop-opacity="0.2" />
     </linearGradient>
+    <linearGradient id="ent-space-pirate-02-n-263238" x1=".08" y1="0" x2=".84" y2="1">
+      <stop offset="0" stop-color="#55477F" />
+      <stop offset=".32" stop-color="#3A2C5F" />
+      <stop offset=".61" stop-color="#472352" />
+      <stop offset="1" stop-color="#492453" />
+    </linearGradient>
+    <radialGradient id="airlock-harmonics-light" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F4FFFF" stop-opacity="0.340" />
+      <stop offset=".27" stop-color="#29FFFD" stop-opacity="0.313" />
+      <stop offset=".61" stop-color="#29FFFD" stop-opacity="0.136" />
+      <stop offset="1" stop-color="#29FFFD" stop-opacity="0.000" />
+    </radialGradient>
   </defs>
-  
-  <circle cx="256" cy="256" r="240" fill="#0A1016" stroke="#263238" stroke-width="4" />
-  
-  <g transform="translate(256, 256)">
-    <!-- Nested Group for Animation to preserve Parent Translation -->
-    <g>
-        <animateTransform attributeName="transform" type="scale"
-          values="1 1; 1.05 0.95; 0.96 1.04; 1 1"
-          dur="3.4s" repeatCount="indefinite"
-          calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1" />
-          
-        <circle cx="0" cy="0" r="210" fill="#263238" stroke="#102027" stroke-width="4" />
+  <g transform="translate(32 32) scale(0.106908) translate(-256 -256)">
+    <!-- Space Pirate 002: Laughing Airlock Seal (Normal) - Fixed Transform -->
+    <circle cx="256" cy="256" r="240" fill="#140C2E" stroke="#190C35" stroke-width="4" />
+    <g transform="translate(256, 256)">
+      <!-- Nested Group for Animation to preserve Parent Translation -->
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="1 1; 1.05 0.95; 0.96 1.04; 1 1" dur="3.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1" />
+        <circle cx="0" cy="0" r="210" fill="url(#ent-space-pirate-02-n-263238)" stroke="#160C30" stroke-width="4" />
         <g id="bolts">
-          <circle cx="0" cy="-190" r="12" fill="#546E7A" stroke="#000" stroke-width="2" />
-          <circle cx="134" cy="-134" r="12" fill="#546E7A" stroke="#000" stroke-width="2" />
-          <circle cx="190" cy="0" r="12" fill="#546E7A" stroke="#000" stroke-width="2" />
-          <circle cx="134" cy="134" r="12" fill="#546E7A" stroke="#000" stroke-width="2" />
-          <circle cx="0" cy="190" r="12" fill="#546E7A" stroke="#000" stroke-width="2" />
-          <circle cx="-134" cy="134" r="12" fill="#546E7A" stroke="#000" stroke-width="2" />
-          <circle cx="-190" cy="0" r="12" fill="#546E7A" stroke="#000" stroke-width="2" />
-          <circle cx="-134" cy="-134" r="12" fill="#546E7A" stroke="#000" stroke-width="2" />
+          <circle cx="0" cy="-190" r="12" fill="#16E8BA" stroke="#120C2A" stroke-width="2" />
+          <circle cx="134" cy="-134" r="12" fill="#16E8BA" stroke="#120C2A" stroke-width="2" />
+          <circle cx="190" cy="0" r="12" fill="#16E8BA" stroke="#120C2A" stroke-width="2" />
+          <circle cx="134" cy="134" r="12" fill="#16E8BA" stroke="#120C2A" stroke-width="2" />
+          <circle cx="0" cy="190" r="12" fill="#16E8BA" stroke="#120C2A" stroke-width="2" />
+          <circle cx="-134" cy="134" r="12" fill="#16E8BA" stroke="#120C2A" stroke-width="2" />
+          <circle cx="-190" cy="0" r="12" fill="#16E8BA" stroke="#120C2A" stroke-width="2" />
+          <circle cx="-134" cy="-134" r="12" fill="#16E8BA" stroke="#120C2A" stroke-width="2" />
         </g>
-        <circle cx="0" cy="0" r="160" fill="url(#rubberGrad)" stroke="#00695C" stroke-width="2" />
-        <circle cx="0" cy="0" r="130" fill="none" stroke="#4DB6AC" stroke-width="4" stroke-opacity="0.3" stroke-dasharray="20,10">
-           <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite" />
+        <circle cx="0" cy="0" r="160" fill="url(#rubberGrad)" stroke="#1A0C36" stroke-width="2" />
+        <circle cx="0" cy="0" r="130" fill="none" stroke="#602CB0" stroke-width="4" stroke-opacity="0.3" stroke-dasharray="20,10">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite" />
         </circle>
         <g transform="translate(0, 10)">
-           <path d="M-60,-40 Q-40,-70 -20,-40" fill="none" stroke="#00BFA5" stroke-width="12" stroke-linecap="round" />
-           <path d="M20,-40 Q40,-70 60,-40" fill="none" stroke="#00BFA5" stroke-width="12" stroke-linecap="round" />
-           <path d="M-80,20 Q0,100 80,20" fill="none" stroke="#004D40" stroke-width="16" stroke-linecap="round" />
-           <path d="M-80,20 Q0,100 80,20" fill="none" stroke="url(#glowGrad)" stroke-width="6" stroke-linecap="round">
-              <animate attributeName="stroke-opacity" values="0.8;0.2;0.8" dur="1.7s" repeatCount="indefinite" />
-           </path>
-           <circle cx="-90" cy="20" r="10" fill="#00796B" opacity="0.6" />
-           <circle cx="90" cy="20" r="10" fill="#00796B" opacity="0.6" />
+          <path d="M-60,-40 Q-40,-70 -20,-40" fill="none" stroke="#2D0756" stroke-width="12" stroke-linecap="round" />
+          <path d="M20,-40 Q40,-70 60,-40" fill="none" stroke="#2D0756" stroke-width="12" stroke-linecap="round" />
+          <path d="M-80,20 Q0,100 80,20" fill="none" stroke="#180C33" stroke-width="16" stroke-linecap="round" />
+          <path d="M-80,20 Q0,100 80,20" fill="none" stroke="url(#glowGrad)" stroke-width="6" stroke-linecap="round">
+            <animate attributeName="stroke-opacity" values="0.8;0.2;0.8" dur="3.93s" repeatCount="indefinite" />
+          </path>
+          <circle cx="-90" cy="20" r="10" fill="#C3FFFC" opacity="0.6" />
+          <circle cx="90" cy="20" r="10" fill="#C3FFFC" opacity="0.6" />
+          <ellipse cx="0" cy="39.2688" rx="122.152" ry="34.0917" fill="url(#airlock-harmonics-light)" opacity=".82" pointer-events="none">
+            <animate attributeName="opacity" values=".82;1;.82" dur="5.8s" repeatCount="indefinite" />
+          </ellipse>
         </g>
-        <circle cx="0" cy="0" r="20" fill="#000" stroke="#004D40" stroke-width="2" />
+        <circle cx="0" cy="0" r="20" fill="#120C2A" stroke="#180C33" stroke-width="2" />
+        <g transform="matrix(9.35384 0 0 9.35384 -299.323 -299.323)">
+          <path d="M17 19q7-10 19-9m4 1 6 4m7 18q-1 12-10 18m-17 3-6-4" fill="none" stroke="#1A0C36" stroke-width="1.13" opacity=".66" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M17 19q7-10 19-9m4 1 6 4m7 18q-1 12-10 18m-17 3-6-4" fill="none" stroke="#4CF9C2" stroke-width=".47" opacity=".9" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="32" cy="10" r="1" fill="#5F3061" opacity=".82" />
+          <circle cx="31.8" cy="9.76" r=".46" fill="#4CF9C2" />
+          <circle cx="50" cy="20" r="1" fill="#5F3061" opacity=".82" />
+          <circle cx="49.8" cy="19.76" r=".46" fill="#4CF9C2" />
+          <circle cx="52" cy="38" r="1" fill="#5F3061" opacity=".82" />
+          <circle cx="51.8" cy="37.76" r=".46" fill="#4CF9C2" />
+          <circle cx="39" cy="51" r="1" fill="#5F3061" opacity=".82" />
+          <circle cx="38.8" cy="50.76" r=".46" fill="#4CF9C2" />
+          <circle cx="20" cy="48" r="1" fill="#5F3061" opacity=".82" />
+          <circle cx="19.8" cy="47.76" r=".46" fill="#4CF9C2" />
+          <circle cx="12" cy="34" r="1" fill="#5F3061" opacity=".82" />
+          <circle cx="11.8" cy="33.76" r=".46" fill="#4CF9C2" />
+          <circle cx="14" cy="23" r="1" fill="#5F3061" opacity=".82" />
+          <circle cx="13.8" cy="22.76" r=".46" fill="#4CF9C2" />
+        </g>
+      </g>
     </g>
   </g>
 </svg>

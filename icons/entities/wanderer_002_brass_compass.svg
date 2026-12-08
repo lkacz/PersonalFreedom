@@ -1,88 +1,95 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Brass Compass - Worn compass that never gets you lost -->
   <defs>
     <linearGradient id="brassMetal" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#D4AF37"/>
-      <stop offset="30%" style="stop-color:#C5A028"/>
-      <stop offset="70%" style="stop-color:#B8860B"/>
-      <stop offset="100%" style="stop-color:#996515"/>
+      <stop offset="0%" style="stop-color:#08DE94" />
+      <stop offset="30%" style="stop-color:#14BA82" />
+      <stop offset="70%" style="stop-color:#258667" />
+      <stop offset="100%" style="stop-color:#2C6F5C" />
     </linearGradient>
     <linearGradient id="compassGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#E3F2FD;stop-opacity:0.8"/>
-      <stop offset="50%" style="stop-color:#BBDEFB;stop-opacity:0.5"/>
-      <stop offset="100%" style="stop-color:#90CAF9;stop-opacity:0.6"/>
+      <stop offset="0%" style="stop-color:#FFFDD0;stop-opacity:0.8" />
+      <stop offset="50%" style="stop-color:#FFFD98;stop-opacity:0.5" />
+      <stop offset="100%" style="stop-color:#FFFC5B;stop-opacity:0.6" />
     </linearGradient>
     <linearGradient id="needleRed" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#EF5350"/>
-      <stop offset="100%" style="stop-color:#C62828"/>
+      <stop offset="0%" style="stop-color:#16F6A8" />
+      <stop offset="100%" style="stop-color:#14BB82" />
+    </linearGradient>
+    <linearGradient id="painted-material-1" x1="4%" y1="0%" x2="94%" y2="100%">
+      <stop offset="0" stop-color="#FEC1DC" />
+      <stop offset="0.46" stop-color="#FFCAE0" />
+      <stop offset="1" stop-color="#F23185" />
     </linearGradient>
   </defs>
-  
-  <!-- Shadow -->
-  <ellipse cx="34" cy="58" rx="20" ry="4" fill="#00000020"/>
-  
-  <!-- Outer brass case -->
-  <circle cx="32" cy="32" r="26" fill="url(#brassMetal)" stroke="#996515" stroke-width="2"/>
-  
-  <!-- Decorative ring -->
-  <circle cx="32" cy="32" r="23" fill="none" stroke="#C5A028" stroke-width="1.5"/>
-  
-  <!-- Inner compass face (cream colored) -->
-  <circle cx="32" cy="32" r="20" fill="#FFF8E1"/>
-  
-  <!-- Glass cover -->
-  <circle cx="32" cy="32" r="20" fill="url(#compassGlass)"/>
-  
-  <!-- Direction markings -->
-  <g font-family="serif" font-size="6" fill="#5D4037" text-anchor="middle">
-    <text x="32" y="18">N</text>
-    <text x="32" y="52">S</text>
-    <text x="16" y="35">W</text>
-    <text x="48" y="35">E</text>
-  </g>
-  
-  <!-- Degree marks -->
-  <g stroke="#8D6E63" stroke-width="0.5">
-    <line x1="32" y1="14" x2="32" y2="16"/>
-    <line x1="32" y1="48" x2="32" y2="50"/>
-    <line x1="14" y1="32" x2="16" y2="32"/>
-    <line x1="48" y1="32" x2="50" y2="32"/>
-    <!-- 45 degree marks -->
-    <line x1="44" y1="20" x2="43" y2="21"/>
-    <line x1="44" y1="44" x2="43" y2="43"/>
-    <line x1="20" y1="20" x2="21" y2="21"/>
-    <line x1="20" y1="44" x2="21" y2="43"/>
-  </g>
-  
-  <!-- THE NEEDLE (pointing cheerfully) - wobbling -->
-  <g>
-    <animateTransform attributeName="transform" type="rotate" values="15,32,32;20,32,32;10,32,32;15,32,32" dur="2.5s" repeatCount="indefinite"/>
-    <!-- Red north pointer -->
-    <polygon points="32,14 28,32 32,30 36,32" fill="url(#needleRed)"/>
-    <!-- White south pointer -->
-    <polygon points="32,50 28,32 32,34 36,32" fill="#ECEFF1"/>
-    <!-- Center pivot -->
-    <circle cx="32" cy="32" r="3" fill="url(#brassMetal)"/>
-    <circle cx="32" cy="32" r="1.5" fill="#996515"/>
-  </g>
-  
-  <!-- Hinge/ring at top -->
-  <circle cx="32" cy="4" r="4" fill="url(#brassMetal)" stroke="#996515" stroke-width="1"/>
-  <circle cx="32" cy="4" r="2" fill="none" stroke="#996515" stroke-width="1"/>
-  
-  <!-- Worn scratches on brass -->
-  <g stroke="#996515" stroke-width="0.3" opacity="0.3">
-    <line x1="10" y1="24" x2="14" y2="28"/>
-    <line x1="50" y1="38" x2="54" y2="42"/>
-  </g>
-  
-  <!-- Glass reflection -->
-  <ellipse cx="26" cy="26" rx="8" ry="4" fill="white" opacity="0.3" transform="rotate(-30, 26, 26)"/>
-  
-  <!-- Cheerful spin indicator -->
-  <g stroke="#4CAF50" stroke-width="0.5" fill="none" opacity="0.4">
-    <path d="M38 12 Q42 14, 40 18"/>
-    <path d="M42 16 L40 18 L38 16"/>
+  <g transform="translate(32 32) scale(0.901) translate(-32 -32)">
+    <!-- Brass Compass - Worn compass that never gets you lost -->
+    <!-- Shadow -->
+    <ellipse cx="34" cy="58" rx="20" ry="4" fill="#00000020" opacity=".045" />
+    <!-- Outer brass case -->
+    <circle cx="32" cy="32" r="26" fill="url(#brassMetal)" stroke="#82225C" stroke-width="2" />
+    <!-- Decorative ring -->
+    <circle cx="32" cy="32" r="23" fill="none" stroke="#14BA82" stroke-width="1.5" />
+    <!-- Inner compass face (cream colored) -->
+    <circle cx="32" cy="32" r="20" fill="url(#painted-material-1)" stroke="#1A0C36" stroke-width="0.56" stroke-opacity=".77" stroke-linejoin="round" />
+    <!-- Glass cover -->
+    <circle cx="32" cy="32" r="20" fill="url(#compassGlass)" stroke="#1A0C36" stroke-width="0.56" stroke-opacity=".77" stroke-linejoin="round" />
+    <!-- Direction markings -->
+    <g font-family="serif" font-size="6" fill="#721F57" text-anchor="middle">
+      <text x="32" y="18">N</text>
+      <text x="32" y="52">S</text>
+      <text x="16" y="35">W</text>
+      <text x="48" y="35">E</text>
+    </g>
+    <!-- Degree marks -->
+    <g stroke="#77587C" stroke-width="0.5">
+      <line x1="32" y1="14" x2="32" y2="16" />
+      <line x1="32" y1="48" x2="32" y2="50" />
+      <line x1="14" y1="32" x2="16" y2="32" />
+      <line x1="48" y1="32" x2="50" y2="32" />
+      <!-- 45 degree marks -->
+      <line x1="44" y1="20" x2="43" y2="21" />
+      <line x1="44" y1="44" x2="43" y2="43" />
+      <line x1="20" y1="20" x2="21" y2="21" />
+      <line x1="20" y1="44" x2="21" y2="43" />
+    </g>
+    <!-- THE NEEDLE (pointing cheerfully) - wobbling -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="15,32,32;20,32,32;10,32,32;15,32,32" dur="4.60s" repeatCount="indefinite" />
+      <!-- Red north pointer -->
+      <polygon points="32,14 28,32 32,30 36,32" fill="url(#needleRed)" />
+      <!-- White south pointer -->
+      <polygon points="32,50 28,32 32,34 36,32" fill="#F8F2EB" />
+      <!-- Center pivot -->
+      <circle cx="32" cy="32" r="3" fill="url(#brassMetal)" />
+      <circle cx="32" cy="32" r="1.5" fill="#2C6F5C" />
+    </g>
+    <!-- Hinge/ring at top -->
+    <circle cx="32" cy="4" r="4" fill="url(#brassMetal)" stroke="#82225C" stroke-width="1" />
+    <circle cx="32" cy="4" r="2" fill="none" stroke="#82225C" stroke-width="1" />
+    <!-- Worn scratches on brass -->
+    <g stroke="#82225C" stroke-width="0.3" opacity="0.3">
+      <line x1="10" y1="24" x2="14" y2="28" />
+      <line x1="50" y1="38" x2="54" y2="42" />
+    </g>
+    <!-- Glass reflection -->
+    <ellipse cx="26" cy="26" rx="8" ry="4" fill="white" opacity="0.3" transform="rotate(-30, 26, 26)" />
+    <!-- Cheerful spin indicator -->
+    <g stroke="#0ECB8A" stroke-width="0.5" fill="none" opacity="0.4">
+      <path d="M38 12 Q42 14, 40 18" />
+      <path d="M42 16 L40 18 L38 16" />
+    </g>
+    <path d="M12 30q1-12 12-16m15 1 5 3m6 22q-5 10-15 12" fill="none" stroke="#92FDD4" stroke-width="0.88" stroke-linecap="round" stroke-linejoin="round" opacity="0.69" />
+    <path d="M49.70 32.00L48.50 32.00" fill="none" stroke="#9B1D60" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M47.33 40.85L46.29 40.25" fill="none" stroke="#9B1D60" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M40.85 47.33L40.25 46.29" fill="none" stroke="#9B1D60" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M32.00 49.70L32.00 48.50" fill="none" stroke="#9B1D60" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M23.15 47.33L23.75 46.29" fill="none" stroke="#9B1D60" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M16.67 40.85L17.71 40.25" fill="none" stroke="#9B1D60" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M14.30 32.00L15.50 32.00" fill="none" stroke="#9B1D60" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M16.67 23.15L17.71 23.75" fill="none" stroke="#9B1D60" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M23.15 16.67L23.75 17.71" fill="none" stroke="#9B1D60" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M32.00 14.30L32.00 15.50" fill="none" stroke="#9B1D60" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M40.85 16.67L40.25 17.71" fill="none" stroke="#9B1D60" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
+    <path d="M47.33 23.15L46.29 23.75" fill="none" stroke="#9B1D60" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.81" />
   </g>
 </svg>

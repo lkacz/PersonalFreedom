@@ -1,47 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothsbootscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#415367"/>
-      <stop offset="50%" stop-color="#283746"/>
-      <stop offset="100%" stop-color="#172631"/>
+      <stop offset="0%" stop-color="#B0FFFF"/>
+      <stop offset="50%" stop-color="#008ED5"/>
+      <stop offset="100%" stop-color="#20216E"/>
     </linearGradient>
     <linearGradient id="ateliermetalsbootscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#805239"/>
-      <stop offset="33%" stop-color="#dfb67a"/>
-      <stop offset="67%" stop-color="#f6ddab"/>
-      <stop offset="100%" stop-color="#9c7158"/>
+      <stop offset="0%" stop-color="#B54532"/>
+      <stop offset="33%" stop-color="#FFF605"/>
+      <stop offset="67%" stop-color="#FFF7A0"/>
+      <stop offset="100%" stop-color="#E07C14"/>
     </linearGradient>
     <linearGradient id="atelieredgesbootscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#c8d6d4"/>
-      <stop offset="50%" stop-color="#8ba5b4"/>
-      <stop offset="100%" stop-color="#52657b"/>
+      <stop offset="0%" stop-color="#CFFFFF"/>
+      <stop offset="50%" stop-color="#02D8EF"/>
+      <stop offset="100%" stop-color="#1155B2"/>
     </linearGradient>
     <linearGradient id="atelierliningsbootscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#528a93"/>
-      <stop offset="50%" stop-color="#344a58"/>
-      <stop offset="100%" stop-color="#273747"/>
+      <stop offset="0%" stop-color="#E00076"/>
+      <stop offset="50%" stop-color="#571069"/>
+      <stop offset="100%" stop-color="#360653"/>
     </linearGradient>
     <linearGradient id="atelierleathersbootscelestial" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#7c5c4b"/>
-      <stop offset="50%" stop-color="#513e37"/>
-      <stop offset="100%" stop-color="#2a2930"/>
+      <stop offset="0%" stop-color="#E00076"/>
+      <stop offset="50%" stop-color="#850B6F"/>
+      <stop offset="100%" stop-color="#360653"/>
     </linearGradient>
   </defs>
 
   <g id="boots_celestial">
     <!-- Magnetic deck boot and peg ferrule -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M71 187 Q76 185 82 187 L82 198 85 202 84 207 67 207 66 204 70 200Z" fill="url(#atelierleathersbootscelestial)" stroke="#202633" stroke-width="1.1"/>
+      <path d="M71 187 Q76 185 82 187 L82 198 85 202 84 207 67 207 66 204 70 200Z" fill="url(#atelierleathersbootscelestial)" stroke="#2D0357" stroke-width="1.1"/>
       <path d="M70 188 L81 187 82 192 71 193Z" fill="url(#atelierclothsbootscelestial)" stroke="url(#ateliermetalsbootscelestial)" stroke-width="0.75"/>
       <path d="M70 196 L81 196 80 201 69 203Z" fill="url(#atelierliningsbootscelestial)" stroke="url(#atelieredgesbootscelestial)" stroke-width="0.8"/>
       <path d="M67 203 Q75 200 82 202 L85 204 84 207 67 207Z" fill="url(#atelierclothsbootscelestial)" stroke="url(#ateliermetalsbootscelestial)" stroke-width="0.75"/>
-      <path d="M71 205 L81 205" fill="none" stroke="#8aebee" stroke-width="1"/>
-      <path d="M101 188 L108 188 108 198 111 203 110 207 99 207 98 204 101 198Z" fill="url(#atelieredgesbootscelestial)" stroke="#293946" stroke-width="1.1"/>
-      <path d="M100 188 L109 188 109 192 100 193Z" fill="url(#ateliermetalsbootscelestial)" stroke="#423a36" stroke-width="0.65"/>
+      <path d="M71 205 L81 205" fill="none" stroke="#9EFFFE" stroke-width="1"/>
+      <path d="M101 188 L108 188 108 198 111 203 110 207 99 207 98 204 101 198Z" fill="url(#atelieredgesbootscelestial)" stroke="#0E5BB6" stroke-width="1.1"/>
+      <path d="M100 188 L109 188 109 192 100 193Z" fill="url(#ateliermetalsbootscelestial)" stroke="#2E045A" stroke-width="0.65"/>
       <path d="M101 197 L108 196 107 201 101 202Z" fill="url(#atelierliningsbootscelestial)" stroke="url(#ateliermetalsbootscelestial)" stroke-width="0.65"/>
-      <path d="M101 204 L108 204" fill="none" stroke="#8aebee" stroke-width="1.15"/>
-      <circle cx="76" cy="190" r="0.9" fill="#8aebee"/>
-      <circle cx="104" cy="190" r="0.85" fill="#8aebee"/>
+      <path d="M101 204 L108 204" fill="none" stroke="#9EFFFE" stroke-width="1.15"/>
+      <circle cx="76" cy="190" r="0.9" fill="#9EFFFE"/>
+      <circle cx="104" cy="190" r="0.85" fill="#9EFFFE"/>
     </g>
 
   </g>

@@ -46,26 +46,10 @@ copy "run_as_admin.bat" "dist\PersonalLiberty_Package\" >nul 2>&1
 copy "setup_autostart.bat" "dist\PersonalLiberty_Package\" >nul 2>&1
 copy "setup_no_uac.bat" "dist\PersonalLiberty_Package\" >nul 2>&1
 
-:: Check if Inno Setup is installed
-set "ISCC=C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
-if not exist "%ISCC%" (
-    echo.
-    echo [WARNING] Inno Setup not found - skipping installer creation
-    echo Install from: https://jrsoftware.org/isinfo.php
-    echo.
-    echo Build completed successfully!
-    echo Executable available at: dist\PersonalLiberty.exe
-    exit /b 0
-)
-
 echo.
 echo [Step 3/3] Creating installer with Inno Setup...
 
-:: Create installer output directory
-if not exist "installer_output" mkdir "installer_output"
-
-:: Compile the installer (non-interactive)
-"%ISCC%" "installer.iss"
+call "%SCRIPT_DIR%build_installer.bat"
 
 if %errorlevel% neq 0 (
     echo [ERROR] Installer compilation failed!
@@ -78,5 +62,4 @@ echo   Build Complete!
 echo =============================================
 echo.
 echo Executable: dist\PersonalLiberty.exe
-for %%F in (installer_output\PersonalLiberty_Setup_v*.exe) do echo Installer: %%F
 echo.

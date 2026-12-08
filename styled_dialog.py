@@ -1,12 +1,12 @@
 """Styled Dialog Base Class
 
-Provides a consistent, frameless dark-themed dialog appearance across the app.
+Provides a consistent, frameless dialog appearance across the app.
 Features:
 - No system title bar
 - Custom styled header with emoji support  
-- Rounded corners with gold border
+- Rounded corners with a themed border
 - Translucent background effect
-- Clean, integrated dark theme
+- Shared application colors
 - Draggable by header
 """
 
@@ -34,18 +34,9 @@ class NoScrollComboBox(QtWidgets.QComboBox):
 class StyledDialog(QtWidgets.QDialog):
     """Base class for all styled dialogs in the app.
     
-    Provides frameless window with custom header, dark theme, gold accents.
+    Provides a frameless window with a custom header and application colors.
     Subclasses should override _build_content() to add their widgets.
     """
-    
-    # Style constants
-    BORDER_COLOR = "#FFD700"  # Gold
-    HEADER_COLOR = "#FFD700"
-    BG_GRADIENT_TOP = "#1A1A2E"
-    BG_GRADIENT_BOTTOM = "#0D0D1A"
-    TEXT_COLOR = "#E0E0E0"
-    BUTTON_GRADIENT_TOP = "#4A4A6A"
-    BUTTON_GRADIENT_BOTTOM = "#2A2A4A"
     
     def __init__(
         self, 
@@ -77,272 +68,283 @@ class StyledDialog(QtWidgets.QDialog):
     
     def _setup_styles(self):
         """Set up the dialog stylesheet."""
-        self.setStyleSheet(f"""
-            QDialog {{
+        self.setStyleSheet("""
+            QDialog {
                 background: transparent;
-            }}
-            QFrame#dialogFrame {{
+            }
+            QFrame#dialogFrame {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 {self.BG_GRADIENT_TOP}, stop:1 {self.BG_GRADIENT_BOTTOM});
-                border: 2px solid {self.BORDER_COLOR};
+                    stop:0 palette(alternate-base), stop:1 palette(window));
+                border: 1px solid palette(mid);
                 border-radius: 16px;
-            }}
-            QFrame#headerFrame {{
+            }
+            QFrame#headerFrame {
                 background: transparent;
                 border: none;
-                border-bottom: 1px solid #333344;
-            }}
-            QLabel {{
-                color: {self.TEXT_COLOR};
+                border-bottom: 1px solid palette(mid);
+            }
+            QLabel {
                 background: transparent;
-            }}
-            QLabel#headerLabel {{
-                color: {self.HEADER_COLOR};
+            }
+            QLabel#headerLabel {
+                color: palette(link);
                 font-size: 16px;
                 font-weight: bold;
                 padding: 5px;
-            }}
-            QPushButton {{
+            }
+            QPushButton {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 {self.BUTTON_GRADIENT_TOP}, stop:1 {self.BUTTON_GRADIENT_BOTTOM});
-                color: {self.HEADER_COLOR};
-                border: 1px solid {self.BORDER_COLOR};
+                    stop:0 palette(button), stop:1 palette(base));
+                color: palette(window-text);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
                 padding: 8px 20px;
                 font-weight: bold;
                 min-width: 80px;
-            }}
-            QPushButton:hover {{
+            }
+            QPushButton:hover {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #5A5A7A, stop:1 #3A3A5A);
-            }}
-            QPushButton:pressed {{
+                    stop:0 palette(alternate-base), stop:1 palette(base));
+            }
+            QPushButton:pressed {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #3A3A5A, stop:1 #2A2A3A);
-            }}
-            QPushButton#closeButton {{
+                    stop:0 palette(base), stop:1 palette(mid));
+            }
+            QPushButton:focus {
+                border-color: palette(highlight);
+            }
+            QPushButton#closeButton {
                 background: transparent;
-                border: none;
-                color: #888888;
+                border: 1px solid transparent;
+                color: palette(placeholder-text);
                 font-size: 18px;
                 font-weight: bold;
                 padding: 5px 10px;
                 min-width: 30px;
-            }}
-            QPushButton#closeButton:hover {{
+            }
+            QPushButton#closeButton:hover {
                 color: #FF6B6B;
                 background: rgba(255, 100, 100, 0.1);
                 border-radius: 4px;
-            }}
-            QPushButton#primaryButton {{
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #FFD700, stop:1 #CC9900);
-                color: #1A1A2E;
-                border: none;
-            }}
-            QPushButton#primaryButton:hover {{
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #FFE44D, stop:1 #DDAA00);
-            }}
-            QPushButton#dangerButton {{
+            }
+            QPushButton#closeButton:focus {
+                border-color: palette(highlight);
+            }
+            QPushButton#primaryButton {
+                background: palette(highlight);
+                color: palette(highlighted-text);
+                border: 1px solid palette(highlight);
+            }
+            QPushButton#primaryButton:hover, QPushButton#primaryButton:focus {
+                border: 1px solid palette(highlighted-text);
+            }
+            QPushButton#dangerButton {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
                     stop:0 #8B0000, stop:1 #5C0000);
                 color: #FFFFFF;
                 border: 1px solid #FF4444;
-            }}
-            QPushButton#dangerButton:hover {{
+            }
+            QPushButton#dangerButton:hover {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
                     stop:0 #AA0000, stop:1 #6C0000);
-            }}
-            QLineEdit, QTextEdit, QPlainTextEdit {{
-                background: #0D0D1A;
-                color: {self.TEXT_COLOR};
-                border: 1px solid #444466;
+            }
+            QPushButton#dangerButton:focus {
+                border-color: #FFFFFF;
+            }
+            QPushButton:disabled, QPushButton#primaryButton:disabled,
+            QPushButton#dangerButton:disabled {
+                color: palette(placeholder-text);
+                background: palette(base);
+                border: 1px solid palette(mid);
+            }
+            QLineEdit, QTextEdit, QPlainTextEdit {
+                background: palette(base);
+                color: palette(window-text);
+                border: 1px solid palette(mid);
                 border-radius: 6px;
                 padding: 8px;
-                selection-background-color: {self.BORDER_COLOR};
-                selection-color: #1A1A2E;
-            }}
-            QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus {{
-                border: 1px solid {self.BORDER_COLOR};
-            }}
-            QComboBox {{
-                background: #0D0D1A;
-                color: {self.TEXT_COLOR};
-                border: 1px solid #444466;
+                selection-background-color: palette(highlight);
+                selection-color: palette(highlighted-text);
+            }
+            QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus {
+                border: 1px solid palette(highlight);
+            }
+            QComboBox {
+                background: palette(base);
+                color: palette(window-text);
+                border: 1px solid palette(mid);
                 border-radius: 6px;
                 padding: 8px;
                 min-width: 100px;
-            }}
-            QComboBox:focus {{
-                border: 1px solid {self.BORDER_COLOR};
-            }}
-            QComboBox::drop-down {{
+            }
+            QComboBox:focus {
+                border: 1px solid palette(highlight);
+            }
+            QComboBox::drop-down {
                 border: none;
                 width: 30px;
-            }}
-            QComboBox::down-arrow {{
+            }
+            QComboBox::down-arrow {
                 image: none;
                 border-left: 5px solid transparent;
                 border-right: 5px solid transparent;
-                border-top: 6px solid {self.TEXT_COLOR};
+                border-top: 6px solid palette(window-text);
                 margin-right: 10px;
-            }}
-            QComboBox QAbstractItemView {{
-                background: #1A1A2E;
-                color: {self.TEXT_COLOR};
-                selection-background-color: {self.BORDER_COLOR};
-                selection-color: #1A1A2E;
-                border: 1px solid #444466;
-            }}
-            QCheckBox {{
-                color: {self.TEXT_COLOR};
+            }
+            QComboBox QAbstractItemView {
+                background: palette(window);
+                color: palette(window-text);
+                selection-background-color: palette(highlight);
+                selection-color: palette(highlighted-text);
+                border: 1px solid palette(mid);
+            }
+            QCheckBox {
+                color: palette(window-text);
                 spacing: 8px;
-            }}
-            QCheckBox::indicator {{
+            }
+            QCheckBox::indicator {
                 width: 18px;
                 height: 18px;
                 border-radius: 4px;
-            }}
-            QCheckBox::indicator:unchecked {{
-                border: 1px solid #666;
-                background: #2A2A4A;
-            }}
-            QCheckBox::indicator:checked {{
-                border: 1px solid {self.BORDER_COLOR};
-                background: #4A4A6A;
-            }}
-            QCheckBox::indicator:checked::after {{
+            }
+            QCheckBox::indicator:unchecked {
+                border: 1px solid palette(mid);
+                background: palette(alternate-base);
+            }
+            QCheckBox::indicator:checked {
+                border: 1px solid palette(highlight);
+                background: palette(button);
+            }
+            QCheckBox::indicator:checked::after {
                 content: "✓";
-            }}
-            QRadioButton {{
-                color: {self.TEXT_COLOR};
+            }
+            QRadioButton {
+                color: palette(window-text);
                 spacing: 8px;
-            }}
-            QRadioButton::indicator {{
+            }
+            QRadioButton::indicator {
                 width: 18px;
                 height: 18px;
                 border-radius: 9px;
-            }}
-            QRadioButton::indicator:unchecked {{
-                border: 1px solid #666;
-                background: #2A2A4A;
-            }}
-            QRadioButton::indicator:checked {{
-                border: 1px solid {self.BORDER_COLOR};
-                background: #4A4A6A;
-            }}
-            QSpinBox, QDoubleSpinBox {{
-                background: #0D0D1A;
-                color: {self.TEXT_COLOR};
-                border: 1px solid #444466;
+            }
+            QRadioButton::indicator:unchecked {
+                border: 1px solid palette(mid);
+                background: palette(alternate-base);
+            }
+            QRadioButton::indicator:checked {
+                border: 1px solid palette(highlight);
+                background: palette(button);
+            }
+            QSpinBox, QDoubleSpinBox {
+                background: palette(base);
+                color: palette(window-text);
+                border: 1px solid palette(mid);
                 border-radius: 6px;
                 padding: 6px;
-            }}
-            QSpinBox:focus, QDoubleSpinBox:focus {{
-                border: 1px solid {self.BORDER_COLOR};
-            }}
-            QGroupBox {{
-                color: {self.HEADER_COLOR};
-                border: 1px solid #444466;
+            }
+            QSpinBox:focus, QDoubleSpinBox:focus {
+                border: 1px solid palette(highlight);
+            }
+            QGroupBox {
+                color: palette(window-text);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
                 margin-top: 12px;
                 padding-top: 10px;
                 font-weight: bold;
-            }}
-            QGroupBox::title {{
+            }
+            QGroupBox::title {
                 subcontrol-origin: margin;
                 subcontrol-position: top left;
                 left: 10px;
                 padding: 0 5px;
-            }}
-            QScrollArea {{
+            }
+            QScrollArea {
                 border: none;
                 background: transparent;
-            }}
-            QScrollBar:vertical {{
-                background: #1A1A2E;
+            }
+            QScrollBar:vertical {
+                background: palette(window);
                 width: 12px;
                 border-radius: 6px;
-            }}
-            QScrollBar::handle:vertical {{
-                background: #4A4A6A;
+            }
+            QScrollBar::handle:vertical {
+                background: palette(button);
                 border-radius: 6px;
                 min-height: 30px;
-            }}
-            QScrollBar::handle:vertical:hover {{
-                background: #5A5A7A;
-            }}
-            QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{
+            }
+            QScrollBar::handle:vertical:hover {
+                background: palette(alternate-base);
+            }
+            QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
                 height: 0px;
-            }}
-            QListWidget {{
-                background: #0D0D1A;
-                color: {self.TEXT_COLOR};
-                border: 1px solid #444466;
+            }
+            QListWidget {
+                background: palette(base);
+                color: palette(window-text);
+                border: 1px solid palette(mid);
                 border-radius: 6px;
                 padding: 4px;
-            }}
-            QListWidget::item {{
+            }
+            QListWidget::item {
                 padding: 6px;
                 border-radius: 4px;
-            }}
-            QListWidget::item:selected {{
-                background: {self.BORDER_COLOR};
-                color: #1A1A2E;
-            }}
-            QListWidget::item:hover {{
-                background: #2A2A4A;
-            }}
-            QTableWidget {{
-                background: #0D0D1A;
-                color: {self.TEXT_COLOR};
-                border: 1px solid #444466;
+            }
+            QListWidget::item:selected {
+                background: palette(highlight);
+                color: palette(highlighted-text);
+            }
+            QListWidget::item:hover {
+                background: palette(alternate-base);
+            }
+            QTableWidget {
+                background: palette(base);
+                color: palette(window-text);
+                border: 1px solid palette(mid);
                 border-radius: 6px;
-                gridline-color: #333344;
-            }}
-            QTableWidget::item {{
+                gridline-color: palette(mid);
+            }
+            QTableWidget::item {
                 padding: 6px;
-            }}
-            QTableWidget::item:selected {{
-                background: {self.BORDER_COLOR};
-                color: #1A1A2E;
-            }}
-            QHeaderView::section {{
-                background: #2A2A4A;
-                color: {self.HEADER_COLOR};
+            }
+            QTableWidget::item:selected {
+                background: palette(highlight);
+                color: palette(highlighted-text);
+            }
+            QHeaderView::section {
+                background: palette(alternate-base);
+                color: palette(window-text);
                 padding: 8px;
                 border: none;
-                border-bottom: 1px solid #444466;
-            }}
-            QProgressBar {{
-                background: #0D0D1A;
-                border: 1px solid #444466;
+                border-bottom: 1px solid palette(mid);
+            }
+            QProgressBar {
+                background: palette(base);
+                border: 1px solid palette(mid);
                 border-radius: 6px;
                 text-align: center;
-                color: {self.TEXT_COLOR};
-            }}
-            QProgressBar::chunk {{
-                background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                    stop:0 {self.BORDER_COLOR}, stop:1 #CC9900);
+                color: palette(window-text);
+            }
+            QProgressBar::chunk {
+                background: palette(highlight);
                 border-radius: 5px;
-            }}
-            QSlider::groove:horizontal {{
-                background: #0D0D1A;
+            }
+            QSlider::groove:horizontal {
+                background: palette(base);
                 height: 8px;
                 border-radius: 4px;
-            }}
-            QSlider::handle:horizontal {{
-                background: {self.BORDER_COLOR};
+            }
+            QSlider::handle:horizontal {
+                background: palette(highlight);
                 width: 18px;
                 height: 18px;
                 margin: -5px 0;
                 border-radius: 9px;
-            }}
-            QSlider::sub-page:horizontal {{
-                background: {self.BORDER_COLOR};
+            }
+            QSlider::sub-page:horizontal {
+                background: palette(highlight);
                 border-radius: 4px;
-            }}
+            }
         """)
     
     def _build_ui(self):
@@ -537,7 +539,7 @@ class StyledMessageBox(StyledDialog):
         if self._detail:
             detail_label = QtWidgets.QLabel(self._detail)
             detail_label.setWordWrap(True)
-            detail_label.setStyleSheet("color: #888888; font-size: 10px;")
+            detail_label.setStyleSheet("color: palette(placeholder-text); font-size: 10px;")
             layout.addWidget(detail_label)
         
         layout.addSpacing(10)
@@ -817,7 +819,8 @@ class ItemRewardDialog(StyledDialog):
         if self._source_label:
             source_lbl = QtWidgets.QLabel(f"<b>{self._source_label}</b>")
             source_lbl.setAlignment(QtCore.Qt.AlignCenter)
-            source_lbl.setStyleSheet("color: #FFD700; font-size: 14px;")
+            source_lbl.setProperty("themeRole", "reward")
+            source_lbl.setStyleSheet("font-size: 14px;")
             layout.addWidget(source_lbl)
             layout.addSpacing(5)
         
@@ -851,7 +854,8 @@ class ItemRewardDialog(StyledDialog):
             layout.addSpacing(5)
             coins_lbl = QtWidgets.QLabel(f"💰 <b>+{self._coins_earned} Coins earned!</b>")
             coins_lbl.setAlignment(QtCore.Qt.AlignCenter)
-            coins_lbl.setStyleSheet("color: #f59e0b; font-size: 13px;")
+            coins_lbl.setProperty("themeRole", "reward")
+            coins_lbl.setStyleSheet("font-size: 13px;")
             layout.addWidget(coins_lbl)
         
         # Entity perk bonus section - show when entities helped boost rarity
@@ -864,7 +868,7 @@ class ItemRewardDialog(StyledDialog):
             msg = random.choice(self.MOTIVATIONAL_MESSAGES.get(self._best_rarity, ["Nice!"]))
             msg_lbl = QtWidgets.QLabel(msg)
             msg_lbl.setAlignment(QtCore.Qt.AlignCenter)
-            msg_lbl.setStyleSheet("font-weight: bold; color: #888888; font-size: 12px;")
+            msg_lbl.setStyleSheet("font-weight: bold; color: palette(placeholder-text); font-size: 12px;")
             layout.addWidget(msg_lbl)
         
         # Extra messages (including city construction feedback)
@@ -878,13 +882,15 @@ class ItemRewardDialog(StyledDialog):
                 # Highlight city construction messages more prominently
                 if "🏗️" in msg or "🎉" in msg:
                     # Active construction or completion - bright and prominent
-                    msg_lbl.setStyleSheet("color: #7fdbff; font-size: 12px; font-weight: bold;")
+                    msg_lbl.setProperty("themeRole", "info")
+                    msg_lbl.setStyleSheet("font-size: 12px; font-weight: bold;")
                 elif "⚠️" in msg:
                     # Warning (no construction) - muted orange
-                    msg_lbl.setStyleSheet("color: #ffaa44; font-size: 11px;")
+                    msg_lbl.setProperty("themeRole", "warning")
+                    msg_lbl.setStyleSheet("font-size: 11px;")
                 else:
                     # Default styling
-                    msg_lbl.setStyleSheet("color: #B0B0B0; font-size: 11px;")
+                    msg_lbl.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
                 layout.addWidget(msg_lbl)
         
         layout.addSpacing(10)
@@ -918,10 +924,11 @@ class ItemRewardDialog(StyledDialog):
     def _create_item_card(self, item: dict) -> QtWidgets.QWidget:
         """Create a card showing the new item and comparison to equipped."""
         card = QtWidgets.QFrame()
+        card.setObjectName("itemRewardCard")
         card.setStyleSheet("""
-            QFrame {
-                background: rgba(0, 0, 0, 0.3);
-                border: 1px solid #444;
+            QFrame#itemRewardCard {
+                background: palette(base);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
                 padding: 8px;
             }
@@ -961,7 +968,7 @@ class ItemRewardDialog(StyledDialog):
             f"<span style='color:#8bc34a;'>{display_slot}</span> • "
             f"⚔ Power: <b>{power}</b>"
         )
-        info_lbl.setStyleSheet("font-size: 11px; color: #ccc;")
+        info_lbl.setStyleSheet("font-size: 11px; color: palette(window-text);")
         card_layout.addWidget(info_lbl)
         
         # Lucky options if present
@@ -1369,7 +1376,8 @@ class OptimizeGearDialog(StyledDialog):
         coin_layout = QtWidgets.QHBoxLayout()
         coin_layout.addStretch()
         coin_layout.addWidget(QtWidgets.QLabel("🪙"))
-        coin_label = QtWidgets.QLabel(f"<b style='color: #ffd700;'>{self.current_coins:,}</b>")
+        coin_label = QtWidgets.QLabel(f"<b>{self.current_coins:,}</b>")
+        coin_label.setProperty("themeRole", "reward")
         coin_layout.addWidget(coin_label)
         
         # Calculate remaining and add tooltip
@@ -1394,21 +1402,20 @@ class OptimizeGearDialog(StyledDialog):
         
         # Cost info (with entity perk if applicable) - color-coded by affordability
         if self.has_entity_perk:
-            if self.optimize_cost == 0:
-                cost_text = f"<span style='color: #00ff88;'>{self.perk_description}</span>"
-            else:
-                cost_text = f"<span style='color: #ffd700;'>{self.perk_description}</span>"
+            cost_text = self.perk_description
+            cost_role = "success" if self.optimize_cost == 0 else "reward"
         else:
-            cost_color = "#4caf50" if can_afford else "#f44336"
-            cost_text = f"<span style='color: {cost_color};'>Cost: {self.optimize_cost} coins → {remaining_after} remaining</span>"
+            cost_text = f"Cost: {self.optimize_cost} coins → {remaining_after} remaining"
+            cost_role = "success" if can_afford else "danger"
         
         cost_label = QtWidgets.QLabel(cost_text)
+        cost_label.setProperty("themeRole", cost_role)
         cost_label.setAlignment(QtCore.Qt.AlignCenter)
         layout.addWidget(cost_label)
         
         # Strategy selection label
         select_label = QtWidgets.QLabel("Select an optimization strategy:")
-        select_label.setStyleSheet("font-size: 13px; color: #ddd;")
+        select_label.setStyleSheet("font-size: 13px; color: palette(window-text);")
         layout.addWidget(select_label)
         
         # Radio buttons for strategy
@@ -1440,7 +1447,7 @@ class OptimizeGearDialog(StyledDialog):
         options_layout.setContentsMargins(20, 5, 0, 5)
         
         target_label = QtWidgets.QLabel("Target:")
-        target_label.setStyleSheet("color: #bbb;")
+        target_label.setStyleSheet("color: palette(placeholder-text);")
         options_layout.addWidget(target_label)
         
         self.combo_target = NoScrollComboBox()
@@ -1452,22 +1459,14 @@ class OptimizeGearDialog(StyledDialog):
         ])
         self.combo_target.setStyleSheet("""
             QComboBox {
-                background: #333;
-                color: #fff;
-                border: 1px solid #555;
                 border-radius: 4px;
                 padding: 5px 10px;
                 min-width: 150px;
             }
-            QComboBox:hover { border-color: #d4a537; }
+            QComboBox:hover { border-color: palette(highlight); }
             QComboBox::drop-down {
                 border: none;
                 width: 20px;
-            }
-            QComboBox QAbstractItemView {
-                background: #2a2a2a;
-                color: #fff;
-                selection-background-color: #d4a537;
             }
         """)
         options_layout.addWidget(self.combo_target)
@@ -1495,7 +1494,6 @@ class OptimizeGearDialog(StyledDialog):
         """Return stylesheet for radio buttons."""
         return """
             QRadioButton {
-                color: #fff;
                 font-size: 12px;
                 spacing: 8px;
             }
@@ -1503,15 +1501,6 @@ class OptimizeGearDialog(StyledDialog):
                 width: 16px;
                 height: 16px;
                 border-radius: 8px;
-                border: 2px solid #666;
-                background: #333;
-            }
-            QRadioButton::indicator:checked {
-                border-color: #d4a537;
-                background: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 #d4a537, stop:1 #333);
-            }
-            QRadioButton::indicator:hover {
-                border-color: #888;
             }
         """
     
@@ -1901,7 +1890,7 @@ def create_tab_help_button(tab_id: str, parent: QtWidgets.QWidget = None) -> QtW
     """Create a styled ? help button for a tab.
     
     Button appearance and placement changes after first read:
-    - Unread: Bright gold, larger (28x28), positioned at top
+    - Unread: Highlighted, larger (28x28), positioned at top
     - Read: Dimmer gray, smaller (20x20), positioned at bottom
     
     Args:
@@ -1923,21 +1912,21 @@ def create_tab_help_button(tab_id: str, parent: QtWidgets.QWidget = None) -> QtW
         btn.setStyleSheet("""
             QPushButton {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #3A3A4A, stop:1 #2A2A3A);
-                color: #888888;
-                border: 1px solid #666666;
+                    stop:0 palette(alternate-base), stop:1 palette(base));
+                color: palette(placeholder-text);
+                border: 1px solid palette(mid);
                 border-radius: 10px;
                 font-size: 12px;
                 font-weight: bold;
             }
             QPushButton:hover {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #4A4A5A, stop:1 #3A3A4A);
-                border-color: #888888;
-                color: #AAAAAA;
+                    stop:0 palette(button), stop:1 palette(alternate-base));
+                border-color: palette(placeholder-text);
+                color: palette(window-text);
             }
             QPushButton:pressed {
-                background: #2A2A3A;
+                background: palette(base);
             }
         """)
     else:
@@ -1947,20 +1936,20 @@ def create_tab_help_button(tab_id: str, parent: QtWidgets.QWidget = None) -> QtW
         btn.setStyleSheet("""
             QPushButton {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #4A4A6A, stop:1 #2A2A4A);
-                color: #FFD700;
-                border: 2px solid #FFD700;
+                    stop:0 palette(alternate-base), stop:1 palette(base));
+                color: palette(link-visited);
+                border: 2px solid palette(link-visited);
                 border-radius: 14px;
                 font-size: 16px;
                 font-weight: bold;
             }
             QPushButton:hover {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #5A5A7A, stop:1 #3A3A5A);
-                border-color: #FFEA00;
+                    stop:0 palette(button), stop:1 #3A3A5A);
+                border-color: palette(link);
             }
             QPushButton:pressed {
-                background: #2A2A4A;
+                background: palette(base);
             }
         """)
     
@@ -1992,21 +1981,21 @@ def create_tab_help_button(tab_id: str, parent: QtWidgets.QWidget = None) -> QtW
             btn.setStyleSheet("""
                 QPushButton {
                     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                        stop:0 #3A3A4A, stop:1 #2A2A3A);
-                    color: #888888;
-                    border: 1px solid #666666;
+                        stop:0 palette(alternate-base), stop:1 palette(base));
+                    color: palette(placeholder-text);
+                    border: 1px solid palette(mid);
                     border-radius: 10px;
                     font-size: 12px;
                     font-weight: bold;
                 }
                 QPushButton:hover {
                     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                        stop:0 #4A4A5A, stop:1 #3A3A4A);
-                    border-color: #888888;
-                    color: #AAAAAA;
+                        stop:0 palette(button), stop:1 palette(alternate-base));
+                    border-color: palette(placeholder-text);
+                    color: palette(window-text);
                 }
                 QPushButton:pressed {
-                    background: #2A2A3A;
+                    background: palette(base);
                 }
             """)
     
@@ -2058,11 +2047,11 @@ class TabHelpDialog(StyledDialog):
         help_label.setWordWrap(True)
         help_label.setStyleSheet("""
             QLabel {
-                color: #E0E0E0;
+                color: palette(window-text);
                 font-size: 12px;
                 line-height: 1.5;
                 padding: 10px;
-                background: rgba(0, 0, 0, 0.2);
+                background: palette(base);
                 border-radius: 8px;
             }
         """)
@@ -2072,13 +2061,13 @@ class TabHelpDialog(StyledDialog):
         # Add note about button relocation if this is first read
         if self._tab_id and not _is_help_read(self._tab_id):
             note_label = QtWidgets.QLabel(
-                "<i style='color: #888888; font-size: 11px;'>"
+                "<i style='font-size: 11px;'>"
                 "💡 The help button will move to the bottom of this tab after you close this dialog."
                 "</i>"
             )
             note_label.setWordWrap(True)
             note_label.setTextFormat(QtCore.Qt.RichText)
-            note_label.setStyleSheet("padding: 5px; margin-top: 10px;")
+            note_label.setStyleSheet("color: palette(placeholder-text); padding: 5px; margin-top: 10px;")
             content_layout.addWidget(note_label)
         
         content_layout.addStretch()

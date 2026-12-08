@@ -1,324 +1,144 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Artisan Guild Level 3 - NEURAL DREAM FORGE - Brain-Computer Art Creation -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Artisan Guild, level 3</title>
   <defs>
-    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4da6ff"/>
-      <stop offset="100%" style="stop-color:#87ceeb"/>
+    <linearGradient id="city-artisan_guild-sky" x2="0" y2="1">
+      <stop stop-color="#45426B"/>
+      <stop offset=".68" stop-color="#A3C6CB"/>
+      <stop offset="1" stop-color="#ADC9C9"/>
     </linearGradient>
-    <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#7cb342"/>
-      <stop offset="100%" style="stop-color:#558b2f"/>
-    </linearGradient>
-    <linearGradient id="bioWall" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#1A237E"/>
-      <stop offset="50%" style="stop-color:#283593"/>
-      <stop offset="100%" style="stop-color:#1A237E"/>
-    </linearGradient>
-    <radialGradient id="dreamCore" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#FFFFFF"/>
-      <stop offset="30%" style="stop-color:#EA80FC"/>
-      <stop offset="70%" style="stop-color:#7C4DFF"/>
-      <stop offset="100%" style="stop-color:#311B92" stop-opacity="0"/>
+    <radialGradient id="city-artisan_guild-dawn" gradientUnits="userSpaceOnUse" cx="26" cy="30" r="32">
+      <stop stop-color="#C4ECEB" stop-opacity=".63"/>
+      <stop offset=".45" stop-color="#D7FBF3" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="neuralGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#B388FF"/>
-      <stop offset="100%" style="stop-color:#651FFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="rainbowFlow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#FF6B6B">
-        <animate attributeName="stop-color" values="#FF6B6B;#4ECDC4;#A78BFA;#FFE66D;#FF6B6B" dur="4s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="33%" style="stop-color:#4ECDC4">
-        <animate attributeName="stop-color" values="#4ECDC4;#A78BFA;#FFE66D;#FF6B6B;#4ECDC4" dur="4s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="66%" style="stop-color:#A78BFA">
-        <animate attributeName="stop-color" values="#A78BFA;#FFE66D;#FF6B6B;#4ECDC4;#A78BFA" dur="4s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="100%" style="stop-color:#FFE66D">
-        <animate attributeName="stop-color" values="#FFE66D;#FF6B6B;#4ECDC4;#A78BFA;#FFE66D" dur="4s" repeatCount="indefinite"/>
-      </stop>
+    <linearGradient id="city-artisan_guild-grass" x2="0" y2="1">
+      <stop stop-color="#788F98"/>
+      <stop offset="1" stop-color="#42586B"/>
     </linearGradient>
-    <linearGradient id="artistRobe" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4A148C"/>
-      <stop offset="100%" style="stop-color:#311B92"/>
+    <linearGradient id="city-artisan_guild-sandstone" x2=".95" y2="1">
+      <stop stop-color="#FFF3D2"/>
+      <stop offset=".6" stop-color="#D5B4C5"/>
+      <stop offset="1" stop-color="#725786"/>
     </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="dreamGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="finish-artisan-guild-l3-animated-cyan" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#B2FFFF"/><stop offset=".34" stop-color="#05FFFD"/><stop offset=".68" stop-color="#168CBC"/><stop offset="1" stop-color="#19638C"/></linearGradient>
+    <linearGradient id="finish-artisan-guild-l3-animated-lavender" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#E4D6FF"/><stop offset=".34" stop-color="#9E82C9"/><stop offset=".68" stop-color="#655294"/><stop offset="1" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="finish-artisan-guild-l3-animated-lemon" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFFFD6"/><stop offset=".34" stop-color="#FFFB00"/><stop offset=".68" stop-color="#EEA328"/><stop offset="1" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="finish-artisan-guild-l3-animated-mint" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BAFFDB"/><stop offset=".34" stop-color="#00F5A0"/><stop offset=".68" stop-color="#0E9A76"/><stop offset="1" stop-color="#196764"/></linearGradient>
+    <linearGradient id="finish-artisan-guild-l3-animated-pink" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFD0E4"/><stop offset=".34" stop-color="#FF006E"/><stop offset=".68" stop-color="#AA176B"/><stop offset="1" stop-color="#742854"/></linearGradient>
+    <linearGradient id="finish-artisan-guild-l3-animated-violet" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BA91FF"/><stop offset=".34" stop-color="#754ACD"/><stop offset=".68" stop-color="#403178"/><stop offset="1" stop-color="#240046"/></linearGradient>
   </defs>
-  
-  <!-- Background: Blue sky -->
-  <rect width="128" height="128" fill="url(#sky)"/>
-  
-  <!-- Clouds -->
-  <g fill="white" opacity="0.3">
-    <ellipse cx="22" cy="20" rx="15" ry="5">
-      <animate attributeName="cx" values="22;32;22" dur="28s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="98" cy="26" rx="12" ry="4">
-      <animate attributeName="cx" values="98;108;98" dur="32s" repeatCount="indefinite"/>
-    </ellipse>
+  <g>
+    <rect width="128" height="128" fill="url(#city-artisan_guild-sky)"/>
+    <rect width="128" height="75" fill="url(#city-artisan_guild-dawn)"/>
+    <path d="M0 56Q24 47 42 56t27 3q17-6 28-2t31-5v7q-20 8-33 5t-29 1q-13 3-30-4T0 63Z" fill="#CBEBEC" opacity=".48"/>
+    <path d="M0 75 13 61l16-9 12 7 11 2 17 10 14-8 12-11 13-6 20 13v36H0Z" fill="#8DA7B5"/>
+    <path d="M17 60l12-8 12 7 11 2-11 2-10-4-7 4Zm77-7 14-7 16 11-13-3-7 3Z" fill="#B7D1CF" opacity=".78"/>
+    <path d="M0 84Q15 69 37 75q20 10 37-3t54 4v36H0Z" fill="#678897"/>
+    <path d="M0 95q22-15 41-15t33 1q22-7 54 4v43H0Z" fill="url(#city-artisan_guild-grass)"/>
+    <path d="M2 93q18-10 34-10m58 0q16-2 30 3" fill="none" stroke="#AEC2C4" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 118q27-13 55-8 21 4 43-1 16-4 30-1v20H0Z" fill="#344260" opacity=".55"/>
+    <path d="M3 108l8-2 6 1m87-4l8-2 12 1M9 115l6-1m83 1l5-1m12 6 6-1" fill="none" stroke="#9BB6BC" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity=".66"/>
+    <g transform="translate(2 65) scale(0.72)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(10 73) scale(0.56)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(111 65) scale(0.8)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(122 75) scale(0.48)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
   </g>
-  
-  <!-- Distant hills -->
-  <path d="M-10,78 Q30,65 64,72 Q98,79 138,68 L138,88 L-10,88 Z" fill="#8bc34a" opacity="0.6"/>
-  
-  <!-- Main ground -->
-  <path d="M-10,128 L-10,88 Q30,82 64,85 Q98,88 138,82 L138,128 Z" fill="url(#grass)"/>
-
-  <!-- Bio-organic crystalline building structure -->
-  <path d="M6,42 L6,120 L122,120 L122,42 Q100,36 64,42 Q28,36 6,42" fill="url(#bioWall)"/>
-  
-  <!-- Organic crystal spires on roof -->
-  <polygon points="24,42 28,18 32,42" fill="#7C4DFF" opacity="0.8">
-    <animate attributeName="opacity" values="0.6;0.9;0.6" dur="3s" repeatCount="indefinite"/>
-  </polygon>
-  <polygon points="60,42 64,8 68,42" fill="#B388FF" opacity="0.9">
-    <animate attributeName="opacity" values="0.8;1;0.8" dur="2.5s" repeatCount="indefinite"/>
-  </polygon>
-  <polygon points="96,42 100,18 104,42" fill="#7C4DFF" opacity="0.8">
-    <animate attributeName="opacity" values="0.7;0.95;0.7" dur="3.2s" repeatCount="indefinite"/>
-  </polygon>
-  
-  <!-- Neural energy flowing up spires -->
-  <circle cx="28" cy="36" r="1.5" fill="#EA80FC">
-    <animate attributeName="cy" values="42;26;18" dur="1.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;0.5;0" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="64" cy="38" r="2" fill="#B388FF">
-    <animate attributeName="cy" values="42;24;8" dur="1.8s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;0.4;0" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="100" cy="36" r="1.5" fill="#EA80FC">
-    <animate attributeName="cy" values="42;28;18" dur="1.6s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.8;0.4;0" dur="1.6s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Living membrane windows -->
-  <ellipse cx="20" cy="60" rx="8" ry="10" fill="#311B92">
-    <animate attributeName="ry" values="10;11;10" dur="4s" repeatCount="indefinite"/>
-  </ellipse>
-  <ellipse cx="20" cy="60" rx="6" ry="8" fill="url(#neuralGlow)" opacity="0.6">
-    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <ellipse cx="108" cy="60" rx="8" ry="10" fill="#311B92">
-    <animate attributeName="ry" values="10;11;10" dur="4.5s" repeatCount="indefinite"/>
-  </ellipse>
-  <ellipse cx="108" cy="60" rx="6" ry="8" fill="url(#neuralGlow)" opacity="0.6">
-    <animate attributeName="opacity" values="0.6;0.9;0.6" dur="2.2s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- ========== DREAM PROJECTION CHAMBER - Center ========== -->
-  <ellipse cx="64" cy="80" rx="28" ry="22" fill="#0D0D0D"/>
-  
-  <!-- Organic containment ring - breathing animation -->
-  <ellipse cx="64" cy="80" rx="26" ry="20" fill="none" stroke="#7C4DFF" stroke-width="3">
-    <animate attributeName="rx" values="24;28;24" dur="3s" repeatCount="indefinite"/>
-    <animate attributeName="ry" values="18;22;18" dur="3s" repeatCount="indefinite"/>
-  </ellipse>
-  <ellipse cx="64" cy="80" rx="22" ry="16" fill="none" stroke="#B388FF" stroke-width="2" opacity="0.7">
-    <animate attributeName="rx" values="20;24;20" dur="2.5s" repeatCount="indefinite"/>
-    <animate attributeName="ry" values="14;18;14" dur="2.5s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- THE DREAM CORE - Swirling imagination vortex -->
-  <ellipse cx="64" cy="80" rx="16" ry="12" fill="url(#dreamCore)" filter="url(#dreamGlow)">
-    <animate attributeName="rx" values="14;18;14" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="ry" values="10;14;10" dur="2s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Living artwork materializing in the core -->
-  <g filter="url(#glow)">
-    <!-- Morphing shape - the "dreamed" art -->
-    <path d="M64,72 Q72,76 68,84 Q64,92 60,84 Q56,76 64,72" fill="url(#rainbowFlow)" opacity="0.9">
-      <animate attributeName="d" 
-        values="M64,72 Q72,76 68,84 Q64,92 60,84 Q56,76 64,72;
-                M64,70 Q76,78 66,86 Q62,94 58,82 Q54,74 64,70;
-                M64,74 Q70,74 70,82 Q66,90 62,86 Q58,78 64,74;
-                M64,72 Q72,76 68,84 Q64,92 60,84 Q56,76 64,72" 
-        dur="4s" repeatCount="indefinite"/>
-    </path>
-    <!-- Inner glow pulse -->
-    <circle cx="64" cy="80" r="4" fill="#FFFFFF" opacity="0.8">
-      <animate attributeName="r" values="3;6;3" dur="1.5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.6;1;0.6" dur="1.5s" repeatCount="indefinite"/>
-    </circle>
+  <g>
+    <ellipse cx="63" cy="104" rx="50" ry="12" fill="#293e3b" opacity=".48"/>
+    <path d="M11 112l40-19 45 4 18 13-27 12-61-4Z" fill="#8585AC"/>
+    <path d="M15 111l7 3 19 2m39 3 25-8m-71-14 3 4" fill="none" stroke="#cdc19a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M79 98v-21h28v21Z" fill="#d3b98e" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M107 98l10 -7v-21l-10 7Z" fill="url(#finish-artisan-guild-l3-animated-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M77 77L93.0 68l10 -7l16.0 9l-10 7Z" fill="url(#finish-artisan-guild-l3-animated-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M93.0 68l10 -7l16.0 9l-10 7Z" fill="url(#finish-artisan-guild-l3-animated-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M77 77L93.0 68l16.0 9Z" fill="#d3b98e" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M77 77L93.0 68l16.0 10" fill="none" stroke="#C3DBFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M97.0 69l6 -6M110 80l6 -6" fill="none" stroke="#C3DBFF" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M80 79h26M81 81v14" fill="none" stroke="#C3DBFF" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M80 79l25 16m-24 0 23-16M80 79h27" fill="none" stroke="#78585b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M84 80h20v15H84Z" fill="#775b58" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M88 82v12m4-12v12m4-12v12m4-12v12" fill="none" stroke="#eed392" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 87v-42h27v42Z" fill="#ddc298" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M43 87l10 -6v-42l-10 6Z" fill="url(#finish-artisan-guild-l3-animated-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 45L29.5 37l10 -6l15.5 8l-10 6Z" fill="url(#finish-artisan-guild-l3-animated-cyan)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M29.5 37l10 -6l15.5 8l-10 6Z" fill="url(#finish-artisan-guild-l3-animated-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 45L29.5 37l15.5 8Z" fill="#ddc298" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 45L29.5 37l15.5 9" fill="none" stroke="#e4c990" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M33.5 38l6 -5M46 48l6 -5" fill="none" stroke="#e4c990" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M17 47h25M18 49v35" fill="none" stroke="#e4c990" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 46 27 15l13 8 7 19-17 7Z" fill="url(#finish-artisan-guild-l3-animated-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 46l13-31 6 3-11 26Z" fill="url(#finish-artisan-guild-l3-animated-cyan)"/>
+    <path d="M27 15l6 3 14 24" fill="none" stroke="#FFFFD6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 50l20 13m-21 0 20 14m-19 0 20-13m-21-1 20-13" fill="none" stroke="#815e55" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M23 58v-9.0a4.0 4.0 0 0 1 8 0v9.0Z" fill="url(#finish-artisan-guild-l3-animated-violet)" stroke="#e1bf89" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 74h18v7H20Z" fill="url(#finish-artisan-guild-l3-animated-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M33 102v-35h56v35Z" fill="url(#city-artisan_guild-sandstone)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M89 102l17 -11v-35l-17 11Z" fill="url(#finish-artisan-guild-l3-animated-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31 67L61.0 50l17 -11l30.0 17l-17 11Z" fill="url(#finish-artisan-guild-l3-animated-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M61.0 50l17 -11l30.0 17l-17 11Z" fill="url(#finish-artisan-guild-l3-animated-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31 67L61.0 50l30.0 17Z" fill="url(#city-artisan_guild-sandstone)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31 67L61.0 50l30.0 18" fill="none" stroke="#CCFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M65.0 51l13 -10M92 70l13 -10" fill="none" stroke="#CCFFFF" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M34 69h54M35 71v28" fill="none" stroke="#CCFFFF" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M34 69h48m-37 0v32m21-32v32m-32-15h47m-37 0-11 15m33-14 14 13" fill="none" stroke="#755452" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44 67l12-15 12 15m-12-19v19" fill="none" stroke="#785651" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 71h5v29m41-28-3 15m11-15 10-6 7 14" fill="none" stroke="#f0d7a4" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50 102v-19.0a7.0 7.0 0 0 1 14 0v19.0Z" fill="#272344" stroke="#765454" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M57 82v17m-3-4h5" fill="none" stroke="#a37d64" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M68 85v-8.0a4.0 4.0 0 0 1 8 0v8.0Z" fill="#22153D" stroke="#DBE9F9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M69 83v-6h6v6Z" fill="url(#finish-artisan-guild-l3-animated-mint)"/>
+    <path d="M72.0 83v-8M69 80h6" fill="none" stroke="#231739" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 84v-8.0a3.0 3.0 0 0 1 6 0v8.0Z" fill="#22153D" stroke="#DBE9F9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M37 82v-5h4v5Z" fill="url(#finish-artisan-guild-l3-animated-lemon)"/>
+    <path d="M39.0 82v-7M37 79h4" fill="none" stroke="#231739" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M85 71h12m-7 0v5m4-5v5" fill="none" stroke="#523837" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M87 76h10v8l-5 4-5-4Z" fill="#305759" stroke="#ddc38f" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M90 78h4m-4 5h4m-3-5v5m2-5v5" fill="none" stroke="#D2FDFF" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M48 104h19l4 4H46Z" fill="none" stroke="#f0c58c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13 100v-19m13 19V79m-13 5 13-1" fill="none" stroke="#755453" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 84l10-1v13l-10 2Z" fill="url(#finish-artisan-guild-l3-animated-pink)" stroke="#394252" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 87l7-1m-7 8 7-1" fill="none" stroke="#f5d399" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 106h11l-2 7h-7Z" fill="url(#finish-artisan-guild-l3-animated-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 106h11m-9 3 7 1" fill="none" stroke="#e0d1a5" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <path d="M97 104l12-2-2 7-10 2Z" fill="url(#finish-artisan-guild-l3-animated-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M98 105l8-2" fill="none" stroke="#D2FDFF" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 .55;0 0" dur="5s" repeatCount="indefinite"/>
+    </g>
+    <path d="M88 63v-20" fill="none" stroke="#2e4650" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="88" cy="43" r="1.35" fill="url(#finish-artisan-guild-l3-animated-lemon)"/>
+    <g>
+      <path d="M88 44l15 -1l-4 4l4 4l-15 -1Z" fill="url(#finish-artisan-guild-l3-animated-cyan)" stroke="#231739" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+      <animateTransform attributeName="transform" type="skewY" values="0;-.6;0;.6;0" dur="6s" repeatCount="indefinite"/>
+    </g>
+    <path d="M29 37v-20" fill="none" stroke="#2e4650" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="29" cy="17" r="1.35" fill="url(#finish-artisan-guild-l3-animated-lemon)"/>
+    <g>
+      <path d="M29 18l-15 -1l4 4l-4 4l15 -1Z" fill="url(#finish-artisan-guild-l3-animated-pink)" stroke="#231739" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+      <animateTransform attributeName="transform" type="skewY" values="0;-.6;0;.6;0" dur="6s" repeatCount="indefinite"/>
+    </g>
+    <path d="M17 39l7 1 4-10 4 10 5 1-3 4H20Z" fill="#ddb776" stroke="#325764" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  
-  <!-- Dream particles spiraling outward -->
-  <g fill="#EA80FC">
-    <circle cx="64" cy="80" r="1.5">
-      <animate attributeName="cx" values="64;50;40" dur="2s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="80;72;68" dur="2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="64" cy="80" r="1.2">
-      <animate attributeName="cx" values="64;78;88" dur="2.2s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="80;74;70" dur="2.2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;0" dur="2.2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="64" cy="80" r="1">
-      <animate attributeName="cx" values="64;52;44" dur="1.8s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="80;88;94" dur="1.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.8;0" dur="1.8s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="64" cy="80" r="1.3">
-      <animate attributeName="cx" values="64;76;84" dur="2.4s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="80;86;92" dur="2.4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.9;0" dur="2.4s" repeatCount="indefinite"/>
-    </circle>
+  <g>
+    <path d="M4 123l3-2m-1 4 4-2m9 2 4-3m1 3 2-4m87 3 3-4m-1 6 4-2m4 0 2-2" fill="none" stroke="#A2BFC0" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16" cy="123" r="1.05" fill="url(#finish-artisan-guild-l3-animated-lemon)"/>
+    <circle cx="108" cy="124" r="1.0" fill="#D2FDFF"/>
+    <path d="M5 100l1-2m-2 1 4-1M118 96l1-3m-2 2 3-2" fill="none" stroke="#A5B6C5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  
-  <!-- ========== NEURAL ARTIST with Brain-Computer Interface ========== -->
-  <g transform="translate(64, 50)">
-    <!-- Meditation platform - floating -->
-    <ellipse cx="0" cy="18" rx="14" ry="4" fill="#311B92">
-      <animate attributeName="cy" values="18;16;18" dur="3s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="0" cy="16" rx="12" ry="3" fill="#7C4DFF" opacity="0.4">
-      <animate attributeName="cy" values="16;14;16" dur="3s" repeatCount="indefinite"/>
-    </ellipse>
-    
-    <!-- Artist body - flowing robes in meditation pose -->
-    <path d="M-8,6 Q-10,14 -8,18 L8,18 Q10,14 8,6 Z" fill="url(#artistRobe)">
-      <animate attributeName="d" values="M-8,6 Q-10,14 -8,18 L8,18 Q10,14 8,6 Z;M-8,6 Q-11,14 -9,18 L9,18 Q11,14 8,6 Z;M-8,6 Q-10,14 -8,18 L8,18 Q10,14 8,6 Z" dur="4s" repeatCount="indefinite"/>
-    </path>
-    
-    <!-- Head -->
-    <circle cx="0" cy="0" r="6" fill="#FFCC80"/>
-    
-    <!-- Serene closed eyes - meditating -->
-    <path d="M-3,-1 Q-2,-2 -1,-1" fill="none" stroke="#5D4037" stroke-width="0.8"/>
-    <path d="M1,-1 Q2,-2 3,-1" fill="none" stroke="#5D4037" stroke-width="0.8"/>
-    
-    <!-- Peaceful smile -->
-    <path d="M-2,2 Q0,4 2,2" fill="none" stroke="#8D6E63" stroke-width="0.6"/>
-    
-    <!-- Flowing hair -->
-    <path d="M-6,-2 Q-8,-6 -4,-8 Q0,-10 4,-8 Q8,-6 6,-2" fill="#4A148C"/>
-    
-    <!-- ========== NEURAL LINK HEADSET - The Key Feature ========== -->
-    <!-- Main headband -->
-    <ellipse cx="0" cy="-4" rx="7" ry="3" fill="none" stroke="#B388FF" stroke-width="2">
-      <animate attributeName="stroke" values="#B388FF;#EA80FC;#B388FF" dur="1s" repeatCount="indefinite"/>
-    </ellipse>
-    
-    <!-- Neural nodes on headband - glowing -->
-    <circle cx="-6" cy="-3" r="2" fill="#7C4DFF" filter="url(#glow)">
-      <animate attributeName="fill" values="#7C4DFF;#EA80FC;#7C4DFF" dur="0.8s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="0" cy="-6" r="2.5" fill="#B388FF" filter="url(#glow)">
-      <animate attributeName="fill" values="#B388FF;#FFFFFF;#B388FF" dur="0.6s" repeatCount="indefinite"/>
-      <animate attributeName="r" values="2;3;2" dur="0.6s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="6" cy="-3" r="2" fill="#7C4DFF" filter="url(#glow)">
-      <animate attributeName="fill" values="#7C4DFF;#EA80FC;#7C4DFF" dur="0.8s" repeatCount="indefinite" begin="0.2s"/>
-    </circle>
-    
-    <!-- Neural energy streams from headset to dream core -->
-    <line x1="-6" y1="-1" x2="-20" y2="26" stroke="#B388FF" stroke-width="1.5" opacity="0.6">
-      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="1s" repeatCount="indefinite"/>
-    </line>
-    <line x1="0" y1="0" x2="0" y2="30" stroke="#EA80FC" stroke-width="2" opacity="0.7">
-      <animate attributeName="opacity" values="0.4;1;0.4" dur="0.8s" repeatCount="indefinite"/>
-    </line>
-    <line x1="6" y1="-1" x2="20" y2="26" stroke="#B388FF" stroke-width="1.5" opacity="0.6">
-      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="1s" repeatCount="indefinite" begin="0.3s"/>
-    </line>
-    
-    <!-- Energy pulses traveling down the streams -->
-    <circle cx="-12" cy="12" r="1.5" fill="#FFFFFF">
-      <animate attributeName="cx" values="-6;-13;-20" dur="0.8s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="-1;12;26" dur="0.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0.5;0" dur="0.8s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="0" cy="15" r="2" fill="#FFFFFF">
-      <animate attributeName="cy" values="0;15;30" dur="0.6s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0.6;0" dur="0.6s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="12" cy="12" r="1.5" fill="#FFFFFF">
-      <animate attributeName="cx" values="6;13;20" dur="0.8s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="-1;12;26" dur="0.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0.5;0" dur="0.8s" repeatCount="indefinite" begin="0.2s"/>
-    </circle>
-    
-    <!-- Arms in meditation pose -->
-    <path d="M-8,8 Q-14,12 -12,18" fill="none" stroke="#FFCC80" stroke-width="3" stroke-linecap="round"/>
-    <path d="M8,8 Q14,12 12,18" fill="none" stroke="#FFCC80" stroke-width="3" stroke-linecap="round"/>
-    <!-- Hands together -->
-    <ellipse cx="-10" cy="18" rx="2" ry="2.5" fill="#FFCC80"/>
-    <ellipse cx="10" cy="18" rx="2" ry="2.5" fill="#FFCC80"/>
-  </g>
-  
-  <!-- Completed masterpieces floating - living art -->
-  <g filter="url(#glow)">
-    <!-- Left sculpture -->
-    <ellipse cx="18" cy="100" rx="6" ry="8" fill="url(#rainbowFlow)">
-      <animate attributeName="ry" values="8;10;8" dur="3s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="18" cy="98" rx="3" ry="4" fill="#FFFFFF" opacity="0.5"/>
-    
-    <!-- Right abstract form -->
-    <polygon points="108,94 116,100 112,110 104,110 100,100" fill="url(#rainbowFlow)">
-      <animateTransform attributeName="transform" type="rotate" values="0 108 102;10 108 102;0 108 102;-10 108 102;0 108 102" dur="5s" repeatCount="indefinite"/>
-    </polygon>
-    
-    <!-- Bottom floating orbs -->
-    <circle cx="38" cy="112" r="5" fill="#EA80FC">
-      <animate attributeName="cy" values="112;108;112" dur="2s" repeatCount="indefinite"/>
-      <animate attributeName="r" values="5;6;5" dur="2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="90" cy="114" r="4" fill="#7C4DFF">
-      <animate attributeName="cy" values="114;110;114" dur="2.5s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-  
-  <!-- Ambient dream particles throughout -->
-  <g fill="#B388FF" opacity="0.6">
-    <circle cx="12" cy="86" r="1">
-      <animate attributeName="cy" values="86;80;74" dur="3s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.6;0.2;0" dur="3s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="116" cy="82" r="0.8">
-      <animate attributeName="cy" values="82;76;70" dur="3.5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.5;0.2;0" dur="3.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="42" cy="48" r="1.2">
-      <animate attributeName="cy" values="48;42;36" dur="2.5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.7;0.3;0" dur="2.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="86" cy="52" r="1">
-      <animate attributeName="cy" values="52;46;40" dur="2.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.6;0.2;0" dur="2.8s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-  
-  <!-- Bio-luminescent floor channels -->
-  <rect x="10" y="116" width="108" height="3" fill="#311B92"/>
-  <rect x="12" y="117" width="104" height="1" fill="#7C4DFF" opacity="0.5">
-    <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2s" repeatCount="indefinite"/>
-  </rect>
-  
-  <!-- Energy veins on walls -->
-  <path d="M6,50 Q10,70 6,90" fill="none" stroke="#7C4DFF" stroke-width="1.5" opacity="0.4">
-    <animate attributeName="stroke-dasharray" values="0 100;50 50;100 0" dur="3s" repeatCount="indefinite"/>
-  </path>
-  <path d="M122,50 Q118,70 122,90" fill="none" stroke="#7C4DFF" stroke-width="1.5" opacity="0.4">
-    <animate attributeName="stroke-dasharray" values="100 0;50 50;0 100" dur="3s" repeatCount="indefinite"/>
-  </path>
 </svg>
-

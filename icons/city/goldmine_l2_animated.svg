@@ -1,289 +1,112 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Goldmine Level 2 Animated - Industrial Age Mining Operation -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Goldmine, level 2</title>
   <defs>
-    <linearGradient id="mountainRock" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#6D5D4E"/>
-      <stop offset="30%" style="stop-color:#5D4D3E"/>
-      <stop offset="70%" style="stop-color:#4D3D2E"/>
-      <stop offset="100%" style="stop-color:#3D2D1E"/>
+    <linearGradient id="city-goldmine-sky" x2="0" y2="1">
+      <stop stop-color="#45426B"/>
+      <stop offset=".68" stop-color="#A3C6CB"/>
+      <stop offset="1" stop-color="#ADC9C9"/>
     </linearGradient>
-    <linearGradient id="mountainShadow" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#5D4D3E"/>
-      <stop offset="100%" style="stop-color:#2D1D0E"/>
-    </linearGradient>
-    <linearGradient id="goldNugget" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFE57F"/>
-      <stop offset="25%" style="stop-color:#FFD700"/>
-      <stop offset="50%" style="stop-color:#FFC107"/>
-      <stop offset="75%" style="stop-color:#FF8F00"/>
-      <stop offset="100%" style="stop-color:#E65100"/>
-    </linearGradient>
-    <linearGradient id="goldShine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFFFFF"/>
-      <stop offset="50%" style="stop-color:#FFE57F"/>
-      <stop offset="100%" style="stop-color:#FFD700"/>
-    </linearGradient>
-    <linearGradient id="metalBeam" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#607D8B"/>
-      <stop offset="50%" style="stop-color:#78909C"/>
-      <stop offset="100%" style="stop-color:#546E7A"/>
-    </linearGradient>
-    <radialGradient id="caveDepth" cx="50%" cy="40%" r="50%">
-      <stop offset="0%" style="stop-color:#1A1A1A"/>
-      <stop offset="100%" style="stop-color:#000000"/>
+    <radialGradient id="city-goldmine-dawn" gradientUnits="userSpaceOnUse" cx="26" cy="30" r="32">
+      <stop stop-color="#C4ECEB" stop-opacity=".63"/>
+      <stop offset=".45" stop-color="#D7FBF3" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#FFD700" stop-opacity="0.6"/>
-      <stop offset="100%" style="stop-color:#FFD700" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="furnaceGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#FF5722" stop-opacity="0.9"/>
-      <stop offset="50%" style="stop-color:#FF9800" stop-opacity="0.5"/>
-      <stop offset="100%" style="stop-color:#FF9800" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="conveyor" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#424242"/>
-      <stop offset="50%" style="stop-color:#616161"/>
-      <stop offset="100%" style="stop-color:#424242"/>
+    <linearGradient id="city-goldmine-grass" x2="0" y2="1">
+      <stop stop-color="#788F98"/>
+      <stop offset="1" stop-color="#42586B"/>
     </linearGradient>
-    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4da6ff"/>
-      <stop offset="100%" style="stop-color:#87ceeb"/>
+    <linearGradient id="city-goldmine-rock" x2=".75" y2="1">
+      <stop stop-color="#BA91FF"/>
+      <stop offset="1" stop-color="#240046"/>
     </linearGradient>
-    <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#7cb342"/>
-      <stop offset="100%" style="stop-color:#558b2f"/>
-    </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2"/>
-    </filter>
+    <linearGradient id="finish-goldmine-l2-animated-cyan" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#B2FFFF"/><stop offset=".34" stop-color="#05FFFD"/><stop offset=".68" stop-color="#168CBC"/><stop offset="1" stop-color="#19638C"/></linearGradient>
+    <linearGradient id="finish-goldmine-l2-animated-lavender" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#E4D6FF"/><stop offset=".34" stop-color="#9E82C9"/><stop offset=".68" stop-color="#655294"/><stop offset="1" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="finish-goldmine-l2-animated-lemon" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFFFD6"/><stop offset=".34" stop-color="#FFFB00"/><stop offset=".68" stop-color="#EEA328"/><stop offset="1" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="finish-goldmine-l2-animated-mint" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BAFFDB"/><stop offset=".34" stop-color="#00F5A0"/><stop offset=".68" stop-color="#0E9A76"/><stop offset="1" stop-color="#196764"/></linearGradient>
+    <linearGradient id="finish-goldmine-l2-animated-pink" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFD0E4"/><stop offset=".34" stop-color="#FF006E"/><stop offset=".68" stop-color="#AA176B"/><stop offset="1" stop-color="#742854"/></linearGradient>
+    <linearGradient id="finish-goldmine-l2-animated-violet" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BA91FF"/><stop offset=".34" stop-color="#754ACD"/><stop offset=".68" stop-color="#403178"/><stop offset="1" stop-color="#240046"/></linearGradient>
   </defs>
-  
-  <!-- Background: Blue sky -->
-  <rect width="128" height="128" fill="url(#sky)"/>
-  
-  <!-- Distant hills -->
-  <path d="M-10,78 Q30,65 64,72 Q98,79 138,68 L138,88 L-10,88 Z" fill="#8bc34a" opacity="0.6"/>
-  
-  <!-- Main ground - green grass -->
-  <path d="M-10,128 L-10,88 Q30,82 64,85 Q98,88 138,82 L138,128 Z" fill="url(#grass)"/>
-
-  <!-- Distant mountain peak -->
-  <polygon points="96,36 116,96 76,96" fill="#4D3D2E" opacity="0.6"/>
-  <polygon points="16,46 36,96 0,96" fill="#5D4D3E" opacity="0.4"/>
-  
-  <!-- Main mountain body -->
-  <polygon points="64,12 120,112 8,112" fill="url(#mountainRock)"/>
-  <polygon points="64,12 8,112 48,112 64,56" fill="url(#mountainShadow)"/>
-  
-  <!-- Snow cap -->
-  <polygon points="64,12 56,28 64,24 72,28" fill="#ECEFF1" opacity="0.9"/>
-  
-  <!-- Mine entrance (larger, reinforced) -->
-  <path d="M36 112 L36 72 Q36 58, 52 58 L76 58 Q92 58, 92 72 L92 112 Z" fill="url(#caveDepth)"/>
-  
-  <!-- Steel frame entrance -->
-  <rect x="30" y="54" width="10" height="58" fill="url(#metalBeam)" rx="1"/>
-  <rect x="88" y="54" width="10" height="58" fill="url(#metalBeam)" rx="1"/>
-  <rect x="30" y="50" width="68" height="8" fill="url(#metalBeam)" rx="1"/>
-  
-  <!-- Industrial rivets with shine animation -->
-  <circle cx="33" cy="60" r="1.5" fill="#37474F"/>
-  <circle cx="95" cy="60" r="1.5" fill="#37474F"/>
-  <circle cx="33" cy="80" r="1.5" fill="#37474F"/>
-  <circle cx="95" cy="80" r="1.5" fill="#37474F"/>
-  <circle cx="33" cy="100" r="1.5" fill="#37474F"/>
-  <circle cx="95" cy="100" r="1.5" fill="#37474F"/>
-  
-  <!-- Gold glow from inside (animated) -->
-  <ellipse cx="64" cy="92" rx="24" ry="20" fill="url(#goldGlow)" filter="url(#glow)">
-    <animate attributeName="rx" values="24;28;24" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Conveyor belt system with moving track lines -->
-  <rect x="44" y="108" width="50" height="6" fill="url(#conveyor)" rx="2"/>
-  <!-- Animated belt treads -->
-  <g stroke="#333" stroke-width="1.5">
-    <line x1="48" y1="109" x2="48" y2="113">
-      <animate attributeName="x1" values="48;92;48" dur="2s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="48;92;48" dur="2s" repeatCount="indefinite"/>
-    </line>
-    <line x1="58" y1="109" x2="58" y2="113">
-      <animate attributeName="x1" values="58;102;58" dur="2s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="58;102;58" dur="2s" repeatCount="indefinite"/>
-    </line>
-    <line x1="68" y1="109" x2="68" y2="113">
-      <animate attributeName="x1" values="68;112;68" dur="2s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="68;112;68" dur="2s" repeatCount="indefinite"/>
-    </line>
-  </g>
-  <rect x="94" y="104" width="8" height="10" fill="#455A64" rx="1"/>
-  <circle cx="98" cy="109" r="4" fill="#37474F"/>
   <g>
-    <animateTransform attributeName="transform" type="rotate" from="0 98 109" to="360 98 109" dur="0.8s" repeatCount="indefinite"/>
-    <line x1="94" y1="109" x2="102" y2="109" stroke="#546E7A" stroke-width="2"/>
-    <line x1="98" y1="105" x2="98" y2="113" stroke="#546E7A" stroke-width="2"/>
+    <rect width="128" height="128" fill="url(#city-goldmine-sky)"/>
+    <rect width="128" height="75" fill="url(#city-goldmine-dawn)"/>
+    <path d="M0 56Q24 47 42 56t27 3q17-6 28-2t31-5v7q-20 8-33 5t-29 1q-13 3-30-4T0 63Z" fill="#CBEBEC" opacity=".48"/>
+    <path d="M0 75 13 61l16-9 12 7 11 2 17 10 14-8 12-11 13-6 20 13v36H0Z" fill="#8DA7B5"/>
+    <path d="M17 60l12-8 12 7 11 2-11 2-10-4-7 4Zm77-7 14-7 16 11-13-3-7 3Z" fill="#B7D1CF" opacity=".78"/>
+    <path d="M0 84Q15 69 37 75q20 10 37-3t54 4v36H0Z" fill="#678897"/>
+    <path d="M0 95q22-15 41-15t33 1q22-7 54 4v43H0Z" fill="url(#city-goldmine-grass)"/>
+    <path d="M2 93q18-10 34-10m58 0q16-2 30 3" fill="none" stroke="#AEC2C4" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 118q27-13 55-8 21 4 43-1 16-4 30-1v20H0Z" fill="#344260" opacity=".55"/>
+    <path d="M3 108l8-2 6 1m87-4l8-2 12 1M9 115l6-1m83 1l5-1m12 6 6-1" fill="none" stroke="#9BB6BC" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity=".66"/>
+    <g transform="translate(2 65) scale(0.72)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(10 73) scale(0.56)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(111 65) scale(0.8)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(122 75) scale(0.48)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
   </g>
-  
-  <!-- Gold bars on conveyor - sliding with satisfying loop -->
   <g>
-    <animateTransform attributeName="transform" type="translate" values="0,0;-50,0" dur="3s" repeatCount="indefinite"/>
-    <rect x="50" y="104" width="10" height="5" fill="url(#goldNugget)" rx="1">
-      <animate attributeName="opacity" values="1;1;0" dur="3s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="50" y="104.5" width="4" height="2" fill="url(#goldShine)"/>
-    <rect x="70" y="104" width="10" height="5" fill="url(#goldNugget)" rx="1"/>
-    <rect x="70" y="104.5" width="4" height="2" fill="url(#goldShine)"/>
-    <rect x="90" y="104" width="10" height="5" fill="url(#goldNugget)" rx="1"/>
-    <rect x="90" y="104.5" width="4" height="2" fill="url(#goldShine)"/>
-    <rect x="110" y="104" width="10" height="5" fill="url(#goldNugget)" rx="1"/>
-    <rect x="110" y="104.5" width="4" height="2" fill="url(#goldShine)"/>
+    <path d="M13 95 25 78l6-18 17-11 13-21 19 8 8 14 12 7 12 17 10 10-3 14-22 8H29Z" fill="url(#finish-goldmine-l2-animated-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13 95 25 78l6-18 17-11 13-21-3 18 2 16-8 22-4 17-19 1Z" fill="url(#city-goldmine-rock)"/>
+    <path d="M61 28l19 8 8 14 12 7 12 17 10 10-3 14-22 8-7-16 9-16-16-7-5-15Z" fill="url(#finish-goldmine-l2-animated-violet)"/>
+    <path d="M58 34l-7 15-17 12-6 15 13-12 11 2 8-14Z" fill="url(#finish-goldmine-l2-animated-lavender)" opacity=".62"/>
+    <path d="M102 59l11 15-11-3-7 10-9 4 8-13-15-9 10 1Z" fill="url(#finish-goldmine-l2-animated-violet)"/>
+    <path d="M26 87l10-6 11 1 6-14 8-6 2-12m38 42 13-6m-7-9-13 9m-17-44 4 7m-17-8 7 3" fill="none" stroke="#2e4650" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M29 79l12-11 10 2 5-9m35 40 14-7 8-1m-43-48 3 6" fill="none" stroke="#CFB4FF" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M27 81l8-6 5 3 6-5 5 1-3 3-8 5-5-2Z" fill="url(#finish-goldmine-l2-animated-lemon)" stroke="#8F7FAF" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M102 83l6-5 7 1-4 2-4 4Z" fill="url(#finish-goldmine-l2-animated-lemon)" stroke="#8F7FAF" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M21 112l37-21 26 1-1 36H10Z" fill="url(#finish-goldmine-l2-animated-lavender)"/>
+    <path d="M45 115l18-21 12-1 1 35H20Z" fill="url(#finish-goldmine-l2-animated-lavender)"/>
+    <ellipse cx="68" cy="104" rx="34" ry="6" fill="#283f3a" opacity=".48"/>
+    <path d="M51 97v-12.0a16.0 16.0 0 0 1 32 0v12.0Z" fill="url(#finish-goldmine-l2-animated-cyan)" stroke="#253742" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M57 95v-10.0a10.0 10.0 0 0 1 20 0v10.0Z" fill="#203744" stroke="#886747" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M60 94v-9.0a7.0 7.0 0 0 1 14 0v9.0Z" fill="#132631"/>
+    <path d="M54 95V84q0-12 13-12m12 23V85q0-7-6-10" fill="none" stroke="#FFFFD6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M53 88l4-1m-3 6 3-1m20-5 4-1m-4 6 4-1" fill="none" stroke="#75563e" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="56" y="74" width="21" height="4" rx="1" fill="#633CA2" stroke="#231739" stroke-width="1"/>
+    <path d="M62 96l-28 32m34-32-3 32" fill="none" stroke="#4b5553" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M62 96l-28 32m34-32-3 32" fill="none" stroke="#ABECF4" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M58 102h10m-15 5h15m-20 6h20m-26 7h27m-33 7h34" fill="none" stroke="#705848" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="49" cy="87" r="2.7" fill="url(#finish-goldmine-l2-animated-lemon)"/>
+    <circle cx="49" cy="86.6" r="1.22" fill="#FFFFDC"/>
+    <path d="M28 103V65h8v36Z" fill="url(#finish-goldmine-l2-animated-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 101h3V66h-3Z" fill="url(#finish-goldmine-l2-animated-lemon)"/>
+    <path d="M17 71 31 54l33-6 4 6-34 7-14 13Z" fill="url(#finish-goldmine-l2-animated-cyan)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M21 68l13-10 30-7M34 75l10-14 6-3" fill="none" stroke="#FFFFD6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31 69v29m31-45v19" fill="none" stroke="#343940" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M58 72h9l-2 6h-5Z" fill="url(#finish-goldmine-l2-animated-pink)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="58" r="2.2" fill="url(#finish-goldmine-l2-animated-lemon)"/>
+    <g transform="translate(38 106) scale(1.03)">
+      <g>
+        <path d="M0 0h19l-3 10H4Z" fill="#795b42" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M19 0l5 -3-3 10-5 3Z" fill="#483f3f" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1 0l5 -4 5 2 4 -5 5 1 4 3-5 3Z" fill="url(#finish-goldmine-l2-animated-pink)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 3h13m-11 0 2 5m5-5v5" fill="none" stroke="#d7b986" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="5" cy="11" r="2.4" fill="#231739"/>
+        <circle cx="15" cy="11" r="2.4" fill="#231739"/>
+        <circle cx="5" cy="11" r="0.95" fill="#BDABDC"/>
+        <circle cx="15" cy="11" r="0.95" fill="#BDABDC"/>
+        <animateTransform attributeName="transform" type="translate" values="0 0;1 -.25;0 0" dur="6.8s" begin="0s" repeatCount="indefinite"/>
+      </g>
+    </g>
   </g>
-  
-  <!-- Gold dropping into pile animation -->
-  <rect x="2" y="88" width="8" height="4" fill="url(#goldNugget)" rx="1">
-    <animate attributeName="y" values="88;102;102" dur="3s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;1;0" dur="3s" repeatCount="indefinite"/>
-  </rect>
-  
-  <!-- Large gold pile (animated glow) -->
-  <ellipse cx="18" cy="110" rx="16" ry="6" fill="#5D4037"/>
-  <circle cx="12" cy="104" r="8" fill="url(#goldNugget)">
-    <animate attributeName="opacity" values="0.9;1;0.9" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="24" cy="102" r="7" fill="url(#goldNugget)">
-    <animate attributeName="opacity" values="0.85;1;0.85" dur="1.8s" repeatCount="indefinite" begin="0.3s"/>
-  </circle>
-  <circle cx="18" cy="106" r="6" fill="url(#goldNugget)"/>
-  <circle cx="8" cy="108" r="5" fill="url(#goldNugget)"/>
-  <circle cx="30" cy="106" r="5" fill="url(#goldNugget)"/>
-  <!-- Pile grows animation -->
-  <circle cx="18" cy="98" r="0" fill="url(#goldNugget)">
-    <animate attributeName="r" values="0;5;5" dur="3s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;1;1" dur="3s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Gold highlights with sparkle -->
-  <circle cx="10" cy="102" r="2.5" fill="url(#goldShine)">
-    <animate attributeName="opacity" values="0.5;1;0.5" dur="1.2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="22" cy="100" r="2" fill="url(#goldShine)">
-    <animate attributeName="opacity" values="0.6;1;0.6" dur="1.4s" repeatCount="indefinite" begin="0.2s"/>
-  </circle>
-  
-  <!-- Mining tower structure -->
-  <rect x="104" y="48" width="5" height="52" fill="#455A64"/>
-  <rect x="119" y="48" width="5" height="52" fill="#455A64"/>
-  <rect x="104" y="44" width="20" height="6" fill="#607D8B"/>
-  <!-- Cross-bracing -->
-  <line x1="104" y1="56" x2="124" y2="72" stroke="#546E7A" stroke-width="2"/>
-  <line x1="124" y1="56" x2="104" y2="72" stroke="#546E7A" stroke-width="2"/>
-  <line x1="104" y1="76" x2="124" y2="92" stroke="#546E7A" stroke-width="2"/>
-  <line x1="124" y1="76" x2="104" y2="92" stroke="#546E7A" stroke-width="2"/>
-  
-  <!-- Animated wheel at top of tower - better detail -->
-  <circle cx="114" cy="44" r="8" fill="#37474F"/>
   <g>
-    <animateTransform attributeName="transform" type="rotate" from="0 114 44" to="360 114 44" dur="1.5s" repeatCount="indefinite"/>
-    <circle cx="114" cy="44" r="6" fill="#455A64"/>
-    <line x1="108" y1="44" x2="120" y2="44" stroke="#263238" stroke-width="1.5"/>
-    <line x1="114" y1="38" x2="114" y2="50" stroke="#263238" stroke-width="1.5"/>
-    <line x1="110" y1="40" x2="118" y2="48" stroke="#263238" stroke-width="1"/>
-    <line x1="118" y1="40" x2="110" y2="48" stroke="#263238" stroke-width="1"/>
+    <path d="M4 123l3-2m-1 4 4-2m9 2 4-3m1 3 2-4m87 3 3-4m-1 6 4-2m4 0 2-2" fill="none" stroke="#A2BFC0" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16" cy="123" r="1.05" fill="url(#finish-goldmine-l2-animated-lemon)"/>
+    <circle cx="108" cy="124" r="1.0" fill="#FFFFDC"/>
+    <path d="M5 100l1-2m-2 1 4-1M118 96l1-3m-2 2 3-2" fill="none" stroke="#A5B6C5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  
-  <!-- Cable with animated ore bucket -->
-  <line x1="114" y1="52" x2="64" y2="72" stroke="#212121" stroke-width="2"/>
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="0,0;-30,12;0,0" dur="4s" repeatCount="indefinite"/>
-    <polygon points="88,62 96,62 98,70 86,70" fill="#5D4037"/>
-    <ellipse cx="92" cy="60" rx="5" ry="3" fill="url(#goldNugget)"/>
-    <circle cx="90" cy="60" r="1.5" fill="url(#goldShine)">
-      <animate attributeName="opacity" values="0.6;1;0.6" dur="1s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-  
-  <!-- Smelter building with furnace glow -->
-  <rect x="0" y="78" width="20" height="22" fill="#424242"/>
-  <rect x="2" y="80" width="16" height="10" fill="#212121"/>
-  <ellipse cx="10" cy="85" rx="6" ry="4" fill="url(#furnaceGlow)">
-    <animate attributeName="opacity" values="0.6;1;0.6" dur="0.8s" repeatCount="indefinite"/>
-  </ellipse>
-  <!-- Chimney with animated smoke -->
-  <rect x="4" y="66" width="6" height="14" fill="#37474F"/>
-  <g opacity="0.6">
-    <ellipse cx="7" cy="62" rx="5" ry="3" fill="#9E9E9E">
-      <animate attributeName="cy" values="62;52;42" dur="3s" repeatCount="indefinite"/>
-      <animate attributeName="rx" values="5;8;12" dur="3s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.6;0.3;0" dur="3s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="7" cy="58" rx="4" ry="2.5" fill="#BDBDBD">
-      <animate attributeName="cy" values="58;48;38" dur="3s" repeatCount="indefinite" begin="1s"/>
-      <animate attributeName="rx" values="4;7;10" dur="3s" repeatCount="indefinite" begin="1s"/>
-      <animate attributeName="opacity" values="0.5;0.25;0" dur="3s" repeatCount="indefinite" begin="1s"/>
-    </ellipse>
-    <ellipse cx="7" cy="54" rx="3" ry="2" fill="#E0E0E0">
-      <animate attributeName="cy" values="54;44;34" dur="3s" repeatCount="indefinite" begin="2s"/>
-      <animate attributeName="rx" values="3;6;9" dur="3s" repeatCount="indefinite" begin="2s"/>
-      <animate attributeName="opacity" values="0.4;0.2;0" dur="3s" repeatCount="indefinite" begin="2s"/>
-    </ellipse>
-  </g>
-  
-  <!-- Electric lights at entrance (animated) -->
-  <rect x="34" y="62" width="4" height="6" fill="#FFF59D"/>
-  <rect x="90" y="62" width="4" height="6" fill="#FFF59D"/>
-  <circle cx="36" cy="65" r="6" fill="#FFEB3B">
-    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="0.8s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="92" cy="65" r="6" fill="#FFEB3B">
-    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="0.8s" repeatCount="indefinite" begin="0.4s"/>
-  </circle>
-  
-  <!-- Scattered gold veins on mountain with pulse -->
-  <circle cx="100" cy="84" r="4" fill="url(#goldNugget)">
-    <animate attributeName="r" values="4;5;4" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="48" cy="46" r="3" fill="url(#goldNugget)">
-    <animate attributeName="r" values="3;4;3" dur="2.5s" repeatCount="indefinite" begin="0.5s"/>
-  </circle>
-  <circle cx="76" cy="62" r="4" fill="url(#goldNugget)">
-    <animate attributeName="r" values="4;5;4" dur="2.2s" repeatCount="indefinite" begin="1s"/>
-  </circle>
-  
-  <!-- Sparkle stars - larger and more visible like L1 -->
-  <g fill="#FFFFFF">
-    <polygon points="14,100 15.5,103 19,103 16.5,105.5 17.5,109 14,107 10.5,109 11.5,105.5 9,103 12.5,103">
-      <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
-    </polygon>
-    <polygon points="26,96 27.5,99 31,99 28.5,101.5 29.5,105 26,103 22.5,105 23.5,101.5 21,99 24.5,99">
-      <animate attributeName="opacity" values="0;1;0" dur="2.2s" repeatCount="indefinite" begin="0.5s"/>
-    </polygon>
-    <polygon points="8,106 9,108 11,108 9.5,109.5 10,112 8,110 6,112 6.5,109.5 5,108 7,108">
-      <animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite" begin="1s"/>
-    </polygon>
-    <polygon points="20,92 21,94 23,94 21.5,95.5 22,98 20,96 18,98 18.5,95.5 17,94 19,94">
-      <animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite" begin="1.5s"/>
-    </polygon>
-  </g>
-  
-  <!-- Worker silhouette pushing cart -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="-20,0;40,0;40,0;-20,0" dur="6s" repeatCount="indefinite"/>
-    <ellipse cx="60" cy="98" rx="4" ry="6" fill="#37474F"/>
-    <circle cx="60" cy="90" r="3" fill="#5D4037"/>
-    <!-- Mini cart -->
-    <polygon points="66,94 74,94 76,100 64,100" fill="#455A64"/>
-    <circle cx="68" cy="102" r="2" fill="#37474F"/>
-    <circle cx="74" cy="102" r="2" fill="#37474F"/>
-  </g>
-  
-  <!-- Birds for life -->
-  <path d="M20 20 Q22 18 24 20 Q26 18 28 20" stroke="#37474F" stroke-width="1" fill="none" opacity="0.6">
-    <animateTransform attributeName="transform" type="translate" values="0,0;60,10" dur="8s" repeatCount="indefinite"/>
-  </path>
-  <path d="M80 28 Q82 26 84 28 Q86 26 88 28" stroke="#37474F" stroke-width="1" fill="none" opacity="0.5">
-    <animateTransform attributeName="transform" type="translate" values="0,0;-50,5" dur="10s" repeatCount="indefinite"/>
-  </path>
 </svg>

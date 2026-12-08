@@ -1,13 +1,13 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220">
     <defs>
         <radialGradient id="lightBeamBlue" cx="50%" cy="0%" r="80%" fx="50%" fy="0%">
-            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.8"/>
-            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#AB6EFF" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#AB6EFF" stop-opacity="0"/>
         </radialGradient>
         <linearGradient id="silverBody" x1="0" y1="0" x2="1" y2="0">
-             <stop offset="0%" stop-color="#94a3b8"/>
-             <stop offset="50%" stop-color="#e2e8f0"/>
-             <stop offset="100%" stop-color="#94a3b8"/>
+             <stop offset="0%" stop-color="#3B0873"/>
+             <stop offset="50%" stop-color="#E1C7FF"/>
+             <stop offset="100%" stop-color="#3B0873"/>
         </linearGradient>
     </defs>
 
@@ -20,7 +20,7 @@
         </path>
 
         <!-- Dust Particles -->
-        <g opacity="0.6" fill="#dbeafe">
+        <g opacity="0.6" fill="#E4CBFF">
             <circle r="1.2" cx="-40" cy="120">
                 <animate attributeName="cy" values="120;200" dur="2s" repeatCount="indefinite"/>
                 <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
@@ -36,9 +36,9 @@
         </g>
         
         <rect x="-10" y="-30" width="20" height="50" fill="url(#silverBody)" rx="4" />
-        <path d="M-12 10 L-18 25 L18 25 L12 10 Z" fill="#64748b" />
-        <ellipse cx="0" cy="25" rx="18" ry="6" fill="#dbeafe" opacity="0.95"/>
-        <rect x="-10" y="-5" width="20" height="2" fill="#3b82f6">
+        <path d="M-12 10 L-18 25 L18 25 L12 10 Z" fill="#8743EE" />
+        <ellipse cx="0" cy="25" rx="18" ry="6" fill="#E4CBFF" opacity="0.95"/>
+        <rect x="-10" y="-5" width="20" height="2" fill="#95FFFE">
              <animate attributeName="opacity" values="0.5;1;0.5" dur="1s" repeatCount="indefinite"/>
         </rect>
     </g>

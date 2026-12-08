@@ -1,122 +1,41 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- EXCEPTIONAL Dire Wolf Fenris - Golden celestial wolf -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Fire Wolf Fenris</title>
+  <desc>A low-running wolf with shaggy shoulders, canine muzzle and a long trailing tail. Only the fire-tipped tufts shed light.</desc>
   <defs>
-    <linearGradient id="goldenFur" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFC832"/>
-      <stop offset="100%" style="stop-color:#CC9600"/>
-    </linearGradient>
-    <linearGradient id="goldenMane" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFE080"/>
-      <stop offset="100%" style="stop-color:#FFC832"/>
-    </linearGradient>
-    <linearGradient id="goldenGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFFFA0"/>
-      <stop offset="100%" style="stop-color:#FFD040"/>
-    </linearGradient>
-    <filter id="sunGlow">
-      <feGaussianBlur stdDeviation="2" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="coat" x1=".12" x2=".77" y1="0" y2="1"><stop stop-color="#FA5E93"/><stop offset=".44" stop-color="#DD2065"/><stop offset="1" stop-color="#722755"/></linearGradient>
+    <linearGradient id="belly" x1=".12" x2=".52" y1="0" y2="1"><stop stop-color="#D7F7E0"/><stop offset="1" stop-color="#61BA8F"/></linearGradient>
+    <linearGradient id="trim" x1=".10" x2=".90" y1="0" y2="1"><stop stop-color="#30F8B1"/><stop offset=".45" stop-color="#30F8B1"/><stop offset="1" stop-color="#0BD48F"/></linearGradient>
+    <radialGradient id="emission"><stop stop-color="#FFFE9B" stop-opacity=".64"/><stop offset=".38" stop-color="#FFFC3B" stop-opacity=".43"/><stop offset="1" stop-color="#FFFC3B" stop-opacity="0"/></radialGradient>
   </defs>
-  
-  <!-- Celestial aura -->
-  <ellipse cx="32" cy="36" rx="30" ry="26" fill="#FFC832" opacity="0.15" filter="url(#sunGlow)"/>
-  
-  <!-- Star particles - drifting divine energy -->
-  <text x="8" y="16" font-size="5" fill="#FFFFA0" opacity="0.7">
-    ★
-    <animate attributeName="y" values="16;12;16;20;16" dur="5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.7;1;0.4;0.8;0.7" dur="5s" repeatCount="indefinite"/>
-  </text>
-  <text x="54" y="12" font-size="4" fill="#FFFFA0" opacity="0.6">
-    ✦
-    <animate attributeName="y" values="12;8;12;16;12" dur="6s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.6;0.9;0.3;0.7;0.6" dur="6s" repeatCount="indefinite"/>
-  </text>
-  <text x="52" y="50" font-size="3" fill="#FFE080" opacity="0.5">
-    ★
-    <animate attributeName="y" values="50;46;50;54;50" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.5;0.8;0.3;0.6;0.5" dur="4s" repeatCount="indefinite"/>
-  </text>
-  
-  <!-- Body (massive, legendary wolf) -->
-  <ellipse cx="32" cy="40" rx="18" ry="12" fill="url(#goldenFur)"/>
-  
-  <!-- Golden fur pattern -->
-  <path d="M18 38 Q22 34, 26 38 Q30 34, 34 38 Q38 34, 42 38 Q46 34, 48 38" 
-        stroke="#FFE080" stroke-width="0.8" fill="none" opacity="0.5"/>
-  
-  <!-- Back legs -->
-  <ellipse cx="42" cy="48" rx="4" ry="6" fill="#CC9600"/>
-  <rect x="40" y="50" width="4" height="8" fill="#CC9600"/>
-  <ellipse cx="42" cy="58" rx="3" ry="2" fill="#996600"/>
-  
-  <!-- Front legs -->
-  <ellipse cx="22" cy="48" rx="4" ry="6" fill="url(#goldenFur)"/>
-  <rect x="20" y="50" width="4" height="8" fill="url(#goldenFur)"/>
-  <ellipse cx="22" cy="58" rx="3" ry="2" fill="#996600"/>
-  
-  <!-- Tail (flowing, golden flame-like) - waving majestically -->
-  <path d="M50 38 Q58 36, 60 42 Q62 36, 58 32 Q62 28, 56 30" 
-        fill="url(#goldenMane)" opacity="0.9">
-    <animate attributeName="d" values="M50 38 Q58 36, 60 42 Q62 36, 58 32 Q62 28, 56 30;M50 38 Q60 34, 62 40 Q64 34, 60 30 Q64 26, 58 28;M50 38 Q56 38, 58 44 Q60 38, 56 34 Q60 30, 54 32;M50 38 Q58 36, 60 42 Q62 36, 58 32 Q62 28, 56 30" dur="3s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Neck and chest (powerful) -->
-  <path d="M14 38 Q8 30, 14 20 Q16 14, 20 16" fill="url(#goldenFur)"/>
-  
-  <!-- Chest fluff (celestial glow) -->
-  <path d="M16 34 Q12 38, 14 44 Q18 40, 16 34" fill="url(#goldenGlow)" opacity="0.7"/>
-  
-  <!-- Head (noble, fierce) -->
-  <ellipse cx="16" cy="18" rx="10" ry="9" fill="url(#goldenFur)"/>
-  
-  <!-- Celestial crown/halo suggestion - pulsing with divine radiance -->
-  <path d="M8 8 Q16 4, 24 8" stroke="#FFFFA0" stroke-width="1.5" fill="none" opacity="0.6">
-    <animate attributeName="opacity" values="0.6;1;0.4;0.8;0.6" dur="3s" repeatCount="indefinite"/>
-    <animate attributeName="stroke-width" values="1.5;2.5;1.5;2;1.5" dur="3s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Ears (pointed, majestic) -->
-  <path d="M8 12 L4 2 L12 10" fill="url(#goldenMane)"/>
-  <path d="M20 10 L24 0 L26 10" fill="url(#goldenMane)"/>
-  <path d="M6 8 L6 4" stroke="#FFE080" stroke-width="0.5"/>
-  <path d="M22 6 L24 2" stroke="#FFE080" stroke-width="0.5"/>
-  
-  <!-- Mane (flowing, radiant) - billowing with divine energy -->
-  <path d="M24 12 Q32 8, 30 18 Q36 12, 32 22 Q38 18, 32 26" 
-        fill="url(#goldenMane)" opacity="0.9">
-    <animate attributeName="d" values="M24 12 Q32 8, 30 18 Q36 12, 32 22 Q38 18, 32 26;M24 12 Q34 6, 32 16 Q38 10, 34 20 Q40 16, 34 24;M24 12 Q30 10, 28 20 Q34 14, 30 24 Q36 20, 30 28;M24 12 Q32 8, 30 18 Q36 12, 32 22 Q38 18, 32 26" dur="4s" repeatCount="indefinite"/>
-  </path>
-  
-  <!-- Eyes (burning golden, wise) with saccadic movement and blinking -->
-  <ellipse cx="12" cy="16" rx="3" ry="2.5" fill="#FFFFA0"/>
-  <ellipse cx="12" cy="16" rx="2" ry="2" fill="#CC6600"/>
-  <ellipse cx="12" cy="16" rx="1" ry="1.5" fill="#1A1A1A">
-    <animate attributeName="cx" values="12;12;12;13;12;11;12;12;12" dur="5.2s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="16;16;15;16;16;16;17;16;16" dur="6.4s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  <circle cx="12.5" cy="15.5" r="0.5" fill="white">
-    <animate attributeName="cx" values="12.5;12.5;12.5;13.5;12.5;11.5;12.5;12.5;12.5" dur="5.2s" calcMode="discrete" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="15.5;15.5;14.5;15.5;15.5;15.5;16.5;15.5;15.5" dur="6.4s" calcMode="discrete" repeatCount="indefinite"/>
-  </circle>
-  <ellipse cx="12" cy="16" rx="3" ry="0" fill="#E6A800">
-    <animate attributeName="ry" values="0;2.5;0" keyTimes="0;0.98;1" dur="7.2s" begin="0.8s" calcMode="discrete" repeatCount="indefinite"/>
-  </ellipse>
-  
-  <!-- Snout -->
-  <ellipse cx="8" cy="22" rx="5" ry="4" fill="#E6A800"/>
-  <ellipse cx="6" cy="20" rx="2" ry="1.5" fill="#1A1A1A"/>
-  
-  <!-- Teeth hint -->
-  <path d="M6 24 L4 26 M8 24 L8 26" stroke="white" stroke-width="1" stroke-linecap="round"/>
-  
-  <!-- Sparkles -->
-  <circle cx="2" cy="6" r="1" fill="white" opacity="0.9"/>
-  <circle cx="60" cy="40" r="0.8" fill="white" opacity="0.8"/>
-  <circle cx="30" cy="4" r="1.2" fill="#FFFFA0" opacity="0.7"/>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="0 17 34;11 17 34;-5.5 17 34;0 17 34" dur="7.1s" keyTimes="0;.29;.68;1" repeatCount="indefinite"/>
+    <path d="M18 34q-3-1-5 1-3 4-6 4l-3-1.7q0 4.9 4 6 7 1.9 12-6.4Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 36q-4 4-6 4.8l-1.7.1" fill="none" stroke="#D7F7E0" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+    <path d="M12 41Q6 48 4 43l2.8 .4-2-2.7 2.6 .1Z" fill="url(#trim)" stroke="#180C33" stroke-width="0.62" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="7" cy="42" rx="4" ry="4" fill="url(#emission)" opacity=".72"><animate attributeName="opacity" values=".72;1;.72" dur="6.1s" repeatCount="indefinite"/></ellipse>
+  </g>
+  <path d="M19 35l-1.5 8 3 3-1.7 4.3 3.9 .1 2-6-2.9-3.1 1.7-4.3Z" fill="#9B1E5F" stroke="#180C33" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 34l3 6-.4 6.3 2.7 3h4l-1.1-3-1.5-1.4 1.7-5-3.1-6.2Z" fill="#9B1E5F" stroke="#180C33" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 36q-1 5-3.2 8l2.6 3.5-1.4 3.4 5.2 .1 1.2-4.4-2.6-3.8 3.4-5.8Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37 33q-.2 4.3 1.4 9.6l-.8 6.7q.6 1.7 2.9 1.9h3.1l.8-1.9-2.4-1 1.4-6 .1-7Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 51l1-1.1m23 1.1 .7-1.2m-5.1-6 .7 3.7" fill="none" stroke="#180C33" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 32q2-4 7-5l11 1 7-3 3 1 3 9-3.6 2.3-3.2-.4-1.6 3.8-3.2-2.5-8.8 1.9q-7 1.1-10.7-3.7Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 36q4 2.9 9 1.7l7-1.5 2.5.8-1.1 2.1-2.4-1-9 2.4-4.7-1Z" fill="url(#belly)" opacity=".66"/>
+  <path d="M17 33q3-3.8 8-3.8m-4.5 3 6-1.3m1 1.8 7-1.6m-15 4 3 2" fill="none" stroke="#D7F7E0" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+  <path d="M26 30l-1.8 3m4-3-1.3 3" fill="none" stroke="#0BD48F" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+  <path d="M40 26l4 2-2 10-2.7 .8.8-3-1.4 .9 1.4-4.2-2 1.2Z" fill="url(#belly)"/>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="0 42 34;4.3 42 34;-2.15 42 34;0 42 34" dur="7.9s" keyTimes="0;.29;.68;1" repeatCount="indefinite"/>
+    <path d="M38 30q2.2-5.5 4-8l.5-6.2 4.6 4.2 4 .3 2.5-3.8.8 5.8 1.8 4 3 1.8-1.2 2.9-5.4 1.4-5-1-3 3.8-2.8-1.8-3-.1Z" fill="url(#coat)" stroke="#180C33" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M42.5 21.3l.3-4 3.6 3.9Zm9.7-1 1.3-2.5.2 4.1Z" fill="#9B1E5F"/>
+    <path d="M45 31q3-3 6-2.9l5.2.3-3.2 3.2-4.7-.7-2.2 3.2-2.1-.9Z" fill="url(#belly)"/>
+    <ellipse cx="50.6" cy="24.3" rx="1.52" ry="1.3" fill="#FF3E8C" stroke="#180C33" stroke-width="0.55"/>
+    <ellipse cx="50.88" cy="24.3" rx="0.58" ry="0.58" fill="#433132"/>
+    <ellipse cx="50.300000000000004" cy="23.92" rx="0.34" ry="0.34" fill="#ADFEDD"/>
+    <path d="M57 27.4l2.2.8-.8 1.8-1.7-.9Z" fill="#433132"/>
+    <path d="M57.6 30.1l-4.8.9-2.4-.7" fill="none" stroke="#180C33" stroke-width="0.62" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M43 25l2.8-2.4m-1 5.1 2.9-2.1" fill="none" stroke="#D7F7E0" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+    <path d="M44 21l-1-5 3 2-1.3-5 3.2 4 3 .3-1-3 3 2.5-1 4.5Z" fill="url(#trim)" stroke="#180C33" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="47" cy="17" rx="5.4" ry="4.4" fill="url(#emission)" opacity=".72"><animate attributeName="opacity" values=".72;1;.72" dur="7.9s" repeatCount="indefinite"/></ellipse>
+  </g>
 </svg>

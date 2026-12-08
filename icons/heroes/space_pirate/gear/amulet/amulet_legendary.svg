@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
   <defs>
     <linearGradient id="atelierclothsamuletlegendary" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#5d6e71"/>
-      <stop offset="50%" stop-color="#344751"/>
-      <stop offset="100%" stop-color="#263540"/>
+      <stop offset="0%" stop-color="#B0FFFF"/>
+      <stop offset="50%" stop-color="#007CCF"/>
+      <stop offset="100%" stop-color="#20216E"/>
     </linearGradient>
     <linearGradient id="ateliermetalsamuletlegendary" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#986c4c"/>
-      <stop offset="33%" stop-color="#f0c992"/>
-      <stop offset="67%" stop-color="#b98d63"/>
-      <stop offset="100%" stop-color="#7c5444"/>
+      <stop offset="0%" stop-color="#DE7A15"/>
+      <stop offset="33%" stop-color="#FFF7A0"/>
+      <stop offset="67%" stop-color="#FCC91E"/>
+      <stop offset="100%" stop-color="#B54532"/>
     </linearGradient>
     <linearGradient id="atelieredgesamuletlegendary" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#cad3dc"/>
-      <stop offset="50%" stop-color="#7c98a9"/>
-      <stop offset="100%" stop-color="#526f78"/>
+      <stop offset="0%" stop-color="#CFFFFF"/>
+      <stop offset="50%" stop-color="#00B7E3"/>
+      <stop offset="100%" stop-color="#1155B2"/>
     </linearGradient>
 
     <linearGradient id="atelierleathersamuletlegendary" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#716050"/>
-      <stop offset="50%" stop-color="#4d3e37"/>
-      <stop offset="100%" stop-color="#2a2930"/>
+      <stop offset="0%" stop-color="#E00076"/>
+      <stop offset="50%" stop-color="#860B70"/>
+      <stop offset="100%" stop-color="#360653"/>
     </linearGradient>
   </defs>
   <defs>
@@ -36,13 +36,13 @@
     <path d="M102 50 Q109 54 105 60 Q102 64 101 69" fill="none" stroke="url(#ateliermetalsamuletlegendary)" stroke-width="0.75"/>
     <path d="M78 77 Q81 88 90 96 Q98 88 102 77" fill="none" stroke="url(#atelierleathersamuletlegendary)" stroke-width="1.8"/>
     <path d="M79 78 Q82 89 90 95 Q98 86 101 78" fill="none" stroke="url(#ateliermetalsamuletlegendary)" stroke-width="0.85"/>
-    <circle cx="90" cy="95" r="1.9" fill="url(#ateliermetalsamuletlegendary)" stroke="#222f3e" stroke-width="0.65"/>
-    <circle cx="90" cy="102" r="7.15" fill="url(#ateliermetalsamuletlegendary)" stroke="#222f3e" stroke-width="0.9"/>
+    <circle cx="90" cy="95" r="1.9" fill="url(#ateliermetalsamuletlegendary)" stroke="#2E035A" stroke-width="0.65"/>
+    <circle cx="90" cy="102" r="7.15" fill="url(#ateliermetalsamuletlegendary)" stroke="#2E035A" stroke-width="0.9"/>
     <circle cx="90" cy="102" r="5.75" fill="url(#atelierclothsamuletlegendary)" stroke="url(#ateliermetalsamuletlegendary)" stroke-width="0.75"/>
     <g transform="translate(90 102) scale(5)" stroke-linejoin="round" stroke-linecap="round">
       <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="url(#ateliermetalsamuletlegendary)"/>
     </g>
-    <circle cx="90" cy="102" r="1.5" fill="#f7b466"/>
+    <circle cx="90" cy="102" r="1.5" fill="#FFF7A8"/>
     <path d="M85.2 99 Q85 96.6 88.8 96.3" fill="none" stroke="url(#atelieredgesamuletlegendary)" stroke-width="0.65"/>
     <path d="M84.1 100 L80 97 81 102 84 106Z" fill="url(#atelieredgesamuletlegendary)" stroke="url(#ateliermetalsamuletlegendary)" stroke-width="0.7"/>
     <path d="M96 100 L100 97 99 102 96 106Z" fill="url(#atelieredgesamuletlegendary)" stroke="url(#ateliermetalsamuletlegendary)" stroke-width="0.7"/>
@@ -66,14 +66,14 @@
       Mirrored X position relative to face center (approx 300):
       New CX = 322
     -->
-    <ellipse cx="322" cy="205" rx="12" ry="8" fill="#ffffff" stroke="#6b5040" stroke-width="0.8"/>
+    <ellipse cx="322" cy="205" rx="12" ry="8" fill="#ffffff" stroke="#7230D8" stroke-width="0.8"/>
 
     <!-- Iris - Legendary Orange (#FF9800) with Glow -->
-    <circle cx="322" cy="205" r="5" fill="#FF9800" opacity="0.9">
+    <circle cx="322" cy="205" r="5" fill="#FFED0D" opacity="0.9">
        <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
     </circle>
     <!-- Glow ring around iris -->
-    <circle cx="322" cy="205" r="5.5" fill="none" stroke="#FF9800" stroke-width="1.5" opacity="0.4">
+    <circle cx="322" cy="205" r="5.5" fill="none" stroke="#FFED0D" stroke-width="1.5" opacity="0.4">
        <animate attributeName="r" values="5.5;6.5;5.5" dur="1.5s" repeatCount="indefinite"/>
        <animate attributeName="opacity" values="0.4;0;0.4" dur="1.5s" repeatCount="indefinite"/>
     </circle>
@@ -85,7 +85,7 @@
     <circle cx="324" cy="203" r="1.2" fill="#ffffff" opacity="0.9"/>
 
     <!-- Subtle eyelid crease top -->
-    <path d="M312,198 Q322,194 332,198" fill="none" stroke="#a06a48" stroke-width="0.5" opacity="0.6"/>
+    <path d="M312,198 Q322,194 332,198" fill="none" stroke="#FED021" stroke-width="0.5" opacity="0.6"/>
 
   </g>
 

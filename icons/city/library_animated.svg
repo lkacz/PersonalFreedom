@@ -1,401 +1,108 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Library with magical animations - 128x128 Enhanced Version -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Library, level 1</title>
   <defs>
-    <linearGradient id="libraryWall" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#8D6E63"/>
-      <stop offset="30%" style="stop-color:#A1887F"/>
-      <stop offset="70%" style="stop-color:#A1887F"/>
-      <stop offset="100%" style="stop-color:#795548"/>
-    </linearGradient>
-    <linearGradient id="libraryRoof" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#5D4037"/>
-      <stop offset="50%" style="stop-color:#4E342E"/>
-      <stop offset="100%" style="stop-color:#3E2723"/>
-    </linearGradient>
-    <linearGradient id="bookshelfWood" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#6D4C41"/>
-      <stop offset="100%" style="stop-color:#4E342E"/>
-    </linearGradient>
-    <linearGradient id="redBook" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#C62828"/>
-      <stop offset="50%" style="stop-color:#E53935"/>
-      <stop offset="100%" style="stop-color:#B71C1C"/>
-    </linearGradient>
-    <linearGradient id="blueBook" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#1565C0"/>
-      <stop offset="50%" style="stop-color:#1976D2"/>
-      <stop offset="100%" style="stop-color:#0D47A1"/>
-    </linearGradient>
-    <linearGradient id="greenBook" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#2E7D32"/>
-      <stop offset="50%" style="stop-color:#388E3C"/>
-      <stop offset="100%" style="stop-color:#1B5E20"/>
-    </linearGradient>
-    <linearGradient id="purpleBook" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#6A1B9A"/>
-      <stop offset="50%" style="stop-color:#7B1FA2"/>
-      <stop offset="100%" style="stop-color:#4A148C"/>
-    </linearGradient>
-    <linearGradient id="orangeBook" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#E65100"/>
-      <stop offset="50%" style="stop-color:#F57C00"/>
-      <stop offset="100%" style="stop-color:#EF6C00"/>
-    </linearGradient>
-    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD54F"/>
-      <stop offset="50%" style="stop-color:#FFC107"/>
-      <stop offset="100%" style="stop-color:#FF8F00"/>
-    </linearGradient>
-    <linearGradient id="columnGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#ECEFF1"/>
-      <stop offset="30%" style="stop-color:#FAFAFA"/>
-      <stop offset="70%" style="stop-color:#FAFAFA"/>
-      <stop offset="100%" style="stop-color:#CFD8DC"/>
-    </linearGradient>
-    <linearGradient id="scrollGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFF8E1"/>
-      <stop offset="50%" style="stop-color:#FFECB3"/>
-      <stop offset="100%" style="stop-color:#FFE082"/>
-    </linearGradient>
-    <linearGradient id="pageGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#FAFAFA"/>
-      <stop offset="50%" style="stop-color:#F5F5F5"/>
-      <stop offset="100%" style="stop-color:#EEEEEE"/>
-    </linearGradient>
-    <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#FFF9C4" stop-opacity="0.9"/>
-      <stop offset="60%" style="stop-color:#FFF176" stop-opacity="0.4"/>
-      <stop offset="100%" style="stop-color:#FFF176" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="magicGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#E1BEE7" stop-opacity="0.8"/>
-      <stop offset="60%" style="stop-color:#CE93D8" stop-opacity="0.3"/>
-      <stop offset="100%" style="stop-color:#BA68C8" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="magicPulse" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#B388FF" stop-opacity="0.6">
-        <animate attributeName="stop-opacity" values="0.6;0.9;0.6" dur="2s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="100%" style="stop-color:#7C4DFF" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="2" dy="2" stdDeviation="2" flood-color="#3E2723" flood-opacity="0.3"/>
-    </filter>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-      <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4da6ff"/>
-      <stop offset="100%" style="stop-color:#87ceeb"/>
-    </linearGradient>
-    <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#7cb342"/>
-      <stop offset="100%" style="stop-color:#558b2f"/>
-    </linearGradient>
+    <linearGradient id="library-animated-sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#45426B"/> <stop offset="50%" stop-color="#738AA7"/> <stop offset="100%" stop-color="#B4D3D0"/></linearGradient>
+    <linearGradient id="library-animated-ground" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#8398A4"/> <stop offset="50%" stop-color="#5A767F"/> <stop offset="100%" stop-color="#343E5D"/></linearGradient>
+    <radialGradient id="library-animated-light" gradientUnits="userSpaceOnUse" cx="21" cy="21" r="52"><stop stop-color="#C4ECEB" stop-opacity=".45"/><stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/></radialGradient>
+    <linearGradient id="library-animated-flagstone" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="50%" stop-color="#9E82C9"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="library-animated-reading-room-front" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="library-animated-reading-room-roof" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#BAFFDB"/> <stop offset="50%" stop-color="#00F5A0"/> <stop offset="100%" stop-color="#196764"/></linearGradient>
+    <linearGradient id="finish-library-animated-mint" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BAFFDB"/><stop offset=".34" stop-color="#00F5A0"/><stop offset=".68" stop-color="#0E9A76"/><stop offset="1" stop-color="#196764"/></linearGradient>
+    <linearGradient id="finish-library-animated-pink" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFD0E4"/><stop offset=".34" stop-color="#FF006E"/><stop offset=".68" stop-color="#AA176B"/><stop offset="1" stop-color="#742854"/></linearGradient>
+    <linearGradient id="finish-library-animated-violet" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BA91FF"/><stop offset=".34" stop-color="#754ACD"/><stop offset=".68" stop-color="#403178"/><stop offset="1" stop-color="#240046"/></linearGradient>
   </defs>
-  <!-- Background: Blue sky -->
-  <rect width="128" height="128" fill="url(#sky)"/>
-  
-  <!-- Distant hills -->
-  <path d="M-10,78 Q30,65 64,72 Q98,79 138,68 L138,88 L-10,88 Z" fill="#8bc34a" opacity="0.6"/>
-  
-  <!-- Main ground - green grass -->
-  <path d="M-10,128 L-10,88 Q30,82 64,85 Q98,88 138,82 L138,128 Z" fill="url(#grass)"/>
-
-  
-  <!-- Ground/foundation -->
-  <rect x="8" y="116" width="112" height="8" fill="#5D4037"/>
-  <rect x="12" y="114" width="104" height="4" fill="#6D4C41"/>
-  
-  <!-- Main building -->
-  <rect x="16" y="44" width="96" height="76" fill="url(#libraryWall)"/>
-  <polygon points="16,44 16,120 8,116 8,48" fill="#5D4037"/>
-  
-  <!-- Roof with pediment -->
-  <polygon points="8,44 120,44 112,28 16,28" fill="url(#libraryRoof)"/>
-  <polygon points="8,44 16,28 16,44" fill="#3E2723"/>
-  
-  <!-- Triangular pediment (Greek style) -->
-  <polygon points="24,28 104,28 64,8" fill="url(#libraryRoof)"/>
-  <polygon points="28,26 100,26 64,12" fill="#4E342E"/>
-  
-  <!-- Pediment decorative relief - animated glowing book symbol -->
-  <g filter="url(#glow)">
-    <rect x="54" y="16" width="20" height="8" fill="url(#scrollGradient)" rx="1">
-      <animate attributeName="opacity" values="0.9;1;0.9" dur="3s" repeatCount="indefinite"/>
-    </rect>
-    <line x1="64" y1="16" x2="64" y2="24" stroke="#8D6E63" stroke-width="1"/>
-    <line x1="56" y1="18" x2="62" y2="18" stroke="#A1887F" stroke-width="0.5"/>
-    <line x1="56" y1="20" x2="61" y2="20" stroke="#A1887F" stroke-width="0.5"/>
-    <line x1="66" y1="18" x2="72" y2="18" stroke="#A1887F" stroke-width="0.5"/>
-    <line x1="67" y1="20" x2="72" y2="20" stroke="#A1887F" stroke-width="0.5"/>
-  </g>
-  
-  <line x1="16" y1="28" x2="112" y2="28" stroke="#8D6E63" stroke-width="2"/>
-  
-  <!-- Decorative trim/cornice -->
-  <rect x="12" y="40" width="104" height="6" fill="#BCAAA4"/>
-  <rect x="12" y="40" width="104" height="2" fill="#D7CCC8"/>
-  <!-- Dentil molding -->
-  <g fill="#A1887F">
-    <rect x="16" y="44" width="4" height="3"/>
-    <rect x="24" y="44" width="4" height="3"/>
-    <rect x="32" y="44" width="4" height="3"/>
-    <rect x="40" y="44" width="4" height="3"/>
-    <rect x="48" y="44" width="4" height="3"/>
-    <rect x="56" y="44" width="4" height="3"/>
-    <rect x="64" y="44" width="4" height="3"/>
-    <rect x="72" y="44" width="4" height="3"/>
-    <rect x="80" y="44" width="4" height="3"/>
-    <rect x="88" y="44" width="4" height="3"/>
-    <rect x="96" y="44" width="4" height="3"/>
-    <rect x="104" y="44" width="4" height="3"/>
-  </g>
-  
-  <!-- Decorative columns -->
-  <g filter="url(#dropShadow)">
-    <!-- Left column -->
-    <rect x="20" y="52" width="8" height="60" fill="url(#columnGradient)"/>
-    <rect x="18" y="50" width="12" height="4" fill="#E0E0E0"/>
-    <rect x="18" y="110" width="12" height="4" fill="#E0E0E0"/>
-    <ellipse cx="24" y="52" rx="4" ry="2" fill="#BDBDBD"/>
-    <line x1="22" y1="54" x2="22" y2="110" stroke="#CFD8DC" stroke-width="1"/>
-    <line x1="26" y1="54" x2="26" y2="110" stroke="#CFD8DC" stroke-width="1"/>
-    
-    <!-- Right column -->
-    <rect x="100" y="52" width="8" height="60" fill="url(#columnGradient)"/>
-    <rect x="98" y="50" width="12" height="4" fill="#E0E0E0"/>
-    <rect x="98" y="110" width="12" height="4" fill="#E0E0E0"/>
-    <ellipse cx="104" y="52" rx="4" ry="2" fill="#BDBDBD"/>
-    <line x1="102" y1="54" x2="102" y2="110" stroke="#CFD8DC" stroke-width="1"/>
-    <line x1="106" y1="54" x2="106" y2="110" stroke="#CFD8DC" stroke-width="1"/>
-  </g>
-  
-  <!-- Large arched window -->
-  <rect x="44" y="56" width="40" height="56" fill="#263238"/>
-  <path d="M44 56 Q64 40 84 56" fill="#263238" stroke="#5D4037" stroke-width="2"/>
-  <rect x="44" y="56" width="40" height="56" fill="none" stroke="#8D6E63" stroke-width="4"/>
-  <path d="M44 56 Q64 40 84 56" fill="none" stroke="#8D6E63" stroke-width="4"/>
-  <line x1="64" y1="40" x2="64" y2="112" stroke="#8D6E63" stroke-width="2"/>
-  <line x1="44" y1="76" x2="84" y2="76" stroke="#8D6E63" stroke-width="2"/>
-  <line x1="44" y1="96" x2="84" y2="96" stroke="#8D6E63" stroke-width="2"/>
-  
-  <!-- Animated interior glow through window -->
-  <rect x="46" y="58" width="16" height="16" fill="#FFF9C4" opacity="0.3">
-    <animate attributeName="opacity" values="0.3;0.5;0.3" dur="4s" repeatCount="indefinite"/>
-  </rect>
-  <rect x="66" y="58" width="16" height="16" fill="#FFF9C4" opacity="0.2">
-    <animate attributeName="opacity" values="0.2;0.4;0.2" dur="4s" repeatCount="indefinite" begin="1s"/>
-  </rect>
-  <rect x="46" y="78" width="16" height="16" fill="#FFF9C4" opacity="0.15">
-    <animate attributeName="opacity" values="0.15;0.35;0.15" dur="4s" repeatCount="indefinite" begin="2s"/>
-  </rect>
-  <rect x="66" y="78" width="16" height="16" fill="#FFF9C4" opacity="0.25">
-    <animate attributeName="opacity" values="0.25;0.45;0.25" dur="4s" repeatCount="indefinite" begin="0.5s"/>
-  </rect>
-  
-  <!-- Left bookshelf -->
-  <rect x="20" y="52" width="20" height="60" fill="url(#bookshelfWood)"/>
-  <rect x="20" y="52" width="20" height="4" fill="#5D4037"/>
-  <rect x="20" y="68" width="20" height="2" fill="#5D4037"/>
-  <rect x="20" y="84" width="20" height="2" fill="#5D4037"/>
-  <rect x="20" y="100" width="20" height="2" fill="#5D4037"/>
-  
-  <!-- Books on left shelf - Row 1 -->
-  <rect x="22" y="56" width="4" height="10" fill="url(#redBook)"/>
-  <rect x="27" y="56" width="3" height="10" fill="url(#blueBook)"/>
-  <rect x="31" y="56" width="5" height="10" fill="url(#greenBook)"/>
-  <rect x="36" y="57" width="3" height="9" fill="url(#purpleBook)"/>
-  
-  <!-- Books on left shelf - Row 2 -->
-  <rect x="22" y="70" width="5" height="12" fill="url(#purpleBook)"/>
-  <rect x="28" y="70" width="3" height="12" fill="url(#orangeBook)"/>
-  <rect x="32" y="70" width="4" height="12" fill="url(#redBook)"/>
-  <rect x="36" y="71" width="3" height="11" fill="url(#blueBook)"/>
-  
-  <!-- Books on left shelf - Row 3 -->
-  <rect x="22" y="86" width="4" height="12" fill="url(#blueBook)"/>
-  <rect x="27" y="86" width="4" height="12" fill="#6D4C41"/>
-  <rect x="32" y="86" width="4" height="12" fill="url(#greenBook)"/>
-  <rect x="36" y="87" width="3" height="11" fill="url(#orangeBook)"/>
-  
-  <!-- Right bookshelf -->
-  <rect x="88" y="52" width="20" height="60" fill="url(#bookshelfWood)"/>
-  <rect x="88" y="52" width="20" height="4" fill="#5D4037"/>
-  <rect x="88" y="68" width="20" height="2" fill="#5D4037"/>
-  <rect x="88" y="84" width="20" height="2" fill="#5D4037"/>
-  <rect x="88" y="100" width="20" height="2" fill="#5D4037"/>
-  
-  <!-- Books on right shelf - Row 1 -->
-  <rect x="90" y="56" width="4" height="10" fill="url(#greenBook)"/>
-  <rect x="95" y="56" width="4" height="10" fill="url(#orangeBook)"/>
-  <rect x="100" y="56" width="4" height="10" fill="url(#redBook)"/>
-  <rect x="104" y="57" width="3" height="9" fill="url(#blueBook)"/>
-  
-  <!-- Books on right shelf - Row 2 -->
-  <rect x="90" y="70" width="3" height="12" fill="url(#blueBook)"/>
-  <rect x="94" y="70" width="5" height="12" fill="url(#purpleBook)"/>
-  <rect x="100" y="70" width="4" height="12" fill="url(#greenBook)"/>
-  <rect x="104" y="71" width="3" height="11" fill="url(#redBook)"/>
-  
-  <!-- Books on right shelf - Row 3 -->
-  <rect x="90" y="86" width="4" height="12" fill="url(#redBook)"/>
-  <rect x="95" y="86" width="4" height="12" fill="url(#blueBook)"/>
-  <rect x="100" y="86" width="4" height="12" fill="#6D4C41"/>
-  <rect x="104" y="87" width="3" height="11" fill="url(#purpleBook)"/>
-  
-  <!-- Entrance door -->
-  <rect x="56" y="96" width="16" height="24" fill="#3E2723"/>
-  <rect x="56" y="96" width="16" height="24" fill="none" stroke="#5D4037" stroke-width="2"/>
-  <rect x="58" y="98" width="12" height="8" fill="#4E342E"/>
-  <rect x="58" y="108" width="12" height="10" fill="#4E342E"/>
-  <circle cx="68" cy="108" r="2" fill="#FFC107"/>
-  
-  <!-- Entrance steps -->
-  <rect x="52" y="116" width="24" height="6" fill="#BCAAA4"/>
-  <rect x="48" y="118" width="32" height="6" fill="#A1887F"/>
-  <rect x="44" y="120" width="40" height="8" fill="#8D6E63"/>
-  
-  <!-- Animated owl on roof -->
-  <g filter="url(#dropShadow)">
-    <ellipse cx="100" cy="28" rx="6" ry="8" fill="#795548"/>
-    <ellipse cx="100" cy="24" rx="5" ry="4" fill="#8D6E63"/>
-    <circle cx="98" cy="23" r="2" fill="#FFF9C4"/>
-    <circle cx="102" cy="23" r="2" fill="#FFF9C4"/>
-    <circle cx="98" cy="23" r="0.8" fill="#212121">
-      <animate attributeName="r" values="0.8;0.4;0.8" dur="3s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="102" cy="23" r="0.8" fill="#212121">
-      <animate attributeName="r" values="0.8;0.4;0.8" dur="3s" repeatCount="indefinite"/>
-    </circle>
-    <polygon points="100,25 98,28 102,28" fill="#FF8F00"/>
-    <!-- Owl ear tufts -->
-    <polygon points="95,20 97,24 94,24" fill="#6D4C41"/>
-    <polygon points="105,20 103,24 106,24" fill="#6D4C41"/>
-    <!-- Owl wing animation -->
-    <ellipse cx="96" cy="30" rx="3" ry="5" fill="#6D4C41">
-      <animate attributeName="rx" values="3;2;3" dur="2s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="104" cy="30" rx="3" ry="5" fill="#6D4C41">
-      <animate attributeName="rx" values="3;2;3" dur="2s" repeatCount="indefinite"/>
-    </ellipse>
-  </g>
-  
-  <!-- Animated hanging lamp with flickering -->
-  <line x1="64" y1="28" x2="64" y2="36" stroke="#5D4037" stroke-width="1"/>
-  <polygon points="60,36 68,36 66,42 62,42" fill="#FFC107"/>
-  <circle cx="64" cy="42" r="8" fill="url(#lampGlow)">
-    <animate attributeName="r" values="8;10;8" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <!-- Secondary glow ring -->
-  <circle cx="64" cy="42" r="14" fill="url(#lampGlow)" opacity="0.4">
-    <animate attributeName="r" values="14;18;14" dur="2.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.4;0.6;0.4" dur="2.5s" repeatCount="indefinite"/>
-  </circle>
-  
-  <!-- Animated floating book with page turning effect -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="3s" repeatCount="indefinite"/>
-    <g transform="rotate(-15, 28, 20)">
-      <!-- Book cover -->
-      <rect x="20" y="12" width="16" height="12" fill="url(#blueBook)" rx="2"/>
-      <rect x="20" y="12" width="16" height="2" fill="#0D47A1"/>
-      <!-- Animated page turning -->
-      <g>
-        <rect x="22" y="14" width="12" height="8" fill="url(#pageGradient)" rx="1">
-          <animate attributeName="width" values="12;8;12" dur="2s" repeatCount="indefinite"/>
-        </rect>
-        <!-- Page being turned -->
-        <path d="M34 14 Q38 18 34 22" fill="url(#pageGradient)" stroke="#E0E0E0" stroke-width="0.5" opacity="0">
-          <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
-          <animate attributeName="d" values="M34 14 Q34 18 34 22;M34 14 Q40 18 34 22;M34 14 Q34 18 34 22" dur="2s" repeatCount="indefinite"/>
-        </path>
-      </g>
-      <!-- Book spine details -->
-      <line x1="22" y1="16" x2="32" y2="16" stroke="#BDBDBD" stroke-width="0.6"/>
-      <line x1="22" y1="18" x2="30" y2="18" stroke="#BDBDBD" stroke-width="0.6"/>
-      <line x1="22" y1="20" x2="32" y2="20" stroke="#BDBDBD" stroke-width="0.6"/>
-    </g>
-    <!-- Magic glow around floating book -->
-    <circle cx="28" cy="20" r="18" fill="url(#magicPulse)">
-      <animate attributeName="r" values="18;22;18" dur="3s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-  
-  <!-- Magic sparkles around floating book - animated -->
-  <circle cx="16" cy="16" r="1.6" fill="#FFF176">
-    <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="16;12;16" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="40" cy="12" r="1.2" fill="#FFF176">
-    <animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite" begin="0.5s"/>
-    <animate attributeName="cy" values="12;8;12" dur="2.5s" repeatCount="indefinite" begin="0.5s"/>
-  </circle>
-  <circle cx="24" cy="8" r="1" fill="#FFEB3B">
-    <animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite" begin="1s"/>
-    <animate attributeName="cx" values="24;28;24" dur="1.8s" repeatCount="indefinite" begin="1s"/>
-  </circle>
-  <circle cx="36" cy="28" r="1.2" fill="#CE93D8">
-    <animate attributeName="opacity" values="0;1;0" dur="2.2s" repeatCount="indefinite" begin="0.3s"/>
-    <animate attributeName="r" values="1.2;2;1.2" dur="2.2s" repeatCount="indefinite" begin="0.3s"/>
-  </circle>
-  <circle cx="12" cy="24" r="1" fill="#E1BEE7">
-    <animate attributeName="opacity" values="0;1;0" dur="2.8s" repeatCount="indefinite" begin="0.7s"/>
-    <animate attributeName="cy" values="24;20;24" dur="2.8s" repeatCount="indefinite" begin="0.7s"/>
-  </circle>
-  <circle cx="44" cy="20" r="0.8" fill="#B388FF">
-    <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite" begin="1.2s"/>
-  </circle>
-  
-  <!-- Floating magical particles around the building -->
-  <g>
-    <circle cx="18" cy="80" r="1" fill="#E1BEE7">
-      <animate attributeName="cy" values="80;60;80" dur="5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.8;0" dur="5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="110" cy="70" r="1.2" fill="#B388FF">
-      <animate attributeName="cy" values="70;50;70" dur="6s" repeatCount="indefinite" begin="1s"/>
-      <animate attributeName="opacity" values="0;0.7;0" dur="6s" repeatCount="indefinite" begin="1s"/>
-    </circle>
-    <circle cx="8" cy="100" r="0.8" fill="#CE93D8">
-      <animate attributeName="cy" values="100;80;100" dur="4s" repeatCount="indefinite" begin="2s"/>
-      <animate attributeName="opacity" values="0;0.6;0" dur="4s" repeatCount="indefinite" begin="2s"/>
-    </circle>
-    <circle cx="120" cy="90" r="1" fill="#FFF176">
-      <animate attributeName="cy" values="90;70;90" dur="5.5s" repeatCount="indefinite" begin="0.5s"/>
-      <animate attributeName="opacity" values="0;0.8;0" dur="5.5s" repeatCount="indefinite" begin="0.5s"/>
-    </circle>
-  </g>
-  
-  <!-- Quill and inkwell decoration with writing animation -->
-  <g transform="translate(8, 100)">
-    <ellipse cx="8" cy="10" rx="4" ry="3" fill="#263238"/>
-    <ellipse cx="8" cy="9" rx="3" ry="2" fill="#37474F"/>
-    <g>
-      <animateTransform attributeName="transform" type="rotate" values="0 10 8;-5 10 8;0 10 8;5 10 8;0 10 8" dur="2s" repeatCount="indefinite"/>
-      <path d="M10 8 Q16 -4 20 -8 L22 -6 Q18 -2 12 8" fill="#FAFAFA" stroke="#BDBDBD" stroke-width="0.5"/>
-      <line x1="21" y1="-7" x2="22" y2="-8" stroke="#E65100" stroke-width="1"/>
-    </g>
-  </g>
-  
-  <!-- Scroll decoration on right -->
-  <g transform="translate(104, 100)">
-    <rect x="0" y="2" width="12" height="16" fill="url(#scrollGradient)" rx="1"/>
-    <ellipse cx="0" cy="10" rx="2" ry="8" fill="#FFE082"/>
-    <ellipse cx="12" cy="10" rx="2" ry="8" fill="#FFE082"/>
-    <line x1="2" y1="6" x2="10" y2="6" stroke="#A1887F" stroke-width="0.5"/>
-    <line x1="2" y1="9" x2="9" y2="9" stroke="#A1887F" stroke-width="0.5"/>
-    <line x1="2" y1="12" x2="10" y2="12" stroke="#A1887F" stroke-width="0.5"/>
-  </g>
-  
-  <!-- "LIBRARY" text on building with glow -->
-  <rect x="48" y="48" width="32" height="6" fill="#EFEBE9" rx="1">
-    <animate attributeName="opacity" values="0.95;1;0.95" dur="3s" repeatCount="indefinite"/>
-  </rect>
-  <text x="64" y="53" text-anchor="middle" font-size="5" fill="#5D4037" font-weight="bold">LIBRARY</text>
+  <!-- Misted hills and the stone approach -->
+  <rect x="0" y="0" width="128" height="128" fill="url(#library-animated-sky)"/>
+  <rect x="0" y="0" width="128" height="128" fill="url(#library-animated-light)"/>
+  <path d="M1 43 C18 45 29 44 43 41 C48 40 56 41 59 42 C39 46 16 48 1 46Z" fill="#D1EBEE" opacity=".47"/>
+  <path d="M74 24Q101 29 126 23M88 27Q100 30 117 28" fill="none" stroke="#D3ECED" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" opacity=".44"/>
+  <path d="M0 71 Q13 55 27 61 T55 65 Q75 43 96 53 T128 58V94H0Z" fill="#8DA7B5"/>
+  <path d="M0 68Q22 63 36 70 T66 68 Q80 64 92 70 T128 58V95H0Z" fill="#6B8C9C" opacity=".95"/>
+  <path d="M0 76Q23 70 40 77 Q61 81 79 74 T128 73V95H0Z" fill="#557482"/>
+  <path d="M0 83Q28 76 48 83 T85 80Q102 75 128 79V128H0Z" fill="url(#library-animated-ground)"/>
+  <path d="M1 95Q25 86 44 91T86 86Q101 81 127 84M0 108Q30 99 57 103T128 94" fill="none" stroke="#BCD2CC" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+  <path d="M0 120Q28 111 53 114T103 108Q111 106 128 107V128H0Z" fill="#3D506C" opacity=".53"/>
+  <ellipse cx="67" cy="109" rx="52" ry="12" fill="#231739" opacity=".20"/>
+  <path d="M17 107L25 100 99 93 118 101 114 109 88 117 39 116Z" fill="#465371" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M17 105L25 98 99 91 118 99 114 106 88 114 39 113Z" fill="url(#library-animated-flagstone)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 104L26 99 99 92 115 99M40 112L87 113 114 105" fill="none" stroke="#BDC6DB" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>
+  <path d="M34 104L45 111M46 102L58 112M63 101L73 111M76 99L89 110M94 97L104 106M28 105L78 103 110 98M39 110L96 105" fill="none" stroke="#647292" stroke-width="0.62" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <ellipse cx="14.48" cy="98" rx="4.8" ry="1.12" fill="#231739" opacity=".24"/>
+  <path d="M14 98l-0.32 -10.88" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 78.8q-5.76 7.92 -5.44 12.96q3.68 4.64 11.44 0.32q-0.64 -4.8 -6 -13.28Z" fill="#4F6176" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 79.92q-1.44 7.2 -4.56 11.36q3.84 -0.32 6 -3.2Z" fill="#809FA5"/>
+  <path d="M10.96 88.96l2.72 -2.96" fill="none" stroke="#c1ac72" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <ellipse cx="111.48" cy="95" rx="4.8" ry="1.12" fill="#231739" opacity=".24"/>
+  <path d="M111 95l-0.32 -10.88" fill="none" stroke="#4D4A64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M111 75.8q-5.76 7.92 -5.44 12.96q3.68 4.64 11.44 0.32q-0.64 -4.8 -6 -13.28Z" fill="#4F6176" stroke="#231739" stroke-width="0.74" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M111 76.92q-1.44 7.2 -4.56 11.36q3.84 -0.32 6 -3.2Z" fill="#809FA5"/>
+  <path d="M107.96 85.96l2.72 -2.96" fill="none" stroke="#c1ac72" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+  <!-- Reading room with plum roof tiles, copper lamps and an open-book crest -->
+  <polygon points="78,67 97,56.55 97,88.55 78,99" fill="url(#finish-library-animated-violet)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="22" y="67" width="56" height="32" fill="url(#library-animated-reading-room-front)" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22.9 75H77.3m.9 0l19 -10.45" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M22.9 83.64H77.3m.9 0l19 -10.45" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M22.9 91.64H77.3m.9 0l19 -10.45" fill="none" stroke="#453f4a" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round" opacity=".43"/>
+  <path d="M24 68v31M76 69v30" fill="none" stroke="#EBC4F2" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <path d="M22 96h56l19 -10.45" fill="none" stroke="#534e55" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" opacity=".84"/>
+  <path d="M23 98h55l19 -10.45" fill="none" stroke="#EBC4F2" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+  <path d="M82 69.8l3-1.65v8l-3 1.65Z" fill="#39434f" stroke="#FFB4DE" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M83 70.8l1.2-.66v4l-1.2 .66Z" fill="#42DDE1"/>
+  <path d="M90 65.4l3-1.65v8l-3 1.65Z" fill="#39434f" stroke="#FFB4DE" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M91 66.4l1.2-.66v4l-1.2 .66Z" fill="#42DDE1"/>
+  <polygon points="19,67 50,49 71,38.55 100,56.55 81,67" fill="url(#library-animated-reading-room-roof)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="19,67 50,49 81,67" fill="url(#finish-library-animated-mint)" stroke="#231739" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M20 66L50 49l21 -10.45" fill="none" stroke="#EBC4F2" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round" opacity=".86"/>
+  <path d="M26 65.8L50 53l24 12.8" fill="none" stroke="#BAFFDB" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M59.3 54.4l21 -10.45" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M67.98 59.44l21 -10.45" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <path d="M74.8 63.4l21 -10.45" fill="none" stroke="#BA91FF" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+  <ellipse cx="50.0" cy="61" rx="3.2" ry="3.2" fill="url(#finish-library-animated-violet)" stroke="#EBC4F2" stroke-width="0.77" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M48 61h4" fill="none" stroke="#BAFFDB" stroke-width="0.72" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M45 99v-9a5 5 0 0 1 10 0v9Z" fill="#263846" stroke="#FFB4DE" stroke-width="1.13" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M47 98v-8a3 3 0 0 1 6 0v8Z" fill="#666064"/>
+  <path d="M50 89v9" fill="none" stroke="#374956" stroke-width="0.64" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M43 99h14l4 4v4h-22v-4Z" fill="#899084" stroke="#231739" stroke-width="0.78" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M43 99h14l4 4h-22Z" fill="#dcc6a0" stroke="#231739" stroke-width="0.57" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M39 105h22" fill="none" stroke="#dfcba7" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28 93v-13.75a5.25 5.25 0 0 1 10.5 0v13.75Z" fill="#253a47" stroke="#EBC4F2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30.205 91.4v-12.15a3.045 3.045 0 0 1 6.09 0v12.15Z" fill="#dc9b7c" opacity=".78"/>
+  <path d="M33.25 75v18M28 85.02h10.5" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M27 93h12.5" fill="none" stroke="#EBC4F2" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="30" y="86" width="1.6" height="5" fill="#f0ce99"/>
+  <rect x="32" y="85" width="1.6" height="6" fill="url(#finish-library-animated-pink)"/>
+  <rect x="34" y="86" width="1.6" height="5" fill="#a2b9a2"/>
+  <path d="M61 93v-13.75a5.25 5.25 0 0 1 10.5 0v13.75Z" fill="#253a47" stroke="#EBC4F2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M63.205 91.4v-12.15a3.045 3.045 0 0 1 6.09 0v12.15Z" fill="#dc9b7c" opacity=".78"/>
+  <path d="M66.25 75v18M61 85.02h10.5" fill="none" stroke="#292447" stroke-width="0.66" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M60 93h12.5" fill="none" stroke="#EBC4F2" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="63" y="86" width="1.6" height="5" fill="#f0ce99"/>
+  <rect x="65" y="85" width="1.6" height="6" fill="url(#finish-library-animated-pink)"/>
+  <rect x="67" y="86" width="1.6" height="5" fill="#a2b9a2"/>
+  <path d="M22 95h56l19-10.45" fill="none" stroke="#f4d0a8" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="42.0" y="68" width="16" height="11" fill="url(#finish-library-animated-violet)" stroke="#EBC4F2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" rx="2"/>
+  <path d="M44.5 70q3-1 5.5 1q2.5-2 5.5-1v5.5q-3-1-5.5 1q-2.5-2-5.5-1Z" fill="#FFFFB1" stroke="#231739" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 71v5.5m-4-3h2m4 0h2" fill="none" stroke="#ae7769" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M41 83h3v7h-3Z" fill="url(#finish-library-animated-pink)" stroke="#231739" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M40.4 83l2.1-2 2.1 2m-2.1 2v3" fill="none" stroke="#ffdfa1" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M59 83h3v7h-3Z" fill="url(#finish-library-animated-pink)" stroke="#231739" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M58.4 83l2.1-2 2.1 2m-2.1 2v3" fill="none" stroke="#ffdfa1" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="59,79.56 59.3312,80.6688 60.44,81 59.3312,81.3312 59,82.44 58.6688,81.3312 57.56,81 58.6688,80.6688" fill="#ffe7a2" opacity=".76"><animate attributeName="opacity" values=".76;.24;.95;.76" dur="6.2s" repeatCount="indefinite"/></polygon>
+  <!-- Foreground grasses and small glints on the approach -->
+  <path d="M7 111q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M7 109l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 117q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 115l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 119q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 117l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 124q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 122l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 120q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M93 118l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 113q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 111l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 104q-1-3-3-4m3 4v-5m0 5q2-4 4-5" fill="none" stroke="#38516C" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121 102l1-2m-5 2l-1-1" fill="none" stroke="#9EBCB8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 117l5 1-3 1-5-1Zm73 1l4-1 3 1-5 2Zm18-21 4-1 2 1-3 1Z" fill="#98AABC" stroke="#51687A" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M9 115h.6m11 7h.6m83-3h.7m18-8h.6" fill="none" stroke="#efd6a5" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".78"/>
 </svg>

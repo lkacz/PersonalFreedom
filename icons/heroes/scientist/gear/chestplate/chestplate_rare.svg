@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
 <defs>
 <linearGradient id="scientist_chestplate_surface" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#aad8f0"/>
-  <stop offset="50%" stop-color="#6f99b9"/>
-  <stop offset="100%" stop-color="#344d60"/>
+  <stop offset="0%" stop-color="#B0FFFF"/>
+  <stop offset="50%" stop-color="#01CFEC"/>
+  <stop offset="100%" stop-color="#20216E"/>
 </linearGradient>
 <linearGradient id="scientist_chestplate_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#bcfcf4"/>
-  <stop offset="50%" stop-color="#469db2"/>
-  <stop offset="100%" stop-color="#344d60"/>
+  <stop offset="0%" stop-color="#AAFDE0"/>
+  <stop offset="50%" stop-color="#00CC92"/>
+  <stop offset="100%" stop-color="#103956"/>
 </linearGradient>
 <linearGradient id="scientist_chestplate_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#75889b"/>
-  <stop offset="50%" stop-color="#344d60"/>
-  <stop offset="100%" stop-color="#152636"/>
+  <stop offset="0%" stop-color="#00BB87"/>
+  <stop offset="50%" stop-color="#065E5E"/>
+  <stop offset="100%" stop-color="#1C164C"/>
 </linearGradient>
 <radialGradient id="scientist_chestplate_lens" cx="36%" cy="28%" r="77%">
-  <stop offset="0%" stop-color="#f5fff3"/>
-  <stop offset="33%" stop-color="#64b9f4"/>
-  <stop offset="67%" stop-color="#344d60"/>
-  <stop offset="100%" stop-color="#152636"/>
+  <stop offset="0%" stop-color="#DFFFFF"/>
+  <stop offset="33%" stop-color="#1DFFFD"/>
+  <stop offset="67%" stop-color="#1A378E"/>
+  <stop offset="100%" stop-color="#22105A"/>
 </radialGradient>
 <linearGradient id="scientist_chestplate_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#64b9f4"/>
-  <stop offset="50%" stop-color="#75889b"/>
-  <stop offset="100%" stop-color="#344d60"/>
+  <stop offset="0%" stop-color="#AAFDE0"/>
+  <stop offset="50%" stop-color="#00C38C"/>
+  <stop offset="100%" stop-color="#103956"/>
 </linearGradient>
 <linearGradient id="scientist_chestplate_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#bcfcf4"/>
-  <stop offset="50%" stop-color="#64b9f4"/>
-  <stop offset="100%" stop-color="#344d60"/>
+  <stop offset="0%" stop-color="#AAFDE0"/>
+  <stop offset="50%" stop-color="#35F7B4"/>
+  <stop offset="100%" stop-color="#103956"/>
 </linearGradient>
 <linearGradient id="scientist_chestplate_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ecf7dd"/>
-  <stop offset="50%" stop-color="#b2d8d1"/>
-  <stop offset="100%" stop-color="#467684"/>
+  <stop offset="0%" stop-color="#B0FFFF"/>
+  <stop offset="50%" stop-color="#03EDF7"/>
+  <stop offset="100%" stop-color="#20216E"/>
 </linearGradient>
 <linearGradient id="scientist_chestplate_paper" x1="0%" y1="0%" x2="95%" y2="65%">
   <stop offset="0%" stop-color="#ffefd0"/>
@@ -43,31 +43,31 @@
 </linearGradient>
 </defs>
 <g id="chestplate_rare">
-<path d="M74 77 L82 72 100 72 113 79 118 91 113 105 108 118 110 131 103 141 88 147 70 140 70 126 64 111 61 91Z" fill="url(#scientist_chestplate_surface)" stroke="#152636" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M64 87 L79 78 91 88 92 99 82 113 71 111Z" fill="url(#scientist_chestplate_cloak)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M95 83 L105 77 114 85 113 94 104 99 94 96Z" fill="url(#scientist_chestplate_shadow)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M68 113 L80 118 86 133 81 141 72 137Z" fill="url(#scientist_chestplate_shadow)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M88 128 L107 111 104 128 98 138 88 143Z" fill="url(#scientist_chestplate_cloak)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M74 77 L82 72 100 72 113 79 118 91 113 105 108 118 110 131 103 141 88 147 70 140 70 126 64 111 61 91Z" fill="url(#scientist_chestplate_surface)" stroke="#2D0358" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 87 L79 78 91 88 92 99 82 113 71 111Z" fill="url(#scientist_chestplate_cloak)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M95 83 L105 77 114 85 113 94 104 99 94 96Z" fill="url(#scientist_chestplate_shadow)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M68 113 L80 118 86 133 81 141 72 137Z" fill="url(#scientist_chestplate_shadow)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M88 128 L107 111 104 128 98 138 88 143Z" fill="url(#scientist_chestplate_cloak)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M69 85 l10 -5 6 4 M96 88 l8 -5 m-5 5 8 -5" fill="none" stroke="#d9ecee" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M83 112 l8 -9 11 1 -2 7 -12 12Z" fill="url(#scientist_chestplate_enamel)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M98 116 l9 -9 m-10 14 9 -9" fill="none" stroke="#64b9f4" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M71 131 l9 2 -1 5 -8 -2Z" fill="url(#scientist_chestplate_inlay)" stroke="#152636" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M83 112 l8 -9 11 1 -2 7 -12 12Z" fill="url(#scientist_chestplate_enamel)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M98 116 l9 -9 m-10 14 9 -9" fill="none" stroke="#8BFFFE" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M71 131 l9 2 -1 5 -8 -2Z" fill="url(#scientist_chestplate_inlay)" stroke="#2D0358" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(75 106) scale(0.65)">
-<ellipse cx="0" cy="0" rx="5.4" ry="2.1" fill="none" stroke="#64b9f4" stroke-width="0.8"/>
+<ellipse cx="0" cy="0" rx="5.4" ry="2.1" fill="none" stroke="#8BFFFE" stroke-width="0.8"/>
 <g transform="rotate(58)">
-<ellipse cx="0" cy="0" rx="5.4" ry="2.1" fill="none" stroke="#64b9f4" stroke-width="0.8"/>
+<ellipse cx="0" cy="0" rx="5.4" ry="2.1" fill="none" stroke="#8BFFFE" stroke-width="0.8"/>
 </g>
 <g transform="rotate(-58)">
 <ellipse cx="0" cy="0" rx="5.4" ry="2.1" fill="none" stroke="#d9ecee" stroke-width="0.7"/>
 </g>
-<ellipse cx="0" cy="0" rx="1.3" ry="1.3" fill="#bcfcf4" stroke="none" stroke-width="1"/>
+<ellipse cx="0" cy="0" rx="1.3" ry="1.3" fill="#ACFDE0" stroke="none" stroke-width="1"/>
 </g>
-<path d="M69 80 L64 79 59 90 61 96 67 90Z" fill="url(#scientist_chestplate_cloak)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M69 80 L64 79 59 90 61 96 67 90Z" fill="url(#scientist_chestplate_cloak)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(180 0) scale(-1 1)">
-<path d="M69 80 L64 79 59 90 61 96 67 90Z" fill="url(#scientist_chestplate_cloak)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M69 80 L64 79 59 90 61 96 67 90Z" fill="url(#scientist_chestplate_cloak)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<path d="M110 91 l9 -5 -2 13 -7 5Z" fill="url(#scientist_chestplate_enamel)" stroke="#152636" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="114" cy="94" rx="2.5" ry="2.5" fill="#152636" stroke="#75889b" stroke-width="0.55"/>
+<path d="M110 91 l9 -5 -2 13 -7 5Z" fill="url(#scientist_chestplate_enamel)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="114" cy="94" rx="2.5" ry="2.5" fill="#2D0358" stroke="#00B9E4" stroke-width="0.55"/>
 <ellipse cx="114" cy="94" rx="1.5" ry="1.5" fill="url(#scientist_chestplate_lens)" stroke="none" stroke-width="1"/>
 <path d="M71 117 l4 2 m-3 1 4 2" fill="none" stroke="#d9ecee" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
 </g>

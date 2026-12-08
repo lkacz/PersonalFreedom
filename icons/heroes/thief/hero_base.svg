@@ -3,21 +3,21 @@
     <!-- Night patrol uniform. The closed balaclava leaves the expression to the equipped hood. -->
     <defs>
     <linearGradient id="patrolInk" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#424958"/>
-      <stop offset="33%" stop-color="#232a39"/>
-      <stop offset="67%" stop-color="#101724"/>
-      <stop offset="100%" stop-color="#282730"/>
+      <stop offset="0%" stop-color="#4F5274"/>
+      <stop offset="33%" stop-color="#292946"/>
+      <stop offset="67%" stop-color="#171727"/>
+      <stop offset="100%" stop-color="#29243D"/>
     </linearGradient>
     <linearGradient id="patrolSilk" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#59616b"/>
-      <stop offset="50%" stop-color="#313542"/>
-      <stop offset="100%" stop-color="#161b27"/>
+      <stop offset="0%" stop-color="#6A5984"/>
+      <stop offset="50%" stop-color="#40364F"/>
+      <stop offset="100%" stop-color="#222337"/>
     </linearGradient>
     <linearGradient id="patrolSteel" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#6b7583"/>
-      <stop offset="33%" stop-color="#b4c1c8"/>
-      <stop offset="67%" stop-color="#575967"/>
-      <stop offset="100%" stop-color="#303441"/>
+      <stop offset="0%" stop-color="#4F7996"/>
+      <stop offset="33%" stop-color="#8FE8E2"/>
+      <stop offset="67%" stop-color="#495577"/>
+      <stop offset="100%" stop-color="#30344F"/>
     </linearGradient>
     <linearGradient id="patrolMask" x1="0%" y1="0%" x2="95%" y2="84%">
       <stop offset="0%" stop-color="#434452"/>

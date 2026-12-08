@@ -1,50 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothsgauntletsuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#526679"/>
-      <stop offset="33%" stop-color="#32455b"/>
-      <stop offset="67%" stop-color="#1d2b3e"/>
-      <stop offset="100%" stop-color="#273647"/>
+      <stop offset="0%" stop-color="#FFA2CF"/>
+      <stop offset="33%" stop-color="#E40075"/>
+      <stop offset="67%" stop-color="#490C60"/>
+      <stop offset="100%" stop-color="#9E0873"/>
     </linearGradient>
     <linearGradient id="ateliermetalsgauntletsuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#714f3e"/>
-      <stop offset="25%" stop-color="#d1ab6f"/>
-      <stop offset="50%" stop-color="#f4ddaa"/>
-      <stop offset="75%" stop-color="#a77754"/>
-      <stop offset="100%" stop-color="#58473f"/>
+      <stop offset="0%" stop-color="#B50476"/>
+      <stop offset="25%" stop-color="#FF3C93"/>
+      <stop offset="50%" stop-color="#FFB4DA"/>
+      <stop offset="75%" stop-color="#EC0073"/>
+      <stop offset="100%" stop-color="#9E0873"/>
     </linearGradient>
     <linearGradient id="atelieredgesgauntletsuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#e1e6dd"/>
-      <stop offset="33%" stop-color="#a9c1c8"/>
-      <stop offset="67%" stop-color="#58788b"/>
-      <stop offset="100%" stop-color="#334256"/>
+      <stop offset="0%" stop-color="#FFB4DA"/>
+      <stop offset="33%" stop-color="#FF4A9B"/>
+      <stop offset="67%" stop-color="#D70078"/>
+      <stop offset="100%" stop-color="#9E0873"/>
     </linearGradient>
     <linearGradient id="atelierliningsgauntletsuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#4c7864"/>
-      <stop offset="50%" stop-color="#4e414b"/>
-      <stop offset="100%" stop-color="#332f3d"/>
+      <stop offset="0%" stop-color="#0081D1"/>
+      <stop offset="50%" stop-color="#1F2574"/>
+      <stop offset="100%" stop-color="#23064D"/>
     </linearGradient>
     <linearGradient id="atelierleathersgauntletsuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#815c4e"/>
-      <stop offset="50%" stop-color="#523c37"/>
-      <stop offset="100%" stop-color="#372e31"/>
+      <stop offset="0%" stop-color="#0081D1"/>
+      <stop offset="50%" stop-color="#1E297A"/>
+      <stop offset="100%" stop-color="#23064D"/>
     </linearGradient>
   </defs>
 
   <g id="gauntlets_uncommon">
     <!-- Articulated hull-worker grips -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M52 119 L61 118 64 124 62 133 63 138 60 141 54 141 51 136 51 129Z" fill="url(#atelierleathersgauntletsuncommon)" stroke="#1a2431" stroke-width="1.1"/>
+      <path d="M52 119 L61 118 64 124 62 133 63 138 60 141 54 141 51 136 51 129Z" fill="url(#atelierleathersgauntletsuncommon)" stroke="#2D0357" stroke-width="1.1"/>
       <path d="M51 119 Q56 115 62 119 L63 124 60 128 52 127Z" fill="url(#atelierclothsgauntletsuncommon)" stroke="url(#ateliermetalsgauntletsuncommon)" stroke-width="0.9"/>
-      <path d="M52 127 L60 128 59 134 54 135 51 132Z" fill="url(#atelieredgesgauntletsuncommon)" stroke="#1a2431" stroke-width="0.75"/>
+      <path d="M52 127 L60 128 59 134 54 135 51 132Z" fill="url(#atelieredgesgauntletsuncommon)" stroke="#2D0357" stroke-width="0.75"/>
       <path d="M52 122 L60 121 M54 136 L55 139 M57 136 L58 139" fill="none" stroke="url(#ateliermetalsgauntletsuncommon)" stroke-width="0.85"/>
-      <circle cx="58" cy="125" r="0.9" fill="#99c99c"/>
+      <circle cx="58" cy="125" r="0.9" fill="#00E69D"/>
       <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M52 119 L61 118 64 124 62 133 63 138 60 141 54 141 51 136 51 129Z" fill="url(#atelierleathersgauntletsuncommon)" stroke="#1a2431" stroke-width="1.1"/>
+        <path d="M52 119 L61 118 64 124 62 133 63 138 60 141 54 141 51 136 51 129Z" fill="url(#atelierleathersgauntletsuncommon)" stroke="#2D0357" stroke-width="1.1"/>
         <path d="M51 119 Q56 115 62 119 L63 124 60 128 52 127Z" fill="url(#atelierclothsgauntletsuncommon)" stroke="url(#ateliermetalsgauntletsuncommon)" stroke-width="0.9"/>
-        <path d="M52 127 L60 128 59 134 54 135 51 132Z" fill="url(#atelieredgesgauntletsuncommon)" stroke="#1a2431" stroke-width="0.75"/>
+        <path d="M52 127 L60 128 59 134 54 135 51 132Z" fill="url(#atelieredgesgauntletsuncommon)" stroke="#2D0357" stroke-width="0.75"/>
         <path d="M52 122 L60 121 M54 136 L55 139 M57 136 L58 139" fill="none" stroke="url(#ateliermetalsgauntletsuncommon)" stroke-width="0.85"/>
-        <circle cx="58" cy="125" r="0.9" fill="#99c99c"/>
+        <circle cx="58" cy="125" r="0.9" fill="#00E69D"/>
       </g>
       <path d="M53 118 L57 114 60 118 57 121Z" fill="url(#atelierliningsgauntletsuncommon)" stroke="url(#ateliermetalsgauntletsuncommon)" stroke-width="0.7"/>
       <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">

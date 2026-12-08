@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
   <defs>
     <linearGradient id="watchVelvet" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#42606b"/>
-      <stop offset="33%" stop-color="#263d4c"/>
-      <stop offset="67%" stop-color="#17263a"/>
-      <stop offset="100%" stop-color="#322b3c"/>
+      <stop offset="0%" stop-color="#627C9B"/>
+      <stop offset="33%" stop-color="#374967"/>
+      <stop offset="67%" stop-color="#273550"/>
+      <stop offset="100%" stop-color="#322540"/>
     </linearGradient>
     <linearGradient id="watchBrass" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#744432"/>
-      <stop offset="33%" stop-color="#f2cd84"/>
-      <stop offset="67%" stop-color="#aa6f48"/>
-      <stop offset="100%" stop-color="#533d3e"/>
+      <stop offset="0%" stop-color="#7E4636"/>
+      <stop offset="33%" stop-color="#FFE86F"/>
+      <stop offset="67%" stop-color="#C58354"/>
+      <stop offset="100%" stop-color="#574054"/>
     </linearGradient>
     <linearGradient id="watchLapel" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#a76e58"/>
-      <stop offset="50%" stop-color="#744449"/>
-      <stop offset="100%" stop-color="#382c40"/>
+      <stop offset="0%" stop-color="#CD728F"/>
+      <stop offset="50%" stop-color="#835279"/>
+      <stop offset="100%" stop-color="#40294A"/>
     </linearGradient>
     <linearGradient id="watchShirt" x1="0%" y1="0%" x2="95%" y2="84%">
       <stop offset="0%" stop-color="#ece1bb"/>
@@ -54,9 +54,9 @@
       <stop offset="100%" stop-color="#111115"/>
     </linearGradient>
     <linearGradient id="sashSilk" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#808090" stop-opacity="0.3"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#1a1a20" stop-opacity="0.2"/>
+      <stop offset="0%" stop-color="#6A4D7B" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#C99BBF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#252440" stop-opacity="0.2"/>
     </linearGradient>
     <linearGradient id="goldBuckle" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#e0e0e8"/>
@@ -77,18 +77,18 @@
       <stop offset="100%" style="stop-color:#6b7085"/>
     </linearGradient>
     <linearGradient id="cyberJoint" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#555870"/>
-      <stop offset="50%" style="stop-color:#787c96"/>
-      <stop offset="100%" style="stop-color:#555870"/>
+      <stop offset="0%" style="stop-color:#355A77"/>
+      <stop offset="50%" style="stop-color:#678EC7"/>
+      <stop offset="100%" style="stop-color:#355A77"/>
     </linearGradient>
     <linearGradient id="cyberFoot" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" style="stop-color:#70748a"/>
       <stop offset="100%" style="stop-color:#4a4e64"/>
     </linearGradient>
     <linearGradient id="pistonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#c0c4d4"/>
-      <stop offset="50%" style="stop-color:#e0e2ee"/>
-      <stop offset="100%" style="stop-color:#c0c4d4"/>
+      <stop offset="0%" style="stop-color:#7398BF"/>
+      <stop offset="50%" style="stop-color:#AEFCF7"/>
+      <stop offset="100%" style="stop-color:#7398BF"/>
     </linearGradient>
     <!-- Hair -->
     <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">

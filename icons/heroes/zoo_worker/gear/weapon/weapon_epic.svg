@@ -2,36 +2,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothzweaponepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#b2b68b"/>
-      <stop offset="50%" stop-color="#708766"/>
-      <stop offset="100%" stop-color="#475f54"/>
+      <stop offset="0%" stop-color="#FFC6E4"/>
+      <stop offset="50%" stop-color="#E80074"/>
+      <stop offset="100%" stop-color="#531068"/>
     </linearGradient>
     <linearGradient id="ateliermetalzweaponepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#916245"/>
-      <stop offset="33%" stop-color="#ddb478"/>
-      <stop offset="67%" stop-color="#f6dfaa"/>
-      <stop offset="100%" stop-color="#97704b"/>
+      <stop offset="0%" stop-color="#B54532"/>
+      <stop offset="33%" stop-color="#FFED0C"/>
+      <stop offset="67%" stop-color="#FFF7A0"/>
+      <stop offset="100%" stop-color="#C1542A"/>
     </linearGradient>
     <linearGradient id="atelieredgezweaponepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#d8e1d3"/>
-      <stop offset="50%" stop-color="#a0b0aa"/>
-      <stop offset="100%" stop-color="#637e78"/>
+      <stop offset="0%" stop-color="#FFD8EF"/>
+      <stop offset="50%" stop-color="#FE006E"/>
+      <stop offset="100%" stop-color="#A90674"/>
     </linearGradient>
 
     <linearGradient id="atelierleatherzweaponepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#aa7e52"/>
-      <stop offset="50%" stop-color="#805a3b"/>
-      <stop offset="100%" stop-color="#4a3830"/>
+      <stop offset="0%" stop-color="#F1A213"/>
+      <stop offset="50%" stop-color="#B64731"/>
+      <stop offset="100%" stop-color="#521748"/>
     </linearGradient>
   </defs>
   <defs>
     <linearGradient id="e_body" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#96a8ad"/>
-      <stop offset="100%" stop-color="#65767b"/>
+      <stop offset="0%" stop-color="#FFC6E4"/>
+      <stop offset="100%" stop-color="#531068"/>
     </linearGradient>
     <radialGradient id="e_core" cx="50%" cy="50%" r="58%">
-      <stop offset="0%" stop-color="#eed8f2" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#9C27B0" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ECD9FF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#8844EF" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
@@ -42,15 +42,15 @@
   <g id="weapon_epic" transform="translate(90 122) scale(1.0) translate(-90 -122)">
     <!-- Rescue rope launcher -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M108 138 L107 134 114 103 118 103 118 108 113 133 111 138Z" fill="url(#atelierleatherzweaponepic)" stroke="#463e35" stroke-width="1"/>
-      <path d="M110 119 L113 109 121 107 125 111 120 120 115 125 110 124Z" fill="url(#atelierclothzweaponepic)" stroke="#384b45" stroke-width="1.1"/>
+      <path d="M108 138 L107 134 114 103 118 103 118 108 113 133 111 138Z" fill="url(#atelierleatherzweaponepic)" stroke="#6126BD" stroke-width="1"/>
+      <path d="M110 119 L113 109 121 107 125 111 120 120 115 125 110 124Z" fill="url(#atelierclothzweaponepic)" stroke="#008E6F" stroke-width="1.1"/>
       <circle cx="119" cy="114" r="5.1" fill="url(#atelierleatherzweaponepic)" stroke="url(#ateliermetalzweaponepic)" stroke-width="1.2"/>
       <circle cx="119" cy="114" r="3.8" fill="url(#atelierclothzweaponepic)" stroke="url(#ateliermetalzweaponepic)" stroke-width="0.75"/>
-      <circle cx="119" cy="114" r="2" fill="url(#ateliermetalzweaponepic)" stroke="#463e35" stroke-width="0.65"/>
-      <path d="M115 107 L118 99 124 97 127 100 124 104 118 107Z" fill="url(#atelieredgezweaponepic)" stroke="#384b45" stroke-width="0.9"/>
+      <circle cx="119" cy="114" r="2" fill="url(#ateliermetalzweaponepic)" stroke="#6126BD" stroke-width="0.65"/>
+      <path d="M115 107 L118 99 124 97 127 100 124 104 118 107Z" fill="url(#atelieredgezweaponepic)" stroke="#008E6F" stroke-width="0.9"/>
       <path d="M119 99 Q113 91 119 89 Q125 88 126 94 Q127 98 123 101" fill="none" stroke="url(#ateliermetalzweaponepic)" stroke-width="1.4"/>
       <path d="M117 116 Q122 121 125 125 Q130 133 124 135 Q120 136 120 131" fill="none" stroke="url(#ateliermetalzweaponepic)" stroke-width="1.1"/>
-      <path d="M108.2 121.5 L113.4 121.3 113 128 110 131 107.5 129Z" fill="url(#atelierleatherzweaponepic)" stroke="#463e35" stroke-width="0.7"/>
+      <path d="M108.2 121.5 L113.4 121.3 113 128 110 131 107.5 129Z" fill="url(#atelierleatherzweaponepic)" stroke="#6126BD" stroke-width="0.7"/>
       <path d="M108.8 124 L112.2 122.8 M108.5 127 L112 125.5" fill="none" stroke="url(#ateliermetalzweaponepic)" stroke-width="0.8"/>
     </g>
 

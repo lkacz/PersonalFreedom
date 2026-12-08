@@ -1,154 +1,126 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Training Ground Level 3 - Futuristic VR Combat Simulator -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Training Ground, level 3</title>
   <defs>
-    <linearGradient id="holoFloor" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#1A1A1A"/>
-      <stop offset="50%" style="stop-color:#263238"/>
-      <stop offset="100%" style="stop-color:#1A1A1A"/>
+    <linearGradient id="city-training_ground-sky" x2="0" y2="1">
+      <stop stop-color="#45426B"/>
+      <stop offset=".68" stop-color="#A3C6CB"/>
+      <stop offset="1" stop-color="#ADC9C9"/>
     </linearGradient>
-    <linearGradient id="techWall" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#263238"/>
-      <stop offset="50%" style="stop-color:#37474F"/>
-      <stop offset="100%" style="stop-color:#263238"/>
-    </linearGradient>
-    <radialGradient id="holoField" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#00E5FF" stop-opacity="0.3"/>
-      <stop offset="100%" style="stop-color:#00E5FF" stop-opacity="0"/>
+    <radialGradient id="city-training_ground-dawn" gradientUnits="userSpaceOnUse" cx="26" cy="30" r="32">
+      <stop stop-color="#C4ECEB" stop-opacity=".63"/>
+      <stop offset=".45" stop-color="#D7FBF3" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="energyCore" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#E040FB" stop-opacity="0.8"/>
-      <stop offset="100%" style="stop-color:#7C4DFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#4da6ff"/>
-      <stop offset="100%" style="stop-color:#87ceeb"/>
+    <linearGradient id="city-training_ground-grass" x2="0" y2="1">
+      <stop stop-color="#788F98"/>
+      <stop offset="1" stop-color="#42586B"/>
     </linearGradient>
-    <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#7cb342"/>
-      <stop offset="100%" style="stop-color:#558b2f"/>
+    <linearGradient id="city-training_ground-sandstone" x2=".95" y2="1">
+      <stop stop-color="#BA91FF"/>
+      <stop offset=".6" stop-color="#754ACD"/>
+      <stop offset="1" stop-color="#240046"/>
     </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="finish-training-ground-l3-lavender" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#E4D6FF"/><stop offset=".34" stop-color="#9E82C9"/><stop offset=".68" stop-color="#655294"/><stop offset="1" stop-color="#40366C"/></linearGradient>
+    <linearGradient id="finish-training-ground-l3-lemon" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFFFD6"/><stop offset=".34" stop-color="#FFFB00"/><stop offset=".68" stop-color="#EEA328"/><stop offset="1" stop-color="#B45D44"/></linearGradient>
+    <linearGradient id="finish-training-ground-l3-mint" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BAFFDB"/><stop offset=".34" stop-color="#00F5A0"/><stop offset=".68" stop-color="#0E9A76"/><stop offset="1" stop-color="#196764"/></linearGradient>
+    <linearGradient id="finish-training-ground-l3-pink" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFD0E4"/><stop offset=".34" stop-color="#FF006E"/><stop offset=".68" stop-color="#AA176B"/><stop offset="1" stop-color="#742854"/></linearGradient>
+    <linearGradient id="finish-training-ground-l3-violet" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#BA91FF"/><stop offset=".34" stop-color="#754ACD"/><stop offset=".68" stop-color="#403178"/><stop offset="1" stop-color="#240046"/></linearGradient>
   </defs>
-  
-  <!-- Background: Blue sky -->
-  <rect width="128" height="128" fill="url(#sky)"/>
-  
-  <!-- Distant hills -->
-  <path d="M-10,78 Q30,65 64,72 Q98,79 138,68 L138,88 L-10,88 Z" fill="#8bc34a" opacity="0.6"/>
-  
-  <!-- Main ground -->
-  <path d="M-10,128 L-10,88 Q30,82 64,85 Q98,88 138,82 L138,128 Z" fill="url(#grass)"/>
-  
-  <!-- Holographic arena platform -->
-  <ellipse cx="64" cy="100" rx="58" ry="22" fill="url(#holoFloor)"/>
-  <ellipse cx="64" cy="100" rx="54" ry="20" fill="none" stroke="#00E5FF" stroke-width="1" opacity="0.6"/>
-  <ellipse cx="64" cy="100" rx="48" ry="18" fill="url(#holoField)"/>
-  
-  <!-- Grid lines on floor -->
-  <g stroke="#00E5FF" stroke-width="0.5" opacity="0.3">
-    <line x1="20" y1="100" x2="108" y2="100"/>
-    <line x1="64" y1="80" x2="64" y2="120"/>
-    <line x1="30" y1="88" x2="98" y2="112"/>
-    <line x1="30" y1="112" x2="98" y2="88"/>
+  <g>
+    <rect width="128" height="128" fill="url(#city-training_ground-sky)"/>
+    <rect width="128" height="75" fill="url(#city-training_ground-dawn)"/>
+    <path d="M0 56Q24 47 42 56t27 3q17-6 28-2t31-5v7q-20 8-33 5t-29 1q-13 3-30-4T0 63Z" fill="#CBEBEC" opacity=".48"/>
+    <path d="M0 75 13 61l16-9 12 7 11 2 17 10 14-8 12-11 13-6 20 13v36H0Z" fill="#8DA7B5"/>
+    <path d="M17 60l12-8 12 7 11 2-11 2-10-4-7 4Zm77-7 14-7 16 11-13-3-7 3Z" fill="#B7D1CF" opacity=".78"/>
+    <path d="M0 84Q15 69 37 75q20 10 37-3t54 4v36H0Z" fill="#678897"/>
+    <path d="M0 95q22-15 41-15t33 1q22-7 54 4v43H0Z" fill="url(#city-training_ground-grass)"/>
+    <path d="M2 93q18-10 34-10m58 0q16-2 30 3" fill="none" stroke="#AEC2C4" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 118q27-13 55-8 21 4 43-1 16-4 30-1v20H0Z" fill="#344260" opacity=".55"/>
+    <path d="M3 108l8-2 6 1m87-4l8-2 12 1M9 115l6-1m83 1l5-1m12 6 6-1" fill="none" stroke="#9BB6BC" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity=".66"/>
+    <g transform="translate(2 65) scale(0.72)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(10 73) scale(0.56)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(111 65) scale(0.8)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(122 75) scale(0.48)">
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
   </g>
-  
-  <!-- Energy pylons - left -->
-  <rect x="8" y="50" width="6" height="46" fill="url(#techWall)" rx="1"/>
-  <rect x="6" y="46" width="10" height="6" fill="#37474F"/>
-  <circle cx="11" cy="52" r="3" fill="#00E5FF" filter="url(#glow)"/>
-  <line x1="11" y1="58" x2="11" y2="92" stroke="#00E5FF" stroke-width="1" opacity="0.5"/>
-  
-  <!-- Energy pylons - right -->
-  <rect x="114" y="50" width="6" height="46" fill="url(#techWall)" rx="1"/>
-  <rect x="112" y="46" width="10" height="6" fill="#37474F"/>
-  <circle cx="117" cy="52" r="3" fill="#00E5FF" filter="url(#glow)"/>
-  <line x1="117" y1="58" x2="117" y2="92" stroke="#00E5FF" stroke-width="1" opacity="0.5"/>
-  
-  <!-- Central hologram projector -->
-  <ellipse cx="64" cy="100" rx="12" ry="6" fill="#37474F"/>
-  <circle cx="64" cy="100" r="4" fill="url(#energyCore)"/>
-  
-  <!-- VR combat simulator pods - left -->
-  <rect x="16" y="68" width="20" height="24" fill="url(#techWall)" rx="3"/>
-  <rect x="18" y="72" width="16" height="16" fill="#1A1A1A" rx="2"/>
-  <ellipse cx="26" cy="80" rx="6" ry="7" fill="#00E5FF" opacity="0.2"/>
-  <!-- Holographic fighter in pod -->
-  <ellipse cx="26" cy="82" rx="3" ry="5" fill="#E040FB" opacity="0.6"/>
-  <circle cx="26" cy="76" r="2" fill="#E040FB" opacity="0.8"/>
-  
-  <!-- VR combat simulator pods - right -->
-  <rect x="92" y="68" width="20" height="24" fill="url(#techWall)" rx="3"/>
-  <rect x="94" y="72" width="16" height="16" fill="#1A1A1A" rx="2"/>
-  <ellipse cx="102" cy="80" rx="6" ry="7" fill="#00E5FF" opacity="0.2"/>
-  <!-- Holographic fighter in pod -->
-  <ellipse cx="102" cy="82" rx="3" ry="5" fill="#00E5FF" opacity="0.6"/>
-  <circle cx="102" cy="76" r="2" fill="#00E5FF" opacity="0.8"/>
-  
-  <!-- Floating holographic combat ring -->
-  <ellipse cx="64" cy="72" rx="24" ry="12" fill="none" stroke="#E040FB" stroke-width="1" opacity="0.6"/>
-  <ellipse cx="64" cy="72" rx="20" ry="10" fill="none" stroke="#7C4DFF" stroke-width="0.5" opacity="0.4"/>
-  
-  <!-- Holographic combatants -->
-  <g opacity="0.8">
-    <!-- Fighter 1 -->
-    <ellipse cx="52" cy="74" rx="4" ry="6" fill="#00E5FF"/>
-    <circle cx="52" cy="67" r="3" fill="#00E5FF"/>
-    <line x1="48" y1="72" x2="56" y2="70" stroke="#00E5FF" stroke-width="1"/>
-    
-    <!-- Fighter 2 -->
-    <ellipse cx="76" cy="74" rx="4" ry="6" fill="#E040FB"/>
-    <circle cx="76" cy="67" r="3" fill="#E040FB"/>
-    <line x1="72" y1="70" x2="80" y2="72" stroke="#E040FB" stroke-width="1"/>
+  <g>
+    <ellipse cx="65" cy="107" rx="53" ry="13" fill="#273d37" opacity=".53"/>
+    <path d="M15 92q9-22 52-24t49 26l-1 13q-13 16-58 14T12 106Z" fill="#322559" stroke="#231739" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 92q10-21 52-24t49 26q-1 19-48 21T15 92Z" fill="url(#city-training_ground-sandstone)" stroke="#231739" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26 92q16-14 46-14t32 17q-4 13-37 14T26 92Z" fill="#6363A5"/>
+    <path d="M21 91q8-11 28-15m-24 25q9 9 44 8m16-2q18-4 21-10" fill="none" stroke="#DBD4FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 108q9 8 22 9m3 1q14 2 24 2m7 0q21-2 32-8" fill="none" stroke="#96ECB3" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M46 97q1-12 21-13t19 10q-2 10-22 10t-18-7Z" fill="none" stroke="#C8FFD8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M65 86v15m-17-6 34-2" fill="none" stroke="#C8FFD8" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 77h11V52H18Z" fill="url(#finish-training-ground-l3-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M29 77l6-3V49l-6 3Z" fill="url(#finish-training-ground-l3-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 51l14 1 7-3v-4l-7 3-14-1Z" fill="url(#finish-training-ground-l3-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 69h9q3-10 14-10t15 8h7V53h-9v-5h-9v5h-9v-5h-9v5h-9Z" fill="url(#finish-training-ground-l3-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M78 76h10V50H78Z" fill="url(#finish-training-ground-l3-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M88 76l6-3V47l-6 3Z" fill="url(#finish-training-ground-l3-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M76 49l14 1 6-4v-4l-6 4-14-1Z" fill="url(#finish-training-ground-l3-mint)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19 54v20m60-22v21m-47-17h11m8-1h10m4 0h8" fill="none" stroke="#efcf98" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 58h6m-5 7h5m57-8h5m-6 8h6" fill="none" stroke="#847965" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 58v-20" fill="none" stroke="#2e4650" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="22" cy="38" r="1.35" fill="url(#finish-training-ground-l3-lemon)"/>
+    <path d="M22 39l15 -1l-4 4l4 4l-15 -1Z" fill="url(#finish-training-ground-l3-pink)" stroke="#231739" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M83 56v-20" fill="none" stroke="#2e4650" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="83" cy="36" r="1.35" fill="url(#finish-training-ground-l3-lemon)"/>
+    <path d="M83 37l-15 -1l4 4l-4 4l15 -1Z" fill="url(#finish-training-ground-l3-mint)" stroke="#231739" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M45 73h22V42H45Z" fill="url(#finish-training-ground-l3-lavender)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M67 73l11-6V36l-11 6Z" fill="url(#finish-training-ground-l3-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M43 40 56 24l20-4 9 15-16 9Z" fill="url(#finish-training-ground-l3-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M43 40l13-16 20-4-10 16Z" fill="url(#finish-training-ground-l3-mint)"/>
+    <path d="M43 40l13-16 13 20Z" fill="url(#finish-training-ground-l3-violet)" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M43 40l13-16 13 20m1-2 12-7" fill="none" stroke="#e6bb85" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 57v-8.5a4.5 4.5 0 0 1 9 0v8.5Z" fill="#334958" stroke="#e5c494" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50 64h12l-1 6-5 6-5-6Z" fill="url(#finish-training-ground-l3-pink)" stroke="#243c48" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M53 67l6 4m0-4-6 4" fill="none" stroke="#FFFDC7" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56 41v-20" fill="none" stroke="#2e4650" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="56" cy="21" r="1.35" fill="url(#finish-training-ground-l3-lemon)"/>
+    <path d="M56 22l-15 -1l4 4l-4 4l15 -1Z" fill="url(#finish-training-ground-l3-lemon)" stroke="#231739" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M85.95 87l-5.3999999999999995 17m9.9 -16l11.25 16" fill="none" stroke="#231739" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="90" cy="86" rx="9" ry="7.74" fill="#634443"/>
+    <ellipse cx="89.15" cy="85.5" rx="7.4" ry="6.364" fill="url(#finish-training-ground-l3-lemon)"/>
+    <ellipse cx="89.15" cy="85.5" rx="5.3999999999999995" ry="4.5" fill="url(#finish-training-ground-l3-pink)"/>
+    <ellipse cx="89.15" cy="85.5" rx="3.15" ry="2.61" fill="#FFFDC7"/>
+    <circle cx="89.15" cy="85.5" r="1.3499999999999999" fill="url(#finish-training-ground-l3-pink)"/>
+    <path d="M23.95 93l-5.3999999999999995 17m9.9 -16l11.25 16" fill="none" stroke="#231739" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="28" cy="92" rx="9" ry="7.74" fill="#634443"/>
+    <ellipse cx="27.15" cy="91.5" rx="7.4" ry="6.364" fill="url(#finish-training-ground-l3-lemon)"/>
+    <ellipse cx="27.15" cy="91.5" rx="5.3999999999999995" ry="4.5" fill="url(#finish-training-ground-l3-pink)"/>
+    <ellipse cx="27.15" cy="91.5" rx="3.15" ry="2.61" fill="#FFFDC7"/>
+    <circle cx="27.15" cy="91.5" r="1.3499999999999999" fill="url(#finish-training-ground-l3-pink)"/>
+    <path d="M74.4 88l-4.8 16m8.8 -15l10.0 15" fill="none" stroke="#231739" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="78" cy="87" rx="8" ry="6.88" fill="#634443"/>
+    <ellipse cx="77.15" cy="86.5" rx="6.4" ry="5.5040000000000004" fill="url(#finish-training-ground-l3-lemon)"/>
+    <ellipse cx="77.15" cy="86.5" rx="4.8" ry="4.0" fill="url(#finish-training-ground-l3-pink)"/>
+    <ellipse cx="77.15" cy="86.5" rx="2.8" ry="2.32" fill="#FFFDC7"/>
+    <circle cx="77.15" cy="86.5" r="1.2" fill="url(#finish-training-ground-l3-pink)"/>
+    <path d="M103 106h10l2 5h-13Z" fill="#977457" stroke="#231739" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M104 108l1-20m2 18 3-19m0 20 3-15" fill="none" stroke="#433d44" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M104 90 106 86l.5 4m4-1 2-4v4" fill="none" stroke="#E6DFFF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 110h14m-10 4h11m20 1h6" fill="none" stroke="#9a795d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  
-  <!-- Energy clash between fighters -->
-  <circle cx="64" cy="70" r="4" fill="#FFEB3B" opacity="0.5" filter="url(#glow)"/>
-  
-  <!-- Floating stats display -->
-  <rect x="32" y="36" width="28" height="16" fill="#00E5FF" opacity="0.2" rx="2"/>
-  <text x="36" y="44" font-size="4" fill="#00E5FF">PWR: 85</text>
-  <text x="36" y="50" font-size="4" fill="#00E5FF">DEF: 72</text>
-  
-  <rect x="68" y="36" width="28" height="16" fill="#E040FB" opacity="0.2" rx="2"/>
-  <text x="72" y="44" font-size="4" fill="#E040FB">PWR: 78</text>
-  <text x="72" y="50" font-size="4" fill="#E040FB">DEF: 89</text>
-  
-  <!-- Control tower -->
-  <rect x="52" y="22" width="24" height="12" fill="url(#techWall)" rx="2"/>
-  <rect x="56" y="24" width="16" height="8" fill="#1A1A1A"/>
-  <g fill="#00E5FF" opacity="0.8">
-    <rect x="58" y="26" width="4" height="2"/>
-    <rect x="64" y="26" width="4" height="2"/>
-    <rect x="58" y="28" width="6" height="2"/>
-    <rect x="66" y="28" width="4" height="2"/>
-  </g>
-  
-  <!-- Antenna array -->
-  <line x1="64" y1="18" x2="64" y2="24" stroke="#455A64" stroke-width="2"/>
-  <circle cx="64" cy="16" r="2" fill="#E040FB" filter="url(#glow)"/>
-  
-  <!-- Energy beams connecting pylons -->
-  <line x1="14" y1="52" x2="52" y2="72" stroke="#00E5FF" stroke-width="0.5" opacity="0.3"/>
-  <line x1="114" y1="52" x2="76" y2="72" stroke="#00E5FF" stroke-width="0.5" opacity="0.3"/>
-  
-  <!-- LED trim on arena -->
-  <ellipse cx="64" cy="100" rx="58" ry="22" fill="none" stroke="#E040FB" stroke-width="1" opacity="0.4"/>
-  
-  <!-- Floating tech particles -->
-  <g fill="#00E5FF" opacity="0.6">
-    <circle cx="40" cy="86" r="1"/>
-    <circle cx="88" cy="88" r="1"/>
-    <circle cx="64" cy="84" r="1"/>
-  </g>
-  <g fill="#E040FB" opacity="0.6">
-    <circle cx="56" cy="78" r="1"/>
-    <circle cx="72" cy="78" r="1"/>
+  <g>
+    <path d="M4 123l3-2m-1 4 4-2m9 2 4-3m1 3 2-4m87 3 3-4m-1 6 4-2m4 0 2-2" fill="none" stroke="#A2BFC0" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16" cy="123" r="1.05" fill="url(#finish-training-ground-l3-lemon)"/>
+    <circle cx="108" cy="124" r="1.0" fill="#FFFDC7"/>
+    <path d="M5 100l1-2m-2 1 4-1M118 96l1-3m-2 2 3-2" fill="none" stroke="#A5B6C5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>
