@@ -1,59 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
 <defs>
 <linearGradient id="scholar_helmet_surface" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#D3AEFF"/>
-  <stop offset="50%" stop-color="#6E2DD2"/>
-  <stop offset="100%" stop-color="#360669"/>
+  <stop offset="0%" stop-color="#868896"/>
+  <stop offset="50%" stop-color="#595b66"/>
+  <stop offset="100%" stop-color="#35373d"/>
 </linearGradient>
 <linearGradient id="scholar_helmet_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#6CFAC8"/>
-  <stop offset="50%" stop-color="#00D094"/>
-  <stop offset="100%" stop-color="#142C52"/>
+  <stop offset="0%" stop-color="#817e75"/>
+  <stop offset="50%" stop-color="#4f5357"/>
+  <stop offset="100%" stop-color="#33363b"/>
 </linearGradient>
 <linearGradient id="scholar_helmet_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#00B080"/>
-  <stop offset="50%" stop-color="#0E4258"/>
-  <stop offset="100%" stop-color="#210A49"/>
+  <stop offset="0%" stop-color="#474b4e"/>
+  <stop offset="50%" stop-color="#33363b"/>
+  <stop offset="100%" stop-color="#211f24"/>
 </linearGradient>
 <radialGradient id="scholar_helmet_lens" cx="36%" cy="28%" r="77%">
-  <stop offset="0%" stop-color="#FFBDDF"/>
-  <stop offset="33%" stop-color="#EE0072"/>
-  <stop offset="67%" stop-color="#4A0D62"/>
-  <stop offset="100%" stop-color="#31044F"/>
+  <stop offset="0%" stop-color="#8f8076"/>
+  <stop offset="33%" stop-color="#534b44"/>
+  <stop offset="67%" stop-color="#35373d"/>
+  <stop offset="100%" stop-color="#211f24"/>
 </radialGradient>
 <linearGradient id="scholar_helmet_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#6CFAC8"/>
-  <stop offset="50%" stop-color="#00AE7E"/>
-  <stop offset="100%" stop-color="#142C52"/>
+  <stop offset="0%" stop-color="#817e75"/>
+  <stop offset="50%" stop-color="#464a4e"/>
+  <stop offset="100%" stop-color="#33363b"/>
 </linearGradient>
 <linearGradient id="scholar_helmet_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#6CFAC8"/>
-  <stop offset="50%" stop-color="#00DB9B"/>
-  <stop offset="100%" stop-color="#142C52"/>
+  <stop offset="0%" stop-color="#817e75"/>
+  <stop offset="50%" stop-color="#52565a"/>
+  <stop offset="100%" stop-color="#33363b"/>
 </linearGradient>
 <linearGradient id="scholar_helmet_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#D3AEFF"/>
-  <stop offset="50%" stop-color="#7734DE"/>
-  <stop offset="100%" stop-color="#360669"/>
+  <stop offset="0%" stop-color="#868896"/>
+  <stop offset="50%" stop-color="#5e606c"/>
+  <stop offset="100%" stop-color="#35373d"/>
 </linearGradient>
 <linearGradient id="scholar_helmet_paper" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ffefd0"/>
-  <stop offset="50%" stop-color="#d3ac75"/>
-  <stop offset="100%" stop-color="#886448"/>
+  <stop offset="0%" stop-color="#968a79"/>
+  <stop offset="50%" stop-color="#706658"/>
+  <stop offset="100%" stop-color="#5c554a"/>
 </linearGradient>
 </defs>
 <g id="helmet_common">
-<path d="M68 45 Q67 27 80 22 96 15 109 26 L113 37 108 43 105 36 Q96 30 88 30 76 31 72 45Z" fill="url(#scholar_helmet_cloak)" stroke="#2D0357" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M69 38 Q85 24 106 29 l4 4 -4 3 Q89 29 70 42Z" fill="url(#scholar_helmet_inlay)" stroke="#2D0357" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M73 36 Q85 28 102 30" fill="none" stroke="#FFFB11" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M102 30 Q111 27 115 19 Q116 32 108 39 L104 38Z" fill="url(#scholar_helmet_inlay)" stroke="#2D0357" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="109" cy="34" rx="4" ry="4" fill="url(#scholar_helmet_shadow)" stroke="#FFE019" stroke-width="1"/>
+<path d="M68 45 Q67 27 80 22 96 15 109 26 L113 37 108 43 105 36 Q96 30 88 30 76 31 72 45Z" fill="url(#scholar_helmet_cloak)" stroke="#211f24" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M69 38 Q85 24 106 29 l4 4 -4 3 Q89 29 70 42Z" fill="url(#scholar_helmet_inlay)" stroke="#211f24" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M73 36 Q85 28 102 30" fill="none" stroke="#5f574b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M102 30 Q111 27 115 19 Q116 32 108 39 L104 38Z" fill="url(#scholar_helmet_inlay)" stroke="#211f24" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="109" cy="34" rx="4" ry="4" fill="url(#scholar_helmet_shadow)" stroke="#61594d" stroke-width="1"/>
 <ellipse cx="109" cy="34" rx="2" ry="2" fill="url(#scholar_helmet_lens)" stroke="none" stroke-width="1"/>
-<path d="M70 42 l-1 7 4 2 4 -7" fill="none" stroke="#FFE019" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70 42 l-1 7 4 2 4 -7" fill="none" stroke="#61594d" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(84 32) scale(0.52)">
-<ellipse cx="0" cy="0" rx="5.3" ry="5.3" fill="none" stroke="#FFE019" stroke-width="0.8"/>
-<path d="M0 -7 L1.6 -1.6 6 0 1.5 1.4 0 6 -1.6 1.4 -6 0 -1.4 -1.6Z" fill="#9C58FF" stroke="#2D0357" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="0" cy="0" rx="1.25" ry="1.25" fill="#FFF86B" stroke="none" stroke-width="1"/>
+<ellipse cx="0" cy="0" rx="5.3" ry="5.3" fill="none" stroke="#61594d" stroke-width="0.8"/>
+<path d="M0 -7 L1.6 -1.6 6 0 1.5 1.4 0 6 -1.6 1.4 -6 0 -1.4 -1.6Z" fill="#6f717f" stroke="#211f24" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="0" cy="0" rx="1.25" ry="1.25" fill="#7a6f60" stroke="none" stroke-width="1"/>
 </g>
 </g>
 </svg>

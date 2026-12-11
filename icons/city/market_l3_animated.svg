@@ -2,18 +2,18 @@
   <title>Market, level 3</title>
   <defs>
     <linearGradient id="city-market-sky" x2="0" y2="1">
-      <stop stop-color="#45426B"/>
-      <stop offset=".68" stop-color="#A3C6CB"/>
-      <stop offset="1" stop-color="#ADC9C9"/>
+      <stop stop-color="#489ED5"/>
+      <stop offset=".68" stop-color="#B9E6EE"/>
+      <stop offset="1" stop-color="#F4EDD1"/>
     </linearGradient>
     <radialGradient id="city-market-dawn" gradientUnits="userSpaceOnUse" cx="26" cy="30" r="32">
-      <stop stop-color="#C4ECEB" stop-opacity=".63"/>
-      <stop offset=".45" stop-color="#D7FBF3" stop-opacity=".34"/>
-      <stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/>
+      <stop stop-color="#FFF1C6" stop-opacity=".63"/>
+      <stop offset=".45" stop-color="#FFF0CB" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#FFF0CB" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="city-market-grass" x2="0" y2="1">
-      <stop stop-color="#788F98"/>
-      <stop offset="1" stop-color="#42586B"/>
+      <stop stop-color="#A2C67E"/>
+      <stop offset="1" stop-color="#56835C"/>
     </linearGradient>
     <linearGradient id="finish-market-l3-animated-cyan" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#B2FFFF"/><stop offset=".34" stop-color="#05FFFD"/><stop offset=".68" stop-color="#168CBC"/><stop offset="1" stop-color="#19638C"/></linearGradient>
     <linearGradient id="finish-market-l3-animated-lemon" x1=".04" y1="0" x2=".84" y2="1"><stop offset="0" stop-color="#FFFFD6"/><stop offset=".34" stop-color="#FFFB00"/><stop offset=".68" stop-color="#EEA328"/><stop offset="1" stop-color="#B45D44"/></linearGradient>
@@ -24,33 +24,33 @@
   <g>
     <rect width="128" height="128" fill="url(#city-market-sky)"/>
     <rect width="128" height="75" fill="url(#city-market-dawn)"/>
-    <path d="M0 56Q24 47 42 56t27 3q17-6 28-2t31-5v7q-20 8-33 5t-29 1q-13 3-30-4T0 63Z" fill="#CBEBEC" opacity=".48"/>
-    <path d="M0 75 13 61l16-9 12 7 11 2 17 10 14-8 12-11 13-6 20 13v36H0Z" fill="#8DA7B5"/>
-    <path d="M17 60l12-8 12 7 11 2-11 2-10-4-7 4Zm77-7 14-7 16 11-13-3-7 3Z" fill="#B7D1CF" opacity=".78"/>
-    <path d="M0 84Q15 69 37 75q20 10 37-3t54 4v36H0Z" fill="#678897"/>
+    <path d="M0 56Q24 47 42 56t27 3q17-6 28-2t31-5v7q-20 8-33 5t-29 1q-13 3-30-4T0 63Z" fill="#F1F8EA" opacity=".48"/>
+    <path d="M0 75 13 61l16-9 12 7 11 2 17 10 14-8 12-11 13-6 20 13v36H0Z" fill="#9DBFB2"/>
+    <path d="M17 60l12-8 12 7 11 2-11 2-10-4-7 4Zm77-7 14-7 16 11-13-3-7 3Z" fill="#E7ECDD" opacity=".78"/>
+    <path d="M0 84Q15 69 37 75q20 10 37-3t54 4v36H0Z" fill="#77AB91"/>
     <path d="M0 95q22-15 41-15t33 1q22-7 54 4v43H0Z" fill="url(#city-market-grass)"/>
-    <path d="M2 93q18-10 34-10m58 0q16-2 30 3" fill="none" stroke="#AEC2C4" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M0 118q27-13 55-8 21 4 43-1 16-4 30-1v20H0Z" fill="#344260" opacity=".55"/>
-    <path d="M3 108l8-2 6 1m87-4l8-2 12 1M9 115l6-1m83 1l5-1m12 6 6-1" fill="none" stroke="#9BB6BC" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity=".66"/>
+    <path d="M2 93q18-10 34-10m58 0q16-2 30 3" fill="none" stroke="#E0EDBC" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 118q27-13 55-8 21 4 43-1 16-4 30-1v20H0Z" fill="#386755" opacity=".55"/>
+    <path d="M3 108l8-2 6 1m87-4l8-2 12 1M9 115l6-1m83 1l5-1m12 6 6-1" fill="none" stroke="#BFD39B" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity=".66"/>
     <g transform="translate(2 65) scale(0.72)">
-      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#3A725B" stroke="#285A4B" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AF7A" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#76624B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g transform="translate(10 73) scale(0.56)">
-      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#3A725B" stroke="#285A4B" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AF7A" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#76624B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g transform="translate(111 65) scale(0.8)">
-      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#3A725B" stroke="#285A4B" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AF7A" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#76624B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g transform="translate(122 75) scale(0.48)">
-      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#30475F" stroke="#263550" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AAAB" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M7.8 25v5" fill="none" stroke="#565067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2 26l3-6h-3l4-7h-3L8 3l5 10h-3l4 7h-3l3 6Z" fill="#3A725B" stroke="#285A4B" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 5L5 12m2 3l-3 5m3 2l-3 3" fill="none" stroke="#88AF7A" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.8 25v5" fill="none" stroke="#76624B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
   </g>
   <g>

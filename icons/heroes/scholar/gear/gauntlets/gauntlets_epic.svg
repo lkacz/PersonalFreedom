@@ -1,91 +1,91 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
 <defs>
 <linearGradient id="scholar_gauntlets_surface" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#E1C7FF"/>
-  <stop offset="50%" stop-color="#A261FF"/>
-  <stop offset="100%" stop-color="#3B0873"/>
+  <stop offset="0%" stop-color="#cdb2f0"/>
+  <stop offset="50%" stop-color="#9f6be2"/>
+  <stop offset="100%" stop-color="#421877"/>
 </linearGradient>
 <linearGradient id="scholar_gauntlets_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#00E39C"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#a6e2d4"/>
+  <stop offset="50%" stop-color="#36afa8"/>
+  <stop offset="100%" stop-color="#1a4064"/>
 </linearGradient>
 <linearGradient id="scholar_gauntlets_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#00BB87"/>
-  <stop offset="50%" stop-color="#0A515B"/>
-  <stop offset="100%" stop-color="#1C164C"/>
+  <stop offset="0%" stop-color="#2e9690"/>
+  <stop offset="50%" stop-color="#211f24"/>
+  <stop offset="100%" stop-color="#211f24"/>
 </linearGradient>
 <radialGradient id="scholar_gauntlets_lens" cx="36%" cy="28%" r="77%">
-  <stop offset="0%" stop-color="#ECD9FF"/>
-  <stop offset="33%" stop-color="#D7B6FF"/>
-  <stop offset="67%" stop-color="#3C0975"/>
-  <stop offset="100%" stop-color="#30045C"/>
+  <stop offset="0%" stop-color="#d5bef2"/>
+  <stop offset="33%" stop-color="#c5a6ed"/>
+  <stop offset="67%" stop-color="#431879"/>
+  <stop offset="100%" stop-color="#211f24"/>
 </radialGradient>
 <linearGradient id="scholar_gauntlets_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#009B75"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#a6e2d4"/>
+  <stop offset="50%" stop-color="#28827c"/>
+  <stop offset="100%" stop-color="#1a4064"/>
 </linearGradient>
 <linearGradient id="scholar_gauntlets_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#9FFCDC"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#a6e2d4"/>
+  <stop offset="50%" stop-color="#9ee0d0"/>
+  <stop offset="100%" stop-color="#1a4064"/>
 </linearGradient>
 <linearGradient id="scholar_gauntlets_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#E1C7FF"/>
-  <stop offset="50%" stop-color="#803CE7"/>
-  <stop offset="100%" stop-color="#3B0873"/>
+  <stop offset="0%" stop-color="#cdb2f0"/>
+  <stop offset="50%" stop-color="#8441d9"/>
+  <stop offset="100%" stop-color="#421877"/>
 </linearGradient>
 <linearGradient id="scholar_gauntlets_paper" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ffefd0"/>
-  <stop offset="50%" stop-color="#d3ac75"/>
-  <stop offset="100%" stop-color="#886448"/>
+  <stop offset="0%" stop-color="#f1deb8"/>
+  <stop offset="50%" stop-color="#dfb25b"/>
+  <stop offset="100%" stop-color="#a97f2c"/>
 </linearGradient>
 </defs>
 <g id="gauntlets_epic">
-<path d="M45 122 L59 126 57 136 53 142 57 146 54 152 51 149 47 157 43 155 40 146Z" fill="url(#scholar_gauntlets_shadow)" stroke="#2D0357" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M44 122 L58 125 55 136 42 140Z" fill="url(#scholar_gauntlets_cloak)" stroke="#2D0357" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M43 128 l14 -1 -.5 4 -14 2Z" fill="url(#scholar_gauntlets_inlay)" stroke="#2D0357" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M42 141 l10 -5 3 4 -7 7 -6 1Z" fill="url(#scholar_gauntlets_surface)" stroke="#2D0357" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M46 147 l2 6 m3 -12 3 6" fill="none" stroke="#FFDC1C" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M45 122 L59 126 57 136 53 142 57 146 54 152 51 149 47 157 43 155 40 146Z" fill="url(#scholar_gauntlets_shadow)" stroke="#211f24" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 122 L58 125 55 136 42 140Z" fill="url(#scholar_gauntlets_cloak)" stroke="#211f24" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M43 128 l14 -1 -.5 4 -14 2Z" fill="url(#scholar_gauntlets_inlay)" stroke="#211f24" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M42 141 l10 -5 3 4 -7 7 -6 1Z" fill="url(#scholar_gauntlets_surface)" stroke="#211f24" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M46 147 l2 6 m3 -12 3 6" fill="none" stroke="#d8a33b" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(50 133) scale(0.48)">
-<ellipse cx="0" cy="0" rx="5.3" ry="5.3" fill="none" stroke="#FFE910" stroke-width="0.8"/>
-<path d="M0 -7 L1.6 -1.6 6 0 1.5 1.4 0 6 -1.6 1.4 -6 0 -1.4 -1.6Z" fill="#B1FDE2" stroke="#2D0357" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="0" cy="0" rx="1.25" ry="1.25" fill="#FFF7A0" stroke="none" stroke-width="1"/>
+<ellipse cx="0" cy="0" rx="5.3" ry="5.3" fill="none" stroke="#d79f33" stroke-width="0.8"/>
+<path d="M0 -7 L1.6 -1.6 6 0 1.5 1.4 0 6 -1.6 1.4 -6 0 -1.4 -1.6Z" fill="#aae3d6" stroke="#211f24" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="0" cy="0" rx="1.25" ry="1.25" fill="#eace97" stroke="none" stroke-width="1"/>
 </g>
-<path d="M44 135 l9 -2" fill="none" stroke="#B1FDE2" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 135 l9 -2" fill="none" stroke="#aae3d6" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(52 126)">
-<path d="M0 -2.2L1.4080000000000001 0 0 2.2 -1.4080000000000001 0Z" fill="url(#scholar_gauntlets_inlay)" stroke="#2D0357" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -2.2L1.4080000000000001 0 0 2.2 -1.4080000000000001 0Z" fill="url(#scholar_gauntlets_inlay)" stroke="#211f24" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<ellipse cx="44" cy="139" rx="1" ry="1" fill="#2D0357" stroke="none" stroke-width="1"/>
-<ellipse cx="43.8" cy="138.7" rx="0.61" ry="0.61" fill="#FFF902" stroke="none" stroke-width="1"/>
-<path d="M43.55 139.2l.9 -.4" fill="none" stroke="#6126BD" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M45 125 l-5 -5 -1 3 2 13Z" fill="url(#scholar_gauntlets_enamel)" stroke="#2D0357" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="44" cy="139" rx="1" ry="1" fill="#211f24" stroke="none" stroke-width="1"/>
+<ellipse cx="43.8" cy="138.7" rx="0.61" ry="0.61" fill="#d49a2a" stroke="none" stroke-width="1"/>
+<path d="M43.55 139.2l.9 -.4" fill="none" stroke="#6926bf" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M45 125 l-5 -5 -1 3 2 13Z" fill="url(#scholar_gauntlets_enamel)" stroke="#211f24" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(180 0) scale(-1 1)">
-<path d="M45 122 L59 126 57 136 53 142 57 146 54 152 51 149 47 157 43 155 40 146Z" fill="url(#scholar_gauntlets_shadow)" stroke="#2D0357" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M44 122 L58 125 55 136 42 140Z" fill="url(#scholar_gauntlets_cloak)" stroke="#2D0357" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M43 128 l14 -1 -.5 4 -14 2Z" fill="url(#scholar_gauntlets_inlay)" stroke="#2D0357" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M42 141 l10 -5 3 4 -7 7 -6 1Z" fill="url(#scholar_gauntlets_surface)" stroke="#2D0357" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M46 147 l2 6 m3 -12 3 6" fill="none" stroke="#FFDC1C" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M45 122 L59 126 57 136 53 142 57 146 54 152 51 149 47 157 43 155 40 146Z" fill="url(#scholar_gauntlets_shadow)" stroke="#211f24" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 122 L58 125 55 136 42 140Z" fill="url(#scholar_gauntlets_cloak)" stroke="#211f24" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M43 128 l14 -1 -.5 4 -14 2Z" fill="url(#scholar_gauntlets_inlay)" stroke="#211f24" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M42 141 l10 -5 3 4 -7 7 -6 1Z" fill="url(#scholar_gauntlets_surface)" stroke="#211f24" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M46 147 l2 6 m3 -12 3 6" fill="none" stroke="#d8a33b" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(50 133) scale(0.48)">
-<ellipse cx="0" cy="0" rx="5.3" ry="5.3" fill="none" stroke="#FFE910" stroke-width="0.8"/>
-<path d="M0 -7 L1.6 -1.6 6 0 1.5 1.4 0 6 -1.6 1.4 -6 0 -1.4 -1.6Z" fill="#B1FDE2" stroke="#2D0357" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="0" cy="0" rx="1.25" ry="1.25" fill="#FFF7A0" stroke="none" stroke-width="1"/>
+<ellipse cx="0" cy="0" rx="5.3" ry="5.3" fill="none" stroke="#d79f33" stroke-width="0.8"/>
+<path d="M0 -7 L1.6 -1.6 6 0 1.5 1.4 0 6 -1.6 1.4 -6 0 -1.4 -1.6Z" fill="#aae3d6" stroke="#211f24" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="0" cy="0" rx="1.25" ry="1.25" fill="#eace97" stroke="none" stroke-width="1"/>
 </g>
-<path d="M44 135 l9 -2" fill="none" stroke="#B1FDE2" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 135 l9 -2" fill="none" stroke="#aae3d6" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(52 126)">
-<path d="M0 -2.2L1.4080000000000001 0 0 2.2 -1.4080000000000001 0Z" fill="url(#scholar_gauntlets_inlay)" stroke="#2D0357" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -2.2L1.4080000000000001 0 0 2.2 -1.4080000000000001 0Z" fill="url(#scholar_gauntlets_inlay)" stroke="#211f24" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<ellipse cx="44" cy="139" rx="1" ry="1" fill="#2D0357" stroke="none" stroke-width="1"/>
-<ellipse cx="43.8" cy="138.7" rx="0.61" ry="0.61" fill="#FFF902" stroke="none" stroke-width="1"/>
-<path d="M43.55 139.2l.9 -.4" fill="none" stroke="#6126BD" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M45 125 l-5 -5 -1 3 2 13Z" fill="url(#scholar_gauntlets_enamel)" stroke="#2D0357" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="44" cy="139" rx="1" ry="1" fill="#211f24" stroke="none" stroke-width="1"/>
+<ellipse cx="43.8" cy="138.7" rx="0.61" ry="0.61" fill="#d49a2a" stroke="none" stroke-width="1"/>
+<path d="M43.55 139.2l.9 -.4" fill="none" stroke="#6926bf" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M45 125 l-5 -5 -1 3 2 13Z" fill="url(#scholar_gauntlets_enamel)" stroke="#211f24" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 <g id="gauntlets_signal">
 <animateTransform attributeName="transform" type="translate" values="0 0;.35 -.65;0 0" dur="3.95s" repeatCount="indefinite"/>
 <animate attributeName="opacity" values=".4;.96;.4" dur="3.95s" repeatCount="indefinite"/>
 <g transform="translate(46 136)">
-<path d="M0 -1.55 Q.25 -.25 1.55 0 Q.25 .25 0 1.55 Q-.25 .25 -1.55 0 Q-.25 -.25 0 -1.55Z" fill="#FFF7A0" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -1.55 Q.25 -.25 1.55 0 Q.25 .25 0 1.55 Q-.25 .25 -1.55 0 Q-.25 -.25 0 -1.55Z" fill="#eace97" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 </g>
 </g>

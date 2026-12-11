@@ -1,6 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <title>Vintage Microscope – exceptional</title>
   <defs>
+    <radialGradient id="exceptional-ambient" fx="38%" fy="42%">
+      <stop offset="0" stop-color="#44EEFF" stop-opacity=".38"/>
+      <stop offset=".54" stop-color="#855CFF" stop-opacity=".34"/>
+      <stop offset=".82" stop-color="#855CFF" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#855CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="exceptional-flare-light">
+      <stop offset="0" stop-color="#44EEFF" stop-opacity=".67"/>
+      <stop offset=".58" stop-color="#44EEFF" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#44EEFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="exceptional-flare-color">
+      <stop offset="0" stop-color="#D6FF45" stop-opacity=".67"/>
+      <stop offset=".58" stop-color="#D6FF45" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#D6FF45" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    @keyframes exceptionalSparkle {
+      0% { opacity: .94; }
+      35% { opacity: .36; }
+      58% { opacity: 1; }
+      100% { opacity: .94; }
+    }
+    .exceptional-spark-0 { animation: exceptionalSparkle 4.2s infinite; }
+    .exceptional-spark-1 { animation: exceptionalSparkle 5.6s infinite; }
+    .exceptional-spark-2 { animation: exceptionalSparkle 3.8s infinite; }
+    .exceptional-spark-3 { animation: exceptionalSparkle 6.4s infinite; }
+  </style>
+  <g aria-hidden="true">
+    <ellipse cx="32" cy="32" rx="30" ry="28" fill="url(#exceptional-ambient)"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 24Q7 17 18 13m-3 40q-6-3-7-8" stroke="#44EEFF" stroke-width="2.8" opacity=".14"/>
+      <path d="M7 24Q7 17 18 13m-3 40q-6-3-7-8" stroke="#44EEFF" stroke-width=".76" opacity=".68"/>
+      <path d="M43 10q12 1 16 11m-2 23q-5 8-15 12" stroke="#D6FF45" stroke-width="2.6" opacity=".15"/>
+      <path d="M43 10q12 1 16 11m-2 23q-5 8-15 12" stroke="#D6FF45" stroke-width=".76" opacity=".69"/>
+    </g>
+  </g>
+  <defs>
     <linearGradient id="body" x1="0%" y1="0%" x2="84%" y2="100%"><stop stop-color="#FBC1DF"/><stop offset=".46" stop-color="#EB2985"/><stop offset="1" stop-color="#842664"/></linearGradient>
     <linearGradient id="accent" x1="0%" y1="8%" x2="76%" y2="100%"><stop stop-color="#FFFCD9"/><stop offset=".5" stop-color="#FFFC3D"/><stop offset="1" stop-color="#F3EC04"/></linearGradient>
     <linearGradient id="shine" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#FAE4E0"/><stop offset=".62" stop-color="#FAE4E0"/><stop offset="1" stop-color="#CFBE64"/></linearGradient>
@@ -43,4 +82,34 @@
       <animate attributeName="opacity" values="1;0.2;1" dur="4.8s" repeatCount="indefinite"/>
       <path d="M26 36q1.6 -0.4 2 -2q0.4 1.6 2 2q-1.6 0.4 -2 2q-0.4 -1.6 -2 -2Z" fill="url(#shine)"/>
     </g>
+  <g aria-hidden="true">
+    <g transform="translate(18 16)">
+      <g class="exceptional-spark-0" opacity=".94">
+        <circle r="4.21" fill="url(#exceptional-flare-light)"/>
+        <path d="M0 -2.45 Q0.47 -0.47 1.86 0 Q0.47 0.47 0 2.45 Q-0.47 0.47 -1.86 0 Q-0.47 -0.47 0 -2.45Z" fill="#F4FFFF" stroke="#44EEFF" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="22.2" cy="19.4" r=".72" fill="#44EEFF" opacity=".78"/>
+    <g transform="translate(50 9)">
+      <g class="exceptional-spark-1" opacity=".94">
+        <circle r="5.33" fill="url(#exceptional-flare-color)"/>
+        <path d="M0 -3.1 Q0.59 -0.59 2.36 0 Q0.59 0.59 0 3.1 Q-0.59 0.59 -2.36 0 Q-0.59 -0.59 0 -3.1Z" fill="#F4FFFF" stroke="#D6FF45" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="45.8" cy="12.4" r=".72" fill="#D6FF45" opacity=".78"/>
+    <g transform="translate(57 46)">
+      <g class="exceptional-spark-2" opacity=".94">
+        <circle r="3.35" fill="url(#exceptional-flare-light)"/>
+        <path d="M0 -1.95 Q0.37 -0.37 1.48 0 Q0.37 0.37 0 1.95 Q-0.37 0.37 -1.48 0 Q-0.37 -0.37 0 -1.95Z" fill="#F4FFFF" stroke="#44EEFF" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="52.8" cy="42.6" r=".72" fill="#44EEFF" opacity=".78"/>
+    <g transform="translate(6 45)">
+      <g class="exceptional-spark-3" opacity=".94">
+        <circle r="5.68" fill="url(#exceptional-flare-color)"/>
+        <path d="M0 -3.3 Q0.63 -0.63 2.51 0 Q0.63 0.63 0 3.3 Q-0.63 0.63 -2.51 0 Q-0.63 -0.63 0 -3.3Z" fill="#F4FFFF" stroke="#D6FF45" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="10.2" cy="41.6" r=".72" fill="#D6FF45" opacity=".78"/>
+  </g>
 </svg>

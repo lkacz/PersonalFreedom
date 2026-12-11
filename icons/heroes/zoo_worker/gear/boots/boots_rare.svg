@@ -2,68 +2,68 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothzbootsrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#FFF793"/>
-      <stop offset="33%" stop-color="#F3AA15"/>
-      <stop offset="67%" stop-color="#79234E"/>
-      <stop offset="100%" stop-color="#BA4B2F"/>
+      <stop offset="0%" stop-color="#819f9e"/>
+      <stop offset="33%" stop-color="#48676e"/>
+      <stop offset="67%" stop-color="#334844"/>
+      <stop offset="100%" stop-color="#47544a"/>
     </linearGradient>
     <linearGradient id="ateliermetalzbootsrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#DA7618"/>
-      <stop offset="25%" stop-color="#FFEC0D"/>
-      <stop offset="50%" stop-color="#FFF7A0"/>
-      <stop offset="75%" stop-color="#F5B017"/>
-      <stop offset="100%" stop-color="#B54532"/>
+      <stop offset="0%" stop-color="#836049"/>
+      <stop offset="25%" stop-color="#c49c67"/>
+      <stop offset="50%" stop-color="#e5cd9c"/>
+      <stop offset="75%" stop-color="#a07751"/>
+      <stop offset="100%" stop-color="#694c3a"/>
     </linearGradient>
     <linearGradient id="atelieredgezbootsrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#FFF6AE"/>
-      <stop offset="50%" stop-color="#FFDD1B"/>
-      <stop offset="100%" stop-color="#C0542A"/>
+      <stop offset="0%" stop-color="#e6d4b1"/>
+      <stop offset="50%" stop-color="#bba889"/>
+      <stop offset="100%" stop-color="#807564"/>
     </linearGradient>
     <linearGradient id="atelierliningzbootsrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#E00076"/>
-      <stop offset="50%" stop-color="#780C6E"/>
-      <stop offset="100%" stop-color="#360653"/>
+      <stop offset="0%" stop-color="#44668c"/>
+      <stop offset="50%" stop-color="#63514a"/>
+      <stop offset="100%" stop-color="#4a4541"/>
     </linearGradient>
     <linearGradient id="atelierleatherzbootsrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#E00076"/>
-      <stop offset="50%" stop-color="#810B6F"/>
-      <stop offset="100%" stop-color="#360653"/>
+      <stop offset="0%" stop-color="#997654"/>
+      <stop offset="50%" stop-color="#6b503e"/>
+      <stop offset="100%" stop-color="#4a3b35"/>
     </linearGradient>
   </defs>
   <defs>
     <linearGradient id="b_rubber_rare" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#E00076"/>
-      <stop offset="100%" stop-color="#360653"/>
+      <stop offset="0%" stop-color="#675645"/>
+      <stop offset="100%" stop-color="#44372b"/>
     </linearGradient>
     <linearGradient id="b_sole_rare" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#E00076"/>
-      <stop offset="100%" stop-color="#360653"/>
+      <stop offset="0%" stop-color="#b7ac97"/>
+      <stop offset="100%" stop-color="#8d806c"/>
     </linearGradient>
   </defs>
   <!-- Zoo Worker boots (rare): River Boots -->
-  <g id="boots_rare" transform="translate(90 194) scale(0.74 0.82) translate(-90 -200)">
+  <g id="boots_rare" transform="translate(88.5 195) scale(0.74 1) translate(-90 -200)">
     <!-- River boots -->
-    <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M69 182 L81 181 83 190 81 200 83 204 82 209 63 210 60 208 61 204 67 199Z" fill="url(#atelierleatherzbootsrare)" stroke="#6629C5" stroke-width="1"/>
-      <path d="M68 183 L82 181 83 186 80 190 68 189Z" fill="url(#atelierclothzbootsrare)" stroke="#008C6E" stroke-width="0.8"/>
-      <path d="M66 202 L73 199 79 201 82 206 81 208 61 208 61 205Z" fill="url(#atelierclothzbootsrare)" stroke="#6629C5" stroke-width="0.7"/>
+    <g transform="translate(6 0)" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M69 182 L81 181 83 190 81 200 83 204 82 209 63 210 60 208 61 204 67 199Z" fill="url(#atelierleatherzbootsrare)" stroke="#4b4337" stroke-width="1"/>
+      <path d="M68 183 L82 181 83 186 80 190 68 189Z" fill="url(#atelierclothzbootsrare)" stroke="#37443d" stroke-width="0.8"/>
+      <path d="M66 202 L73 199 79 201 82 206 81 208 61 208 61 205Z" fill="url(#atelierclothzbootsrare)" stroke="#4b4337" stroke-width="0.7"/>
       <path d="M70 191 L79 189 M70 194 L78 192 M63 206 L70 204" fill="none" stroke="url(#atelieredgezbootsrare)" stroke-width="0.75"/>
-      <path d="M61 207 L82 206 82 210 61 211Z" fill="url(#atelierleatherzbootsrare)" stroke="#6629C5" stroke-width="0.6"/>
-      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M69 182 L81 181 83 190 81 200 83 204 82 209 63 210 60 208 61 204 67 199Z" fill="url(#atelierleatherzbootsrare)" stroke="#6629C5" stroke-width="1"/>
-        <path d="M68 183 L82 181 83 186 80 190 68 189Z" fill="url(#atelierclothzbootsrare)" stroke="#008C6E" stroke-width="0.8"/>
-        <path d="M66 202 L73 199 79 201 82 206 81 208 61 208 61 205Z" fill="url(#atelierclothzbootsrare)" stroke="#6629C5" stroke-width="0.7"/>
+      <path d="M61 207 L82 206 82 210 61 211Z" fill="url(#atelierleatherzbootsrare)" stroke="#4b4337" stroke-width="0.6"/>
+      <g transform="translate(168 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M69 182 L81 181 83 190 81 200 83 204 82 209 63 210 60 208 61 204 67 199Z" fill="url(#atelierleatherzbootsrare)" stroke="#4b4337" stroke-width="1"/>
+        <path d="M68 183 L82 181 83 186 80 190 68 189Z" fill="url(#atelierclothzbootsrare)" stroke="#37443d" stroke-width="0.8"/>
+        <path d="M66 202 L73 199 79 201 82 206 81 208 61 208 61 205Z" fill="url(#atelierclothzbootsrare)" stroke="#4b4337" stroke-width="0.7"/>
         <path d="M70 191 L79 189 M70 194 L78 192 M63 206 L70 204" fill="none" stroke="url(#atelieredgezbootsrare)" stroke-width="0.75"/>
-        <path d="M61 207 L82 206 82 210 61 211Z" fill="url(#atelierleatherzbootsrare)" stroke="#6629C5" stroke-width="0.6"/>
+        <path d="M61 207 L82 206 82 210 61 211Z" fill="url(#atelierleatherzbootsrare)" stroke="#4b4337" stroke-width="0.6"/>
       </g>
       <path d="M69 195 L77 193 80 194 80 196 70 198Z" fill="url(#atelierliningzbootsrare)" stroke="url(#ateliermetalzbootsrare)" stroke-width="0.55"/>
-      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(168 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
         <path d="M69 195 L77 193 80 194 80 196 70 198Z" fill="url(#atelierliningzbootsrare)" stroke="url(#ateliermetalzbootsrare)" stroke-width="0.55"/>
       </g>
-      <path d="M71 183 L76 182" fill="none" stroke="#44FFFE" stroke-width="1.1"/>
+      <path d="M71 183 L76 182" fill="none" stroke="#7cacd1" stroke-width="1.1"/>
       <circle cx="78" cy="195" r="0.8" fill="url(#ateliermetalzbootsrare)"/>
-      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M71 183 L76 182" fill="none" stroke="#44FFFE" stroke-width="1.1"/>
+      <g transform="translate(168 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M71 183 L76 182" fill="none" stroke="#7cacd1" stroke-width="1.1"/>
         <circle cx="78" cy="195" r="0.8" fill="url(#ateliermetalzbootsrare)"/>
       </g>
     </g>

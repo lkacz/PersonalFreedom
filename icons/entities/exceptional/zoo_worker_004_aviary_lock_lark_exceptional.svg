@@ -1,5 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
+    <radialGradient id="exceptional-ambient" fx="38%" fy="42%">
+      <stop offset="0" stop-color="#A8FF54" stop-opacity=".38"/>
+      <stop offset=".54" stop-color="#13CFA5" stop-opacity=".34"/>
+      <stop offset=".82" stop-color="#13CFA5" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#13CFA5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="exceptional-flare-light">
+      <stop offset="0" stop-color="#A8FF54" stop-opacity=".67"/>
+      <stop offset=".58" stop-color="#A8FF54" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#A8FF54" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="exceptional-flare-color">
+      <stop offset="0" stop-color="#FF7BBC" stop-opacity=".67"/>
+      <stop offset=".58" stop-color="#FF7BBC" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#FF7BBC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    @keyframes exceptionalSparkle {
+      0% { opacity: .94; }
+      35% { opacity: .36; }
+      58% { opacity: 1; }
+      100% { opacity: .94; }
+    }
+    .exceptional-spark-0 { animation: exceptionalSparkle 4.2s infinite; }
+    .exceptional-spark-1 { animation: exceptionalSparkle 5.6s infinite; }
+    .exceptional-spark-2 { animation: exceptionalSparkle 3.8s infinite; }
+    .exceptional-spark-3 { animation: exceptionalSparkle 6.4s infinite; }
+  </style>
+  <g aria-hidden="true">
+    <ellipse cx="32" cy="27" rx="24" ry="27" fill="url(#exceptional-ambient)"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 31q7-2 11-13m-9 31q5 3 12 0" stroke="#A8FF54" stroke-width="2.8" opacity=".14"/>
+      <path d="M6 31q7-2 11-13m-9 31q5 3 12 0" stroke="#A8FF54" stroke-width=".76" opacity=".68"/>
+      <path d="M44 11q11 0 15 9m-3 22q-5 1-10 9" stroke="#FF7BBC" stroke-width="2.6" opacity=".15"/>
+      <path d="M44 11q11 0 15 9m-3 22q-5 1-10 9" stroke="#FF7BBC" stroke-width=".76" opacity=".69"/>
+    </g>
+  </g>
+  <defs>
     <!-- Golden Masterwork -->
     <linearGradient id="goldLockEx" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFD8B" />
@@ -94,5 +133,35 @@
         <animate attributeName="opacity" values="0.61;0.4636;0.6954;0.61" dur="5.7s" repeatCount="indefinite" calcMode="spline" keySplines=".38 0 .58 1;.38 0 .58 1;.38 0 .58 1" />
       </ellipse>
     </g>
+  </g>
+  <g aria-hidden="true">
+    <g transform="translate(13 10)">
+      <g class="exceptional-spark-0" opacity=".94">
+        <circle r="5.68" fill="url(#exceptional-flare-light)"/>
+        <path d="M0 -3.3 Q0.63 -0.63 2.51 0 Q0.63 0.63 0 3.3 Q-0.63 0.63 -2.51 0 Q-0.63 -0.63 0 -3.3Z" fill="#F4FFFF" stroke="#A8FF54" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="17.2" cy="13.4" r=".72" fill="#A8FF54" opacity=".78"/>
+    <g transform="translate(50 12)">
+      <g class="exceptional-spark-1" opacity=".94">
+        <circle r="4.21" fill="url(#exceptional-flare-color)"/>
+        <path d="M0 -2.45 Q0.47 -0.47 1.86 0 Q0.47 0.47 0 2.45 Q-0.47 0.47 -1.86 0 Q-0.47 -0.47 0 -2.45Z" fill="#F4FFFF" stroke="#FF7BBC" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="45.8" cy="15.4" r=".72" fill="#FF7BBC" opacity=".78"/>
+    <g transform="translate(50 51)">
+      <g class="exceptional-spark-2" opacity=".94">
+        <circle r="5.33" fill="url(#exceptional-flare-light)"/>
+        <path d="M0 -3.1 Q0.59 -0.59 2.36 0 Q0.59 0.59 0 3.1 Q-0.59 0.59 -2.36 0 Q-0.59 -0.59 0 -3.1Z" fill="#F4FFFF" stroke="#A8FF54" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="45.8" cy="47.6" r=".72" fill="#A8FF54" opacity=".78"/>
+    <g transform="translate(13 51)">
+      <g class="exceptional-spark-3" opacity=".94">
+        <circle r="3.35" fill="url(#exceptional-flare-color)"/>
+        <path d="M0 -1.95 Q0.37 -0.37 1.48 0 Q0.37 0.37 0 1.95 Q-0.37 0.37 -1.48 0 Q-0.37 -0.37 0 -1.95Z" fill="#F4FFFF" stroke="#FF7BBC" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="17.2" cy="47.6" r=".72" fill="#FF7BBC" opacity=".78"/>
   </g>
 </svg>

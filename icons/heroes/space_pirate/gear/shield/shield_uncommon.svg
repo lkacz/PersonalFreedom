@@ -1,49 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
-    <!-- Uncommon colors: Green Accent (#4CAF50), Partially Restored -->
+    <!-- A partially restored chassis with muted green electronics. -->
     <!-- Steel Base -->
     <linearGradient id="protoSteel" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#72FFFE"/>
-      <stop offset="40%" style="stop-color:#0088D3"/>
-      <stop offset="100%" style="stop-color:#211A65"/>
+      <stop offset="0%" style="stop-color:#939699"/>
+      <stop offset="40%" style="stop-color:#778081"/>
+      <stop offset="100%" style="stop-color:#676E6F"/>
     </linearGradient>
     <!-- Uncommon Green Plating -->
     <linearGradient id="greenPlate" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#72FFFE"/>
-      <stop offset="50%" style="stop-color:#0472C8"/>
-      <stop offset="100%" style="stop-color:#211A65"/>
+      <stop offset="0%" style="stop-color:#49824B"/>
+      <stop offset="50%" style="stop-color:#396B3C"/>
+      <stop offset="100%" style="stop-color:#325F34"/>
     </linearGradient>
     <!-- Wire bundles - Green insulated -->
     <linearGradient id="greenWires" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#72FFFE"/>
-      <stop offset="50%" style="stop-color:#00A4DD"/>
-      <stop offset="100%" style="stop-color:#211A65"/>
+      <stop offset="0%" style="stop-color:#6D956E"/>
+      <stop offset="50%" style="stop-color:#49824B"/>
+      <stop offset="100%" style="stop-color:#396B3C"/>
     </linearGradient>
     <linearGradient id="darkMetal" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#D50078"/>
-      <stop offset="50%" style="stop-color:#750C6D"/>
-      <stop offset="100%" style="stop-color:#2C034C"/>
+      <stop offset="0%" style="stop-color:#343441"/>
+      <stop offset="50%" style="stop-color:#292934"/>
+      <stop offset="100%" style="stop-color:#20202A"/>
     </linearGradient>
     <!-- Working Screen BG -->
     <linearGradient id="workingScreen" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#9BFCDA"/>
-      <stop offset="100%" style="stop-color:#1E104A"/>
+      <stop offset="0%" style="stop-color:#234A26"/>
+      <stop offset="100%" style="stop-color:#0E2C0E"/>
     </linearGradient>
-    <!-- Bright Green Glow -->
+    <!-- Dark green sensor glass -->
     <radialGradient id="greenGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#9BFCDA;stop-opacity:1"/>
-      <stop offset="50%" style="stop-color:#00E99D;stop-opacity:0.6"/>
-      <stop offset="100%" style="stop-color:#00BB87;stop-opacity:0"/>
+      <stop offset="0%" style="stop-color:#62B08A;stop-opacity:1"/>
+      <stop offset="50%" style="stop-color:#42765E;stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:#355B48;stop-opacity:0"/>
     </radialGradient>
     <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
-      <path d="M 8 0 L 0 0 0 8" fill="none" stroke="#0F58B5" stroke-width="0.5"/>
+      <path d="M 8 0 L 0 0 0 8" fill="none" stroke="#444444" stroke-width="0.5"/>
     </pattern>
     <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
       <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.2"/>
-    </filter>
-    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="1.5" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
 </defs>
 
@@ -58,71 +54,71 @@
           <g id="leftLeg">
             <animateTransform attributeName="transform" type="translate" values="0 0; 0 -10; 0 0; 0 0" keyTimes="0; 0.2; 0.4; 1" dur="4s" repeatCount="indefinite" />
             <!-- Piston with partial green cover -->
-            <rect x="97" y="248" width="2" height="22" fill="#00B6E3" stroke="none"/>
-            <rect x="94" y="255" width="8" height="8" rx="1" fill="url(#greenPlate)" stroke="#009371" stroke-width="0.5"/>
+            <rect x="97" y="248" width="2" height="22" fill="#778081" stroke="none"/>
+            <rect x="94" y="255" width="8" height="8" rx="1" fill="url(#greenPlate)" stroke="#234A26" stroke-width="0.5"/>
             <!-- Left knee joint -->
-            <circle cx="98" cy="250" r="3" fill="#0868C1" stroke="#0F58B5" stroke-width="0.8"/>
+            <circle cx="98" cy="250" r="3" fill="#40424F" stroke="#2C3641" stroke-width="0.8"/>
             <!-- Left foot - Skeletal but clean -->
-            <path d="M86,268 L80,275 L78,280 L118,280 L116,275 L110,268" fill="none" stroke="#00D295" stroke-width="1.2"/>
-            <circle cx="84" cy="278" r="1.5" fill="#0868C1"/>
-            <circle cx="114" cy="278" r="1.5" fill="#0868C1"/>
+            <path d="M86,268 L80,275 L78,280 L118,280 L116,275 L110,268" fill="none" stroke="#537F56" stroke-width="1.2"/>
+            <circle cx="84" cy="278" r="1.5" fill="#40424F"/>
+            <circle cx="114" cy="278" r="1.5" fill="#40424F"/>
           </g>
 
           <!-- Right leg -->
           <g id="rightLeg">
             <animateTransform attributeName="transform" type="translate" values="0 0; 0 0; 0 -10; 0 0" keyTimes="0; 0.5; 0.7; 1" dur="4s" repeatCount="indefinite" />
-            <rect x="159" y="248" width="2" height="22" fill="#00B6E3" stroke="none"/>
-            <rect x="156" y="255" width="8" height="8" rx="1" fill="url(#greenPlate)" stroke="#009371" stroke-width="0.5"/>
-            <circle cx="160" cy="250" r="3" fill="#0868C1" stroke="#0F58B5" stroke-width="0.8"/>
-            <path d="M148,268 L142,275 L140,280 L180,280 L178,275 L172,268" fill="none" stroke="#00D295" stroke-width="1.2"/>
-            <circle cx="146" cy="278" r="1.5" fill="#0868C1"/>
-            <circle cx="176" cy="278" r="1.5" fill="#0868C1"/>
+            <rect x="159" y="248" width="2" height="22" fill="#778081" stroke="none"/>
+            <rect x="156" y="255" width="8" height="8" rx="1" fill="url(#greenPlate)" stroke="#234A26" stroke-width="0.5"/>
+            <circle cx="160" cy="250" r="3" fill="#40424F" stroke="#2C3641" stroke-width="0.8"/>
+            <path d="M148,268 L142,275 L140,280 L180,280 L178,275 L172,268" fill="none" stroke="#537F56" stroke-width="1.2"/>
+            <circle cx="146" cy="278" r="1.5" fill="#40424F"/>
+            <circle cx="176" cy="278" r="1.5" fill="#40424F"/>
           </g>
         </g>
 
         <!-- ===== LOWER BODY / HIP ===== -->
         <g id="hip">
           <!-- Frame with some plating -->
-          <rect x="90" y="234" width="78" height="18" rx="4" fill="#2D0357" stroke="#0868C1" stroke-width="1.5"/>
+          <rect x="90" y="234" width="78" height="18" rx="4" fill="#2F2F2F" stroke="#40424F" stroke-width="1.5"/>
           <!-- Green Accent Stripe -->
-          <rect x="95" y="240" width="68" height="3" rx="1" fill="#00F5A0" opacity="0.8"/>
+          <rect x="95" y="240" width="68" height="3" rx="1" fill="#49824B" opacity="0.8"/>
           <!-- Cable routed neatly -->
-          <path d="M100 252 C 100 255, 110 255, 110 252" fill="none" stroke="#00F5A0" stroke-width="1"/>
+          <path d="M100 252 C 100 255, 110 255, 110 252" fill="none" stroke="#49824B" stroke-width="1"/>
         </g>
 
         <!-- ===== TORSO (Partial Shell) ===== -->
         <g id="torso">
           <!-- Main body frame - still visible but cleaner -->
-          <rect x="80" y="132" width="98" height="104" rx="10" fill="url(#darkMetal)" stroke="#0D5CB8" stroke-width="1"/>
+          <rect x="80" y="132" width="98" height="104" rx="10" fill="url(#darkMetal)" stroke="#474747" stroke-width="1"/>
           
           <!-- Green chest plate (partial) -->
-          <path d="M 80 132 L 178 132 L 178 150 L 160 160 L 98 160 L 80 150 Z" fill="url(#greenPlate)" stroke="#00AE7E" stroke-width="1"/>
+          <path d="M 80 132 L 178 132 L 178 150 L 160 160 L 98 160 L 80 150 Z" fill="url(#greenPlate)" stroke="#325F34" stroke-width="1"/>
 
           <!-- Rusted chest plate backing restored to metal -->
-          <rect x="92" y="142" width="74" height="50" rx="8" fill="#134FAE" stroke="#086AC2" stroke-width="1"/>
+          <rect x="92" y="142" width="74" height="50" rx="8" fill="#3B3B3B" stroke="#535353" stroke-width="1"/>
           
           <!-- Screen - Functional -->
-          <rect x="100" y="150" width="58" height="34" rx="2" fill="url(#workingScreen)" stroke="#00F5A0" stroke-width="1"/>
+          <rect x="100" y="150" width="58" height="34" rx="2" fill="url(#workingScreen)" stroke="#49824B" stroke-width="1"/>
           <!-- Data display -->
           <g >
-             <polyline points="0,167 10,167 15,160 20,174 25,167 60,167" fill="none" stroke="#35F7B4" stroke-width="1.5" transform="translate(100,0)">
+             <polyline points="0,167 10,167 15,160 20,174 25,167 60,167" fill="none" stroke="#62B08A" stroke-width="1.5" transform="translate(100,0)">
                 <animateTransform attributeName="transform" type="translate" from="100 0" to="90 0" dur="0.5s" repeatCount="indefinite"/>
              </polyline>
-             <text x="105" y="162" font-family="monospace" font-size="8" fill="#35F7B4" opacity="0.9">SYS.OK</text>
+             <text x="105" y="162" font-family="monospace" font-size="8" fill="#62B08A" opacity="0.9">SYS.OK</text>
           </g>
 
           <!-- Panel below chest - Reinforced -->
-          <rect x="92" y="198" width="74" height="18" rx="5" fill="#2B0254" stroke="#0D5CB8" stroke-width="1"/>
+          <rect x="92" y="198" width="74" height="18" rx="5" fill="#222222" stroke="#474747" stroke-width="1"/>
           <!-- Green Status LEDs -->
-          <circle cx="106" cy="207" r="2" fill="#05F5A2" filter="url(#glow)">
-            <animate attributeName="opacity" values="1;0.5;1" dur="1s" repeatCount="indefinite"/>
+          <circle cx="106" cy="207" r="2" fill="#6F9076" opacity="0.8">
+            <animate attributeName="opacity" values="0.8;0.5;0.8" dur="1s" repeatCount="indefinite"/>
           </circle>
-          <circle cx="114" cy="207" r="2" fill="#05F5A2" opacity="0.5"/>
-          <circle cx="122" cy="207" r="2" fill="#05F5A2" opacity="0.5"/>
+          <circle cx="114" cy="207" r="2" fill="#6F9076" opacity="0.5"/>
+          <circle cx="122" cy="207" r="2" fill="#6F9076" opacity="0.5"/>
 
           <!-- Side frame bars -->
-          <line x1="82" y1="160" x2="82" y2="220" stroke="#00F5A0" stroke-width="1.5"/>
-          <line x1="176" y1="160" x2="176" y2="220" stroke="#00F5A0" stroke-width="1.5"/>
+          <line x1="82" y1="160" x2="82" y2="220" stroke="#49824B" stroke-width="1.5"/>
+          <line x1="176" y1="160" x2="176" y2="220" stroke="#49824B" stroke-width="1.5"/>
         </g>
 
         <!-- ===== ARMS (Servos added) ===== -->
@@ -130,35 +126,35 @@
           <!-- Left arm -->
           <g id="leftArm">
             <!-- Shoulder joint -->
-            <circle cx="74" cy="148" r="6" fill="#0093D7" stroke="#0D5CB8" stroke-width="1"/>
+            <circle cx="74" cy="148" r="6" fill="#676E6F" stroke="#474747" stroke-width="1"/>
             <!-- Upper arm - Green casing -->
-            <rect x="68" y="155" width="12" height="28" rx="2" fill="url(#greenPlate)" stroke="#00AE7E" stroke-width="1"/>
+            <rect x="68" y="155" width="12" height="28" rx="2" fill="url(#greenPlate)" stroke="#325F34" stroke-width="1"/>
             <!-- Elbow joint -->
-            <circle cx="71" cy="186" r="4" fill="#0D5CB8"/>
+            <circle cx="71" cy="186" r="4" fill="#474747"/>
             <!-- Forearm -->
-            <rect x="68" y="190" width="6" height="24" fill="none" stroke="#00F5A0" stroke-width="1"/>
+            <rect x="68" y="190" width="6" height="24" fill="none" stroke="#49824B" stroke-width="1"/>
             <!-- Hand - clean metal -->
-            <path d="M62,214 L60,228 L73,226 L74,214" fill="#0278CC" stroke="#0D5CB8" stroke-width="1"/>
-            <path d="M60,228 L63,229" stroke="#0D5CB8"/>
-            <path d="M70,228 L69,229" stroke="#0D5CB8"/>
+            <path d="M62,214 L60,228 L73,226 L74,214" fill="#606060" stroke="#474747" stroke-width="1"/>
+            <path d="M60,228 L63,229" stroke="#474747"/>
+            <path d="M70,228 L69,229" stroke="#474747"/>
           </g>
 
           <!-- Right arm -->
           <g id="rightArm">
-            <circle cx="184" cy="148" r="6" fill="#0093D7" stroke="#0D5CB8" stroke-width="1"/>
-            <rect x="178" y="155" width="12" height="28" rx="2" fill="url(#greenPlate)" stroke="#00AE7E" stroke-width="1"/>
-            <circle cx="187" cy="186" r="4" fill="#0D5CB8"/>
-            <rect x="184" y="190" width="6" height="24" fill="none" stroke="#00F5A0" stroke-width="1"/>
-            <path d="M184,214 L182,228 L195,226 L196,214" fill="#0278CC" stroke="#0D5CB8" stroke-width="1"/>
-            <path d="M182,228 L185,229" stroke="#0D5CB8"/>
-            <path d="M192,228 L191,229" stroke="#0D5CB8"/>
+            <circle cx="184" cy="148" r="6" fill="#676E6F" stroke="#474747" stroke-width="1"/>
+            <rect x="178" y="155" width="12" height="28" rx="2" fill="url(#greenPlate)" stroke="#325F34" stroke-width="1"/>
+            <circle cx="187" cy="186" r="4" fill="#474747"/>
+            <rect x="184" y="190" width="6" height="24" fill="none" stroke="#49824B" stroke-width="1"/>
+            <path d="M184,214 L182,228 L195,226 L196,214" fill="#606060" stroke="#474747" stroke-width="1"/>
+            <path d="M182,228 L185,229" stroke="#474747"/>
+            <path d="M192,228 L191,229" stroke="#474747"/>
           </g>
         </g>
 
         <!-- ===== NECK (Protected) ===== -->
         <g id="neck">
           <!-- Green collar -->
-          <rect x="120" y="116" width="18" height="18" rx="3" fill="url(#greenPlate)" stroke="#00AE7E"/>
+          <rect x="120" y="116" width="18" height="18" rx="3" fill="url(#greenPlate)" stroke="#325F34"/>
         </g>
 
         <!-- ===== HEAD (Reconstructed) ===== -->
@@ -166,39 +162,39 @@
           <animateTransform attributeName="transform" type="rotate" values="0 130 118; 15 130 118; 15 130 118; -15 130 118; -15 130 118; 0 130 118; 0 130 118" keyTimes="0; 0.1; 0.3; 0.4; 0.6; 0.7; 1" dur="5s" repeatCount="indefinite" />
           
           <!-- Head frame with partial plating -->
-          <path d="M96 66 L162 66 L162 110 L96 110 Z" fill="#2D0357" stroke="#0D5CB8" stroke-width="1"/>
+          <path d="M96 66 L162 66 L162 110 L96 110 Z" fill="#2F2F2F" stroke="#474747" stroke-width="1"/>
           
           <!-- Green top cap -->
-          <path d="M96 66 L129 50 L162 66" fill="url(#greenPlate)" stroke="#00AE7E" stroke-width="1"/>
+          <path d="M96 66 L129 50 L162 66" fill="url(#greenPlate)" stroke="#325F34" stroke-width="1"/>
 
           <!-- Face plate - Clean metal -->
           <rect x="96" y="66" width="66" height="42" rx="2" fill="url(#protoSteel)" opacity="0.9"/>
 
           <!-- Eye sockets - Functional Green Sensors -->
-          <rect x="104" y="74" width="20" height="16" rx="2" fill="#111"/>
-          <circle cx="114" cy="82" r="5" fill="#05F5A2" filter="url(#glow)"/>
+          <rect x="104" y="74" width="20" height="16" rx="2" fill="#161616"/>
+          <circle cx="114" cy="82" r="5" fill="#6F9076"/>
           
-          <rect x="134" y="74" width="20" height="16" rx="2" fill="#111"/>
-          <circle cx="144" cy="82" r="5" fill="#05F5A2" filter="url(#glow)" opacity="0.8"/>
+          <rect x="134" y="74" width="20" height="16" rx="2" fill="#161616"/>
+          <circle cx="144" cy="82" r="5" fill="#6F9076" opacity="0.8"/>
 
           <!-- Mouth - Grille -->
-          <rect x="110" y="96" width="38" height="10" rx="2" fill="#2B0254" stroke="#134FAE"/>
-          <line x1="115" y1="96" x2="115" y2="106" stroke="#0D5CB8"/>
-          <line x1="125" y1="96" x2="125" y2="106" stroke="#0D5CB8"/>
-          <line x1="135" y1="96" x2="135" y2="106" stroke="#0D5CB8"/>
-          <line x1="145" y1="96" x2="145" y2="106" stroke="#0D5CB8"/>
+          <rect x="110" y="96" width="38" height="10" rx="2" fill="#222222" stroke="#3B3B3B"/>
+          <line x1="115" y1="96" x2="115" y2="106" stroke="#474747"/>
+          <line x1="125" y1="96" x2="125" y2="106" stroke="#474747"/>
+          <line x1="135" y1="96" x2="135" y2="106" stroke="#474747"/>
+          <line x1="145" y1="96" x2="145" y2="106" stroke="#474747"/>
 
           <!-- Antenna / Sensor - Upgraded -->
-          <line x1="100" y1="60" x2="95" y2="35" stroke="#00F5A0" stroke-width="1.5"/>
-          <circle cx="95" cy="35" r="3" fill="#05F5A2" filter="url(#glow)"/>
+          <line x1="100" y1="60" x2="95" y2="35" stroke="#49824B" stroke-width="1.5"/>
+          <circle cx="95" cy="35" r="3" fill="#6F9076"/>
         </g>
 
         <!-- ===== BACK THRUSTER PACK ===== -->
         <g id="thrusterPack">
            <!-- Basic housing restored -->
-          <rect x="112" y="220" width="34" height="16" rx="4" fill="#2D0357" stroke="#0D5CB8" stroke-width="1"/>
-          <circle cx="120" cy="228" r="3" fill="#00F5A0" opacity="0.5"/>
-          <circle cx="138" cy="228" r="3" fill="#00F5A0" opacity="0.5"/>
+          <rect x="112" y="220" width="34" height="16" rx="4" fill="#2F2F2F" stroke="#474747" stroke-width="1"/>
+          <circle cx="120" cy="228" r="3" fill="#49824B" opacity="0.5"/>
+          <circle cx="138" cy="228" r="3" fill="#49824B" opacity="0.5"/>
         </g>
 
       </g>

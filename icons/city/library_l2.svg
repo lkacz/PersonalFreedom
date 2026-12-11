@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <title>Library, level 2</title>
   <defs>
-    <linearGradient id="library-l2-sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#45426B"/> <stop offset="50%" stop-color="#738AA7"/> <stop offset="100%" stop-color="#B4D3D0"/></linearGradient>
-    <linearGradient id="library-l2-ground" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#8398A4"/> <stop offset="50%" stop-color="#5A767F"/> <stop offset="100%" stop-color="#343E5D"/></linearGradient>
-    <radialGradient id="library-l2-light" gradientUnits="userSpaceOnUse" cx="21" cy="21" r="52"><stop stop-color="#C4ECEB" stop-opacity=".45"/><stop offset="1" stop-color="#D7FBF3" stop-opacity="0"/></radialGradient>
+    <linearGradient id="library-l2-sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#489ED5"/> <stop offset="50%" stop-color="#8FD5EE"/> <stop offset="100%" stop-color="#F4EDD1"/></linearGradient>
+    <linearGradient id="library-l2-ground" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#A1C878"/> <stop offset="50%" stop-color="#79AD69"/> <stop offset="100%" stop-color="#40765B"/></linearGradient>
+    <radialGradient id="library-l2-light" gradientUnits="userSpaceOnUse" cx="21" cy="21" r="52"><stop stop-color="#FFF1C6" stop-opacity=".45"/><stop offset="1" stop-color="#FFF0CB" stop-opacity="0"/></radialGradient>
     <linearGradient id="library-l2-flagstone" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="50%" stop-color="#9E82C9"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
     <linearGradient id="library-l2-manuscript-annex-front" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
     <linearGradient id="library-l2-manuscript-annex-roof" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#BAFFDB"/> <stop offset="50%" stop-color="#00F5A0"/> <stop offset="100%" stop-color="#196764"/></linearGradient>
@@ -16,14 +16,14 @@
   <!-- Misted hills and the stone approach -->
   <rect x="0" y="0" width="128" height="128" fill="url(#library-l2-sky)"/>
   <rect x="0" y="0" width="128" height="128" fill="url(#library-l2-light)"/>
-  <path d="M1 43 C18 45 29 44 43 41 C48 40 56 41 59 42 C39 46 16 48 1 46Z" fill="#D1EBEE" opacity=".47"/>
-  <path d="M74 24Q101 29 126 23M88 27Q100 30 117 28" fill="none" stroke="#D3ECED" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" opacity=".44"/>
-  <path d="M0 71 Q13 55 27 61 T55 65 Q75 43 96 53 T128 58V94H0Z" fill="#8DA7B5"/>
-  <path d="M0 68Q22 63 36 70 T66 68 Q80 64 92 70 T128 58V95H0Z" fill="#6B8C9C" opacity=".95"/>
-  <path d="M0 76Q23 70 40 77 Q61 81 79 74 T128 73V95H0Z" fill="#557482"/>
+  <path d="M1 43 C18 45 29 44 43 41 C48 40 56 41 59 42 C39 46 16 48 1 46Z" fill="#FFFDF0" opacity=".47"/>
+  <path d="M74 24Q101 29 126 23M88 27Q100 30 117 28" fill="none" stroke="#F2FAF1" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" opacity=".44"/>
+  <path d="M0 71 Q13 55 27 61 T55 65 Q75 43 96 53 T128 58V94H0Z" fill="#9DBFB2"/>
+  <path d="M0 68Q22 63 36 70 T66 68 Q80 64 92 70 T128 58V95H0Z" fill="#81B49E" opacity=".95"/>
+  <path d="M0 76Q23 70 40 77 Q61 81 79 74 T128 73V95H0Z" fill="#609271"/>
   <path d="M0 83Q28 76 48 83 T85 80Q102 75 128 79V128H0Z" fill="url(#library-l2-ground)"/>
-  <path d="M1 95Q25 86 44 91T86 86Q101 81 127 84M0 108Q30 99 57 103T128 94" fill="none" stroke="#BCD2CC" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
-  <path d="M0 120Q28 111 53 114T103 108Q111 106 128 107V128H0Z" fill="#3D506C" opacity=".53"/>
+  <path d="M1 95Q25 86 44 91T86 86Q101 81 127 84M0 108Q30 99 57 103T128 94" fill="none" stroke="#E2EFBA" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+  <path d="M0 120Q28 111 53 114T103 108Q111 106 128 107V128H0Z" fill="#386B58" opacity=".53"/>
   <ellipse cx="67" cy="109" rx="52" ry="12" fill="#231739" opacity=".20"/>
   <path d="M17 107L25 100 99 93 118 101 114 109 88 117 39 116Z" fill="#465371" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M17 105L25 98 99 91 118 99 114 106 88 114 39 113Z" fill="url(#library-l2-flagstone)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>

@@ -2,33 +2,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothzamuletrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#FFC6E4"/>
-      <stop offset="33%" stop-color="#E50074"/>
-      <stop offset="67%" stop-color="#531068"/>
-      <stop offset="100%" stop-color="#A30774"/>
+      <stop offset="0%" stop-color="#819f9e"/>
+      <stop offset="33%" stop-color="#48676e"/>
+      <stop offset="67%" stop-color="#334844"/>
+      <stop offset="100%" stop-color="#47544a"/>
     </linearGradient>
     <linearGradient id="ateliermetalzamuletrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#DA7618"/>
-      <stop offset="25%" stop-color="#FFEC0D"/>
-      <stop offset="50%" stop-color="#FFF7A0"/>
-      <stop offset="75%" stop-color="#F5B017"/>
-      <stop offset="100%" stop-color="#B54532"/>
+      <stop offset="0%" stop-color="#836049"/>
+      <stop offset="25%" stop-color="#c49c67"/>
+      <stop offset="50%" stop-color="#e5cd9c"/>
+      <stop offset="75%" stop-color="#a07751"/>
+      <stop offset="100%" stop-color="#694c3a"/>
     </linearGradient>
 
     <linearGradient id="atelierleatherzamuletrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#F1A213"/>
-      <stop offset="50%" stop-color="#9E383D"/>
-      <stop offset="100%" stop-color="#521748"/>
+      <stop offset="0%" stop-color="#997654"/>
+      <stop offset="50%" stop-color="#6b503e"/>
+      <stop offset="100%" stop-color="#4a3b35"/>
     </linearGradient>
   </defs>
   <defs>
     <linearGradient id="a_frame_rare" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFC6E4"/>
-      <stop offset="100%" stop-color="#531068"/>
+      <stop offset="0%" stop-color="#b69361"/>
+      <stop offset="100%" stop-color="#82633d"/>
     </linearGradient>
     <linearGradient id="a_panel_rare" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFC6E4"/>
-      <stop offset="100%" stop-color="#531068"/>
+      <stop offset="0%" stop-color="#e4dccc"/>
+      <stop offset="100%" stop-color="#cbbca2"/>
     </linearGradient>
   </defs>
   <!-- Zoo Worker amulet (rare): Sanctuary Charm -->
@@ -39,9 +39,9 @@
       <circle cx="90" cy="103" r="1.65" fill="url(#atelierleatherzamuletrare)" stroke="url(#ateliermetalzamuletrare)" stroke-width="0.6"/>
       <path d="M85 106 L90 103 95 106 94 112 90 116 86 113Z" fill="url(#atelierclothzamuletrare)" stroke="url(#ateliermetalzamuletrare)" stroke-width="1"/>
       <g transform="translate(90 110) scale(0.41)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M-7 8 Q0 8 2 4 Q3 2 0 0 L-4 -1 -7 -4 -3 -4 -5 -8 0 -6 3 -9 3 -6 6 -5 9 -3 8 -1 4 -1 2 -2 Q7 1 5 5 Q3 10 -7 8Z" fill="url(#ateliermetalzamuletrare)" stroke="#6629C5" stroke-width="0.55"/>
-        <circle cx="4" cy="-4.1" r="0.72" fill="#6629C5"/>
-        <path d="M-4 6 Q1 6 1 3" fill="none" stroke="#6629C5" stroke-width="0.65"/>
+        <path d="M-7 8 Q0 8 2 4 Q3 2 0 0 L-4 -1 -7 -4 -3 -4 -5 -8 0 -6 3 -9 3 -6 6 -5 9 -3 8 -1 4 -1 2 -2 Q7 1 5 5 Q3 10 -7 8Z" fill="url(#ateliermetalzamuletrare)" stroke="#4b4337" stroke-width="0.55"/>
+        <circle cx="4" cy="-4.1" r="0.72" fill="#4b4337"/>
+        <path d="M-4 6 Q1 6 1 3" fill="none" stroke="#4b4337" stroke-width="0.65"/>
       </g>
     </g>
 

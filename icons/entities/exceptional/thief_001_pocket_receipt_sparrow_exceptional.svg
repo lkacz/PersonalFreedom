@@ -1,10 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <title>Pocket Receipt Sparrow (Exceptional)</title>
+  <title>Silver Audit Sparrow</title>
+  <defs>
+    <radialGradient id="exceptional-ambient" fx="38%" fy="42%">
+      <stop offset="0" stop-color="#6CDAFF" stop-opacity=".38"/>
+      <stop offset=".54" stop-color="#905AFF" stop-opacity=".34"/>
+      <stop offset=".82" stop-color="#905AFF" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#905AFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="exceptional-flare-light">
+      <stop offset="0" stop-color="#6CDAFF" stop-opacity=".67"/>
+      <stop offset=".58" stop-color="#6CDAFF" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#6CDAFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="exceptional-flare-color">
+      <stop offset="0" stop-color="#FF5DBF" stop-opacity=".67"/>
+      <stop offset=".58" stop-color="#FF5DBF" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#FF5DBF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    @keyframes exceptionalSparkle {
+      0% { opacity: .94; }
+      35% { opacity: .36; }
+      58% { opacity: 1; }
+      100% { opacity: .94; }
+    }
+    .exceptional-spark-0 { animation: exceptionalSparkle 4.2s infinite; }
+    .exceptional-spark-1 { animation: exceptionalSparkle 5.6s infinite; }
+    .exceptional-spark-2 { animation: exceptionalSparkle 3.8s infinite; }
+    .exceptional-spark-3 { animation: exceptionalSparkle 6.4s infinite; }
+  </style>
+  <g aria-hidden="true">
+    <ellipse cx="32" cy="32" rx="30" ry="26" fill="url(#exceptional-ambient)"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 41q5-2 12-10m-9 18q3-1 7-4" stroke="#6CDAFF" stroke-width="2.8" opacity=".14"/>
+      <path d="M5 41q5-2 12-10m-9 18q3-1 7-4" stroke="#6CDAFF" stroke-width=".76" opacity=".68"/>
+      <path d="M45 18q9-2 13-9m-6 28q4-3 6-9" stroke="#FF5DBF" stroke-width="2.6" opacity=".15"/>
+      <path d="M45 18q9-2 13-9m-6 28q4-3 6-9" stroke="#FF5DBF" stroke-width=".76" opacity=".69"/>
+    </g>
+  </g>
   <defs>
     <linearGradient id="thief-001-pocket-receipt-sparrow-exceptional-primaries" x1="5%" y1="4%" x2="96%" y2="100%">
-      <stop offset="0" stop-color="#EAE3DD" />
-      <stop offset="0.5" stop-color="#CDBDC0" />
-      <stop offset="1" stop-color="#766884" />
+      <stop offset="0" stop-color="#F2FFFF" />
+      <stop offset="0.5" stop-color="#C7C4D8" />
+      <stop offset="1" stop-color="#796F93" />
     </linearGradient>
     <linearGradient id="thief-001-pocket-receipt-sparrow-exceptional-breast" x1="5%" y1="4%" x2="96%" y2="100%">
       <stop offset="0" stop-color="#F5EBDE" />
@@ -21,33 +60,51 @@
       <stop offset="0.5" stop-color="#E2DAD7" />
       <stop offset="1" stop-color="#C5B5B6" />
     </linearGradient>
+    <linearGradient id="sparrow-feather-rim" x1="0%" y1="16%" x2="96%" y2="84%">
+      <stop offset="0" stop-color="#27FFEC" />
+      <stop offset=".44" stop-color="#63BCFF" />
+      <stop offset="1" stop-color="#FF53C5" />
+    </linearGradient>
+    <linearGradient id="sparrow-flight-trail" x1="0%" y1="7%" x2="100%" y2="92%">
+      <stop offset="0" stop-color="#FF4FC1" stop-opacity=".13" />
+      <stop offset=".58" stop-color="#A46BFF" stop-opacity=".82" />
+      <stop offset="1" stop-color="#19FCEF" stop-opacity=".98" />
+    </linearGradient>
   </defs>
   <g transform="translate(2.56 2.56) scale(.92)">
+    <g fill="none" stroke="url(#sparrow-flight-trail)" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="translate" values="0 0;-1.2 1;0 0" dur="4.3s" repeatCount="indefinite" />
+      <path d="M5 51Q10 51 24 43M11 53q8-2 15-7" stroke-width="2.45" opacity=".25" />
+      <path d="M5 51Q10 51 24 43M11 53q8-2 15-7" stroke-width=".79" />
+      <path d="M5 46q3-.2 6-2" stroke="#FF71DC" stroke-width=".75" opacity=".75" />
+    </g>
     <g>
       <animateTransform attributeName="transform" values="0 0;.5 -1.2;0 0;-.4 .55;0 0" dur="6.4s" repeatCount="indefinite" type="translate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
       <g>
         <animateTransform attributeName="transform" values="0 34 29;-7.2 34 29;3.7 34 29;0 34 29" dur="4.2s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
         <path d="M29 30Q37 24 43 16 48 10 55 10q-.2 4.1-4.8 7.5l4.1-1.2q-1.2 4.1-6.6 7.1l3.7-.4q-1.2 3.1-4.5 4.7l-7.4 5Z" fill="url(#thief-001-pocket-receipt-sparrow-exceptional-primaries)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
-        <path d="M32 31q9-4 17-11m-5.7 1.8 3.7-5.3m.5 7 4.4-4.4m-8 8.6 3.1-2.5" fill="none" opacity="0.76" stroke="#F5F1EA" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M38 22q10-12 17-12m-5 7.3 4.1-1.1m-6.5 7.4 3.4-.5" fill="none" stroke="url(#sparrow-feather-rim)" stroke-width="1.2" stroke-linecap="round" />
+        <path d="M32 31q9-4 17-11m-5.7 1.8 3.7-5.3m.5 7 4.4-4.4m-8 8.6 3.1-2.5" fill="none" opacity="0.95" stroke="url(#sparrow-feather-rim)" stroke-width="0.79" stroke-linejoin="round" stroke-linecap="round" />
       </g>
       <path d="M23 33q-7 1.3-15 6.5l3.9 1.4 3.6-.5-3 3.2 4 .3 7.8-4.2Z" fill="url(#thief-001-pocket-receipt-sparrow-exceptional-primaries)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
-      <path d="M11 40.1l8.4-4.6m-4.8 7.2 6.1-4.2" fill="none" opacity="0.8" stroke="#F5F1EA" stroke-width="0.57" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M11 40.1l8.4-4.6m-4.8 7.2 6.1-4.2" fill="none" stroke="url(#sparrow-feather-rim)" stroke-width="0.93" stroke-linejoin="round" stroke-linecap="round" />
       <path d="M16 38.8Q20.2 33 28 29.6q3.9-1.1 5.2-4.3 1.9-5.2 6.7-5.8 5.9-.3 8.4 3.2 2.4 5-1 9.3l-3.2 1.8q-2.5 5-9.6 7.9-9.4 3.3-16.7-1.1Z" fill="url(#thief-001-pocket-receipt-sparrow-exceptional-breast)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
       <path d="M35.7 28.7q-2.1-3 .3-6.5 3.2-2.4 6.4-2.2 4.8 1 6 4.8l-1.9 3.3-2.3 2q-1.9-2.9-4.7-2.5l-2.7 2.7Z" fill="url(#thief-001-pocket-receipt-sparrow-exceptional-crown)" />
-      <path d="M37 31.7q4.2-2.3 6.3.8-2.3 3.8-5.4 4l-3 .3.1-3Z" fill="#D7106C" opacity=".86" />
+      <path d="M37 31.7q4.2-2.3 6.3.8-2.3 3.8-5.4 4l-3 .3.1-3Z" fill="#E624A0" opacity=".86" />
+      <path d="M36 35.5q3.5 .2 6-2.7M20 40q9 4.4 18.5-1.2" fill="none" stroke="url(#sparrow-feather-rim)" stroke-width=".6" stroke-linecap="round" />
       <path d="M29 42l-.2 2.2 1.9 .4m3.3-4-.2 1.7 3 .5" fill="none" opacity="0.84" stroke="#D7106C" stroke-width="0.89" stroke-linejoin="round" stroke-linecap="round" />
       <g>
         <animateTransform attributeName="transform" values="0 32 33;8.6 32 33;-4.7 32 33;0 32 33" dur="4.2s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
         <g>
           <animateTransform attributeName="transform" values="0 15 28;5.3 15 28;-3.7 15 28;0 15 28" dur="4.2s" repeatCount="indefinite" type="rotate" calcMode="spline" keySplines=".38 0 .57 1;.38 0 .57 1;.38 0 .57 1" />
           <path d="M22 26Q15 20 7 20q1 4 7 7l-7-2q1.5 4 7.6 6l-5 .3q1.6 3.1 9.9 5l4.9-2.3Z" fill="url(#thief-001-pocket-receipt-sparrow-exceptional-primaries)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
-          <path d="M9 22l8.5 4.5m-9.1-.3 10.2 4.8m-7.1.9 9.2 3" fill="none" opacity="0.75" stroke="#F5F1EA" stroke-width="0.61" stroke-linejoin="round" stroke-linecap="round" />
+          <path d="M7.8 20.2q7 .5 11.6 4.2M9 22l8.5 4.5m-9.1-.3 10.2 4.8m-7.1.9 9.2 3" fill="none" opacity="0.93" stroke="url(#sparrow-feather-rim)" stroke-width="0.89" stroke-linejoin="round" stroke-linecap="round" />
         </g>
         <path d="M17 25q3-1.5 7 .1 7 2 11 6.7l-3 5.2q-4.5 3.3-11-.7l.3-3.2-3.6-3.1Z" fill="url(#thief-001-pocket-receipt-sparrow-exceptional-primaries)" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
-        <path d="M19 26.4q4.8 0 11.7 5.5m-11.4-3q1.5 1.3 4.9 2.2m-3 1.1 3.2 1.4m3-.2 3.7 1.4" fill="none" opacity="0.89" stroke="#F5F1EA" stroke-width="0.76" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M19 26.4q4.8 0 11.7 5.5m-11.4-3q1.5 1.3 4.9 2.2m-3 1.1 3.2 1.4m3-.2 3.7 1.4" fill="none" stroke="url(#sparrow-feather-rim)" stroke-width="0.98" stroke-linejoin="round" stroke-linecap="round" />
       </g>
       <ellipse cx="44.1" cy="24.9" rx="1.98" ry="1.92" fill="#38234B" />
-      <ellipse cx="44.1" cy="24.9" rx="1.43" ry="1.38" fill="#87FCD0" />
+      <ellipse cx="44.1" cy="24.9" rx="1.43" ry="1.38" fill="#41FFE9" />
       <ellipse cx="44.370000000000005" cy="25.02" rx="0.7865" ry="0.9384" fill="#3F1544" />
       <ellipse cx="43.72" cy="24.25" rx="0.3861" ry="0.3174" fill="#CBFEE7" />
       <ellipse cx="44.1" cy="24.939999999999998" rx="1.5799999999999998" ry="0" fill="#E0D50F">
@@ -61,6 +118,35 @@
       </g>
       <path d="M47.2 25.5q2.2-.1 4.4 1.7l.9.8-3.8 1.2-2-1.7Z" fill="#FCF947" stroke="#1A0C36" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
       <path d="M48.4 27.2l2.3.6" fill="none" opacity="0.94" stroke="#F5F1EA" stroke-width="0.63" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  </g>
+  <g aria-hidden="true">
+    <g transform="translate(11 13)">
+      <g class="exceptional-spark-0" opacity=".94">
+        <circle r="4.21" fill="url(#exceptional-flare-light)"/>
+        <path d="M0 -2.45 Q0.47 -0.47 1.86 0 Q0.47 0.47 0 2.45 Q-0.47 0.47 -1.86 0 Q-0.47 -0.47 0 -2.45Z" fill="#F4FFFF" stroke="#6CDAFF" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="15.2" cy="16.4" r=".72" fill="#6CDAFF" opacity=".78"/>
+    <g transform="translate(58 15)">
+      <g class="exceptional-spark-1" opacity=".94">
+        <circle r="5.33" fill="url(#exceptional-flare-color)"/>
+        <path d="M0 -3.1 Q0.59 -0.59 2.36 0 Q0.59 0.59 0 3.1 Q-0.59 0.59 -2.36 0 Q-0.59 -0.59 0 -3.1Z" fill="#F4FFFF" stroke="#FF5DBF" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="53.8" cy="18.4" r=".72" fill="#FF5DBF" opacity=".78"/>
+    <g transform="translate(53 48)">
+      <g class="exceptional-spark-2" opacity=".94">
+        <circle r="3.35" fill="url(#exceptional-flare-light)"/>
+        <path d="M0 -1.95 Q0.37 -0.37 1.48 0 Q0.37 0.37 0 1.95 Q-0.37 0.37 -1.48 0 Q-0.37 -0.37 0 -1.95Z" fill="#F4FFFF" stroke="#6CDAFF" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="48.8" cy="44.6" r=".72" fill="#6CDAFF" opacity=".78"/>
+    <g transform="translate(6 51)">
+      <g class="exceptional-spark-3" opacity=".94">
+        <circle r="5.68" fill="url(#exceptional-flare-color)"/>
+        <path d="M0 -3.3 Q0.63 -0.63 2.51 0 Q0.63 0.63 0 3.3 Q-0.63 0.63 -2.51 0 Q-0.63 -0.63 0 -3.3Z" fill="#F4FFFF" stroke="#FF5DBF" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
     </g>
   </g>
 </svg>

@@ -41,15 +41,15 @@
     </linearGradient>
   </defs>
   <!-- Zoo Worker boots (legendary): Storm Boots -->
-  <g id="boots_legendary" transform="translate(90 194) scale(0.74 0.82) translate(-90 -200)">
+  <g id="boots_legendary" transform="translate(88.5 195) scale(0.74 1) translate(-90 -200)">
     <!-- Storm boots -->
-    <g stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(6 0)" stroke-linejoin="round" stroke-linecap="round">
       <path d="M69 182 L81 181 83 190 81 200 83 204 82 209 63 210 60 208 61 204 67 199Z" fill="url(#atelierleatherzbootslegendary)" stroke="#6629C5" stroke-width="1"/>
       <path d="M68 183 L82 181 83 186 80 190 68 189Z" fill="url(#atelierclothzbootslegendary)" stroke="#008C6E" stroke-width="0.8"/>
       <path d="M66 202 L73 199 79 201 82 206 81 208 61 208 61 205Z" fill="url(#atelierclothzbootslegendary)" stroke="#6629C5" stroke-width="0.7"/>
       <path d="M70 191 L79 189 M70 194 L78 192 M63 206 L70 204" fill="none" stroke="url(#atelieredgezbootslegendary)" stroke-width="0.75"/>
       <path d="M61 207 L82 206 82 210 61 211Z" fill="url(#atelierleatherzbootslegendary)" stroke="#6629C5" stroke-width="0.6"/>
-      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(168 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
         <path d="M69 182 L81 181 83 190 81 200 83 204 82 209 63 210 60 208 61 204 67 199Z" fill="url(#atelierleatherzbootslegendary)" stroke="#6629C5" stroke-width="1"/>
         <path d="M68 183 L82 181 83 186 80 190 68 189Z" fill="url(#atelierclothzbootslegendary)" stroke="#008C6E" stroke-width="0.8"/>
         <path d="M66 202 L73 199 79 201 82 206 81 208 61 208 61 205Z" fill="url(#atelierclothzbootslegendary)" stroke="#6629C5" stroke-width="0.7"/>
@@ -57,21 +57,21 @@
         <path d="M61 207 L82 206 82 210 61 211Z" fill="url(#atelierleatherzbootslegendary)" stroke="#6629C5" stroke-width="0.6"/>
       </g>
       <path d="M69 195 L77 193 80 194 80 196 70 198Z" fill="url(#atelierliningzbootslegendary)" stroke="url(#ateliermetalzbootslegendary)" stroke-width="0.55"/>
-      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(168 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
         <path d="M69 195 L77 193 80 194 80 196 70 198Z" fill="url(#atelierliningzbootslegendary)" stroke="url(#ateliermetalzbootslegendary)" stroke-width="0.55"/>
       </g>
       <path d="M71 183 L76 182" fill="none" stroke="#FFF7A8" stroke-width="1.1"/>
       <circle cx="78" cy="195" r="0.8" fill="url(#ateliermetalzbootslegendary)"/>
-      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(168 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
         <path d="M71 183 L76 182" fill="none" stroke="#FFF7A8" stroke-width="1.1"/>
         <circle cx="78" cy="195" r="0.8" fill="url(#ateliermetalzbootslegendary)"/>
       </g>
       <path d="M71 188 L77 185 80 186 78 191 72 193Z" fill="url(#atelierclothzbootslegendary)" stroke="url(#ateliermetalzbootslegendary)" stroke-width="0.65"/>
-      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(168 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
         <path d="M71 188 L77 185 80 186 78 191 72 193Z" fill="url(#atelierclothzbootslegendary)" stroke="url(#ateliermetalzbootslegendary)" stroke-width="0.65"/>
       </g>
       <path d="M64 205 L67 202 70 201" fill="none" stroke="#FFF7A8" stroke-width="0.9"/>
-      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(168 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
         <path d="M64 205 L67 202 70 201" fill="none" stroke="#FFF7A8" stroke-width="0.9"/>
       </g>
     </g>

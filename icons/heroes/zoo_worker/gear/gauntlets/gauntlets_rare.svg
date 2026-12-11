@@ -2,61 +2,61 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothzgauntletsrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#FFC6E4"/>
-      <stop offset="33%" stop-color="#E50074"/>
-      <stop offset="67%" stop-color="#531068"/>
-      <stop offset="100%" stop-color="#A30774"/>
+      <stop offset="0%" stop-color="#819f9e"/>
+      <stop offset="33%" stop-color="#48676e"/>
+      <stop offset="67%" stop-color="#334844"/>
+      <stop offset="100%" stop-color="#47544a"/>
     </linearGradient>
     <linearGradient id="ateliermetalzgauntletsrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#CB0178"/>
-      <stop offset="25%" stop-color="#FF489B"/>
-      <stop offset="50%" stop-color="#FFD8EF"/>
-      <stop offset="75%" stop-color="#F00072"/>
-      <stop offset="100%" stop-color="#A90674"/>
+      <stop offset="0%" stop-color="#836049"/>
+      <stop offset="25%" stop-color="#c49c67"/>
+      <stop offset="50%" stop-color="#e5cd9c"/>
+      <stop offset="75%" stop-color="#a07751"/>
+      <stop offset="100%" stop-color="#694c3a"/>
     </linearGradient>
     <linearGradient id="atelieredgezgauntletsrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#FFD8EF"/>
-      <stop offset="50%" stop-color="#FF147B"/>
-      <stop offset="100%" stop-color="#A90674"/>
+      <stop offset="0%" stop-color="#e6d4b1"/>
+      <stop offset="50%" stop-color="#bba889"/>
+      <stop offset="100%" stop-color="#807564"/>
     </linearGradient>
     <linearGradient id="atelierliningzgauntletsrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#F1A213"/>
-      <stop offset="50%" stop-color="#973440"/>
-      <stop offset="100%" stop-color="#521748"/>
+      <stop offset="0%" stop-color="#44668c"/>
+      <stop offset="50%" stop-color="#63514a"/>
+      <stop offset="100%" stop-color="#4a4541"/>
     </linearGradient>
     <linearGradient id="atelierleatherzgauntletsrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#F1A213"/>
-      <stop offset="50%" stop-color="#9E383D"/>
-      <stop offset="100%" stop-color="#521748"/>
+      <stop offset="0%" stop-color="#997654"/>
+      <stop offset="50%" stop-color="#6b503e"/>
+      <stop offset="100%" stop-color="#4a3b35"/>
     </linearGradient>
   </defs>
   <defs>
     <linearGradient id="g_glove_rare" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFC6E4"/>
-      <stop offset="100%" stop-color="#531068"/>
+      <stop offset="0%" stop-color="#836547"/>
+      <stop offset="100%" stop-color="#56412f"/>
     </linearGradient>
     <linearGradient id="g_cuff_rare" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#531068"/>
-      <stop offset="100%" stop-color="#FFC6E4"/>
+      <stop offset="0%" stop-color="#2e8cd6"/>
+      <stop offset="100%" stop-color="#e6e6e6"/>
     </linearGradient>
   </defs>
   <!-- Zoo Worker gauntlets (rare): Thermal Gloves -->
   <g id="gauntlets_rare" transform="translate(90 128) scale(1.0) translate(-90 -128)">
     <!-- Thermal river gloves -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M65 111 L71 111 72 117 71 120 71.8 124 70 127 67 128 65 126 64 121Z" fill="url(#atelierleatherzgauntletsrare)" stroke="#6629C5" stroke-width="0.85"/>
-      <path d="M65 111 L71 110 72 114 70 116 64 115Z" fill="url(#atelierclothzgauntletsrare)" stroke="#008C6E" stroke-width="0.68"/>
+      <path d="M65 111 L71 111 72 117 71 120 71.8 124 70 127 67 128 65 126 64 121Z" fill="url(#atelierleatherzgauntletsrare)" stroke="#4b4337" stroke-width="0.85"/>
+      <path d="M65 111 L71 110 72 114 70 116 64 115Z" fill="url(#atelierclothzgauntletsrare)" stroke="#37443d" stroke-width="0.68"/>
       <path d="M65 113 L71 112 M66 124 L66.5 126 M68.5 124 L69 126" fill="none" stroke="url(#atelieredgezgauntletsrare)" stroke-width="0.6"/>
       <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M65 111 L71 111 72 117 71 120 71.8 124 70 127 67 128 65 126 64 121Z" fill="url(#atelierleatherzgauntletsrare)" stroke="#6629C5" stroke-width="0.85"/>
-        <path d="M65 111 L71 110 72 114 70 116 64 115Z" fill="url(#atelierclothzgauntletsrare)" stroke="#008C6E" stroke-width="0.68"/>
+        <path d="M65 111 L71 111 72 117 71 120 71.8 124 70 127 67 128 65 126 64 121Z" fill="url(#atelierleatherzgauntletsrare)" stroke="#4b4337" stroke-width="0.85"/>
+        <path d="M65 111 L71 110 72 114 70 116 64 115Z" fill="url(#atelierclothzgauntletsrare)" stroke="#37443d" stroke-width="0.68"/>
         <path d="M65 113 L71 112 M66 124 L66.5 126 M68.5 124 L69 126" fill="none" stroke="url(#atelieredgezgauntletsrare)" stroke-width="0.6"/>
       </g>
-      <path d="M65 116 L70 116 70 121 67 123 65 120Z" fill="url(#atelierliningzgauntletsrare)" stroke="#6629C5" stroke-width="0.6"/>
-      <circle cx="68" cy="118" r="0.72" fill="#44FFFE"/>
+      <path d="M65 116 L70 116 70 121 67 123 65 120Z" fill="url(#atelierliningzgauntletsrare)" stroke="#4b4337" stroke-width="0.6"/>
+      <circle cx="68" cy="118" r="0.72" fill="#7cacd1"/>
       <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M65 116 L70 116 70 121 67 123 65 120Z" fill="url(#atelierliningzgauntletsrare)" stroke="#6629C5" stroke-width="0.6"/>
-        <circle cx="68" cy="118" r="0.72" fill="#44FFFE"/>
+        <path d="M65 116 L70 116 70 121 67 123 65 120Z" fill="url(#atelierliningzgauntletsrare)" stroke="#4b4337" stroke-width="0.6"/>
+        <circle cx="68" cy="118" r="0.72" fill="#7cacd1"/>
       </g>
       <path d="M65.5 118 L68 119 70.5 117.5 M66 120 L68.1 121 70 119.5" fill="none" stroke="url(#ateliermetalzgauntletsrare)" stroke-width="0.6"/>
       <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">

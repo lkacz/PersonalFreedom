@@ -1,53 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothshelmetrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#B0FFFF"/>
-      <stop offset="33%" stop-color="#00ACDF"/>
-      <stop offset="67%" stop-color="#20216E"/>
-      <stop offset="100%" stop-color="#1155B2"/>
+      <stop offset="0%" stop-color="#759FAB"/>
+      <stop offset="33%" stop-color="#206B8C"/>
+      <stop offset="67%" stop-color="#1E2750"/>
+      <stop offset="100%" stop-color="#1F416F"/>
     </linearGradient>
     <linearGradient id="ateliermetalshelmetrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#CE6520"/>
-      <stop offset="25%" stop-color="#FFF109"/>
-      <stop offset="50%" stop-color="#FFF7A0"/>
-      <stop offset="75%" stop-color="#F8BC1A"/>
-      <stop offset="100%" stop-color="#B54532"/>
+      <stop offset="0%" stop-color="#935733"/>
+      <stop offset="25%" stop-color="#E2C549"/>
+      <stop offset="50%" stop-color="#F8E7A6"/>
+      <stop offset="75%" stop-color="#C5913F"/>
+      <stop offset="100%" stop-color="#7A463A"/>
     </linearGradient>
     <linearGradient id="atelieredgeshelmetrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#CFFFFF"/>
-      <stop offset="33%" stop-color="#05FFFD"/>
-      <stop offset="67%" stop-color="#0097D8"/>
-      <stop offset="100%" stop-color="#1155B2"/>
+      <stop offset="0%" stop-color="#DAEFEA"/>
+      <stop offset="33%" stop-color="#6CD8DC"/>
+      <stop offset="67%" stop-color="#3783A7"/>
+      <stop offset="100%" stop-color="#264978"/>
     </linearGradient>
     <linearGradient id="atelierliningshelmetrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#E00076"/>
-      <stop offset="50%" stop-color="#531068"/>
-      <stop offset="100%" stop-color="#360653"/>
+      <stop offset="0%" stop-color="#7C448E"/>
+      <stop offset="50%" stop-color="#502F56"/>
+      <stop offset="100%" stop-color="#342045"/>
     </linearGradient>
     <linearGradient id="atelierleathershelmetrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#E00076"/>
-      <stop offset="50%" stop-color="#740C6D"/>
-      <stop offset="100%" stop-color="#360653"/>
+      <stop offset="0%" stop-color="#A43A5D"/>
+      <stop offset="50%" stop-color="#5F2A4B"/>
+      <stop offset="100%" stop-color="#371F3E"/>
     </linearGradient>
   </defs>
 
   <g id="helmet_rare">
     <!-- Feathered orbital tricorn -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M69 44 Q73 30 81 27 Q86 24 93 26 L102 28 Q109 30 111 40 L106 45Z" fill="url(#atelierclothshelmetrare)" stroke="#2D0357" stroke-width="1.2"/>
-      <path d="M72 41 Q87 37 108 36 L109 41 Q88 42 74 47Z" fill="url(#atelierleathershelmetrare)" stroke="#2D0357" stroke-width="0.7"/>
+      <path d="M69 44 Q73 30 81 27 Q86 24 93 26 L102 28 Q109 30 111 40 L106 45Z" fill="url(#atelierclothshelmetrare)" stroke="#21183F" stroke-width="1.2"/>
+      <path d="M72 41 Q87 37 108 36 L109 41 Q88 42 74 47Z" fill="url(#atelierleathershelmetrare)" stroke="#21183F" stroke-width="0.7"/>
       <path d="M57 37 Q68 43 75 40 L89 29 Q92 27 96 34 L102 39 Q113 39 123 32 Q121 40 112 46 Q103 50 91 46 Q76 52 64 48Z" fill="url(#atelierclothshelmetrare)" stroke="url(#ateliermetalshelmetrare)" stroke-width="1.4"/>
-      <path d="M59 38 Q66 45 76 43 L90 32 94 32 88 35 79 45 Q68 49 62 44Z" fill="#00A1DC"/>
+      <path d="M59 38 Q66 45 76 43 L90 32 94 32 88 35 79 45 Q68 49 62 44Z" fill="#488CA8"/>
       <path d="M99 43 Q111 44 120 36 Q119 43 111 46 L102 48Z" fill="url(#atelierliningshelmetrare)"/>
       <path d="M64 46 Q73 50 82 45 L91 39 M100 45 Q111 48 117 41" fill="none" stroke="url(#ateliermetalshelmetrare)" stroke-width="0.75"/>
-      <path d="M88 37 L92 32 97 38 93 43 89 41Z" fill="url(#ateliermetalshelmetrare)" stroke="#2D0357" stroke-width="0.65"/>
+      <path d="M88 37 L92 32 97 38 93 43 89 41Z" fill="url(#ateliermetalshelmetrare)" stroke="#21183F" stroke-width="0.65"/>
       <g transform="translate(92.6 37.7) scale(2.4)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#00BBE4"/>
+        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#2A89B7"/>
       </g>
-      <path d="M103 38 Q105 30 114 20.2 Q122 15.2 124 16.2 Q121 23.2 118 25.2 L119 22.2 Q117 29.2 109 35Z" fill="url(#atelierliningshelmetrare)" stroke="#2D0357" stroke-width="0.8"/>
+      <path d="M103 38 Q105 30 114 20.2 Q122 15.2 124 16.2 Q121 23.2 118 25.2 L119 22.2 Q117 29.2 109 35Z" fill="url(#atelierliningshelmetrare)" stroke="#21183F" stroke-width="0.8"/>
       <path d="M103 39 Q110 29 120 19.2" fill="none" stroke="url(#ateliermetalshelmetrare)" stroke-width="0.75"/>
-      <path d="M105 38 Q116 29.2 126 26.2 Q121 35.2 108 37Z" fill="url(#atelieredgeshelmetrare)" stroke="#2D0357" stroke-width="0.65"/>
-      <path d="M68 45 L71 46 M74 45 L77 44 M106 45 L109 44" fill="none" stroke="#44FFFE" stroke-width="1.1"/>
+      <path d="M105 38 Q116 29.2 126 26.2 Q121 35.2 108 37Z" fill="url(#atelieredgeshelmetrare)" stroke="#21183F" stroke-width="0.65"/>
+      <path d="M68 45 L71 46 M74 45 L77 44 M106 45 L109 44" fill="none" stroke="#66D2EE" stroke-width="1.1"/>
     </g>
 
   </g>

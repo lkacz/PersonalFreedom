@@ -2,48 +2,48 @@
   <defs>
 
     <linearGradient id="ateliermetalsweaponepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#CE6520"/>
-      <stop offset="25%" stop-color="#FFF109"/>
-      <stop offset="50%" stop-color="#FFF7A0"/>
-      <stop offset="75%" stop-color="#F8BC1A"/>
-      <stop offset="100%" stop-color="#B54532"/>
+      <stop offset="0%" stop-color="#B05E2A"/>
+      <stop offset="25%" stop-color="#F0DB2A"/>
+      <stop offset="50%" stop-color="#FBEFA3"/>
+      <stop offset="75%" stop-color="#DEA62D"/>
+      <stop offset="100%" stop-color="#974636"/>
     </linearGradient>
     <linearGradient id="atelieredgesweaponepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#CFFFFF"/>
-      <stop offset="33%" stop-color="#05FFFD"/>
-      <stop offset="67%" stop-color="#0097D8"/>
-      <stop offset="100%" stop-color="#1155B2"/>
+      <stop offset="0%" stop-color="#D5F7F4"/>
+      <stop offset="33%" stop-color="#39EBEC"/>
+      <stop offset="67%" stop-color="#1C8DBF"/>
+      <stop offset="100%" stop-color="#1C4F95"/>
     </linearGradient>
     <linearGradient id="atelierliningsweaponepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#E00076"/>
-      <stop offset="50%" stop-color="#5C0F69"/>
-      <stop offset="100%" stop-color="#360653"/>
+      <stop offset="0%" stop-color="#BE1C7C"/>
+      <stop offset="50%" stop-color="#581F5F"/>
+      <stop offset="100%" stop-color="#35134C"/>
     </linearGradient>
     <linearGradient id="atelierleathersweaponepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#E00076"/>
-      <stop offset="50%" stop-color="#740C6D"/>
-      <stop offset="100%" stop-color="#360653"/>
+      <stop offset="0%" stop-color="#C21D69"/>
+      <stop offset="50%" stop-color="#691B5C"/>
+      <stop offset="100%" stop-color="#361348"/>
     </linearGradient>
   </defs>
 
   <g id="weapon_epic" transform="rotate(-26 122 130)">
     <!-- Bowed boarding tool with brass hand guard -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M117 129 L123 129 123 153 121 161 117 159 116 153Z" fill="url(#atelierleathersweaponepic)" stroke="#2D0357" stroke-width="1"/>
-      <path d="M116 154 L123 153 124 157 121 162 118 162 116 159Z" fill="url(#ateliermetalsweaponepic)" stroke="#2D0357" stroke-width="0.8"/>
+      <path d="M117 129 L123 129 123 153 121 161 117 159 116 153Z" fill="url(#atelierleathersweaponepic)" stroke="#270E4B" stroke-width="1"/>
+      <path d="M116 154 L123 153 124 157 121 162 118 162 116 159Z" fill="url(#ateliermetalsweaponepic)" stroke="#270E4B" stroke-width="0.8"/>
       <path d="M117 132 L122 130" fill="none" stroke="url(#ateliermetalsweaponepic)" stroke-width="0.9"/>
       <path d="M117 136 L122 134" fill="none" stroke="url(#ateliermetalsweaponepic)" stroke-width="0.9"/>
       <path d="M117 140 L122 138" fill="none" stroke="url(#ateliermetalsweaponepic)" stroke-width="0.9"/>
       <path d="M117 144 L122 142" fill="none" stroke="url(#ateliermetalsweaponepic)" stroke-width="0.9"/>
       <path d="M117 148 L122 146" fill="none" stroke="url(#ateliermetalsweaponepic)" stroke-width="0.9"/>
-      <path d="M118 126 Q122 108 126 98 Q132 100 143 92 Q139 105 132 116 Q128 122 124 127Z" fill="url(#atelieredgesweaponepic)" stroke="#2D0357" stroke-width="1.2"/>
-      <path d="M121 125 Q126 116 129 101 L141 94 Q132 115 124 126Z" fill="#04F6FA"/>
-      <path d="M123 122 Q129 111 130 101" fill="none" stroke="#8541EC" stroke-width="0.85"/>
-      <path d="M110 128 Q115 123 121 122 L129 121 134 118 Q132 125 123 128 L123 131 116 131 115 128 111 131Z" fill="url(#ateliermetalsweaponepic)" stroke="#2D0357" stroke-width="0.9"/>
+      <path d="M118 126 Q122 108 126 98 Q132 100 143 92 Q139 105 132 116 Q128 122 124 127Z" fill="url(#atelieredgesweaponepic)" stroke="#270E4B" stroke-width="1.2"/>
+      <path d="M121 125 Q126 116 129 101 L141 94 Q132 115 124 126Z" fill="#3FE9ED"/>
+      <path d="M123 122 Q129 111 130 101" fill="none" stroke="#8149CC" stroke-width="0.85"/>
+      <path d="M110 128 Q115 123 121 122 L129 121 134 118 Q132 125 123 128 L123 131 116 131 115 128 111 131Z" fill="url(#ateliermetalsweaponepic)" stroke="#270E4B" stroke-width="0.9"/>
       <path d="M127 129 Q136 143 122 153" fill="none" stroke="url(#ateliermetalsweaponepic)" stroke-width="1.65"/>
-      <circle cx="121" cy="127" r="1.5" fill="#8541EC"/>
-      <path d="M121 119 L120 113 125 108 124 116Z" fill="url(#ateliermetalsweaponepic)" stroke="#2D0357" stroke-width="0.7"/>
-      <path d="M127 115 L131 102 L135 100" fill="none" stroke="#FF8DC3" stroke-width="1.15"/>
+      <circle cx="121" cy="127" r="1.5" fill="#8149CC"/>
+      <path d="M121 119 L120 113 125 108 124 116Z" fill="url(#ateliermetalsweaponepic)" stroke="#270E4B" stroke-width="0.7"/>
+      <path d="M127 115 L131 102 L135 100" fill="none" stroke="#ED93CF" stroke-width="1.15"/>
       <path d="M128 100 Q129 93 135 88 L133 98Z" fill="url(#atelierliningsweaponepic)" stroke="url(#ateliermetalsweaponepic)" stroke-width="0.7"/>
     </g>
 

@@ -2,42 +2,42 @@
   <defs>
 
     <linearGradient id="ateliermetalsweaponcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#C35728"/>
-      <stop offset="25%" stop-color="#FFE811"/>
-      <stop offset="50%" stop-color="#FFF86B"/>
-      <stop offset="75%" stop-color="#F3A915"/>
-      <stop offset="100%" stop-color="#A73D39"/>
+      <stop offset="0%" stop-color="#43403E"/>
+      <stop offset="25%" stop-color="#79756F"/>
+      <stop offset="50%" stop-color="#93918C"/>
+      <stop offset="75%" stop-color="#5D5955"/>
+      <stop offset="100%" stop-color="#3A3938"/>
     </linearGradient>
     <linearGradient id="atelieredgesweaponcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#91FFFE"/>
-      <stop offset="33%" stop-color="#04F0F8"/>
-      <stop offset="67%" stop-color="#0085D2"/>
-      <stop offset="100%" stop-color="#154AAA"/>
+      <stop offset="0%" stop-color="#949594"/>
+      <stop offset="33%" stop-color="#7A7D7D"/>
+      <stop offset="67%" stop-color="#4D5052"/>
+      <stop offset="100%" stop-color="#313234"/>
     </linearGradient>
 
     <linearGradient id="atelierleathersweaponcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#D50078"/>
-      <stop offset="50%" stop-color="#620E6A"/>
-      <stop offset="100%" stop-color="#2C034C"/>
+      <stop offset="0%" stop-color="#4C4847"/>
+      <stop offset="50%" stop-color="#353333"/>
+      <stop offset="100%" stop-color="#2A2929"/>
     </linearGradient>
   </defs>
 
   <g id="weapon_common" transform="rotate(-26 122 130)">
     <!-- Bowed boarding tool with brass hand guard -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M117 129 L123 129 123 153 121 161 117 159 116 153Z" fill="url(#atelierleathersweaponcommon)" stroke="#2D0357" stroke-width="1"/>
-      <path d="M116 154 L123 153 124 157 121 162 118 162 116 159Z" fill="url(#ateliermetalsweaponcommon)" stroke="#2D0357" stroke-width="0.8"/>
+      <path d="M117 129 L123 129 123 153 121 161 117 159 116 153Z" fill="url(#atelierleathersweaponcommon)" stroke="#202122" stroke-width="1"/>
+      <path d="M116 154 L123 153 124 157 121 162 118 162 116 159Z" fill="url(#ateliermetalsweaponcommon)" stroke="#202122" stroke-width="0.8"/>
       <path d="M117 132 L122 130" fill="none" stroke="url(#ateliermetalsweaponcommon)" stroke-width="0.9"/>
       <path d="M117 136 L122 134" fill="none" stroke="url(#ateliermetalsweaponcommon)" stroke-width="0.9"/>
       <path d="M117 140 L122 138" fill="none" stroke="url(#ateliermetalsweaponcommon)" stroke-width="0.9"/>
       <path d="M117 144 L122 142" fill="none" stroke="url(#ateliermetalsweaponcommon)" stroke-width="0.9"/>
       <path d="M117 148 L122 146" fill="none" stroke="url(#ateliermetalsweaponcommon)" stroke-width="0.9"/>
-      <path d="M118 126 Q122 108 126 104 Q132 106 143 98 Q139 111 132 116 Q128 122 124 127Z" fill="url(#atelieredgesweaponcommon)" stroke="#2D0357" stroke-width="1.2"/>
-      <path d="M121 125 Q126 116 129 107 L141 100 Q132 115 124 126Z" fill="#03E8F5"/>
-      <path d="M123 122 Q129 111 130 107" fill="none" stroke="#0966BF" stroke-width="0.85"/>
-      <path d="M110 128 Q115 123 121 122 L129 121 134 118 Q132 125 123 128 L123 131 116 131 115 128 111 131Z" fill="url(#ateliermetalsweaponcommon)" stroke="#2D0357" stroke-width="0.9"/>
+      <path d="M118 126 Q122 108 126 104 Q132 106 143 98 Q139 111 132 116 Q128 122 124 127Z" fill="url(#atelieredgesweaponcommon)" stroke="#202122" stroke-width="1.2"/>
+      <path d="M121 125 Q126 116 129 107 L141 100 Q132 115 124 126Z" fill="#838585"/>
+      <path d="M123 122 Q129 111 130 107" fill="none" stroke="#434242" stroke-width="0.85"/>
+      <path d="M110 128 Q115 123 121 122 L129 121 134 118 Q132 125 123 128 L123 131 116 131 115 128 111 131Z" fill="url(#ateliermetalsweaponcommon)" stroke="#202122" stroke-width="0.9"/>
       <path d="M127 129 Q136 143 122 153" fill="none" stroke="url(#ateliermetalsweaponcommon)" stroke-width="1.65"/>
-      <circle cx="121" cy="127" r="1.5" fill="#0966BF"/>
+      <circle cx="121" cy="127" r="1.5" fill="#434242"/>
     </g>
 
   </g>

@@ -1,84 +1,141 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <title>Mutiny Complaint Box (Exceptional)</title>
+  <title>Sentient Complaint Tribunal</title>
+  <desc>A floating crystal prism refracts incoming signals into a fan of colored light.</desc>
   <defs>
-    <linearGradient id="prismRainbow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF006E" />
-      <stop offset="20%" stop-color="#FFFB00" />
-      <stop offset="40%" stop-color="#00F5A0" />
-      <stop offset="60%" stop-color="#05FFFD" />
-      <stop offset="80%" stop-color="#9D58FF" />
-      <stop offset="100%" stop-color="#FF006E" />
-    </linearGradient>
-    <linearGradient id="crystalGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#EAFFF8" stop-opacity="0.9" />
-      <stop offset="50%" stop-color="#00F5A0" stop-opacity="0.4" />
-      <stop offset="100%" stop-color="#326BAB" stop-opacity="0.8" />
-    </linearGradient>
-    <filter id="glowPrism" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="6" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
-    <radialGradient id="complaint-prism-light" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#F4FFFB" stop-opacity="0.410" />
-      <stop offset=".27" stop-color="#8FFAD5" stop-opacity="0.377" />
-      <stop offset=".61" stop-color="#8FFAD5" stop-opacity="0.164" />
-      <stop offset="1" stop-color="#8FFAD5" stop-opacity="0.000" />
+    <radialGradient id="exceptional-ambient" fx="38%" fy="42%">
+      <stop offset="0" stop-color="#36FFFF" stop-opacity=".38"/>
+      <stop offset=".54" stop-color="#A44CFF" stop-opacity=".34"/>
+      <stop offset=".82" stop-color="#A44CFF" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#A44CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="exceptional-flare-light">
+      <stop offset="0" stop-color="#36FFFF" stop-opacity=".67"/>
+      <stop offset=".58" stop-color="#36FFFF" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#36FFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="exceptional-flare-color">
+      <stop offset="0" stop-color="#FF55B5" stop-opacity=".67"/>
+      <stop offset=".58" stop-color="#FF55B5" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#FF55B5" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <g transform="translate(32 32) scale(0.125102) translate(-256 -249.6)">
-    <!-- Space Pirate 005: Suggestion Prism (Exceptional) -->
-    <!-- Background Ambience -->
-    <g opacity="0.075">
-      <circle cx="256" cy="256" r="240" fill="#240046" opacity="0.4" />
+  <style>
+    @keyframes exceptionalSparkle {
+      0% { opacity: .94; }
+      35% { opacity: .36; }
+      58% { opacity: 1; }
+      100% { opacity: .94; }
+    }
+    .exceptional-spark-0 { animation: exceptionalSparkle 4.2s infinite; }
+    .exceptional-spark-1 { animation: exceptionalSparkle 5.6s infinite; }
+    .exceptional-spark-2 { animation: exceptionalSparkle 3.8s infinite; }
+    .exceptional-spark-3 { animation: exceptionalSparkle 6.4s infinite; }
+  </style>
+  <g aria-hidden="true">
+    <ellipse cx="32" cy="33" rx="30" ry="28" fill="url(#exceptional-ambient)"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 35q2-9 13-16m-4 32q6 4 17 4" stroke="#36FFFF" stroke-width="2.8" opacity=".14"/>
+      <path d="M4 35q2-9 13-16m-4 32q6 4 17 4" stroke="#36FFFF" stroke-width=".76" opacity=".68"/>
+      <path d="M43 11q9 1 14 8m-1 26q-4 6-14 8" stroke="#FF55B5" stroke-width="2.6" opacity=".15"/>
+      <path d="M43 11q9 1 14 8m-1 26q-4 6-14 8" stroke="#FF55B5" stroke-width=".76" opacity=".69"/>
     </g>
-    <g opacity="0.075">
-      <circle cx="256" cy="256" r="200" fill="none" stroke="#0BFFFD" stroke-width="2" stroke-dasharray="10,20">
-        <animateTransform attributeName="transform" type="rotate" from="0 256 256" to="360 256 256" dur="20s" repeatCount="indefinite" />
-      </circle>
-    </g>
-    <!-- Main Levitating Unit -->
-    <g transform="translate(256, 256)">
-      <!-- Input Stream (Top) -->
-      <path d="M0,-200 L0,-100" stroke="#FFF8F2" stroke-width="4" stroke-linecap="round" opacity="0.8">
-        <animate attributeName="stroke-dasharray" values="10,10; 20,20; 10,10" dur="4.03s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.68;0.32;0.68" dur="3.69s" repeatCount="indefinite" />
-        <animate attributeName="d" values="M0,-200 L0,-100; M-10,-200 L0,-100; M10,-200 L0,-100; M0,-200 L0,-100" dur="3s" repeatCount="indefinite" />
-      </path>
-      <!-- Partcles entering -->
-      <circle cx="0" cy="-150" r="5" fill="#FFF8F2">
-        <animate attributeName="cy" values="-200; -80" dur="3.86s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0; 1; 0" dur="3.86s" repeatCount="indefinite" />
-      </circle>
-      <!-- The Prism (Rotating) -->
-      <g>
-        <animateTransform attributeName="transform" type="rotate" values="0; 360" dur="10s" repeatCount="indefinite" />
-        <!-- Outer Facets -->
-        <path d="M0,-80 L70,40 L-70,40 Z" fill="url(#crystalGlass)" stroke="#FFF8F2" stroke-width="2" />
-        <path d="M0,40 L0,-80" stroke="#FFF8F2" stroke-width="1" opacity="0.5" />
-        <!-- Inner Core -->
-        <path d="M0,-40 L35,20 L-35,20 Z" fill="#FFF8F2" opacity="0.5" filter="url(#glowPrism)">
-          <animate attributeName="opacity" values="0.58;0.82;0.58" dur="3.69s" repeatCount="indefinite" />
-        </path>
-        <ellipse cx="0" cy="-10" rx="45.5" ry="39" fill="url(#complaint-prism-light)" opacity=".82" pointer-events="none">
-          <animate attributeName="opacity" values=".82;1;.82" dur="5.8s" repeatCount="indefinite" />
-        </ellipse>
+  </g>
+  <defs>
+    <linearGradient id="prism-rim" x1="0%" y1="0%" x2="95%" y2="100%">
+      <stop offset="0" stop-color="#D7FFFD" />
+      <stop offset=".34" stop-color="#26FFDD" />
+      <stop offset=".64" stop-color="#70A2FF" />
+      <stop offset="1" stop-color="#FF55DA" />
+    </linearGradient>
+    <linearGradient id="prism-cool-facet" x1="2%" y1="3%" x2="80%" y2="96%">
+      <stop offset="0" stop-color="#C2FBF1" />
+      <stop offset=".43" stop-color="#18C9C9" />
+      <stop offset="1" stop-color="#334694" />
+    </linearGradient>
+    <linearGradient id="prism-warm-facet" x1="33%" y1="0%" x2="95%" y2="100%">
+      <stop offset="0" stop-color="#FFF1CE" />
+      <stop offset=".46" stop-color="#BA63E7" />
+      <stop offset="1" stop-color="#6838B2" />
+    </linearGradient>
+    <linearGradient id="prism-lower-facet" x1="0%" y1="25%" x2="100%" y2="72%">
+      <stop offset="0" stop-color="#136994" />
+      <stop offset=".52" stop-color="#472983" />
+      <stop offset="1" stop-color="#C9369D" />
+    </linearGradient>
+    <linearGradient id="prism-spectrum" x1="5%" y1="100%" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#FF5CC6" />
+      <stop offset=".23" stop-color="#FB905E" />
+      <stop offset=".43" stop-color="#FFF782" />
+      <stop offset=".62" stop-color="#9BFFB1" />
+      <stop offset=".78" stop-color="#22FFF4" />
+      <stop offset="1" stop-color="#AF89FF" />
+    </linearGradient>
+    <radialGradient id="prism-round-light">
+      <stop offset="0" stop-color="#EAFFFE" stop-opacity=".85" />
+      <stop offset=".32" stop-color="#4FFAFB" stop-opacity=".58" />
+      <stop offset="1" stop-color="#27C4FF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <!-- Incoming report and refracted output -->
+  <path d="M32 4V17" stroke="#52FFF3" stroke-width="2.8" opacity=".27" stroke-linecap="round" />
+  <path d="M32 4V17" stroke="#EFFCFF" stroke-width=".92" stroke-dasharray="2.1 2.2" stroke-linecap="round">
+    <animate attributeName="stroke-dashoffset" values="0;-8.6" dur="3.2s" repeatCount="indefinite" />
+  </path>
+  <path d="M32 36L6 60H58Z" fill="url(#prism-spectrum)" opacity=".21" />
+  <g stroke-linecap="round">
+    <path d="M31 39L9 58M31 40L18 60M32 40L28 61M33 40L37 60M34 40L47 59M34 39L55 57"
+          fill="none" stroke="url(#prism-spectrum)" stroke-width="2.1" opacity=".72" />
+    <path d="M31 39L9 58M31 40L18 60M32 40L28 61M33 40L37 60M34 40L47 59M34 39L55 57"
+          fill="none" stroke="url(#prism-spectrum)" stroke-width=".65" />
+  </g>
+  <!-- Levitation keeps the prism and beam centered during its rotation. -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="0 32 32;6 32 32;0 32 32;-6 32 32;0 32 32"
+                      dur="9.4s" repeatCount="indefinite" />
+    <path d="M32 13L50 42L32 46L14 42Z" fill="none" stroke="#37F7FC" stroke-width="3.9"
+          stroke-linejoin="round" opacity=".35" />
+    <path d="M32 13L32 35L14 42Z" fill="url(#prism-cool-facet)" />
+    <path d="M32 13L50 42L32 35Z" fill="url(#prism-warm-facet)" />
+    <path d="M14 42L32 35L50 42L32 46Z" fill="url(#prism-lower-facet)" />
+    <path d="M32 13L50 42L32 46L14 42Z" fill="none" stroke="url(#prism-rim)" stroke-width="1.25"
+          stroke-linejoin="round" />
+    <path d="M32 14V35M15 42L32 35L49 42M32 35V45" fill="none" stroke="url(#prism-rim)"
+          stroke-width=".82" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M22 33l7-12m7 4 7 11m-20 6 8 2m4-1 6-1" fill="none" stroke="url(#prism-rim)"
+          stroke-width=".65" stroke-linecap="round" opacity=".86" />
+    <circle cx="32" cy="34" r="7.5" fill="url(#prism-round-light)" />
+    <path d="M28.5 34 32 31l3.5 3-3.5 2.6Z" fill="#F1FFFC" stroke="#88FFED"
+          stroke-width=".56" stroke-linejoin="round" />
+    <path d="M31 34.1h2" stroke="#404393" stroke-width=".67" stroke-linecap="round" />
+  </g>
+  <g aria-hidden="true">
+    <g transform="translate(18 18)">
+      <g class="exceptional-spark-0" opacity=".94">
+        <circle r="4.21" fill="url(#exceptional-flare-light)"/>
+        <path d="M0 -2.45 Q0.47 -0.47 1.86 0 Q0.47 0.47 0 2.45 Q-0.47 0.47 -1.86 0 Q-0.47 -0.47 0 -2.45Z" fill="#F4FFFF" stroke="#36FFFF" stroke-width=".58" stroke-linejoin="round"/>
       </g>
-      <!-- Output Spectrum (Bottom) -->
-      <g transform="translate(0, 40)">
-        <!-- Rainbow Beam Fan -->
-        <g opacity="0.52">
-          <path d="M0,0 L-60,150 L60,150 Z" fill="url(#prismRainbow)" opacity="0.6" filter="url(#glowPrism)">
-            <animate attributeName="opacity" values="0.64;0.76;0.64" dur="3.52s" repeatCount="indefinite" />
-            <animateTransform attributeName="transform" type="scale" values="1 1; 1.2 1; 1 1" dur="4.03s" repeatCount="indefinite" />
-          </path>
-        </g>
-        <!-- Sparkles -->
-        <circle cx="0" cy="80" r="4" fill="#FFF8F2">
-          <animate attributeName="cx" values="-20; 20; -20" dur="3.69s" repeatCount="indefinite" />
-          <animate attributeName="cy" values="80; 120; 80" dur="3.76s" repeatCount="indefinite" />
-          <animate attributeName="r" values="4;0;4" dur="3.69s" repeatCount="indefinite" />
-        </circle>
+    </g>
+    <circle cx="22.2" cy="21.4" r=".72" fill="#36FFFF" opacity=".78"/>
+    <g transform="translate(42 14)">
+      <g class="exceptional-spark-1" opacity=".94">
+        <circle r="5.33" fill="url(#exceptional-flare-color)"/>
+        <path d="M0 -3.1 Q0.59 -0.59 2.36 0 Q0.59 0.59 0 3.1 Q-0.59 0.59 -2.36 0 Q-0.59 -0.59 0 -3.1Z" fill="#F4FFFF" stroke="#FF55B5" stroke-width=".58" stroke-linejoin="round"/>
       </g>
     </g>
+    <circle cx="37.8" cy="17.4" r=".72" fill="#FF55B5" opacity=".78"/>
+    <g transform="translate(57 48)">
+      <g class="exceptional-spark-2" opacity=".94">
+        <circle r="3.35" fill="url(#exceptional-flare-light)"/>
+        <path d="M0 -1.95 Q0.37 -0.37 1.48 0 Q0.37 0.37 0 1.95 Q-0.37 0.37 -1.48 0 Q-0.37 -0.37 0 -1.95Z" fill="#F4FFFF" stroke="#36FFFF" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="52.8" cy="44.6" r=".72" fill="#36FFFF" opacity=".78"/>
+    <g transform="translate(8 48)">
+      <g class="exceptional-spark-3" opacity=".94">
+        <circle r="5.68" fill="url(#exceptional-flare-color)"/>
+        <path d="M0 -3.3 Q0.63 -0.63 2.51 0 Q0.63 0.63 0 3.3 Q-0.63 0.63 -2.51 0 Q-0.63 -0.63 0 -3.3Z" fill="#F4FFFF" stroke="#FF55B5" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="12.2" cy="44.6" r=".72" fill="#FF55B5" opacity=".78"/>
   </g>
 </svg>

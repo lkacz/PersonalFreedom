@@ -2,12 +2,12 @@
 <title>Epic street champion cloak</title>
 <defs>
 <linearGradient id="pantBaseEpic" x1="90" y1="119" x2="90" y2="197" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#AAFDE0"/>
-      <stop offset="100%" stop-color="#103956"/>
+      <stop offset="0%" stop-color="#a1e7da"/>
+      <stop offset="100%" stop-color="#1d4060"/>
     </linearGradient>
     <linearGradient id="epicAccent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#E1C7FF"/>
-      <stop offset="100%" stop-color="#3B0873"/>
+      <stop offset="0%" stop-color="#cab6ec"/>
+      <stop offset="100%" stop-color="#3d1d72"/>
     </linearGradient>
     <filter id="epicGlow" x="-35%" y="-35%" width="170%" height="170%">
       <feGaussianBlur stdDeviation="0.75" result="g"/>
@@ -17,60 +17,60 @@
       </feMerge>
     </filter>
 <linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#AAFDE0"/>
-<stop offset="31%" stop-color="#00DF9B"/>
-<stop offset="54%" stop-color="#009C76"/>
-<stop offset="88%" stop-color="#00DF9B"/>
-<stop offset="100%" stop-color="#103956"/>
+<stop offset="0%" stop-color="#a1e7da"/>
+<stop offset="31%" stop-color="#33afa8"/>
+<stop offset="54%" stop-color="#26847e"/>
+<stop offset="88%" stop-color="#33afa8"/>
+<stop offset="100%" stop-color="#1d4060"/>
 </linearGradient>
 <linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#C9FEEB"/>
-<stop offset="31%" stop-color="#00EE9E"/>
-<stop offset="54%" stop-color="#00BC88"/>
-<stop offset="88%" stop-color="#C9FEEB"/>
-<stop offset="100%" stop-color="#008369"/>
+<stop offset="0%" stop-color="#b6ece3"/>
+<stop offset="31%" stop-color="#31bda4"/>
+<stop offset="54%" stop-color="#2c9992"/>
+<stop offset="88%" stop-color="#b6ece3"/>
+<stop offset="100%" stop-color="#22746f"/>
 </linearGradient>
 <linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#AAFDE0"/>
-<stop offset="17%" stop-color="#00DF9B"/>
-<stop offset="47%" stop-color="#009C76"/>
-<stop offset="84%" stop-color="#103956"/>
-<stop offset="100%" stop-color="#009C76"/>
+<stop offset="0%" stop-color="#a1e7da"/>
+<stop offset="17%" stop-color="#33afa8"/>
+<stop offset="47%" stop-color="#26847e"/>
+<stop offset="84%" stop-color="#1d4060"/>
+<stop offset="100%" stop-color="#26847e"/>
 </linearGradient>
 <linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#FFF7A0"/>
-<stop offset="24%" stop-color="#FFFA2C"/>
-<stop offset="57%" stop-color="#B54532"/>
-<stop offset="75%" stop-color="#FFFA2C"/>
-<stop offset="100%" stop-color="#B54532"/>
+<stop offset="0%" stop-color="#e3d09e"/>
+<stop offset="24%" stop-color="#cdab54"/>
+<stop offset="57%" stop-color="#a94d40"/>
+<stop offset="75%" stop-color="#cdab54"/>
+<stop offset="100%" stop-color="#a94d40"/>
 </linearGradient>
 <linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#ECD9FF"/>
-<stop offset="26%" stop-color="#CBA2FF"/>
-<stop offset="68%" stop-color="#6F2ED4"/>
-<stop offset="100%" stop-color="#30045C"/>
+<stop offset="0%" stop-color="#d3c1ef"/>
+<stop offset="26%" stop-color="#b99de6"/>
+<stop offset="68%" stop-color="#6d34cb"/>
+<stop offset="100%" stop-color="#1f2226"/>
 </linearGradient>
 </defs>
 <g id="qt_anim_driver">
 <animateTransform xmlns="http://www.w3.org/2000/svg" attributeName="transform" type="translate" values="0 0; 0 -0.9; 0 0" dur="2.6s" repeatCount="indefinite" />
 <g id="cloak_epic_trousers">
 <g id="waistbandDetail">
-<path d="M82 68Q74 66 66 72 56 77 54 100L58 115 56 152 65 149 69 156Q75 132 72 110L77 82Z" fill="url(#fabric)" stroke="#2C0356" stroke-width="1.4"/>
-<path d="M103 66q10-2 16 6l6 21 2 21 6 40 -9-4 -5 5-7-11-2-35-6-16Z" fill="url(#fabric)" stroke="#2C0356" stroke-width="1.4"/>
-<path d="M77 69l5-5 9 7 10-7 7 4 4 9-10-3-9 5-10-6-9 6Z" fill="url(#forged)" stroke="#2C0356" stroke-width="1"/>
-<path d="M59 117l9-2-1 7-8 2Z" fill="url(#forged)" stroke="#2C0356" stroke-width="0.8"/>
-<path d="M116 117l8-1 2 7-8 2Z" fill="url(#forged)" stroke="#2C0356" stroke-width="0.8"/>
-<path d="M61 149l2-10m60-9 3 12" fill="none" stroke="#944EFB" stroke-width="1"/>
-<ellipse cx="64" cy="118" rx="1" ry="1" fill="#FFF86F"/>
-<ellipse cx="121" cy="119" rx="1" ry="1" fill="#FFF86F"/>
-<path d="M61 83l6-3-2 7-6 2Z" fill="#2E045A" stroke="#2C0356" stroke-width="0.8"/>
+<path d="M82 68Q74 66 66 72 56 77 54 100L58 115 56 152 65 149 69 156Q75 132 72 110L77 82Z" fill="url(#fabric)" stroke="#1f2226" stroke-width="1.4"/>
+<path d="M103 66q10-2 16 6l6 21 2 21 6 40 -9-4 -5 5-7-11-2-35-6-16Z" fill="url(#fabric)" stroke="#1f2226" stroke-width="1.4"/>
+<path d="M77 69l5-5 9 7 10-7 7 4 4 9-10-3-9 5-10-6-9 6Z" fill="url(#forged)" stroke="#1f2226" stroke-width="1"/>
+<path d="M59 117l9-2-1 7-8 2Z" fill="url(#forged)" stroke="#1f2226" stroke-width="0.8"/>
+<path d="M116 117l8-1 2 7-8 2Z" fill="url(#forged)" stroke="#1f2226" stroke-width="0.8"/>
+<path d="M61 149l2-10m60-9 3 12" fill="none" stroke="#8f63d7" stroke-width="1"/>
+<ellipse cx="64" cy="118" rx="1" ry="1" fill="#dac07f"/>
+<ellipse cx="121" cy="119" rx="1" ry="1" fill="#dac07f"/>
+<path d="M61 83l6-3-2 7-6 2Z" fill="#1f2226" stroke="#1f2226" stroke-width="0.8"/>
 <g transform="translate(63 84) scale(0.31)">
-<path d="M-7 0L-3 -5 0 -1 3 -6 7 -3 2 4 -1 1 -4 5Z" fill="#FFCFEA"/>
+<path d="M-7 0L-3 -5 0 -1 3 -6 7 -3 2 4 -1 1 -4 5Z" fill="#ecbdd6"/>
 </g>
-<path d="M58 123l9-1m52 3 7-2" fill="none" stroke="#DABAFF" stroke-width="1"/>
+<path d="M58 123l9-1m52 3 7-2" fill="none" stroke="#c4adea" stroke-width="1"/>
 <g opacity=".85">
 <g >
-<path d="M60 123l4-.7m58 2.2 2-.4" fill="none" stroke="#DABAFF" stroke-width="1"/>
+<path d="M60 123l4-.7m58 2.2 2-.4" fill="none" stroke="#c4adea" stroke-width="1"/>
 </g>
 <animate attributeName="opacity" values=".65;1;.65" dur="3.3099999999999996s" repeatCount="indefinite"/>
 </g>

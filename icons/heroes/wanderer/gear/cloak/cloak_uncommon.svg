@@ -2,62 +2,62 @@
 <title>Uncommon dreamweaver cloak</title>
 <defs>
 <linearGradient id="dShroud1Weave" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFA2CF"/>
-      <stop offset="45%" stop-color="#CC0178"/>
-      <stop offset="100%" stop-color="#490C60"/>
+      <stop offset="0%" stop-color="#656d7b"/>
+      <stop offset="45%" stop-color="#3d4452"/>
+      <stop offset="100%" stop-color="#2c323d"/>
     </linearGradient>
     <linearGradient id="dShroud1Deep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#EC900D"/>
-      <stop offset="100%" stop-color="#441346"/>
+      <stop offset="0%" stop-color="#3d4452"/>
+      <stop offset="100%" stop-color="#1f242e"/>
     </linearGradient>
 <linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#FFA2CF"/>
-<stop offset="31%" stop-color="#FC006F"/>
-<stop offset="54%" stop-color="#C50278"/>
-<stop offset="88%" stop-color="#FC006F"/>
-<stop offset="100%" stop-color="#490C60"/>
+<stop offset="0%" stop-color="#8f9a93"/>
+<stop offset="31%" stop-color="#5b6c6c"/>
+<stop offset="54%" stop-color="#3c444c"/>
+<stop offset="88%" stop-color="#5b6c6c"/>
+<stop offset="100%" stop-color="#1c262a"/>
 </linearGradient>
 <linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#FFB4DA"/>
-<stop offset="31%" stop-color="#FF358E"/>
-<stop offset="54%" stop-color="#CF0079"/>
-<stop offset="88%" stop-color="#FFB4DA"/>
-<stop offset="100%" stop-color="#9E0873"/>
+<stop offset="0%" stop-color="#b2b8ae"/>
+<stop offset="31%" stop-color="#8f9a93"/>
+<stop offset="54%" stop-color="#5b6c6c"/>
+<stop offset="88%" stop-color="#b2b8ae"/>
+<stop offset="100%" stop-color="#3c444c"/>
 </linearGradient>
 <linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#FFA2CF"/>
-<stop offset="17%" stop-color="#FC006F"/>
-<stop offset="47%" stop-color="#C50278"/>
-<stop offset="84%" stop-color="#490C60"/>
-<stop offset="100%" stop-color="#C50278"/>
+<stop offset="0%" stop-color="#8f9a93"/>
+<stop offset="17%" stop-color="#5b6c6c"/>
+<stop offset="47%" stop-color="#3c444c"/>
+<stop offset="84%" stop-color="#1c262a"/>
+<stop offset="100%" stop-color="#3c444c"/>
 </linearGradient>
 <linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#FFF86B"/>
-<stop offset="24%" stop-color="#FFE217"/>
-<stop offset="57%" stop-color="#A73D39"/>
-<stop offset="75%" stop-color="#FFE217"/>
-<stop offset="100%" stop-color="#A73D39"/>
+<stop offset="0%" stop-color="#bab8ab"/>
+<stop offset="24%" stop-color="#9b9588"/>
+<stop offset="57%" stop-color="#534e49"/>
+<stop offset="75%" stop-color="#9b9588"/>
+<stop offset="100%" stop-color="#534e49"/>
 </linearGradient>
 <linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#9BFCDA"/>
-<stop offset="26%" stop-color="#00C78E"/>
-<stop offset="68%" stop-color="#009572"/>
-<stop offset="100%" stop-color="#1E104A"/>
+<stop offset="0%" stop-color="#c1c3c6"/>
+<stop offset="26%" stop-color="#6b8b7d"/>
+<stop offset="68%" stop-color="#5b6c6c"/>
+<stop offset="100%" stop-color="#1c262a"/>
 </linearGradient>
 </defs>
 <g id="cloak_uncommon">
-<path d="M83 67Q64 65 59 81 53 99 57 113T43 159Q52 163 57 157L58 166Q70 155 72 115Q67 91 79 80L89 74Z" fill="url(#fabric)" stroke="#2C0356" stroke-width="1.4"/>
-<path d="M101 65Q115 65 122 77 130 96 121 119Q119 133 138 156L129 154 132 166Q112 156 110 133L105 93 99 78Z" fill="url(#fabric)" stroke="#2C0356" stroke-width="1.4"/>
-<path d="M75 69q4-6 10-5l7 6 7-7 7 3 8 8-11 .2-11 6-10-6-11 5Z" fill="url(#forged)" stroke="#2C0356" stroke-width="1"/>
-<path d="M68 83Q58 98 62 116T51 158m64-75q9 20 3 36" fill="none" stroke="#FF3890" stroke-width="1.1"/>
-<ellipse cx="103" cy="70" rx="2.1" ry="2.1" fill="#FFF208"/>
-<path d="M44 159Q36 164 31 157Q38 161 46 154Z" fill="#00BE89" opacity=".85"/>
-<path d="M112 86q8 20 4 31" fill="none" stroke="#00BE89" stroke-width="0.85"/>
+<path d="M83 67Q64 65 59 81 53 99 57 113T43 159Q52 163 57 157L58 166Q70 155 72 115Q67 91 79 80L89 74Z" fill="url(#fabric)" stroke="#171a22" stroke-width="1.4"/>
+<path d="M101 65Q115 65 122 77 130 96 121 119Q119 133 138 156L129 154 132 166Q112 156 110 133L105 93 99 78Z" fill="url(#fabric)" stroke="#171a22" stroke-width="1.4"/>
+<path d="M75 69q4-6 10-5l7 6 7-7 7 3 8 8-11 .2-11 6-10-6-11 5Z" fill="url(#forged)" stroke="#171a22" stroke-width="1"/>
+<path d="M68 83Q58 98 62 116T51 158m64-75q9 20 3 36" fill="none" stroke="#8f9a93" stroke-width="1.1"/>
+<ellipse cx="103" cy="70" rx="2.1" ry="2.1" fill="#9b9588"/>
+<path d="M44 159Q36 164 31 157Q38 161 46 154Z" fill="#5b6c6c" opacity=".85"/>
+<path d="M112 86q8 20 4 31" fill="none" stroke="#5b6c6c" stroke-width="0.85"/>
 <g opacity=".85">
 <g >
-<path d="M0 -1.6 Q0.21 -0.21 1.6 0 Q0.21 0.21 0 1.6 Q-0.21 0.21 -1.6 0 Q-0.21 -0.21 0 -1.6Z" fill="#FF8DC3" transform="translate(42 158.5)"/>
-<ellipse cx="35" cy="159" rx="1" ry="1" fill="#00E39C"/>
-<path d="M0 -1.3 Q0.17 -0.17 1.3 0 Q0.17 0.17 0 1.3 Q-0.17 0.17 -1.3 0 Q-0.17 -0.17 0 -1.3Z" fill="#FF8DC3" transform="translate(121 150)"/>
+<path d="M0 -1.6 Q0.21 -0.21 1.6 0 Q0.21 0.21 0 1.6 Q-0.21 0.21 -1.6 0 Q-0.21 -0.21 0 -1.6Z" fill="#b2b8ae" transform="translate(42 158.5)"/>
+<ellipse cx="35" cy="159" rx="1" ry="1" fill="#6b8b7d"/>
+<path d="M0 -1.3 Q0.17 -0.17 1.3 0 Q0.17 0.17 0 1.3 Q-0.17 0.17 -1.3 0 Q-0.17 -0.17 0 -1.3Z" fill="#b2b8ae" transform="translate(121 150)"/>
 </g>
 <animate attributeName="opacity" values=".65;1;.65" dur="2.9699999999999998s" repeatCount="indefinite"/>
 </g>

@@ -2,8 +2,8 @@
 <title>Uncommon street champion chestplate</title>
 <defs>
 <linearGradient id="shirtShadeUncommon" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#6CFAC8"/>
-      <stop offset="100%" stop-color="#142C52"/>
+      <stop offset="0%" stop-color="#6d88a0"/>
+      <stop offset="100%" stop-color="#2d3844"/>
     </linearGradient>
     <pattern id="fabricUncommon" width="4" height="4" patternUnits="userSpaceOnUse">
       <path d="M0 2 L4 2 M2 0 L2 4" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.45"/>
@@ -12,59 +12,59 @@
       <feDropShadow dx="0.6" dy="1.0" stdDeviation="0.8" flood-color="#000000" flood-opacity="0.28"/>
     </filter>
 <linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#6CFAC8"/>
-<stop offset="31%" stop-color="#00D698"/>
-<stop offset="54%" stop-color="#007A65"/>
-<stop offset="88%" stop-color="#00D698"/>
-<stop offset="100%" stop-color="#142C52"/>
+<stop offset="0%" stop-color="#6d88a0"/>
+<stop offset="31%" stop-color="#4b5b6a"/>
+<stop offset="54%" stop-color="#343f49"/>
+<stop offset="88%" stop-color="#4b5b6a"/>
+<stop offset="100%" stop-color="#2d3844"/>
 </linearGradient>
 <linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#8BFBD4"/>
-<stop offset="31%" stop-color="#00EC9E"/>
-<stop offset="54%" stop-color="#00BB87"/>
-<stop offset="88%" stop-color="#8BFBD4"/>
-<stop offset="100%" stop-color="#007864"/>
+<stop offset="0%" stop-color="#7991a8"/>
+<stop offset="31%" stop-color="#4d6276"/>
+<stop offset="54%" stop-color="#455361"/>
+<stop offset="88%" stop-color="#7991a8"/>
+<stop offset="100%" stop-color="#343f49"/>
 </linearGradient>
 <linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#6CFAC8"/>
-<stop offset="17%" stop-color="#00D698"/>
-<stop offset="47%" stop-color="#007A65"/>
-<stop offset="84%" stop-color="#142C52"/>
-<stop offset="100%" stop-color="#007A65"/>
+<stop offset="0%" stop-color="#6d88a0"/>
+<stop offset="17%" stop-color="#4b5b6a"/>
+<stop offset="47%" stop-color="#343f49"/>
+<stop offset="84%" stop-color="#2d3844"/>
+<stop offset="100%" stop-color="#343f49"/>
 </linearGradient>
 <linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#FFF86B"/>
-<stop offset="24%" stop-color="#FFE217"/>
-<stop offset="57%" stop-color="#A73D39"/>
-<stop offset="75%" stop-color="#FFE217"/>
-<stop offset="100%" stop-color="#A73D39"/>
+<stop offset="0%" stop-color="#9d885e"/>
+<stop offset="24%" stop-color="#7d6c4b"/>
+<stop offset="57%" stop-color="#705d4b"/>
+<stop offset="75%" stop-color="#7d6c4b"/>
+<stop offset="100%" stop-color="#705d4b"/>
 </linearGradient>
 <linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#9BFCDA"/>
-<stop offset="26%" stop-color="#00C78E"/>
-<stop offset="68%" stop-color="#009572"/>
-<stop offset="100%" stop-color="#1E104A"/>
+<stop offset="0%" stop-color="#8097ac"/>
+<stop offset="26%" stop-color="#485765"/>
+<stop offset="68%" stop-color="#3b4753"/>
+<stop offset="100%" stop-color="#1f2226"/>
 </linearGradient>
 </defs>
 <g id="chestplate_uncommon">
 <g id="cottonShadingPolygons">
-<path d="M77 69l7-4 7 7 10-7 11 4q8 4 11 14l3 23-10 4-6-12-1 22 2 11.599999999999994 -13 7-11-3-17 4-5-5 5-31-5 11-11-4 5-25q2-11 13-16Z" fill="url(#fabric)" stroke="#2C0356" stroke-width="1.55"/>
-<path d="M81 69l5-2 6 7 7-7 4 2-8 12-1 35-8 4 1-39Z" fill="#00F19F" stroke="#2C0356" stroke-width="0.9"/>
-<path d="M87 73l5 2 4-2-2 8-4 1Z" fill="#FFFA29"/>
-<path d="M90 82l4-1-1 18-3 5-3-5Z" fill="#FFFA29" stroke="#2C0356" stroke-width="0.6"/>
-<path d="M77 69l5-2 6 13-2 31-4-22-9-8 4-3-5-1Z" fill="url(#forged)" stroke="#2C0356" stroke-width="1"/>
-<path d="M102 66l8 3-1 7-7 5 3 2-11 22 1-23Z" fill="url(#forged)" stroke="#2C0356" stroke-width="1"/>
-<path d="M77 71l-2 5 6 2-4 3 7 7m22-18-1 5-7 5" fill="none" stroke="#00E99D" stroke-width="0.85"/>
-<path d="M65 76l6-3-5 14-7 13-1 5-3-1 5-20Z" fill="#00BE89"/>
-<path d="M54 103l12 4-2 5-12-3Z" fill="url(#edgeMetal)" stroke="#2C0356" stroke-width="0.9"/>
-<path d="M115 105l10-3 2 5-11 4Z" fill="url(#edgeMetal)" stroke="#2C0356" stroke-width="0.9"/>
-<path d="M68 117l12-3-.4 3-12 5Z" fill="#2D0357"/>
-<path d="M95 117l12-5 .3 3-12 6Z" fill="#2D0357"/>
-<path d="M71 132l11-2m15 1 10-4" fill="none" stroke="#00BE89" stroke-width="1"/>
-<ellipse cx="89" cy="116" rx="1.1" ry="1.1" fill="#FFF208"/>
-<ellipse cx="88" cy="124" rx="1" ry="1" fill="#FFF208"/>
-<path d="M102 86l7-2 .5 5-7 2Z" fill="url(#edgeMetal)" stroke="#2C0356" stroke-width="0.65"/>
-<path d="M104 87l3-1" fill="none" stroke="#FFFA29" stroke-width="1"/>
+<path d="M77 69l7-4 7 7 10-7 11 4q8 4 11 14l3 23-10 4-6-12-1 22 2 11.599999999999994 -13 7-11-3-17 4-5-5 5-31-5 11-11-4 5-25q2-11 13-16Z" fill="url(#fabric)" stroke="#1f2226" stroke-width="1.55"/>
+<path d="M81 69l5-2 6 7 7-7 4 2-8 12-1 35-8 4 1-39Z" fill="#4e6478" stroke="#1f2226" stroke-width="0.9"/>
+<path d="M87 73l5 2 4-2-2 8-4 1Z" fill="#84724f"/>
+<path d="M90 82l4-1-1 18-3 5-3-5Z" fill="#84724f" stroke="#1f2226" stroke-width="0.6"/>
+<path d="M77 69l5-2 6 13-2 31-4-22-9-8 4-3-5-1Z" fill="url(#forged)" stroke="#1f2226" stroke-width="1"/>
+<path d="M102 66l8 3-1 7-7 5 3 2-11 22 1-23Z" fill="url(#forged)" stroke="#1f2226" stroke-width="1"/>
+<path d="M77 71l-2 5 6 2-4 3 7 7m22-18-1 5-7 5" fill="none" stroke="#4c6175" stroke-width="0.85"/>
+<path d="M65 76l6-3-5 14-7 13-1 5-3-1 5-20Z" fill="#455462"/>
+<path d="M54 103l12 4-2 5-12-3Z" fill="url(#edgeMetal)" stroke="#1f2226" stroke-width="0.9"/>
+<path d="M115 105l10-3 2 5-11 4Z" fill="url(#edgeMetal)" stroke="#1f2226" stroke-width="0.9"/>
+<path d="M68 117l12-3-.4 3-12 5Z" fill="#1f2226"/>
+<path d="M95 117l12-5 .3 3-12 6Z" fill="#1f2226"/>
+<path d="M71 132l11-2m15 1 10-4" fill="none" stroke="#455462" stroke-width="1"/>
+<ellipse cx="89" cy="116" rx="1.1" ry="1.1" fill="#776748"/>
+<ellipse cx="88" cy="124" rx="1" ry="1" fill="#776748"/>
+<path d="M102 86l7-2 .5 5-7 2Z" fill="url(#edgeMetal)" stroke="#1f2226" stroke-width="0.65"/>
+<path d="M104 87l3-1" fill="none" stroke="#84724f" stroke-width="1"/>
 </g>
 </g>
 </svg>

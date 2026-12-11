@@ -2,38 +2,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothzcloakcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#FFA2CF"/>
-      <stop offset="33%" stop-color="#E50074"/>
-      <stop offset="67%" stop-color="#490C60"/>
-      <stop offset="100%" stop-color="#960972"/>
+      <stop offset="0%" stop-color="#686562"/>
+      <stop offset="33%" stop-color="#504e4b"/>
+      <stop offset="67%" stop-color="#363533"/>
+      <stop offset="100%" stop-color="#3f3d3b"/>
     </linearGradient>
     <linearGradient id="ateliermetalzcloakcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#CF6720"/>
-      <stop offset="25%" stop-color="#FFE316"/>
-      <stop offset="50%" stop-color="#FFF86B"/>
-      <stop offset="75%" stop-color="#F09D11"/>
-      <stop offset="100%" stop-color="#A73D39"/>
+      <stop offset="0%" stop-color="#4d4a46"/>
+      <stop offset="25%" stop-color="#716d68"/>
+      <stop offset="50%" stop-color="#8c8884"/>
+      <stop offset="75%" stop-color="#5b5753"/>
+      <stop offset="100%" stop-color="#403d3a"/>
     </linearGradient>
     <linearGradient id="atelieredgezcloakcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#FFB4DA"/>
-      <stop offset="50%" stop-color="#FD006E"/>
-      <stop offset="100%" stop-color="#9E0873"/>
+      <stop offset="0%" stop-color="#908d89"/>
+      <stop offset="50%" stop-color="#76736f"/>
+      <stop offset="100%" stop-color="#565451"/>
     </linearGradient>
     <linearGradient id="atelierliningzcloakcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#C55A27"/>
-      <stop offset="50%" stop-color="#EC900D"/>
-      <stop offset="100%" stop-color="#441346"/>
+      <stop offset="0%" stop-color="#43403e"/>
+      <stop offset="50%" stop-color="#423f3d"/>
+      <stop offset="100%" stop-color="#393735"/>
     </linearGradient>
     <linearGradient id="atelierleatherzcloakcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#EC900D"/>
-      <stop offset="50%" stop-color="#903043"/>
-      <stop offset="100%" stop-color="#441346"/>
+      <stop offset="0%" stop-color="#5a5653"/>
+      <stop offset="50%" stop-color="#423f3c"/>
+      <stop offset="100%" stop-color="#35322f"/>
     </linearGradient>
   </defs>
   <defs>
     <linearGradient id="cl_common_dirt" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFA2CF"/>
-      <stop offset="100%" stop-color="#490C60"/>
+      <stop offset="0%" stop-color="#585654"/>
+      <stop offset="100%" stop-color="#3c3a38"/>
     </linearGradient>
     <filter id="f_dirty_c">
       <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" result="noise"/>
@@ -44,20 +44,20 @@
     <!-- Main tattered shape (refit to current hero body proportions) -->
     <!-- Patched trail cape -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 147 L62 143 65 148 69 144 71 146 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloakcommon)" stroke="#008068" stroke-width="1.1"/>
+      <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 147 L62 143 65 148 69 144 71 146 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloakcommon)" stroke="#353431" stroke-width="1.1"/>
       <path d="M72 88 Q73 107 61 144 L65 148 68 142 Q76 119 79 94Z" fill="url(#atelierliningzcloakcommon)"/>
       <path d="M68 92 Q69 114 59 145 M69 142 Q73 136 74 126" fill="none" stroke="url(#atelieredgezcloakcommon)" stroke-width="0.75"/>
-      <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloakcommon)" stroke="#008068" stroke-width="0.8"/>
+      <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloakcommon)" stroke="#353431" stroke-width="0.8"/>
       <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 147 L62 143 65 148 69 144 71 146 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloakcommon)" stroke="#008068" stroke-width="1.1"/>
+        <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 147 L62 143 65 148 69 144 71 146 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloakcommon)" stroke="#353431" stroke-width="1.1"/>
         <path d="M72 88 Q73 107 61 144 L65 148 68 142 Q76 119 79 94Z" fill="url(#atelierliningzcloakcommon)"/>
         <path d="M68 92 Q69 114 59 145 M69 142 Q73 136 74 126" fill="none" stroke="url(#atelieredgezcloakcommon)" stroke-width="0.75"/>
-        <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloakcommon)" stroke="#008068" stroke-width="0.8"/>
+        <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloakcommon)" stroke="#353431" stroke-width="0.8"/>
       </g>
       <path d="M78 80 Q90 90 102 80" fill="none" stroke="url(#ateliermetalzcloakcommon)" stroke-width="1"/>
       <circle cx="78" cy="81" r="1.6" fill="url(#ateliermetalzcloakcommon)"/>
       <circle cx="101" cy="81" r="1.6" fill="url(#ateliermetalzcloakcommon)"/>
-      <path d="M64 133 L68 129 69 134 65 139Z" fill="url(#atelierleatherzcloakcommon)" stroke="#008068" stroke-width="0.6"/>
+      <path d="M64 133 L68 129 69 134 65 139Z" fill="url(#atelierleatherzcloakcommon)" stroke="#353431" stroke-width="0.6"/>
       <path d="M65 134 L67 134 M65 136 L67 136" fill="none" stroke="url(#atelieredgezcloakcommon)" stroke-width="0.5"/>
     </g>
 

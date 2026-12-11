@@ -2,75 +2,75 @@
 <title>Epic street champion weapon</title>
 <defs>
 <linearGradient id="e_mug" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#AAFDE0"/>
-      <stop offset="100%" stop-color="#103956"/>
+      <stop offset="0%" stop-color="#a1e7da"/>
+      <stop offset="100%" stop-color="#1d4060"/>
     </linearGradient>
     <linearGradient id="e_coffee" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#AAFDE0"/>
-      <stop offset="100%" stop-color="#103956"/>
+      <stop offset="0%" stop-color="#a1e7da"/>
+      <stop offset="100%" stop-color="#1d4060"/>
     </linearGradient>
     <radialGradient id="e_glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#C496FF" stop-opacity="0.93"/>
-      <stop offset="100%" stop-color="#C496FF" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#b395e4" stop-opacity="0.93"/>
+      <stop offset="100%" stop-color="#b395e4" stop-opacity="0"/>
     </radialGradient>
     <filter id="e_blur" x="-80%" y="-80%" width="260%" height="260%">
       <feGaussianBlur stdDeviation="1.2"/>
     </filter>
 <linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#AAFDE0"/>
-<stop offset="31%" stop-color="#00DF9B"/>
-<stop offset="54%" stop-color="#009C76"/>
-<stop offset="88%" stop-color="#00DF9B"/>
-<stop offset="100%" stop-color="#103956"/>
+<stop offset="0%" stop-color="#a1e7da"/>
+<stop offset="31%" stop-color="#33afa8"/>
+<stop offset="54%" stop-color="#26847e"/>
+<stop offset="88%" stop-color="#33afa8"/>
+<stop offset="100%" stop-color="#1d4060"/>
 </linearGradient>
 <linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#C9FEEB"/>
-<stop offset="31%" stop-color="#00EE9E"/>
-<stop offset="54%" stop-color="#00BC88"/>
-<stop offset="88%" stop-color="#C9FEEB"/>
-<stop offset="100%" stop-color="#008369"/>
+<stop offset="0%" stop-color="#b6ece3"/>
+<stop offset="31%" stop-color="#31bda4"/>
+<stop offset="54%" stop-color="#2c9992"/>
+<stop offset="88%" stop-color="#b6ece3"/>
+<stop offset="100%" stop-color="#22746f"/>
 </linearGradient>
 <linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#AAFDE0"/>
-<stop offset="17%" stop-color="#00DF9B"/>
-<stop offset="47%" stop-color="#009C76"/>
-<stop offset="84%" stop-color="#103956"/>
-<stop offset="100%" stop-color="#009C76"/>
+<stop offset="0%" stop-color="#a1e7da"/>
+<stop offset="17%" stop-color="#33afa8"/>
+<stop offset="47%" stop-color="#26847e"/>
+<stop offset="84%" stop-color="#1d4060"/>
+<stop offset="100%" stop-color="#26847e"/>
 </linearGradient>
 <linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#FFF7A0"/>
-<stop offset="24%" stop-color="#FFFA2C"/>
-<stop offset="57%" stop-color="#B54532"/>
-<stop offset="75%" stop-color="#FFFA2C"/>
-<stop offset="100%" stop-color="#B54532"/>
+<stop offset="0%" stop-color="#e3d09e"/>
+<stop offset="24%" stop-color="#cdab54"/>
+<stop offset="57%" stop-color="#a94d40"/>
+<stop offset="75%" stop-color="#cdab54"/>
+<stop offset="100%" stop-color="#a94d40"/>
 </linearGradient>
 <linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#ECD9FF"/>
-<stop offset="26%" stop-color="#CBA2FF"/>
-<stop offset="68%" stop-color="#6F2ED4"/>
-<stop offset="100%" stop-color="#30045C"/>
+<stop offset="0%" stop-color="#d3c1ef"/>
+<stop offset="26%" stop-color="#b99de6"/>
+<stop offset="68%" stop-color="#6d34cb"/>
+<stop offset="100%" stop-color="#1f2226"/>
 </linearGradient>
 </defs>
 <g id="weapon_epic">
 <g transform="translate(125 132) rotate(-11) scale(1 1)">
-<path d="M-4.5 -16q.2-2 2-2l6-.3 2 1.4 .3 19-1.6 2.4-7 .7-2-1.8Z" fill="url(#forged)" stroke="#2C0356" stroke-width="1.2"/>
-<path d="M-3 -15.5l7-.3v10.5l-7 .6Z" fill="#2E045A" stroke="#2C0356" stroke-width="0.75"/>
-<path d="M-2 -14.4l5-.3v5.5l-5 2Z" fill="#DABAFF"/>
-<path d="M-2 -6l4-.2" fill="none" stroke="#FF5EA8" stroke-width="0.7"/>
-<ellipse cx="0.5" cy="3.5" rx="1.05" ry="1.05" fill="#FFF86F"/>
+<path d="M-4.5 -16q.2-2 2-2l6-.3 2 1.4 .3 19-1.6 2.4-7 .7-2-1.8Z" fill="url(#forged)" stroke="#1f2226" stroke-width="1.2"/>
+<path d="M-3 -15.5l7-.3v10.5l-7 .6Z" fill="#1f2226" stroke="#1f2226" stroke-width="0.75"/>
+<path d="M-2 -14.4l5-.3v5.5l-5 2Z" fill="#c4adea"/>
+<path d="M-2 -6l4-.2" fill="none" stroke="#d774a9" stroke-width="0.7"/>
+<ellipse cx="0.5" cy="3.5" rx="1.05" ry="1.05" fill="#dac07f"/>
 </g>
 <g transform="translate(125 132) rotate(-11) scale(1 1)">
-<path d="M-2 -11l1-1 1.4 1.4 2-2.8" fill="none" stroke="#BAFEE5" stroke-width="0.7"/>
-<path d="M-4 1l.5 4 1 .6.2-4Z" fill="#FFCFEA"/>
+<path d="M-2 -11l1-1 1.4 1.4 2-2.8" fill="none" stroke="#aceadf" stroke-width="0.7"/>
+<path d="M-4 1l.5 4 1 .6.2-4Z" fill="#ecbdd6"/>
 </g>
 <g transform="translate(125 132) rotate(-11) scale(1 1)">
-<path d="M-3 -18l-.5-5 .6-2 1.4 1 .5 6Z" fill="url(#edgeMetal)" stroke="#2C0356" stroke-width="0.65"/>
-<path d="M-3 -23l1-.2" fill="none" stroke="#DABAFF" stroke-width="1.05"/>
+<path d="M-3 -18l-.5-5 .6-2 1.4 1 .5 6Z" fill="url(#edgeMetal)" stroke="#1f2226" stroke-width="0.65"/>
+<path d="M-3 -23l1-.2" fill="none" stroke="#c4adea" stroke-width="1.05"/>
 </g>
 <g opacity=".85">
 <g >
 <g transform="translate(125 132) rotate(-11) scale(1 1)">
-<path d="M-2 -11l1-1 1 1 1-2" fill="none" stroke="#BAFEE5" stroke-width="0.65"/>
+<path d="M-2 -11l1-1 1 1 1-2" fill="none" stroke="#aceadf" stroke-width="0.65"/>
 </g>
 </g>
 <animate attributeName="opacity" values=".65;1;.65" dur="3.3099999999999996s" repeatCount="indefinite"/>

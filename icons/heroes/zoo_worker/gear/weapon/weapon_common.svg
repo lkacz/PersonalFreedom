@@ -3,31 +3,31 @@
   <defs>
 
     <linearGradient id="ateliermetalzweaponcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#A73D39"/>
-      <stop offset="33%" stop-color="#FFE415"/>
-      <stop offset="67%" stop-color="#FFF86B"/>
-      <stop offset="100%" stop-color="#B54532"/>
+      <stop offset="0%" stop-color="#4d4946"/>
+      <stop offset="33%" stop-color="#797671"/>
+      <stop offset="67%" stop-color="#8f8c88"/>
+      <stop offset="100%" stop-color="#53504c"/>
     </linearGradient>
     <linearGradient id="atelieredgezweaponcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#FFB4DA"/>
-      <stop offset="50%" stop-color="#F30071"/>
-      <stop offset="100%" stop-color="#9E0873"/>
+      <stop offset="0%" stop-color="#8d8b89"/>
+      <stop offset="50%" stop-color="#706f6d"/>
+      <stop offset="100%" stop-color="#52514f"/>
     </linearGradient>
 
     <linearGradient id="atelierleatherzweaponcommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#EC900D"/>
-      <stop offset="50%" stop-color="#A93E38"/>
-      <stop offset="100%" stop-color="#441346"/>
+      <stop offset="0%" stop-color="#5c5854"/>
+      <stop offset="50%" stop-color="#474340"/>
+      <stop offset="100%" stop-color="#312e2c"/>
     </linearGradient>
   </defs>
   <defs>
     <linearGradient id="c_wood" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFA2CF"/>
-      <stop offset="100%" stop-color="#490C60"/>
+      <stop offset="0%" stop-color="#504c49"/>
+      <stop offset="100%" stop-color="#383532"/>
     </linearGradient>
     <linearGradient id="c_metal" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFB4DA"/>
-      <stop offset="100%" stop-color="#9E0873"/>
+      <stop offset="0%" stop-color="#8b8987"/>
+      <stop offset="100%" stop-color="#646360"/>
     </linearGradient>
   </defs>
 
@@ -35,11 +35,11 @@
   <g id="weapon_common" transform="translate(90 122) scale(1.0) translate(-90 -122)">
     <!-- Keeper's brass-collared feed hook -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M107 139 L108 124 117 100 120 102 112 126 111 139Z" fill="url(#atelierleatherzweaponcommon)" stroke="#5B22B4" stroke-width="0.9"/>
-      <path d="M115 105 L118 98 121 100 119 107Z" fill="url(#ateliermetalzweaponcommon)" stroke="#5B22B4" stroke-width="0.7"/>
-      <path d="M117 100 Q116 96 119 93 Q125 87 130 92 Q133 96 130 100 Q129 102 126 102 L126 100 Q130 99 129 95 Q128 92 125 93 Q120 94 120 99 L120 101Z" fill="url(#atelieredgezweaponcommon)" stroke="#5B22B4" stroke-width="1"/>
+      <path d="M107 139 L108 124 117 100 120 102 112 126 111 139Z" fill="url(#atelierleatherzweaponcommon)" stroke="#33312e" stroke-width="0.9"/>
+      <path d="M115 105 L118 98 121 100 119 107Z" fill="url(#ateliermetalzweaponcommon)" stroke="#33312e" stroke-width="0.7"/>
+      <path d="M117 100 Q116 96 119 93 Q125 87 130 92 Q133 96 130 100 Q129 102 126 102 L126 100 Q130 99 129 95 Q128 92 125 93 Q120 94 120 99 L120 101Z" fill="url(#atelieredgezweaponcommon)" stroke="#33312e" stroke-width="1"/>
       <path d="M119 97 Q121 91 127 92" fill="none" stroke="url(#ateliermetalzweaponcommon)" stroke-width="0.75"/>
-      <path d="M108.2 121.5 L113.4 121.3 113 128 110 131 107.5 129Z" fill="url(#atelierleatherzweaponcommon)" stroke="#5B22B4" stroke-width="0.7"/>
+      <path d="M108.2 121.5 L113.4 121.3 113 128 110 131 107.5 129Z" fill="url(#atelierleatherzweaponcommon)" stroke="#33312e" stroke-width="0.7"/>
       <path d="M108.8 124 L112.2 122.8 M108.5 127 L112 125.5" fill="none" stroke="url(#ateliermetalzweaponcommon)" stroke-width="0.8"/>
     </g>
   </g>

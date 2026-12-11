@@ -740,5 +740,45 @@ class TestIntegration:
         assert income["coins"] == 0  # No passive income for activity-triggered buildings
 
 
+def test_city_landscape_starts_sunny_and_tracks_finished_building_levels(qtbot, monkeypatch):
+    import city_tab
+    from gamification import get_xp_for_level
+
+    monkeypatch.setattr(city_tab, "HAS_WEBENGINE", False)
+    city = create_default_city_data()
+    view = city_tab.CityGrid()
+    qtbot.addWidget(view)
+    view.resize(960, 198)
+    view.update_grid(city)
+    view.show()
+
+    def sky_color():
+        return view.grab().toImage().pixelColor(480, 15)
+
+    daylight = sky_color()
+    assert daylight.blue() > daylight.red()
+    assert all(not cell.isVisible() for cell in view.cells[0])
+
+    player_data = {"total_xp": get_xp_for_level(6)}
+    forge = create_cell_state("forge")
+    forge.update(level=3, status=CellStatus.BUILDING.value)
+    city["grid"][0][0] = forge
+    view.update_grid(city, player_data)
+    assert view.cells[0][0].isVisible()
+    assert sky_color() == daylight
+
+    forge["status"] = CellStatus.COMPLETE.value
+    view.update_grid(city, player_data)
+    golden_hour = sky_color()
+    assert golden_hour != daylight
+
+    for column, building_id in enumerate(("market", "library"), start=1):
+        building = create_cell_state(building_id)
+        building.update(level=3, status=CellStatus.COMPLETE.value)
+        city["grid"][0][column] = building
+    view.update_grid(city, player_data)
+    assert sky_color() not in (daylight, golden_hour)
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

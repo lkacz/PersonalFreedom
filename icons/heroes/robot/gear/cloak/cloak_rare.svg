@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
 <defs>
 <linearGradient id="robot_cloak_surface" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#FFC6E4"/>
-  <stop offset="50%" stop-color="#FF2F8B"/>
-  <stop offset="100%" stop-color="#531068"/>
+  <stop offset="0%" stop-color="#9DBAD1"/>
+  <stop offset="50%" stop-color="#77789E"/>
+  <stop offset="100%" stop-color="#2F344B"/>
 </linearGradient>
 <linearGradient id="robot_cloak_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#00D799"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#E5D4A8"/>
+  <stop offset="50%" stop-color="#859981"/>
+  <stop offset="100%" stop-color="#233B48"/>
 </linearGradient>
 <linearGradient id="robot_cloak_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#00BB87"/>
-  <stop offset="50%" stop-color="#0A515B"/>
-  <stop offset="100%" stop-color="#1C164C"/>
+  <stop offset="0%" stop-color="#477F82"/>
+  <stop offset="50%" stop-color="#223F49"/>
+  <stop offset="100%" stop-color="#131B2D"/>
 </linearGradient>
 <radialGradient id="robot_cloak_lens" cx="36%" cy="28%" r="77%">
-  <stop offset="0%" stop-color="#DFFFFF"/>
-  <stop offset="33%" stop-color="#27FFFD"/>
-  <stop offset="67%" stop-color="#1D2B7D"/>
-  <stop offset="100%" stop-color="#22105A"/>
+  <stop offset="0%" stop-color="#E8F5EC"/>
+  <stop offset="33%" stop-color="#58BDE9"/>
+  <stop offset="67%" stop-color="#25394E"/>
+  <stop offset="100%" stop-color="#141A2F"/>
 </radialGradient>
 <linearGradient id="robot_cloak_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#00B985"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#6FBDE4"/>
+  <stop offset="50%" stop-color="#477F81"/>
+  <stop offset="100%" stop-color="#233B48"/>
 </linearGradient>
 <linearGradient id="robot_cloak_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#51F9BE"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#E5D4A8"/>
+  <stop offset="50%" stop-color="#60BCDE"/>
+  <stop offset="100%" stop-color="#233B48"/>
 </linearGradient>
 <linearGradient id="robot_cloak_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#FFC6E4"/>
-  <stop offset="50%" stop-color="#E90073"/>
-  <stop offset="100%" stop-color="#531068"/>
+  <stop offset="0%" stop-color="#C98E6E"/>
+  <stop offset="50%" stop-color="#90423D"/>
+  <stop offset="100%" stop-color="#492D3D"/>
 </linearGradient>
 <linearGradient id="robot_cloak_paper" x1="0%" y1="0%" x2="95%" y2="65%">
   <stop offset="0%" stop-color="#ffefd0"/>
@@ -45,25 +45,25 @@
 <g id="qt_anim_driver">
 <animateTransform attributeName="transform" type="translate" values="0 0;0 -.45;0 0" dur="3.8s" repeatCount="indefinite"/>
 <g id="cloak_rare">
-<path d="M76 72 L65 67 52 76 48 94 52 129 47 159 57 151 63 130 72 92Z" fill="url(#robot_cloak_shadow)" stroke="#2C0355" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M63 74 L69 74 61 108 54 115 54 96Z" fill="url(#robot_cloak_inlay)" stroke="#2C0355" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M76 72 L65 67 52 76 48 94 52 129 47 159 57 151 63 130 72 92Z" fill="url(#robot_cloak_shadow)" stroke="#15182E" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M63 74 L69 74 61 108 54 115 54 96Z" fill="url(#robot_cloak_inlay)" stroke="#15182E" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M58 93 L64 83 63 96 58 110 56 109Z" fill="url(#robot_cloak_surface)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M52 97l8 -5 -.5 2.4 -7.5 5Z" fill="#8BFFFE" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M53 101l8 -5 -.5 2.4 -7.5 5Z" fill="#E70074" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M52 105l8 -5 -.5 2.4 -7.5 5Z" fill="#E70074" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M53 109l8 -5 -.5 2.4 -7.5 5Z" fill="#8BFFFE" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M52 113l8 -5 -.5 2.4 -7.5 5Z" fill="#E70074" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M53 85 L41 78 48 110 54 118Z" fill="url(#robot_cloak_enamel)" stroke="#2C0355" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 97l8 -5 -.5 2.4 -7.5 5Z" fill="#6ABDE9" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M53 101l8 -5 -.5 2.4 -7.5 5Z" fill="#6F5E7E" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 105l8 -5 -.5 2.4 -7.5 5Z" fill="#6F5E7E" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M53 109l8 -5 -.5 2.4 -7.5 5Z" fill="#6ABDE9" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 113l8 -5 -.5 2.4 -7.5 5Z" fill="#6F5E7E" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M53 85 L41 78 48 110 54 118Z" fill="url(#robot_cloak_enamel)" stroke="#15182E" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(180 0) scale(-1 1)">
-<path d="M76 72 L65 67 52 76 48 94 52 129 47 159 57 151 63 130 72 92Z" fill="url(#robot_cloak_shadow)" stroke="#2C0355" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M63 74 L69 74 61 108 54 115 54 96Z" fill="url(#robot_cloak_inlay)" stroke="#2C0355" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M76 72 L65 67 52 76 48 94 52 129 47 159 57 151 63 130 72 92Z" fill="url(#robot_cloak_shadow)" stroke="#15182E" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M63 74 L69 74 61 108 54 115 54 96Z" fill="url(#robot_cloak_inlay)" stroke="#15182E" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M58 93 L64 83 63 96 58 110 56 109Z" fill="url(#robot_cloak_surface)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M52 97l8 -5 -.5 2.4 -7.5 5Z" fill="#8BFFFE" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M53 101l8 -5 -.5 2.4 -7.5 5Z" fill="#E70074" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M52 105l8 -5 -.5 2.4 -7.5 5Z" fill="#E70074" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M53 109l8 -5 -.5 2.4 -7.5 5Z" fill="#8BFFFE" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M52 113l8 -5 -.5 2.4 -7.5 5Z" fill="#E70074" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M53 85 L41 78 48 110 54 118Z" fill="url(#robot_cloak_enamel)" stroke="#2C0355" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 97l8 -5 -.5 2.4 -7.5 5Z" fill="#6ABDE9" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M53 101l8 -5 -.5 2.4 -7.5 5Z" fill="#6F5E7E" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 105l8 -5 -.5 2.4 -7.5 5Z" fill="#6F5E7E" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M53 109l8 -5 -.5 2.4 -7.5 5Z" fill="#6ABDE9" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 113l8 -5 -.5 2.4 -7.5 5Z" fill="#6F5E7E" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M53 85 L41 78 48 110 54 118Z" fill="url(#robot_cloak_enamel)" stroke="#15182E" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 </g>
 </g>

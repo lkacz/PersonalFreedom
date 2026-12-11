@@ -2,29 +2,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220">
 <defs>
         <linearGradient id="civicCowlepic" x1="0%" y1="0%" x2="95%" y2="84%">
-          <stop offset="0%" stop-color="#E1C7FF"/>
-          <stop offset="33%" stop-color="#8844EF"/>
-          <stop offset="67%" stop-color="#3B0873"/>
-          <stop offset="100%" stop-color="#8844EF"/>
+          <stop offset="0%" stop-color="#5c4d6e"/>
+          <stop offset="33%" stop-color="#392f4a"/>
+          <stop offset="67%" stop-color="#17202b"/>
+          <stop offset="100%" stop-color="#392f4a"/>
         </linearGradient>
     <!-- Very dark PURPLE, typical for EPIC items -->
     <linearGradient id="hoodieDark" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#00BB87"/>
-        <stop offset="100%" stop-color="#1C164C"/>
+        <stop offset="0%" stop-color="#1a0a26"/>
+        <stop offset="100%" stop-color="#050208"/>
     </linearGradient>
 
     <!-- Glowing Purple Strings -->
     <linearGradient id="stringGrad" x1="0" y1="0" x2="0" y2="1">
-       <stop offset="0%" stop-color="#6327C0"/>
-       <stop offset="50%" stop-color="#E1C7FF"/>
-       <stop offset="100%" stop-color="#3B0873"/>
+       <stop offset="0%" stop-color="#9c27b0"/>
+       <stop offset="50%" stop-color="#d500f9"/>
+       <stop offset="100%" stop-color="#7b1fa2"/>
     </linearGradient>
 
     <!-- EPIC Purple Eyes -->
     <radialGradient id="humanIrisEpic" cx="50%" cy="50%" r="50%">
-        <stop offset="40%" stop-color="#E1BEE7"/>
-        <stop offset="70%" stop-color="#AB47BC"/>
-        <stop offset="100%" stop-color="#4A148C"/>
+        <stop offset="40%" stop-color="#e1bee7"/>
+        <stop offset="70%" stop-color="#ab47bc"/>
+        <stop offset="100%" stop-color="#4a148c"/>
     </radialGradient>
 
     <!-- String Glow Filter -->
@@ -49,16 +49,16 @@
       <path d="M129 -10 Q114 -65 53 -86 Q24 -95 8 -91 Q48 -66 64 -26 Q76 12 60 49 L89 54 Q115 30 127 14Z" fill="url(#civicCowlepic)"/>
       <path d="M-126 22 Q-96 56 -60 53 L-42 73 -18 88 Q-48 103 -77 96 Q-112 73 -126 39Z" fill="url(#civicCowlepic)"/>
       <path d="M126 25 Q99 56 60 53 L41 72 17 89 Q42 104 77 96 Q111 75 126 43Z" fill="url(#civicCowlepic)"/>
-      <path d="M-124 -13 Q-98 -68 -53 -82 M18 -92 Q76 -90 111 -52 M-115 50 Q-92 78 -61 80 M61 79 Q89 74 107 58" fill="none" stroke="#B47BFF" stroke-width="2.4"/>
-      <path d="M-52 -116 Q-15 -134 9 -125 L31 -115 M-109 19 L-86 30 M92 27 L108 15" fill="none" stroke="#B47BFF" stroke-width="2"/>
-      <path d="M-7 -139 L7 -140 17 -131 8 -120 -4 -122 -12 -130Z" fill="#6327C0" stroke="#B47BFF" stroke-width="2"/>
-      <path d="M-5 -130 L0 -126 9 -134" fill="none" stroke="#B47BFF" stroke-width="2.2"/>
-      <path d="M-99 -25 L-89 -38 M99 -25 L89 -38" fill="none" stroke="#B47BFF" stroke-width="2.5"/>
-      <path d="M-115 8 L-101 -6 -96 -5 M115 8 L101 -6 96 -5" fill="none" stroke="#48F8BB" stroke-width="3"/>
-      <path d="M-84 -95 L-51 -114 -43 -110 -66 -99Z" fill="#7331DA" stroke="#B47BFF" stroke-width="1.7"/>
-      <path d="M81 -95 L50 -111 44 -109 65 -99Z" fill="#7331DA" stroke="#B47BFF" stroke-width="1.7"/>
+      <path d="M-124 -13 Q-98 -68 -53 -82 M18 -92 Q76 -90 111 -52 M-115 50 Q-92 78 -61 80 M61 79 Q89 74 107 58" fill="none" stroke="#baa6ce" stroke-width="2.4"/>
+      <path d="M-52 -116 Q-15 -134 9 -125 L31 -115 M-109 19 L-86 30 M92 27 L108 15" fill="none" stroke="#baa6ce" stroke-width="2"/>
+      <path d="M-7 -139 L7 -140 17 -131 8 -120 -4 -122 -12 -130Z" fill="#392f4a" stroke="#baa6ce" stroke-width="2"/>
+      <path d="M-5 -130 L0 -126 9 -134" fill="none" stroke="#baa6ce" stroke-width="2.2"/>
+      <path d="M-99 -25 L-89 -38 M99 -25 L89 -38" fill="none" stroke="#baa6ce" stroke-width="2.5"/>
+      <path d="M-115 8 L-101 -6 -96 -5 M115 8 L101 -6 96 -5" fill="none" stroke="#c6a0e7" stroke-width="3"/>
+      <path d="M-84 -95 L-51 -114 -43 -110 -66 -99Z" fill="#5c4d6e" stroke="#baa6ce" stroke-width="1.7"/>
+      <path d="M81 -95 L50 -111 44 -109 65 -99Z" fill="#5c4d6e" stroke="#baa6ce" stroke-width="1.7"/>
     </g>
-    <ellipse cx="0" cy="10" rx="60" ry="70" fill="#000"/>
+    <ellipse cx="0" cy="10" rx="60" ry="70" fill="#000000"/>
 
     <!-- Eyes Container -->
     <g transform="translate(0, -5)">
@@ -66,7 +66,7 @@
         <!-- Left Eye -->
         <g transform="translate(-22, 0)">
             <!-- Sclera (Whites) - slightly darkened for epic gloom -->
-            <path d="M-15 0 Q0 -11 15 0 Q0 11 -15 0 Z" fill="#E1BEE7"/>
+            <path d="M-15 0 Q0 -11 15 0 Q0 11 -15 0 Z" fill="#e1bee7"/>
 
             <!-- Iris & Pupil (Epic Purple) -->
             <g>
@@ -78,8 +78,8 @@
                     calcMode="linear"/>
 
                 <circle cx="0" cy="0" r="7" fill="url(#humanIrisEpic)" />
-                <circle cx="0" cy="0" r="3" fill="#000" />
-                <circle cx="2" cy="-2" r="1.5" fill="#FFFFFF" opacity="0.9" />
+                <circle cx="0" cy="0" r="3" fill="#000000" />
+                <circle cx="2" cy="-2" r="1.5" fill="#ffffff" opacity="0.9" />
             </g>
 
             <!-- Eyelids (Narrow Squint) -->
@@ -111,7 +111,7 @@
 
         <!-- Right Eye -->
         <g transform="translate(22, 0)">
-            <path d="M-15 0 Q0 -11 15 0 Q0 11 -15 0 Z" fill="#E1BEE7"/>
+            <path d="M-15 0 Q0 -11 15 0 Q0 11 -15 0 Z" fill="#e1bee7"/>
             <g>
                 <animateTransform attributeName="transform" type="translate"
                     values="0,0; 0,0; 3,0; 3,0; -3,0; -3,0; 0,0; 0,0"
@@ -120,8 +120,8 @@
                     calcMode="linear"/>
 
                 <circle cx="0" cy="0" r="7" fill="url(#humanIrisEpic)" />
-                <circle cx="0" cy="0" r="3" fill="#000" />
-                <circle cx="2" cy="-2" r="1.5" fill="#FFFFFF" opacity="0.9" />
+                <circle cx="0" cy="0" r="3" fill="#000000" />
+                <circle cx="2" cy="-2" r="1.5" fill="#ffffff" opacity="0.9" />
             </g>
              <!-- Top Lid -->
             <path fill="#000000">
@@ -161,7 +161,7 @@
                     dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
             </path>
             <!-- Metal Aglet (Tip) -->
-            <rect x="-41" y="130" width="6" height="15" rx="1" fill="#FFFFFF">
+            <rect x="-41" y="130" width="6" height="15" rx="1" fill="#ffffff">
                 <animate attributeName="x" values="-41;-43;-41" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
                 <animateTransform attributeName="transform" type="rotate" values="3 -38 130; -3 -38 130; 3 -38 130" dur="3s" repeatCount="indefinite"/>
             </rect>
@@ -175,7 +175,7 @@
                     dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
             </path>
              <!-- Metal Aglet (Tip) -->
-            <rect x="39" y="135" width="6" height="15" rx="1" fill="#FFFFFF">
+            <rect x="39" y="135" width="6" height="15" rx="1" fill="#ffffff">
                  <animate attributeName="x" values="39;37;39" dur="4s" repeatCount="indefinite"/>
                  <animateTransform attributeName="transform" type="rotate" values="-2 41 135; 2 41 135; -2 41 135" dur="4s" repeatCount="indefinite"/>
             </rect>

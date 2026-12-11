@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothscloakepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#FFC6E4"/>
-      <stop offset="33%" stop-color="#EF0072"/>
-      <stop offset="67%" stop-color="#531068"/>
-      <stop offset="100%" stop-color="#A90674"/>
+      <stop offset="0%" stop-color="#C8A7C2"/>
+      <stop offset="33%" stop-color="#B3166B"/>
+      <stop offset="67%" stop-color="#42195B"/>
+      <stop offset="100%" stop-color="#7F1566"/>
     </linearGradient>
     <linearGradient id="ateliermetalscloakepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#CE6520"/>
-      <stop offset="25%" stop-color="#FFF109"/>
-      <stop offset="50%" stop-color="#FFF7A0"/>
-      <stop offset="75%" stop-color="#F8BC1A"/>
-      <stop offset="100%" stop-color="#B54532"/>
+      <stop offset="0%" stop-color="#B05E2A"/>
+      <stop offset="25%" stop-color="#F0DB2A"/>
+      <stop offset="50%" stop-color="#FBEFA3"/>
+      <stop offset="75%" stop-color="#DEA62D"/>
+      <stop offset="100%" stop-color="#974636"/>
     </linearGradient>
 
     <linearGradient id="atelierliningscloakepic" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#0093D7"/>
-      <stop offset="50%" stop-color="#1F2675"/>
-      <stop offset="100%" stop-color="#220D56"/>
+      <stop offset="0%" stop-color="#2680BE"/>
+      <stop offset="50%" stop-color="#2E2F68"/>
+      <stop offset="100%" stop-color="#27184E"/>
     </linearGradient>
 
   </defs>
@@ -25,32 +25,32 @@
   <g id="cloak_epic" opacity="0.9">
     <!-- Split navigators mantle -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M79 76 Q72 76 67 83 Q68 104 61 127 Q57 147 47.2 176 L62 170 65 175 Q78 152 81 126 L85 92Z" fill="url(#atelierclothscloakepic)" stroke="#2D0357" stroke-width="1.4"/>
+      <path d="M79 76 Q72 76 67 83 Q68 104 61 127 Q57 147 47.2 176 L62 170 65 175 Q78 152 81 126 L85 92Z" fill="url(#atelierclothscloakepic)" stroke="#270E4B" stroke-width="1.4"/>
       <path d="M73 85 Q74 120 51.7 173 L62 170 Q75 137 79 111 L81 91Z" fill="url(#atelierliningscloakepic)"/>
       <path d="M68 92 Q69 124 48.7 175 M65 172 Q77 146 79 130" fill="none" stroke="url(#ateliermetalscloakepic)" stroke-width="1.05"/>
-      <path d="M70 98 Q68 130 54.2 163" fill="none" stroke="#E00075" stroke-width="0.7"/>
+      <path d="M70 98 Q68 130 54.2 163" fill="none" stroke="#B82579" stroke-width="0.7"/>
       <path d="M66 88 Q67 79 79 75 L84 78 81 83 74 84 70 90Z" fill="url(#atelierclothscloakepic)" stroke="url(#ateliermetalscloakepic)" stroke-width="0.85"/>
       <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M79 76 Q72 76 67 83 Q68 104 61 127 Q57 147 47.2 176 L62 170 65 175 Q78 152 81 126 L85 92Z" fill="url(#atelierclothscloakepic)" stroke="#2D0357" stroke-width="1.4"/>
+        <path d="M79 76 Q72 76 67 83 Q68 104 61 127 Q57 147 47.2 176 L62 170 65 175 Q78 152 81 126 L85 92Z" fill="url(#atelierclothscloakepic)" stroke="#270E4B" stroke-width="1.4"/>
         <path d="M73 85 Q74 120 51.7 173 L62 170 Q75 137 79 111 L81 91Z" fill="url(#atelierliningscloakepic)"/>
         <path d="M68 92 Q69 124 48.7 175 M65 172 Q77 146 79 130" fill="none" stroke="url(#ateliermetalscloakepic)" stroke-width="1.05"/>
-        <path d="M70 98 Q68 130 54.2 163" fill="none" stroke="#E00075" stroke-width="0.7"/>
+        <path d="M70 98 Q68 130 54.2 163" fill="none" stroke="#B82579" stroke-width="0.7"/>
         <path d="M66 88 Q67 79 79 75 L84 78 81 83 74 84 70 90Z" fill="url(#atelierclothscloakepic)" stroke="url(#ateliermetalscloakepic)" stroke-width="0.85"/>
       </g>
       <path d="M77 81 Q91 93 103 81" fill="none" stroke="url(#ateliermetalscloakepic)" stroke-width="0.9"/>
       <circle cx="80" cy="82" r="1.5" fill="url(#ateliermetalscloakepic)"/>
       <circle cx="102" cy="82" r="1.5" fill="url(#ateliermetalscloakepic)"/>
-      <path d="M61 149 L66 141 L64 135 L70 126" fill="none" stroke="#4EFFFE" stroke-width="0.62"/>
-      <circle cx="61" cy="149" r="0.93" fill="#4EFFFE"/>
-      <circle cx="66" cy="141" r="0.93" fill="#4EFFFE"/>
-      <circle cx="64" cy="135" r="0.93" fill="#4EFFFE"/>
-      <circle cx="70" cy="126" r="0.93" fill="#4EFFFE"/>
+      <path d="M61 149 L66 141 L64 135 L70 126" fill="none" stroke="#74E1F7" stroke-width="0.62"/>
+      <circle cx="61" cy="149" r="0.93" fill="#74E1F7"/>
+      <circle cx="66" cy="141" r="0.93" fill="#74E1F7"/>
+      <circle cx="64" cy="135" r="0.93" fill="#74E1F7"/>
+      <circle cx="70" cy="126" r="0.93" fill="#74E1F7"/>
       <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M61 149 L66 141 L64 135 L70 126" fill="none" stroke="#4EFFFE" stroke-width="0.62"/>
-        <circle cx="61" cy="149" r="0.93" fill="#4EFFFE"/>
-        <circle cx="66" cy="141" r="0.93" fill="#4EFFFE"/>
-        <circle cx="64" cy="135" r="0.93" fill="#4EFFFE"/>
-        <circle cx="70" cy="126" r="0.93" fill="#4EFFFE"/>
+        <path d="M61 149 L66 141 L64 135 L70 126" fill="none" stroke="#74E1F7" stroke-width="0.62"/>
+        <circle cx="61" cy="149" r="0.93" fill="#74E1F7"/>
+        <circle cx="66" cy="141" r="0.93" fill="#74E1F7"/>
+        <circle cx="64" cy="135" r="0.93" fill="#74E1F7"/>
+        <circle cx="70" cy="126" r="0.93" fill="#74E1F7"/>
       </g>
       <path d="M67 103 Q67 135 44.2 165 L48.2 161 Q69 129 71 106Z" fill="url(#atelierliningscloakepic)" stroke="url(#ateliermetalscloakepic)" stroke-width="0.55"/>
       <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">

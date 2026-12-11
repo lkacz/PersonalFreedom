@@ -3,16 +3,16 @@
   <defs>
     <!-- Rare Professional Gradients -->
     <linearGradient id="h_top_rare" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFF793"/> <!-- Midnight Blue -->
-      <stop offset="100%" stop-color="#79234E"/>
+      <stop offset="0%" stop-color="#2c3b49"/> <!-- Midnight Blue -->
+      <stop offset="100%" stop-color="#1a232b"/>
     </linearGradient>
     <linearGradient id="h_brim_rare" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFF7A0"/>
-      <stop offset="100%" stop-color="#B54532"/>
+      <stop offset="0%" stop-color="#344556"/>
+      <stop offset="100%" stop-color="#2c3b49"/>
     </linearGradient>
     <linearGradient id="h_stripe_rare" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#FFF793"/>
-      <stop offset="100%" stop-color="#79234E"/>
+      <stop offset="0%" stop-color="#3e8ec4"/>
+      <stop offset="100%" stop-color="#3277a5"/>
     </linearGradient>
   </defs>
 
@@ -22,22 +22,22 @@
 
     
     <!-- Hat Crown: Structured & Reinforced -->
-    <path d="M68 70 Q 66 48 90 44 Q 114 48 112 70 L 110 72 L 70 72 Z" fill="url(#h_top_rare)" stroke="#2C0356" stroke-width="1.2"/>
+    <path d="M68 70 Q 66 48 90 44 Q 114 48 112 70 L 110 72 L 70 72 Z" fill="url(#h_top_rare)" stroke="#1a232b" stroke-width="1.2"/>
     
     <!-- Rare Feature: Blue Stripe Detail -->
     <path d="M72 62 Q 90 64 108 62 L 108 66 Q 90 68 72 66 Z" fill="url(#h_stripe_rare)"/>
 
     <!-- Reinforced Brim with metallic edge -->
-    <path d="M60 70 Q 90 85 120 70 L 118 76 Q 90 85 62 76 Z" fill="url(#h_brim_rare)" stroke="#D0681F" stroke-width="1"/>
-    <path d="M60 70 Q 90 85 120 70" fill="none" stroke="#FFEF0B" stroke-width="0.5" opacity="0.6"/>
+    <path d="M60 70 Q 90 85 120 70 L 118 76 Q 90 85 62 76 Z" fill="url(#h_brim_rare)" stroke="#2c3b49" stroke-width="1"/>
+    <path d="M60 70 Q 90 85 120 70" fill="none" stroke="#b4b9bc" stroke-width="0.5" opacity="0.6"/>
 
     <!-- Rare Ornament: Blue Gem/Badge -->
-    <polygon points="90 55 95 62 90 69 85 62" fill="#14FFFD" stroke="#ecf0f1" stroke-width="0.8"/>
-    <polygon points="90 58 92 62 90 66 88 62" fill="#FFF784" opacity="0.8"/>
+    <polygon points="90 55 95 62 90 69 85 62" fill="#3e8ec4" stroke="#e1e4e5" stroke-width="0.8"/>
+    <polygon points="90 58 92 62 90 66 88 62" fill="#cedee9" opacity="0.8"/>
 
     <!-- Communication Antenna (Small detail) -->
-    <line x1="110" y1="65" x2="110" y2="50" stroke="#F6B519" stroke-width="1"/>
-    <circle cx="110" cy="50" r="1.5" fill="#FF8DC3"/>
+    <line x1="110" y1="65" x2="110" y2="50" stroke="#7a8585" stroke-width="1"/>
+    <circle cx="110" cy="50" r="1.5" fill="#c94d40"/>
 
     </g>
   </g>

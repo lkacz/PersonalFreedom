@@ -2,59 +2,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothzchestplatecommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#FFA2CF"/>
-      <stop offset="33%" stop-color="#E50074"/>
-      <stop offset="67%" stop-color="#490C60"/>
-      <stop offset="100%" stop-color="#960972"/>
+      <stop offset="0%" stop-color="#686562"/>
+      <stop offset="33%" stop-color="#504e4b"/>
+      <stop offset="67%" stop-color="#363533"/>
+      <stop offset="100%" stop-color="#3f3d3b"/>
     </linearGradient>
     <linearGradient id="ateliermetalzchestplatecommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#CF6720"/>
-      <stop offset="25%" stop-color="#FFE316"/>
-      <stop offset="50%" stop-color="#FFF86B"/>
-      <stop offset="75%" stop-color="#F09D11"/>
-      <stop offset="100%" stop-color="#A73D39"/>
+      <stop offset="0%" stop-color="#4d4a46"/>
+      <stop offset="25%" stop-color="#716d68"/>
+      <stop offset="50%" stop-color="#8c8884"/>
+      <stop offset="75%" stop-color="#5b5753"/>
+      <stop offset="100%" stop-color="#403d3a"/>
     </linearGradient>
     <linearGradient id="atelieredgezchestplatecommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#FFB4DA"/>
-      <stop offset="50%" stop-color="#FD006E"/>
-      <stop offset="100%" stop-color="#9E0873"/>
+      <stop offset="0%" stop-color="#908d89"/>
+      <stop offset="50%" stop-color="#76736f"/>
+      <stop offset="100%" stop-color="#565451"/>
     </linearGradient>
 
     <linearGradient id="atelierleatherzchestplatecommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#EC900D"/>
-      <stop offset="50%" stop-color="#903043"/>
-      <stop offset="100%" stop-color="#441346"/>
+      <stop offset="0%" stop-color="#5a5653"/>
+      <stop offset="50%" stop-color="#423f3c"/>
+      <stop offset="100%" stop-color="#35322f"/>
     </linearGradient>
   </defs>
   <defs>
     <linearGradient id="cv_outer_common" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFA2CF"/>
-      <stop offset="100%" stop-color="#490C60"/>
+      <stop offset="0%" stop-color="#76736f"/>
+      <stop offset="100%" stop-color="#5f5c59"/>
     </linearGradient>
     <linearGradient id="cv_inner_common" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFA2CF"/>
-      <stop offset="100%" stop-color="#490C60"/>
+      <stop offset="0%" stop-color="#8a8784"/>
+      <stop offset="100%" stop-color="#76736f"/>
     </linearGradient>
   </defs>
   <!-- Zoo Worker chestplate (common): Canvas Vest -->
   <g id="chestplate_common" transform="translate(90 108) scale(1.0) translate(-90 -108)">
     <!-- Worn field canvas -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M75 77 L81 74 84 78 83 92 81 99 80 114 84 120 79 127 72 125 71 116 73 100 70 88Z" fill="url(#atelierclothzchestplatecommon)" stroke="#008068" stroke-width="1.05"/>
-      <path d="M98 76 L102 74 108 79 111 88 107 99 108 114 110 124 102 129 96 122 99 109 96 97Z" fill="url(#atelierclothzchestplatecommon)" stroke="#008068" stroke-width="1.05"/>
-      <path d="M78 77 L81 75 84 79 82 92 77 96 79 85 76 82Z" fill="url(#atelieredgezchestplatecommon)" stroke="#6025BC" stroke-width="0.75"/>
-      <path d="M98 77 L102 75 105 78 102 83 104 85 99 92 97 91Z" fill="url(#atelieredgezchestplatecommon)" stroke="#6025BC" stroke-width="0.75"/>
-      <path d="M73 105 L80 103 80 112 77 114 72 112Z" fill="url(#atelierleatherzchestplatecommon)" stroke="#6025BC" stroke-width="0.7"/>
-      <path d="M72 105 L80 103 81 106 76 109 72 108Z" fill="url(#atelieredgezchestplatecommon)" stroke="#6025BC" stroke-width="0.6"/>
-      <path d="M100 103 L107 104 108 113 105 116 99 113Z" fill="url(#atelierleatherzchestplatecommon)" stroke="#6025BC" stroke-width="0.8"/>
-      <path d="M100 103 L107 104 108 107 103 109 99 106Z" fill="url(#atelieredgezchestplatecommon)" stroke="#6025BC" stroke-width="0.65"/>
-      <path d="M73 117 Q90 119 108 115 L108 119 Q91 123 73 121Z" fill="url(#atelierleatherzchestplatecommon)" stroke="#6025BC" stroke-width="0.7"/>
-      <path d="M86 118 L93 118 92 121 86 122Z" fill="url(#ateliermetalzchestplatecommon)" stroke="#6025BC" stroke-width="0.7"/>
+      <path d="M75 77 L81 74 84 78 83 92 81 99 80 114 84 120 79 127 72 125 71 116 73 100 70 88Z" fill="url(#atelierclothzchestplatecommon)" stroke="#353431" stroke-width="1.05"/>
+      <path d="M98 76 L102 74 108 79 111 88 107 99 108 114 110 124 102 129 96 122 99 109 96 97Z" fill="url(#atelierclothzchestplatecommon)" stroke="#353431" stroke-width="1.05"/>
+      <path d="M78 77 L81 75 84 79 82 92 77 96 79 85 76 82Z" fill="url(#atelieredgezchestplatecommon)" stroke="#383533" stroke-width="0.75"/>
+      <path d="M98 77 L102 75 105 78 102 83 104 85 99 92 97 91Z" fill="url(#atelieredgezchestplatecommon)" stroke="#383533" stroke-width="0.75"/>
+      <path d="M73 105 L80 103 80 112 77 114 72 112Z" fill="url(#atelierleatherzchestplatecommon)" stroke="#383533" stroke-width="0.7"/>
+      <path d="M72 105 L80 103 81 106 76 109 72 108Z" fill="url(#atelieredgezchestplatecommon)" stroke="#383533" stroke-width="0.6"/>
+      <path d="M100 103 L107 104 108 113 105 116 99 113Z" fill="url(#atelierleatherzchestplatecommon)" stroke="#383533" stroke-width="0.8"/>
+      <path d="M100 103 L107 104 108 107 103 109 99 106Z" fill="url(#atelieredgezchestplatecommon)" stroke="#383533" stroke-width="0.65"/>
+      <path d="M73 117 Q90 119 108 115 L108 119 Q91 123 73 121Z" fill="url(#atelierleatherzchestplatecommon)" stroke="#383533" stroke-width="0.7"/>
+      <path d="M86 118 L93 118 92 121 86 122Z" fill="url(#ateliermetalzchestplatecommon)" stroke="#383533" stroke-width="0.7"/>
       <path d="M74 96 L74 102 M105 96 L106 100 M74 123 L78 124 M102 126 L107 122" fill="none" stroke="url(#atelieredgezchestplatecommon)" stroke-width="0.65"/>
       <circle cx="76" cy="107" r="0.7" fill="url(#ateliermetalzchestplatecommon)"/>
       <circle cx="104" cy="107" r="0.7" fill="url(#ateliermetalzchestplatecommon)"/>
-      <path d="M101 90 L106 90 106 97 103 99 100 96Z" fill="url(#atelieredgezchestplatecommon)" stroke="#6025BC" stroke-width="0.65"/>
-      <path d="M102 94 L104.5 92 M103 95 L105 94" fill="none" stroke="#CE0178" stroke-width="0.7"/>
+      <path d="M101 90 L106 90 106 97 103 99 100 96Z" fill="url(#atelieredgezchestplatecommon)" stroke="#383533" stroke-width="0.65"/>
+      <path d="M102 94 L104.5 92 M103 95 L105 94" fill="none" stroke="#504e4b" stroke-width="0.7"/>
     </g>
 
   </g>

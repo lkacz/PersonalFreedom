@@ -2,13 +2,13 @@
     <g transform="translate(90, 105) scale(0.7)">
         <!-- Gamepad Graffiti -->
         <!-- Body -->
-        <rect x="-14" y="-8" width="28" height="16" rx="4" fill="none" stroke="#C0FFFF" stroke-width="2"/>
+        <rect x="-14" y="-8" width="28" height="16" rx="4" fill="none" stroke="#4a80e0" stroke-width="2"/>
         <!-- D-Pad -->
-        <path d="M-9 0 L-5 0 M-7 -2 L-7 2" stroke="#C0FFFF" stroke-width="2.5"/>
+        <path d="M-9 0 L-5 0 M-7 -2 L-7 2" stroke="#4a80e0" stroke-width="2.5"/>
         <!-- Buttons -->
-        <circle cx="6" cy="-1" r="1.5" fill="#C0FFFF"/>
-        <circle cx="9" cy="1" r="1.5" fill="#C0FFFF"/>
+        <circle cx="6" cy="-1" r="1.5" fill="#4a80e0"/>
+        <circle cx="9" cy="1" r="1.5" fill="#4a80e0"/>
         <!-- Cord -->
-        <path d="M0 -8 Q0 -16 6 -20" fill="none" stroke="#C0FFFF" stroke-width="1.5"/>
+        <path d="M0 -8 Q0 -16 6 -20" fill="none" stroke="#4a80e0" stroke-width="1.5"/>
     </g>
 </svg>

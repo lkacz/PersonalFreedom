@@ -1,67 +1,67 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
 <defs>
 <linearGradient id="scientist_boots_surface" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#B0FFFF"/>
-  <stop offset="50%" stop-color="#01CFEC"/>
-  <stop offset="100%" stop-color="#20216E"/>
+  <stop offset="0%" stop-color="#8ebfda"/>
+  <stop offset="50%" stop-color="#367da5"/>
+  <stop offset="100%" stop-color="#234872"/>
 </linearGradient>
 <linearGradient id="scientist_boots_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#00CC92"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#95cecb"/>
+  <stop offset="50%" stop-color="#306f93"/>
+  <stop offset="100%" stop-color="#1c3a5c"/>
 </linearGradient>
 <linearGradient id="scientist_boots_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#00BB87"/>
-  <stop offset="50%" stop-color="#065E5E"/>
-  <stop offset="100%" stop-color="#1C164C"/>
+  <stop offset="0%" stop-color="#2d688a"/>
+  <stop offset="50%" stop-color="#1d2226"/>
+  <stop offset="100%" stop-color="#1d2226"/>
 </linearGradient>
 <radialGradient id="scientist_boots_lens" cx="36%" cy="28%" r="77%">
-  <stop offset="0%" stop-color="#DFFFFF"/>
-  <stop offset="33%" stop-color="#1DFFFD"/>
-  <stop offset="67%" stop-color="#1A378E"/>
-  <stop offset="100%" stop-color="#22105A"/>
+  <stop offset="0%" stop-color="#a8cee3"/>
+  <stop offset="33%" stop-color="#3e91bf"/>
+  <stop offset="67%" stop-color="#285181"/>
+  <stop offset="100%" stop-color="#243657"/>
 </radialGradient>
 <linearGradient id="scientist_boots_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#00C38C"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#95cecb"/>
+  <stop offset="50%" stop-color="#2e6c8e"/>
+  <stop offset="100%" stop-color="#1c3a5c"/>
 </linearGradient>
 <linearGradient id="scientist_boots_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#35F7B4"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#95cecb"/>
+  <stop offset="50%" stop-color="#57b2ac"/>
+  <stop offset="100%" stop-color="#1c3a5c"/>
 </linearGradient>
 <linearGradient id="scientist_boots_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#B0FFFF"/>
-  <stop offset="50%" stop-color="#03EDF7"/>
-  <stop offset="100%" stop-color="#20216E"/>
+  <stop offset="0%" stop-color="#8ebfda"/>
+  <stop offset="50%" stop-color="#3883ac"/>
+  <stop offset="100%" stop-color="#234872"/>
 </linearGradient>
 <linearGradient id="scientist_boots_paper" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ffefd0"/>
-  <stop offset="50%" stop-color="#d3ac75"/>
-  <stop offset="100%" stop-color="#886448"/>
+  <stop offset="0%" stop-color="#dec6a2"/>
+  <stop offset="50%" stop-color="#c3995a"/>
+  <stop offset="100%" stop-color="#8c6b3a"/>
 </linearGradient>
 </defs>
 <g id="boots_rare">
-<path d="M60 177 L72 177 75 184 71 193 76 199 73 204 42 206 39 202 42 197 53 191Z" fill="url(#scientist_boots_shadow)" stroke="#2D0358" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M60 178 l10 -1 3 6 -6 9 -10 2Z" fill="url(#scientist_boots_cloak)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M43 197 L56 190 66 191 71 196 65 200 41 202Z" fill="url(#scientist_boots_surface)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M41 202 l29 -4 4 3 -2 3 -29 3Z" fill="#2D0358" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M58 185 l10 -3 m-12 8 11 -3" fill="none" stroke="#d9ecee" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="67" cy="190" rx="2.8" ry="2.8" fill="url(#scientist_boots_inlay)" stroke="#2D0358" stroke-width="0.8"/>
-<ellipse cx="64" cy="186" rx="2.4" ry="2.4" fill="#2D0358" stroke="#00B9E4" stroke-width="0.55"/>
+<path d="M60 177 L72 177 75 184 71 193 76 199 73 204 42 206 39 202 42 197 53 191Z" fill="url(#scientist_boots_shadow)" stroke="#1d2226" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 178 l10 -1 3 6 -6 9 -10 2Z" fill="url(#scientist_boots_cloak)" stroke="#1d2226" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M43 197 L56 190 66 191 71 196 65 200 41 202Z" fill="url(#scientist_boots_surface)" stroke="#1d2226" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 202 l29 -4 4 3 -2 3 -29 3Z" fill="#1d2226" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 185 l10 -3 m-12 8 11 -3" fill="none" stroke="#abcde1" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="67" cy="190" rx="2.8" ry="2.8" fill="url(#scientist_boots_inlay)" stroke="#1d2226" stroke-width="0.8"/>
+<ellipse cx="64" cy="186" rx="2.4" ry="2.4" fill="#1d2226" stroke="#3479a0" stroke-width="0.55"/>
 <ellipse cx="64" cy="186" rx="1.4" ry="1.4" fill="url(#scientist_boots_lens)" stroke="none" stroke-width="1"/>
-<path d="M56 185 l-5 4 -1 6 6 -5Z" fill="url(#scientist_boots_enamel)" stroke="#2D0358" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 185 l-5 4 -1 6 6 -5Z" fill="url(#scientist_boots_enamel)" stroke="#1d2226" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(180 0) scale(-1 1)">
-<path d="M60 177 L72 177 75 184 71 193 76 199 73 204 42 206 39 202 42 197 53 191Z" fill="url(#scientist_boots_shadow)" stroke="#2D0358" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M60 178 l10 -1 3 6 -6 9 -10 2Z" fill="url(#scientist_boots_cloak)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M43 197 L56 190 66 191 71 196 65 200 41 202Z" fill="url(#scientist_boots_surface)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M41 202 l29 -4 4 3 -2 3 -29 3Z" fill="#2D0358" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M58 185 l10 -3 m-12 8 11 -3" fill="none" stroke="#d9ecee" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="67" cy="190" rx="2.8" ry="2.8" fill="url(#scientist_boots_inlay)" stroke="#2D0358" stroke-width="0.8"/>
-<ellipse cx="64" cy="186" rx="2.4" ry="2.4" fill="#2D0358" stroke="#00B9E4" stroke-width="0.55"/>
+<path d="M60 177 L72 177 75 184 71 193 76 199 73 204 42 206 39 202 42 197 53 191Z" fill="url(#scientist_boots_shadow)" stroke="#1d2226" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 178 l10 -1 3 6 -6 9 -10 2Z" fill="url(#scientist_boots_cloak)" stroke="#1d2226" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M43 197 L56 190 66 191 71 196 65 200 41 202Z" fill="url(#scientist_boots_surface)" stroke="#1d2226" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 202 l29 -4 4 3 -2 3 -29 3Z" fill="#1d2226" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 185 l10 -3 m-12 8 11 -3" fill="none" stroke="#abcde1" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="67" cy="190" rx="2.8" ry="2.8" fill="url(#scientist_boots_inlay)" stroke="#1d2226" stroke-width="0.8"/>
+<ellipse cx="64" cy="186" rx="2.4" ry="2.4" fill="#1d2226" stroke="#3479a0" stroke-width="0.55"/>
 <ellipse cx="64" cy="186" rx="1.4" ry="1.4" fill="url(#scientist_boots_lens)" stroke="none" stroke-width="1"/>
-<path d="M56 185 l-5 4 -1 6 6 -5Z" fill="url(#scientist_boots_enamel)" stroke="#2D0358" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 185 l-5 4 -1 6 6 -5Z" fill="url(#scientist_boots_enamel)" stroke="#1d2226" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 </g>
 </svg>

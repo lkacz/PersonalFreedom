@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220">
     <defs>
         <linearGradient id="pitbullBody" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#78716c"/>
-            <stop offset="60%" stop-color="#44403c"/>
-            <stop offset="100%" stop-color="#292524"/>
+            <stop offset="0%" stop-color="#4e4e4e"/>
+            <stop offset="60%" stop-color="#323231"/>
+            <stop offset="100%" stop-color="#222222"/>
         </linearGradient>
         <linearGradient id="pitbullChest" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e7e5e4"/>
-            <stop offset="100%" stop-color="#a8a29e"/>
+            <stop offset="0%" stop-color="#908f8f"/>
+            <stop offset="100%" stop-color="#6a6a69"/>
         </linearGradient>
         <filter id="dogShadow">
             <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.4"/>
         </filter>
         <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="3" orient="auto" markerUnits="strokeWidth">
-             <path d="M0,0 L0,6 L9,3 z" fill="#FFABD5" />
+             <path d="M0,0 L0,6 L9,3 z" fill="#342929" />
         </marker>
     </defs>
     
@@ -21,23 +21,23 @@
     <g transform="translate(40, 160) scale(0.65)" filter="url(#dogShadow)">
         
         <!-- Ground Shadow -->
-        <ellipse cx="0" cy="55" rx="45" ry="8" fill="#000" opacity="0.3">
+        <ellipse cx="0" cy="55" rx="45" ry="8" fill="#000000" opacity="0.3">
             <animate attributeName="rx" values="45;48;45" dur="2s" repeatCount="indefinite"/>
         </ellipse>
 
         <!-- Tail (Stiff/Tense wag) -->
-        <path d="M25 -5 L45 -15" stroke="#44403c" stroke-width="5" fill="none" stroke-linecap="round">
+        <path d="M25 -5 L45 -15" stroke="#323231" stroke-width="5" fill="none" stroke-linecap="round">
              <animateTransform attributeName="transform" type="rotate" values="0 25 -5; 10 25 -5; 0 25 -5" dur="0.2s" repeatCount="indefinite"/>
         </path>
 
         <!-- Back Leg (Left) - Muscular -->
-        <path d="M-25 15 L-32 45 L-38 55 L-20 55 L-12 40 Z" fill="#44403c"/>
+        <path d="M-25 15 L-32 45 L-38 55 L-20 55 L-12 40 Z" fill="#323231"/>
 
         <!-- Back Leg (Right) -->
-        <path d="M25 15 L32 45 L38 55 L20 55 L12 40 Z" fill="#44403c"/>
+        <path d="M25 15 L32 45 L38 55 L20 55 L12 40 Z" fill="#323231"/>
 
         <!-- Torso - Bulkier -->
-        <path d="M-35 -15 L35 -15 L30 35 L-30 35 Z" fill="url(#pitbullBody)" stroke="#292524" stroke-width="1"/>
+        <path d="M-35 -15 L35 -15 L30 35 L-30 35 Z" fill="url(#pitbullBody)" stroke="#222222" stroke-width="1"/>
         
         <!-- Chest (White patch, jagged) -->
         <path d="M-15 -10 L0 5 L15 -10 L10 35 L-10 35 Z" fill="url(#pitbullChest)"/>
@@ -56,40 +56,35 @@
             <path d="M-25 -25 L25 -25 L20 15 L-20 15 Z" fill="url(#pitbullBody)"/>
             
             <!-- Ears (Cropped) -->
-            <path d="M-22 -25 L-28 -35 L-10 -25 Z" fill="#44403c"/>
-            <path d="M22 -25 L28 -35 L10 -25 Z" fill="#44403c"/>
+            <path d="M-22 -25 L-28 -35 L-10 -25 Z" fill="#323231"/>
+            <path d="M22 -25 L28 -35 L10 -25 Z" fill="#323231"/>
 
             <!-- Snout/Muzzle -->
-            <path d="M-12 -5 Q0 0 12 -5 L10 12 Q0 15 -10 12 Z" fill="#B076FF"/>
+            <path d="M-12 -5 Q0 0 12 -5 L10 12 Q0 15 -10 12 Z" fill="#858585"/>
             
             <!-- Mouth/Teeth -->
-            <path d="M-8 12 L-5 16 L-2 12 Z" fill="#fff"/> <!-- Fang L -->
-            <path d="M8 12 L5 16 L2 12 Z" fill="#fff"/>   <!-- Fang R -->
-            <path d="M-10 12 Q0 18 10 12" stroke="#000" stroke-width="1" fill="none"/>
+            <path d="M-8 12 L-5 16 L-2 12 Z" fill="#9e9e9e"/> <!-- Fang L -->
+            <path d="M8 12 L5 16 L2 12 Z" fill="#9e9e9e"/>   <!-- Fang R -->
+            <path d="M-10 12 Q0 18 10 12" stroke="#000000" stroke-width="1" fill="none"/>
             
             <!-- Nose -->
-            <ellipse cx="0" cy="-2" rx="7" ry="4" fill="#2A0252"/>
+            <ellipse cx="0" cy="-2" rx="7" ry="4" fill="#1b1b1b"/>
 
             <!-- Eyes (Angry/Triangle) -->
-            <path d="M-18 -12 L-8 -12 L-12 -8 Z" fill="#000"/> <!-- L Eye shape -->
-            <circle cx="-13" cy="-11" r="1.5" fill="#fff" opacity="0.8"/> <!-- Glint -->
+            <path d="M-18 -12 L-8 -12 L-12 -8 Z" fill="#000000"/> <!-- L Eye shape -->
+            <circle cx="-13" cy="-11" r="1.5" fill="#9e9e9e" opacity="0.8"/> <!-- Glint -->
              <!-- Brow L -->
-            <path d="M-20 -15 L-5 -10" stroke="#292524" stroke-width="2" stroke-linecap="round"/>
+            <path d="M-20 -15 L-5 -10" stroke="#222222" stroke-width="2" stroke-linecap="round"/>
 
-            <path d="M18 -12 L8 -12 L12 -8 Z" fill="#000"/> <!-- R Eye shape -->
-            <circle cx="13" cy="-11" r="1.5" fill="#fff" opacity="0.8"/>
+            <path d="M18 -12 L8 -12 L12 -8 Z" fill="#000000"/> <!-- R Eye shape -->
+            <circle cx="13" cy="-11" r="1.5" fill="#9e9e9e" opacity="0.8"/>
              <!-- Brow R -->
-            <path d="M20 -15 L5 -10" stroke="#292524" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 -15 L5 -10" stroke="#222222" stroke-width="2" stroke-linecap="round"/>
 
-            <!-- Scar removed -->
-
-            <!-- Collar (Spiked Heavy) - Made narrower -->
-            <path d="M-18 12 Q0 22 18 12" stroke="#D40078" stroke-width="8" fill="none" stroke-linecap="butt"/>
-            <!-- Big Spikes - Adjusted positions -->
-            <path d="M-12 16 L-12 24 L-9 17 Z" fill="#B278FF"/>
-            <path d="M-4 18 L-4 26 L-1 18 Z" fill="#B278FF"/>
-            <path d="M4 18 L4 26 L7 18 Z" fill="#B278FF"/>
-            <path d="M12 16 L12 24 L15 17 Z" fill="#B278FF"/>
+            <!-- Worn collar and a plain buckle -->
+            <path d="M-18 12 Q0 22 18 12" stroke="#292929" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <rect x="-3.5" y="13.5" width="7" height="6.5" rx="1" fill="#4a4a4a" stroke="#797979" stroke-width="1"/>
+            <path d="M-2 17 L2 17" stroke="#898989" stroke-width="0.8" stroke-linecap="round"/>
         </g>
     </g>
 </svg>

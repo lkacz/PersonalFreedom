@@ -2,49 +2,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothzbootscommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#FFF85D"/>
-      <stop offset="33%" stop-color="#F3AA15"/>
-      <stop offset="67%" stop-color="#6B1F4C"/>
-      <stop offset="100%" stop-color="#AF4235"/>
+      <stop offset="0%" stop-color="#686562"/>
+      <stop offset="33%" stop-color="#504e4b"/>
+      <stop offset="67%" stop-color="#363533"/>
+      <stop offset="100%" stop-color="#3f3d3b"/>
     </linearGradient>
 
     <linearGradient id="atelieredgezbootscommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#FFF878"/>
-      <stop offset="50%" stop-color="#FED221"/>
-      <stop offset="100%" stop-color="#B54532"/>
+      <stop offset="0%" stop-color="#908d89"/>
+      <stop offset="50%" stop-color="#76736f"/>
+      <stop offset="100%" stop-color="#565451"/>
     </linearGradient>
 
     <linearGradient id="atelierleatherzbootscommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#D50078"/>
-      <stop offset="50%" stop-color="#700D6C"/>
-      <stop offset="100%" stop-color="#2C034C"/>
+      <stop offset="0%" stop-color="#5a5653"/>
+      <stop offset="50%" stop-color="#423f3c"/>
+      <stop offset="100%" stop-color="#35322f"/>
     </linearGradient>
   </defs>
   <defs>
     <linearGradient id="b_rubber_common" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#D50078"/>
-      <stop offset="100%" stop-color="#2C034C"/>
+      <stop offset="0%" stop-color="#44423f"/>
+      <stop offset="100%" stop-color="#322f2c"/>
     </linearGradient>
     <linearGradient id="b_sole_common" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#D50078"/>
-      <stop offset="100%" stop-color="#2C034C"/>
+      <stop offset="0%" stop-color="#777471"/>
+      <stop offset="100%" stop-color="#5d5a57"/>
     </linearGradient>
   </defs>
   <!-- Zoo Worker boots (common): Mud Boots -->
-  <g id="boots_common" transform="translate(90 194) scale(0.74 0.82) translate(-90 -200)">
+  <g id="boots_common" transform="translate(88.5 195) scale(0.74 1) translate(-90 -200)">
     <!-- Mud boots -->
-    <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M69 182 L81 181 83 190 81 200 83 204 82 209 63 210 60 208 61 204 67 199Z" fill="url(#atelierleatherzbootscommon)" stroke="#6025BC" stroke-width="1"/>
-      <path d="M68 183 L82 181 83 186 80 190 68 189Z" fill="url(#atelierclothzbootscommon)" stroke="#008068" stroke-width="0.8"/>
-      <path d="M66 202 L73 199 79 201 82 206 81 208 61 208 61 205Z" fill="url(#atelierclothzbootscommon)" stroke="#6025BC" stroke-width="0.7"/>
+    <g transform="translate(6 0)" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M69 182 L81 181 83 190 81 200 83 204 82 209 63 210 60 208 61 204 67 199Z" fill="url(#atelierleatherzbootscommon)" stroke="#383533" stroke-width="1"/>
+      <path d="M68 183 L82 181 83 186 80 190 68 189Z" fill="url(#atelierclothzbootscommon)" stroke="#353431" stroke-width="0.8"/>
+      <path d="M66 202 L73 199 79 201 82 206 81 208 61 208 61 205Z" fill="url(#atelierclothzbootscommon)" stroke="#383533" stroke-width="0.7"/>
       <path d="M70 191 L79 189 M70 194 L78 192 M63 206 L70 204" fill="none" stroke="url(#atelieredgezbootscommon)" stroke-width="0.75"/>
-      <path d="M61 207 L82 206 82 210 61 211Z" fill="url(#atelierleatherzbootscommon)" stroke="#6025BC" stroke-width="0.6"/>
-      <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M69 182 L81 181 83 190 81 200 83 204 82 209 63 210 60 208 61 204 67 199Z" fill="url(#atelierleatherzbootscommon)" stroke="#6025BC" stroke-width="1"/>
-        <path d="M68 183 L82 181 83 186 80 190 68 189Z" fill="url(#atelierclothzbootscommon)" stroke="#008068" stroke-width="0.8"/>
-        <path d="M66 202 L73 199 79 201 82 206 81 208 61 208 61 205Z" fill="url(#atelierclothzbootscommon)" stroke="#6025BC" stroke-width="0.7"/>
+      <path d="M61 207 L82 206 82 210 61 211Z" fill="url(#atelierleatherzbootscommon)" stroke="#383533" stroke-width="0.6"/>
+      <g transform="translate(168 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M69 182 L81 181 83 190 81 200 83 204 82 209 63 210 60 208 61 204 67 199Z" fill="url(#atelierleatherzbootscommon)" stroke="#383533" stroke-width="1"/>
+        <path d="M68 183 L82 181 83 186 80 190 68 189Z" fill="url(#atelierclothzbootscommon)" stroke="#353431" stroke-width="0.8"/>
+        <path d="M66 202 L73 199 79 201 82 206 81 208 61 208 61 205Z" fill="url(#atelierclothzbootscommon)" stroke="#383533" stroke-width="0.7"/>
         <path d="M70 191 L79 189 M70 194 L78 192 M63 206 L70 204" fill="none" stroke="url(#atelieredgezbootscommon)" stroke-width="0.75"/>
-        <path d="M61 207 L82 206 82 210 61 211Z" fill="url(#atelierleatherzbootscommon)" stroke="#6025BC" stroke-width="0.6"/>
+        <path d="M61 207 L82 206 82 210 61 211Z" fill="url(#atelierleatherzbootscommon)" stroke="#383533" stroke-width="0.6"/>
       </g>
     </g>
 

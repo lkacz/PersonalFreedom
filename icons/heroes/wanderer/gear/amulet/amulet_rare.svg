@@ -2,65 +2,65 @@
 <title>Rare dreamweaver amulet</title>
 <defs>
 <linearGradient id="dMoon2Weave" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFC6E4"/>
-      <stop offset="45%" stop-color="#C10377"/>
-      <stop offset="100%" stop-color="#531068"/>
+      <stop offset="0%" stop-color="#8198c5"/>
+      <stop offset="45%" stop-color="#3c4b70"/>
+      <stop offset="100%" stop-color="#2a3552"/>
     </linearGradient>
     <linearGradient id="dMoon2Deep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#F1A213"/>
-      <stop offset="100%" stop-color="#521748"/>
+      <stop offset="0%" stop-color="#3c4b70"/>
+      <stop offset="100%" stop-color="#1c253b"/>
     </linearGradient>
 <linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#FFC6E4"/>
-<stop offset="31%" stop-color="#FF197D"/>
-<stop offset="54%" stop-color="#D70078"/>
-<stop offset="88%" stop-color="#FF197D"/>
-<stop offset="100%" stop-color="#531068"/>
+<stop offset="0%" stop-color="#a4cdd5"/>
+<stop offset="31%" stop-color="#4e819c"/>
+<stop offset="54%" stop-color="#364772"/>
+<stop offset="88%" stop-color="#4e819c"/>
+<stop offset="100%" stop-color="#192739"/>
 </linearGradient>
 <linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#FFD8EF"/>
-<stop offset="31%" stop-color="#FF67AE"/>
-<stop offset="54%" stop-color="#DE0076"/>
-<stop offset="88%" stop-color="#FFD8EF"/>
-<stop offset="100%" stop-color="#A90674"/>
+<stop offset="0%" stop-color="#dceee4"/>
+<stop offset="31%" stop-color="#a4cdd5"/>
+<stop offset="54%" stop-color="#4e819c"/>
+<stop offset="88%" stop-color="#dceee4"/>
+<stop offset="100%" stop-color="#364772"/>
 </linearGradient>
 <linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#FFC6E4"/>
-<stop offset="17%" stop-color="#FF197D"/>
-<stop offset="47%" stop-color="#D70078"/>
-<stop offset="84%" stop-color="#531068"/>
-<stop offset="100%" stop-color="#D70078"/>
+<stop offset="0%" stop-color="#a4cdd5"/>
+<stop offset="17%" stop-color="#4e819c"/>
+<stop offset="47%" stop-color="#364772"/>
+<stop offset="84%" stop-color="#192739"/>
+<stop offset="100%" stop-color="#364772"/>
 </linearGradient>
 <linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#FFF7A0"/>
-<stop offset="24%" stop-color="#FFF94A"/>
-<stop offset="57%" stop-color="#B54532"/>
-<stop offset="75%" stop-color="#FFF94A"/>
-<stop offset="100%" stop-color="#B54532"/>
+<stop offset="0%" stop-color="#f0e4bb"/>
+<stop offset="24%" stop-color="#e3ceaa"/>
+<stop offset="57%" stop-color="#725d47"/>
+<stop offset="75%" stop-color="#e3ceaa"/>
+<stop offset="100%" stop-color="#725d47"/>
 </linearGradient>
 <linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#DFFFFF"/>
-<stop offset="26%" stop-color="#52FFFE"/>
-<stop offset="68%" stop-color="#0083D1"/>
-<stop offset="100%" stop-color="#22105A"/>
+<stop offset="0%" stop-color="#f2f2f2"/>
+<stop offset="26%" stop-color="#6abde8"/>
+<stop offset="68%" stop-color="#4e819c"/>
+<stop offset="100%" stop-color="#192739"/>
 </linearGradient>
 </defs>
 <g id="amulet_rare">
-<path d="M78 69q2 13 13 25 10-11 14-28" fill="none" stroke="#2C0356" stroke-width="2.6"/>
-<path d="M78 69q2 13 13 25 10-11 14-28" fill="none" stroke="#FFF86F" stroke-width="1.1"/>
-<ellipse cx="91" cy="94" rx="1.75" ry="2.3" fill="none" stroke="#FFF86F" stroke-width="1"/>
+<path d="M78 69q2 13 13 25 10-11 14-28" fill="none" stroke="#181c28" stroke-width="2.6"/>
+<path d="M78 69q2 13 13 25 10-11 14-28" fill="none" stroke="#e3ceaa" stroke-width="1.1"/>
+<ellipse cx="91" cy="94" rx="1.75" ry="2.3" fill="none" stroke="#e3ceaa" stroke-width="1"/>
 <ellipse cx="91" cy="100" rx="6" ry="6.6" fill="url(#fabric)" stroke="url(#brass)" stroke-width="1.4"/>
-<path d="M0 -4.3A4.3 4.3 0 1 0 3.87 2.15 Q-3.01 0.86 0 -4.3Z" fill="#FFF86F" transform="translate(91 100)"/>
-<path d="M0 -1.35 Q0.18 -0.18 1.35 0 Q0.18 0.18 0 1.35 Q-0.18 0.18 -1.35 0 Q-0.18 -0.18 0 -1.35Z" fill="#e5fbef" transform="translate(93 100)"/>
+<path d="M0 -4.3A4.3 4.3 0 1 0 3.87 2.15 Q-3.01 0.86 0 -4.3Z" fill="#e3ceaa" transform="translate(91 100)"/>
+<path d="M0 -1.35 Q0.18 -0.18 1.35 0 Q0.18 0.18 0 1.35 Q-0.18 0.18 -1.35 0 Q-0.18 -0.18 0 -1.35Z" fill="#dceee4" transform="translate(93 100)"/>
 <g transform="translate(91 108)">
-<path d="M0 -3 1.9 0 0 3 -1.9 0Z" fill="url(#brass)" stroke="#2C0356" stroke-width="0.8"/>
+<path d="M0 -3 1.9 0 0 3 -1.9 0Z" fill="url(#brass)" stroke="#181c28" stroke-width="0.8"/>
 <path d="M0 -2.1 1.292 0 0 2.1 -1.292 0Z" fill="url(#jewel)"/>
-<path d="M0 -2.1 0 0 -1.292 0Z" fill="#e5fbef"/>
+<path d="M0 -2.1 0 0 -1.292 0Z" fill="#dceee4"/>
 </g>
-<ellipse cx="91" cy="100" rx="7.3" ry="3.6" fill="none" stroke="#3AFFFD" stroke-width="0.8"/>
+<ellipse cx="91" cy="100" rx="7.3" ry="3.6" fill="none" stroke="#a4cdd5" stroke-width="0.8"/>
 <g opacity=".85">
 <g >
-<path d="M0 -1.55 Q0.20 -0.20 1.55 0 Q0.20 0.20 0 1.55 Q-0.20 0.20 -1.55 0 Q-0.20 -0.20 0 -1.55Z" fill="#e5fbef" transform="translate(90 98)"/>
+<path d="M0 -1.55 Q0.20 -0.20 1.55 0 Q0.20 0.20 0 1.55 Q-0.20 0.20 -1.55 0 Q-0.20 -0.20 0 -1.55Z" fill="#dceee4" transform="translate(90 98)"/>
 </g>
 <animate attributeName="opacity" values=".65;1;.65" dur="3.1399999999999997s" repeatCount="indefinite"/>
 </g>

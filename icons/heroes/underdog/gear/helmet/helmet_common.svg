@@ -2,65 +2,65 @@
 <title>Common street champion helmet</title>
 <defs>
 <linearGradient id="c_band" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#6CFAC8"/>
-      <stop offset="100%" stop-color="#142C52"/>
+      <stop offset="0%" stop-color="#747b82"/>
+      <stop offset="100%" stop-color="#34373a"/>
     </linearGradient>
     <linearGradient id="c_pad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#6CFAC8"/>
-      <stop offset="100%" stop-color="#142C52"/>
+      <stop offset="0%" stop-color="#747b82"/>
+      <stop offset="100%" stop-color="#34373a"/>
     </linearGradient>
 <linearGradient id="forged" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#6CFAC8"/>
-<stop offset="31%" stop-color="#00DF9B"/>
-<stop offset="54%" stop-color="#008F6F"/>
-<stop offset="88%" stop-color="#00DF9B"/>
-<stop offset="100%" stop-color="#142C52"/>
+<stop offset="0%" stop-color="#747b82"/>
+<stop offset="31%" stop-color="#52575c"/>
+<stop offset="54%" stop-color="#3e4246"/>
+<stop offset="88%" stop-color="#52575c"/>
+<stop offset="100%" stop-color="#34373a"/>
 </linearGradient>
 <linearGradient id="edgeMetal" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#8BFBD4"/>
-<stop offset="31%" stop-color="#00E99E"/>
-<stop offset="54%" stop-color="#00BD88"/>
-<stop offset="88%" stop-color="#8BFBD4"/>
-<stop offset="100%" stop-color="#007864"/>
+<stop offset="0%" stop-color="#7c848b"/>
+<stop offset="31%" stop-color="#54595f"/>
+<stop offset="54%" stop-color="#494e53"/>
+<stop offset="88%" stop-color="#7c848b"/>
+<stop offset="100%" stop-color="#383c3f"/>
 </linearGradient>
 <linearGradient id="fabric" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#6CFAC8"/>
-<stop offset="17%" stop-color="#00DF9B"/>
-<stop offset="47%" stop-color="#008F6F"/>
-<stop offset="84%" stop-color="#142C52"/>
-<stop offset="100%" stop-color="#008F6F"/>
+<stop offset="0%" stop-color="#747b82"/>
+<stop offset="17%" stop-color="#52575c"/>
+<stop offset="47%" stop-color="#3e4246"/>
+<stop offset="84%" stop-color="#34373a"/>
+<stop offset="100%" stop-color="#3e4246"/>
 </linearGradient>
 <linearGradient id="brass" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#FFF86B"/>
-<stop offset="24%" stop-color="#FFE217"/>
-<stop offset="57%" stop-color="#A73D39"/>
-<stop offset="75%" stop-color="#FFE217"/>
-<stop offset="100%" stop-color="#A73D39"/>
+<stop offset="0%" stop-color="#767063"/>
+<stop offset="24%" stop-color="#5e594f"/>
+<stop offset="57%" stop-color="#5f5650"/>
+<stop offset="75%" stop-color="#5e594f"/>
+<stop offset="100%" stop-color="#5f5650"/>
 </linearGradient>
 <linearGradient id="jewel" x1="0%" y1="0%" x2="85%" y2="100%">
-<stop offset="0%" stop-color="#FFBDDF"/>
-<stop offset="26%" stop-color="#D00079"/>
-<stop offset="68%" stop-color="#C50278"/>
-<stop offset="100%" stop-color="#31044F"/>
+<stop offset="0%" stop-color="#8e8277"/>
+<stop offset="26%" stop-color="#4a443e"/>
+<stop offset="68%" stop-color="#47413c"/>
+<stop offset="100%" stop-color="#1f2226"/>
 </linearGradient>
 </defs>
 <g id="helmet_common">
-<path d="M72 45Q72 22 91 22 108 22 109 40" fill="none" stroke="#2D0357" stroke-width="3.8"/>
-<path d="M73 40Q76 24 88 23" fill="none" stroke="#FFEF0A" stroke-width="0.9"/>
+<path d="M72 45Q72 22 91 22 108 22 109 40" fill="none" stroke="#1f2226" stroke-width="3.8"/>
+<path d="M73 40Q76 24 88 23" fill="none" stroke="#5a554c" stroke-width="0.9"/>
 <g transform="translate(74 46) rotate(0) scale(1 1)">
-<path d="M-3-7l4-1 2 4 .3 9-3 3-4-1-2-4v-6Z" fill="url(#forged)" stroke="#2C0356" stroke-width="1.2"/>
-<path d="M-1-6l2 .4 .5 11-2 .9Z" fill="#2D0357"/>
-<path d="M-4-3v5" fill="none" stroke="#00E69D" stroke-width="1.15"/>
-<ellipse cx="-2" cy="3" rx="1" ry="1" fill="#F9006F"/>
+<path d="M-3-7l4-1 2 4 .3 9-3 3-4-1-2-4v-6Z" fill="url(#forged)" stroke="#1f2226" stroke-width="1.2"/>
+<path d="M-1-6l2 .4 .5 11-2 .9Z" fill="#1f2226"/>
+<path d="M-4-3v5" fill="none" stroke="#54595e" stroke-width="1.15"/>
+<ellipse cx="-2" cy="3" rx="1" ry="1" fill="#564e48"/>
 </g>
 <g transform="translate(107 41) rotate(0) scale(-1 1)">
-<path d="M-3-7l4-1 2 4 .3 9-3 3-4-1-2-4v-6Z" fill="url(#forged)" stroke="#2C0356" stroke-width="1.2"/>
-<path d="M-1-6l2 .4 .5 11-2 .9Z" fill="#2D0357"/>
-<path d="M-4-3v5" fill="none" stroke="#00E69D" stroke-width="1.15"/>
-<ellipse cx="-2" cy="3" rx="1" ry="1" fill="#F9006F"/>
+<path d="M-3-7l4-1 2 4 .3 9-3 3-4-1-2-4v-6Z" fill="url(#forged)" stroke="#1f2226" stroke-width="1.2"/>
+<path d="M-1-6l2 .4 .5 11-2 .9Z" fill="#1f2226"/>
+<path d="M-4-3v5" fill="none" stroke="#54595e" stroke-width="1.15"/>
+<ellipse cx="-2" cy="3" rx="1" ry="1" fill="#564e48"/>
 </g>
-<path d="M74 51q1 7 11 8" fill="none" stroke="#2C0356" stroke-width="2.1"/>
-<path d="M74 51q1 7 11 8" fill="none" stroke="#00E69D" stroke-width="0.9"/>
-<path d="M83 58l4-1 2 1-1 2-4 .2Z" fill="#2D0357" stroke="#2C0356" stroke-width="0.7"/>
+<path d="M74 51q1 7 11 8" fill="none" stroke="#1f2226" stroke-width="2.1"/>
+<path d="M74 51q1 7 11 8" fill="none" stroke="#54595e" stroke-width="0.9"/>
+<path d="M83 58l4-1 2 1-1 2-4 .2Z" fill="#1f2226" stroke="#1f2226" stroke-width="0.7"/>
 </g>
 </svg>

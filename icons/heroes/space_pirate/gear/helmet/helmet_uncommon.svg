@@ -1,52 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothshelmetuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#72FFFE"/>
-      <stop offset="33%" stop-color="#009AD9"/>
-      <stop offset="67%" stop-color="#211A65"/>
-      <stop offset="100%" stop-color="#154AAA"/>
+      <stop offset="0%" stop-color="#47535E"/>
+      <stop offset="33%" stop-color="#303B48"/>
+      <stop offset="67%" stop-color="#212934"/>
+      <stop offset="100%" stop-color="#28313A"/>
     </linearGradient>
     <linearGradient id="ateliermetalshelmetuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#C35728"/>
-      <stop offset="25%" stop-color="#FFE811"/>
-      <stop offset="50%" stop-color="#FFF86B"/>
-      <stop offset="75%" stop-color="#F3A915"/>
-      <stop offset="100%" stop-color="#A73D39"/>
+      <stop offset="0%" stop-color="#58443A"/>
+      <stop offset="25%" stop-color="#9C8663"/>
+      <stop offset="50%" stop-color="#B7A98C"/>
+      <stop offset="75%" stop-color="#7D614D"/>
+      <stop offset="100%" stop-color="#483E39"/>
     </linearGradient>
     <linearGradient id="atelieredgeshelmetuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#91FFFE"/>
-      <stop offset="33%" stop-color="#04F0F8"/>
-      <stop offset="67%" stop-color="#0085D2"/>
-      <stop offset="100%" stop-color="#154AAA"/>
+      <stop offset="0%" stop-color="#ACAFAA"/>
+      <stop offset="33%" stop-color="#869498"/>
+      <stop offset="67%" stop-color="#4D5F6A"/>
+      <stop offset="100%" stop-color="#313945"/>
     </linearGradient>
     <linearGradient id="atelierliningshelmetuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#D50078"/>
-      <stop offset="50%" stop-color="#5A0F69"/>
-      <stop offset="100%" stop-color="#2C034C"/>
+      <stop offset="0%" stop-color="#455E53"/>
+      <stop offset="50%" stop-color="#413A3F"/>
+      <stop offset="100%" stop-color="#2F2C34"/>
     </linearGradient>
     <linearGradient id="atelierleathershelmetuncommon" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#D50078"/>
-      <stop offset="50%" stop-color="#620E6A"/>
-      <stop offset="100%" stop-color="#2C034C"/>
+      <stop offset="0%" stop-color="#634E45"/>
+      <stop offset="50%" stop-color="#433633"/>
+      <stop offset="100%" stop-color="#312C2D"/>
     </linearGradient>
   </defs>
 
   <g id="helmet_uncommon">
     <!-- Feathered orbital tricorn -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M69 44 Q73 30 81 27 Q86 24 93 26 L102 28 Q109 30 111 40 L106 45Z" fill="url(#atelierclothshelmetuncommon)" stroke="#2D0357" stroke-width="1.2"/>
-      <path d="M72 41 Q87 37 108 36 L109 41 Q88 42 74 47Z" fill="url(#atelierleathershelmetuncommon)" stroke="#2D0357" stroke-width="0.7"/>
+      <path d="M69 44 Q73 30 81 27 Q86 24 93 26 L102 28 Q109 30 111 40 L106 45Z" fill="url(#atelierclothshelmetuncommon)" stroke="#1E242B" stroke-width="1.2"/>
+      <path d="M72 41 Q87 37 108 36 L109 41 Q88 42 74 47Z" fill="url(#atelierleathershelmetuncommon)" stroke="#1E242B" stroke-width="0.7"/>
       <path d="M57 37 Q68 43 75 40 L89 29 Q92 27 96 34 L102 39 Q113 39 123 32 Q121 40 112 46 Q103 50 91 46 Q76 52 64 48Z" fill="url(#atelierclothshelmetuncommon)" stroke="url(#ateliermetalshelmetuncommon)" stroke-width="1.4"/>
-      <path d="M59 38 Q66 45 76 43 L90 32 94 32 88 35 79 45 Q68 49 62 44Z" fill="#008FD6"/>
+      <path d="M59 38 Q66 45 76 43 L90 32 94 32 88 35 79 45 Q68 49 62 44Z" fill="#5E666C"/>
       <path d="M99 43 Q111 44 120 36 Q119 43 111 46 L102 48Z" fill="url(#atelierliningshelmetuncommon)"/>
       <path d="M64 46 Q73 50 82 45 L91 39 M100 45 Q111 48 117 41" fill="none" stroke="url(#ateliermetalshelmetuncommon)" stroke-width="0.75"/>
-      <path d="M88 37 L92 32 97 38 93 43 89 41Z" fill="url(#ateliermetalshelmetuncommon)" stroke="#2D0357" stroke-width="0.65"/>
+      <path d="M88 37 L92 32 97 38 93 43 89 41Z" fill="url(#ateliermetalshelmetuncommon)" stroke="#1E242B" stroke-width="0.65"/>
       <g transform="translate(92.6 37.7) scale(2.4)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#00A97C"/>
+        <path d="M0 -1 L.2 -.24 .78 -.73 .31 -.16 1 0 .28 .17 .66 .76 .13 .31 0 1 -.14 .28 -.73 .73 -.3 .15 -1 0 -.28 -.12 -.67 -.73 -.18 -.27Z" fill="#455E53"/>
       </g>
-      <path d="M103 38 Q105 30 112 22.1 Q120 17.1 122 18.1 Q119 25.1 116 27.1 L117 24.1 Q115 31.1 109 35Z" fill="url(#atelierliningshelmetuncommon)" stroke="#2D0357" stroke-width="0.8"/>
+      <path d="M103 38 Q105 30 112 22.1 Q120 17.1 122 18.1 Q119 25.1 116 27.1 L117 24.1 Q115 31.1 109 35Z" fill="url(#atelierliningshelmetuncommon)" stroke="#1E242B" stroke-width="0.8"/>
       <path d="M103 39 Q110 29 118 21.1" fill="none" stroke="url(#ateliermetalshelmetuncommon)" stroke-width="0.75"/>
-      <path d="M105 38 Q116 31.1 124 28.1 Q119 37.1 108 37Z" fill="url(#atelieredgeshelmetuncommon)" stroke="#2D0357" stroke-width="0.65"/>
+      <path d="M105 38 Q116 31.1 124 28.1 Q119 37.1 108 37Z" fill="url(#atelieredgeshelmetuncommon)" stroke="#1E242B" stroke-width="0.65"/>
     </g>
 
   </g>

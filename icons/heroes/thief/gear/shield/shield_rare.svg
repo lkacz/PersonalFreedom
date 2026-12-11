@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220">
     <defs>
         <linearGradient id="pitbullBody" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#78716c"/>
-            <stop offset="60%" stop-color="#44403c"/>
-            <stop offset="100%" stop-color="#292524"/>
+            <stop offset="0%" stop-color="#716c68"/>
+            <stop offset="60%" stop-color="#403d3a"/>
+            <stop offset="100%" stop-color="#262322"/>
         </linearGradient>
         <linearGradient id="pitbullChest" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e7e5e4"/>
-            <stop offset="100%" stop-color="#a8a29e"/>
+            <stop offset="0%" stop-color="#dbdad9"/>
+            <stop offset="100%" stop-color="#9f9a97"/>
         </linearGradient>
         <filter id="dogShadow">
             <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.4"/>
@@ -18,22 +18,22 @@
     <g transform="translate(40, 160) scale(0.65)" filter="url(#dogShadow)">
         
         <!-- Ground Shadow (Faster Pulse) -->
-        <ellipse cx="0" cy="55" rx="45" ry="8" fill="#000" opacity="0.3">
+        <ellipse cx="0" cy="55" rx="45" ry="8" fill="#000000" opacity="0.3">
             <animate attributeName="rx" values="45;48;45" dur="1s" repeatCount="indefinite"/>
         </ellipse>
 
         <!-- Tail (Faster Wag) -->
-        <path d="M25 -5 L45 -15" stroke="#44403c" stroke-width="5" fill="none" stroke-linecap="round">
+        <path d="M25 -5 L45 -15" stroke="#403d3a" stroke-width="5" fill="none" stroke-linecap="round">
              <animateTransform attributeName="transform" type="rotate" values="0 25 -5; 15 25 -5; 0 25 -5" dur="0.24s" repeatCount="indefinite"/>
         </path>
 
         <!-- Back Leg (Left) -->
-        <path d="M-25 15 L-32 45 L-38 55 L-20 55 L-12 40 Z" fill="#44403c"/>
+        <path d="M-25 15 L-32 45 L-38 55 L-20 55 L-12 40 Z" fill="#403d3a"/>
         <!-- Back Leg (Right) -->
-        <path d="M25 15 L32 45 L38 55 L20 55 L12 40 Z" fill="#44403c"/>
+        <path d="M25 15 L32 45 L38 55 L20 55 L12 40 Z" fill="#403d3a"/>
 
         <!-- Torso -->
-        <path d="M-35 -15 L35 -15 L30 35 L-30 35 Z" fill="url(#pitbullBody)" stroke="#292524" stroke-width="1"/>
+        <path d="M-35 -15 L35 -15 L30 35 L-30 35 Z" fill="url(#pitbullBody)" stroke="#262322" stroke-width="1"/>
         
         <!-- Chest -->
         <path d="M-15 -10 L0 5 L15 -10 L10 35 L-10 35 Z" fill="url(#pitbullChest)"/>
@@ -46,14 +46,14 @@
 
         <!-- COLLAR (On Torso) - RARE: Blue with extra spikes -->
         <g transform="translate(0, -10)"> 
-             <path d="M-30 0 Q0 15 30 0 L30 15 Q0 30 -30 15 Z" fill="#06FFFD" stroke="#8642ED" stroke-width="1"/>
+             <path d="M-30 0 Q0 15 30 0 L30 15 Q0 30 -30 15 Z" fill="#234ab8" stroke="#213777" stroke-width="1"/>
              <!-- Collar Spikes (More of them) -->
-             <circle cx="-25" cy="8" r="2.5" fill="#f3f4f6"/>
-             <circle cx="-15" cy="14" r="2.5" fill="#f3f4f6"/>
-             <circle cx="-5" cy="18" r="2.5" fill="#f3f4f6"/>
-             <circle cx="5" cy="18" r="2.5" fill="#f3f4f6"/>
-             <circle cx="15" cy="14" r="2.5" fill="#f3f4f6"/>
-             <circle cx="25" cy="8" r="2.5" fill="#f3f4f6"/>
+             <circle cx="-25" cy="8" r="2.5" fill="#e7e8e9"/>
+             <circle cx="-15" cy="14" r="2.5" fill="#e7e8e9"/>
+             <circle cx="-5" cy="18" r="2.5" fill="#e7e8e9"/>
+             <circle cx="5" cy="18" r="2.5" fill="#e7e8e9"/>
+             <circle cx="15" cy="14" r="2.5" fill="#e7e8e9"/>
+             <circle cx="25" cy="8" r="2.5" fill="#e7e8e9"/>
         </g>
 
         <!-- Head Group (Faster, Rotating) -->
@@ -68,35 +68,35 @@
                 <path d="M-25 -25 L25 -25 L20 10 L-20 10 Z" fill="url(#pitbullBody)"/>
                 
                 <!-- Ears -->
-                <path d="M-22 -25 L-28 -40 L-10 -25 Z" fill="#44403c"/>
-                <path d="M22 -25 L28 -40 L10 -25 Z" fill="#44403c"/>
+                <path d="M-22 -25 L-28 -40 L-10 -25 Z" fill="#403d3a"/>
+                <path d="M22 -25 L28 -40 L10 -25 Z" fill="#403d3a"/>
 
                 <!-- Snout/Upper Lip -->
-                <path d="M-12 -5 Q0 0 12 -5 L12 10 Q0 5 -12 10 Z" fill="#B982FF"/>
+                <path d="M-12 -5 Q0 0 12 -5 L12 10 Q0 5 -12 10 Z" fill="#cbc9c7"/>
                 
                 <!-- Mouth Gums/Lips - RED -->
-                <path d="M-14 10 Q0 20 14 10" stroke="#F60070" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <path d="M-14 10 Q0 20 14 10" stroke="#821e1e" stroke-width="6" fill="none" stroke-linecap="round"/>
                 
                 <!-- TEETH (More pronounced for Rare) -->
                 <!-- Top Fangs -->
-                <path d="M-9 10 L-6 19 L-3 10 Z" fill="#fff"/> 
-                <path d="M9 10 L6 19 L3 10 Z" fill="#fff"/>
+                <path d="M-9 10 L-6 19 L-3 10 Z" fill="#f2f2f2"/>
+                <path d="M9 10 L6 19 L3 10 Z" fill="#f2f2f2"/>
                 <!-- Bottom Teeth -->
-                <path d="M-5 13 L-3 9 L-1 13 Z" fill="#fff"/>
-                <path d="M5 13 L3 9 L1 13 Z" fill="#fff"/>
-                <path d="M0 14 L0 9 L0 14 Z" stroke="#fff" stroke-width="2"/>
+                <path d="M-5 13 L-3 9 L-1 13 Z" fill="#f2f2f2"/>
+                <path d="M5 13 L3 9 L1 13 Z" fill="#f2f2f2"/>
+                <path d="M0 14 L0 9 L0 14 Z" stroke="#f2f2f2" stroke-width="2"/>
 
                 <!-- Nose -->
-                <ellipse cx="0" cy="-2" rx="7" ry="4" fill="#2A0252"/>
+                <ellipse cx="0" cy="-2" rx="7" ry="4" fill="#1a1816"/>
 
                 <!-- Eyes -->
-                <path d="M-18 -12 L-8 -12 L-12 -8 Z" fill="#000"/>
-                <circle cx="-13" cy="-11" r="1.5" fill="#fff" opacity="0.8"/>
-                <path d="M-20 -15 L-5 -10" stroke="#292524" stroke-width="2" stroke-linecap="round"/>
+                <path d="M-18 -12 L-8 -12 L-12 -8 Z" fill="#000000"/>
+                <circle cx="-13" cy="-11" r="1.5" fill="#f2f2f2" opacity="0.8"/>
+                <path d="M-20 -15 L-5 -10" stroke="#262322" stroke-width="2" stroke-linecap="round"/>
 
-                <path d="M18 -12 L8 -12 L12 -8 Z" fill="#000"/>
-                <circle cx="13" cy="-11" r="1.5" fill="#fff" opacity="0.8"/>
-                <path d="M20 -15 L5 -10" stroke="#292524" stroke-width="2" stroke-linecap="round"/>
+                <path d="M18 -12 L8 -12 L12 -8 Z" fill="#000000"/>
+                <circle cx="13" cy="-11" r="1.5" fill="#f2f2f2" opacity="0.8"/>
+                <path d="M20 -15 L5 -10" stroke="#262322" stroke-width="2" stroke-linecap="round"/>
             </g>
         </g>
     </g>

@@ -2,6 +2,45 @@
   <title>River Otter Archivist Grand</title>
   <desc>A river otter with a tapering muscular tail, rounded ears and a short whiskered muzzle. Its webbed feet support the body while forepaws hold the archive.</desc>
   <defs>
+    <radialGradient id="exceptional-ambient" fx="38%" fy="42%">
+      <stop offset="0" stop-color="#A8FF54" stop-opacity=".38"/>
+      <stop offset=".54" stop-color="#13CFA5" stop-opacity=".34"/>
+      <stop offset=".82" stop-color="#13CFA5" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#13CFA5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="exceptional-flare-light">
+      <stop offset="0" stop-color="#A8FF54" stop-opacity=".67"/>
+      <stop offset=".58" stop-color="#A8FF54" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#A8FF54" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="exceptional-flare-color">
+      <stop offset="0" stop-color="#FF7BBC" stop-opacity=".67"/>
+      <stop offset=".58" stop-color="#FF7BBC" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#FF7BBC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    @keyframes exceptionalSparkle {
+      0% { opacity: .94; }
+      35% { opacity: .36; }
+      58% { opacity: 1; }
+      100% { opacity: .94; }
+    }
+    .exceptional-spark-0 { animation: exceptionalSparkle 4.2s infinite; }
+    .exceptional-spark-1 { animation: exceptionalSparkle 5.6s infinite; }
+    .exceptional-spark-2 { animation: exceptionalSparkle 3.8s infinite; }
+    .exceptional-spark-3 { animation: exceptionalSparkle 6.4s infinite; }
+  </style>
+  <g aria-hidden="true">
+    <ellipse cx="29" cy="32" rx="30" ry="28" fill="url(#exceptional-ambient)"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 31q7-2 11-13m-9 31q5 3 12 0" stroke="#A8FF54" stroke-width="2.8" opacity=".14"/>
+      <path d="M6 31q7-2 11-13m-9 31q5 3 12 0" stroke="#A8FF54" stroke-width=".76" opacity=".68"/>
+      <path d="M44 11q11 0 15 9m-3 22q-5 1-10 9" stroke="#FF7BBC" stroke-width="2.6" opacity=".15"/>
+      <path d="M44 11q11 0 15 9m-3 22q-5 1-10 9" stroke="#FF7BBC" stroke-width=".76" opacity=".69"/>
+    </g>
+  </g>
+  <defs>
     <linearGradient id="coat" x1=".12" x2=".77" y1="0" y2="1"><stop stop-color="#56ECE0"/><stop offset=".44" stop-color="#2FC9CD"/><stop offset="1" stop-color="#396B94"/></linearGradient>
     <linearGradient id="belly" x1=".12" x2=".52" y1="0" y2="1"><stop stop-color="#FBF7C3"/><stop offset="1" stop-color="#C3C351"/></linearGradient>
     <linearGradient id="trim" x1=".10" x2=".90" y1="0" y2="1"><stop stop-color="#FFFC2A"/><stop offset=".45" stop-color="#FFFC2A"/><stop offset="1" stop-color="#AFAE14"/></linearGradient>
@@ -47,5 +86,35 @@
     <path d="M27.6 23.7l-5.4-1.1m5 2.4-5.3 .8m16.8-2.1 5.7-1.8m-5.4 3.2 5.4 .6" fill="none" stroke="#FBF7C3" stroke-width="0.49" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M28.5 13.3q2.5-2.1 6-2.2" fill="none" stroke="#FBF7C3" stroke-width="0.64" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
     <path d="M35.8 12.1l1.6-2 3.5.6-.3 2.2-2.3 1.1Z" fill="#FFFC2A" stroke="#180C33" stroke-width="0.62" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g aria-hidden="true">
+    <g transform="translate(14 12)">
+      <g class="exceptional-spark-0" opacity=".94">
+        <circle r="5.33" fill="url(#exceptional-flare-light)"/>
+        <path d="M0 -3.1 Q0.59 -0.59 2.36 0 Q0.59 0.59 0 3.1 Q-0.59 0.59 -2.36 0 Q-0.59 -0.59 0 -3.1Z" fill="#F4FFFF" stroke="#A8FF54" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="18.2" cy="15.4" r=".72" fill="#A8FF54" opacity=".78"/>
+    <g transform="translate(53 13)">
+      <g class="exceptional-spark-1" opacity=".94">
+        <circle r="3.35" fill="url(#exceptional-flare-color)"/>
+        <path d="M0 -1.95 Q0.37 -0.37 1.48 0 Q0.37 0.37 0 1.95 Q-0.37 0.37 -1.48 0 Q-0.37 -0.37 0 -1.95Z" fill="#F4FFFF" stroke="#FF7BBC" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="48.8" cy="16.4" r=".72" fill="#FF7BBC" opacity=".78"/>
+    <g transform="translate(52 58)">
+      <g class="exceptional-spark-2" opacity=".94">
+        <circle r="5.68" fill="url(#exceptional-flare-light)"/>
+        <path d="M0 -3.3 Q0.63 -0.63 2.51 0 Q0.63 0.63 0 3.3 Q-0.63 0.63 -2.51 0 Q-0.63 -0.63 0 -3.3Z" fill="#F4FFFF" stroke="#A8FF54" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="47.8" cy="54.6" r=".72" fill="#A8FF54" opacity=".78"/>
+    <g transform="translate(7 42)">
+      <g class="exceptional-spark-3" opacity=".94">
+        <circle r="4.21" fill="url(#exceptional-flare-color)"/>
+        <path d="M0 -2.45 Q0.47 -0.47 1.86 0 Q0.47 0.47 0 2.45 Q-0.47 0.47 -1.86 0 Q-0.47 -0.47 0 -2.45Z" fill="#F4FFFF" stroke="#FF7BBC" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="11.2" cy="38.6" r=".72" fill="#FF7BBC" opacity=".78"/>
   </g>
 </svg>

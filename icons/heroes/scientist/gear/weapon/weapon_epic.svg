@@ -1,90 +1,90 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
 <defs>
 <linearGradient id="scientist_weapon_surface" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#B0FFFF"/>
-  <stop offset="50%" stop-color="#02E1F2"/>
-  <stop offset="100%" stop-color="#20216E"/>
+  <stop offset="0%" stop-color="#bba7e8"/>
+  <stop offset="50%" stop-color="#6033c0"/>
+  <stop offset="100%" stop-color="#201d81"/>
 </linearGradient>
 <linearGradient id="scientist_weapon_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#00DB9A"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#a1e7d7"/>
+  <stop offset="50%" stop-color="#582fb0"/>
+  <stop offset="100%" stop-color="#191766"/>
 </linearGradient>
 <linearGradient id="scientist_weapon_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#00BB87"/>
-  <stop offset="50%" stop-color="#065E5E"/>
-  <stop offset="100%" stop-color="#1C164C"/>
+  <stop offset="0%" stop-color="#4e299b"/>
+  <stop offset="50%" stop-color="#1d2226"/>
+  <stop offset="100%" stop-color="#1d2226"/>
 </linearGradient>
 <radialGradient id="scientist_weapon_lens" cx="36%" cy="28%" r="77%">
-  <stop offset="0%" stop-color="#ECD9FF"/>
-  <stop offset="33%" stop-color="#D7B5FF"/>
-  <stop offset="67%" stop-color="#4A1593"/>
-  <stop offset="100%" stop-color="#30045C"/>
+  <stop offset="0%" stop-color="#dbbdf4"/>
+  <stop offset="33%" stop-color="#cea3f0"/>
+  <stop offset="67%" stop-color="#621a9a"/>
+  <stop offset="100%" stop-color="#1d2226"/>
 </radialGradient>
 <linearGradient id="scientist_weapon_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#00BA86"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#a1e7d7"/>
+  <stop offset="50%" stop-color="#4d299a"/>
+  <stop offset="100%" stop-color="#191766"/>
 </linearGradient>
 <linearGradient id="scientist_weapon_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#8BFBD4"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#a1e7d7"/>
+  <stop offset="50%" stop-color="#8ae2ce"/>
+  <stop offset="100%" stop-color="#191766"/>
 </linearGradient>
 <linearGradient id="scientist_weapon_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#B0FFFF"/>
-  <stop offset="50%" stop-color="#03EDF7"/>
-  <stop offset="100%" stop-color="#20216E"/>
+  <stop offset="0%" stop-color="#bba7e8"/>
+  <stop offset="50%" stop-color="#6234c4"/>
+  <stop offset="100%" stop-color="#201d81"/>
 </linearGradient>
 <linearGradient id="scientist_weapon_paper" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ffefd0"/>
-  <stop offset="50%" stop-color="#d3ac75"/>
-  <stop offset="100%" stop-color="#886448"/>
+  <stop offset="0%" stop-color="#f1dab8"/>
+  <stop offset="50%" stop-color="#dfaa5a"/>
+  <stop offset="100%" stop-color="#aa772b"/>
 </linearGradient>
 </defs>
 <g id="weapon_epic">
 <g transform="rotate(18 130 134)">
-<path d="M126 114 l6 -1 2 37 -2 7 -5 1 -3 -4Z" fill="url(#scientist_weapon_shadow)" stroke="#2D0358" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M126 119 l6 -1 .7 11 -7 3Z" fill="url(#scientist_weapon_cloak)" stroke="#2D0358" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M126 139 l6 -2 m-6 7 7 -2" fill="none" stroke="#d9ecee" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="129" cy="153" rx="1.5" ry="1.5" fill="#2D0358" stroke="none" stroke-width="1"/>
-<ellipse cx="128.8" cy="152.7" rx="0.915" ry="0.915" fill="#d9ecee" stroke="none" stroke-width="1"/>
-<path d="M128.55 153.2l.9 -.4" fill="none" stroke="#0570C6" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M122 114 L120 103 118 101 118 82 122 75 133 74 138 80 139 98 136 105 134 114Z" fill="url(#scientist_weapon_surface)" stroke="#2D0358" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M122 82 l10 -2 3 3 .5 15 -4 5 -8 -1 -2 -6Z" fill="url(#scientist_weapon_lens)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M123 84 l4 -2 m-3 5 5 -3 m2 4 1 7" fill="none" stroke="#ACFDE0" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M120 79 l3 -5 10 -.6 4 4 -2 4 -9 -1 -5 3Z" fill="url(#scientist_weapon_inlay)" stroke="#2D0358" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M122 104 l9 1 5 -4 -1 8 -8 3 -5 -3Z" fill="url(#scientist_weapon_enamel)" stroke="#2D0358" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="128.5" cy="91" rx="4" ry="8" fill="none" stroke="#B1FDE2" stroke-width="0.85"/>
+<path d="M126 114 l6 -1 2 37 -2 7 -5 1 -3 -4Z" fill="url(#scientist_weapon_shadow)" stroke="#1d2226" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M126 119 l6 -1 .7 11 -7 3Z" fill="url(#scientist_weapon_cloak)" stroke="#1d2226" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M126 139 l6 -2 m-6 7 7 -2" fill="none" stroke="#d3c6ee" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="129" cy="153" rx="1.5" ry="1.5" fill="#1d2226" stroke="none" stroke-width="1"/>
+<ellipse cx="128.8" cy="152.7" rx="0.915" ry="0.915" fill="#d3c6ee" stroke="none" stroke-width="1"/>
+<path d="M128.55 153.2l.9 -.4" fill="none" stroke="#2927aa" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 114 L120 103 118 101 118 82 122 75 133 74 138 80 139 98 136 105 134 114Z" fill="url(#scientist_weapon_surface)" stroke="#1d2226" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 82 l10 -2 3 3 .5 15 -4 5 -8 -1 -2 -6Z" fill="url(#scientist_weapon_lens)" stroke="#1d2226" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M123 84 l4 -2 m-3 5 5 -3 m2 4 1 7" fill="none" stroke="#a2e7d7" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120 79 l3 -5 10 -.6 4 4 -2 4 -9 -1 -5 3Z" fill="url(#scientist_weapon_inlay)" stroke="#1d2226" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 104 l9 1 5 -4 -1 8 -8 3 -5 -3Z" fill="url(#scientist_weapon_enamel)" stroke="#1d2226" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="128.5" cy="91" rx="4" ry="8" fill="none" stroke="#a5e8d9" stroke-width="0.85"/>
 <g transform="rotate(58 128 91)">
-<ellipse cx="128" cy="91" rx="4" ry="8" fill="none" stroke="#B1FDE2" stroke-width="0.65"/>
+<ellipse cx="128" cy="91" rx="4" ry="8" fill="none" stroke="#a5e8d9" stroke-width="0.65"/>
 </g>
-<ellipse cx="128" cy="91" rx="1.75" ry="1.75" fill="#ACFDE0" stroke="none" stroke-width="1"/>
-<ellipse cx="125" cy="110" rx="0.65" ry="0.65" fill="#2D0358" stroke="none" stroke-width="1"/>
-<ellipse cx="128" cy="110" rx="0.65" ry="0.65" fill="#2D0358" stroke="none" stroke-width="1"/>
-<ellipse cx="131" cy="110" rx="0.65" ry="0.65" fill="#2D0358" stroke="none" stroke-width="1"/>
-<path d="M117 88 l-3 0 0 10 5 3" fill="none" stroke="#d9ecee" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="114" cy="89" rx="2.1" ry="2.1" fill="#2D0358" stroke="#00B9E4" stroke-width="0.55"/>
+<ellipse cx="128" cy="91" rx="1.75" ry="1.75" fill="#a2e7d7" stroke="none" stroke-width="1"/>
+<ellipse cx="125" cy="110" rx="0.65" ry="0.65" fill="#1d2226" stroke="none" stroke-width="1"/>
+<ellipse cx="128" cy="110" rx="0.65" ry="0.65" fill="#1d2226" stroke="none" stroke-width="1"/>
+<ellipse cx="131" cy="110" rx="0.65" ry="0.65" fill="#1d2226" stroke="none" stroke-width="1"/>
+<path d="M117 88 l-3 0 0 10 5 3" fill="none" stroke="#d3c6ee" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="114" cy="89" rx="2.1" ry="2.1" fill="#1d2226" stroke="#5b31b5" stroke-width="0.55"/>
 <ellipse cx="114" cy="89" rx="1.1" ry="1.1" fill="url(#scientist_weapon_lens)" stroke="none" stroke-width="1"/>
 <g opacity=".75">
-<ellipse cx="113.55" cy="88.3" rx="0.6" ry="0.6" fill="#efffff" stroke="none" stroke-width="1"/>
+<ellipse cx="113.55" cy="88.3" rx="0.6" ry="0.6" fill="#dbd0f3" stroke="none" stroke-width="1"/>
 <animate attributeName="opacity" values=".4;.95;.4" dur="4.3s" repeatCount="indefinite"/>
 </g>
-<path d="M135 82 l6 -3 3 3 -1 8 -5 3Z" fill="url(#scientist_weapon_surface)" stroke="#2D0358" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="141" cy="84" rx="2.55" ry="2.55" fill="#2D0358" stroke="#00B9E4" stroke-width="0.55"/>
+<path d="M135 82 l6 -3 3 3 -1 8 -5 3Z" fill="url(#scientist_weapon_surface)" stroke="#1d2226" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="141" cy="84" rx="2.55" ry="2.55" fill="#1d2226" stroke="#5b31b5" stroke-width="0.55"/>
 <ellipse cx="141" cy="84" rx="1.55" ry="1.55" fill="url(#scientist_weapon_lens)" stroke="none" stroke-width="1"/>
 <g opacity=".75">
-<ellipse cx="140.55" cy="83.3" rx="0.6" ry="0.6" fill="#efffff" stroke="none" stroke-width="1"/>
+<ellipse cx="140.55" cy="83.3" rx="0.6" ry="0.6" fill="#dbd0f3" stroke="none" stroke-width="1"/>
 <animate attributeName="opacity" values=".4;.95;.4" dur="4.3s" repeatCount="indefinite"/>
 </g>
-<path d="M121 76 l-3 -5 1 -4 3 -1 3 8Z M130 74 l1 -7 3 -3 3 2 -3 8Z" fill="url(#scientist_weapon_inlay)" stroke="#2D0358" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M122 68 q5 -6 10 -3" fill="none" stroke="#B1FDE2" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M121 76 l-3 -5 1 -4 3 -1 3 8Z M130 74 l1 -7 3 -3 3 2 -3 8Z" fill="url(#scientist_weapon_inlay)" stroke="#1d2226" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 68 q5 -6 10 -3" fill="none" stroke="#a5e8d9" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 <g id="weapon_signal">
 <animateTransform attributeName="transform" type="translate" values="0 0;.35 -.65;0 0" dur="3.95s" repeatCount="indefinite"/>
 <animate attributeName="opacity" values=".4;.96;.4" dur="3.95s" repeatCount="indefinite"/>
 <g transform="translate(144 89)">
-<path d="M0 -1.55 Q.25 -.25 1.55 0 Q.25 .25 0 1.55 Q-.25 .25 -1.55 0 Q-.25 -.25 0 -1.55Z" fill="#ACFDE0" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -1.55 Q.25 -.25 1.55 0 Q.25 .25 0 1.55 Q-.25 .25 -1.55 0 Q-.25 -.25 0 -1.55Z" fill="#a2e7d7" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 </g>
 </g>

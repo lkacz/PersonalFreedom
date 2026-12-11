@@ -1,91 +1,91 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
   <defs>
-    <!-- Uncommon Green Metal Gradients (High Contrast for Gloss) -->
+    <!-- Worn steel with muted green equipment markings. -->
     <linearGradient id="uncommonLegMetal" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#211A65"/>
-      <stop offset="30%" style="stop-color:#0B62BC"/>
-      <stop offset="50%" style="stop-color:#72FFFE"/> <!-- Highlight band -->
-      <stop offset="70%" style="stop-color:#00A0DB"/>
-      <stop offset="100%" style="stop-color:#211A65"/>
+      <stop offset="0%" style="stop-color:#2A332A"/>
+      <stop offset="30%" style="stop-color:#414A41"/>
+      <stop offset="50%" style="stop-color:#718D71"/> <!-- Highlight band -->
+      <stop offset="70%" style="stop-color:#4D604D"/>
+      <stop offset="100%" style="stop-color:#2A332A"/>
     </linearGradient>
     
     <linearGradient id="footGradUncommon" x1="0%" y1="0%" x2="0%" y2="100%">
-       <stop offset="0%" style="stop-color:#72FFFE"/>
-       <stop offset="100%" style="stop-color:#211A65"/>
+       <stop offset="0%" style="stop-color:#353E35"/>
+       <stop offset="100%" style="stop-color:#1E271E"/>
     </linearGradient>
     
-    <!-- Glassy/Energy Gradient -->
+    <!-- Recessed indicator lens -->
     <linearGradient id="energyCore" x1="0%" y1="0%" x2="100%" y2="100%">
-       <stop offset="0%" style="stop-color:#9BFCDA;stop-opacity:1"/>
-       <stop offset="50%" style="stop-color:#00F4A0;stop-opacity:1"/>
-       <stop offset="100%" style="stop-color:#1E104A;stop-opacity:1"/>
+       <stop offset="0%" style="stop-color:#A1BFA1;stop-opacity:1"/>
+       <stop offset="50%" style="stop-color:#61856A;stop-opacity:1"/>
+       <stop offset="100%" style="stop-color:#0E2C0E;stop-opacity:1"/>
     </linearGradient>
 
     <!-- Specular Highlight Overlay -->
     <linearGradient id="specularGloss" x1="0%" y1="0%" x2="100%" y2="0%">
-       <stop offset="0%" style="stop-color:#02DEF1;stop-opacity:0"/>
-       <stop offset="45%" style="stop-color:#02DEF1;stop-opacity:0.6"/> <!-- Sharp highlight -->
-       <stop offset="50%" style="stop-color:#02DEF1;stop-opacity:0.9"/> <!-- Peak -->
-       <stop offset="55%" style="stop-color:#02DEF1;stop-opacity:0.6"/>
-       <stop offset="100%" style="stop-color:#02DEF1;stop-opacity:0"/>
+       <stop offset="0%" style="stop-color:#C2C2C2;stop-opacity:0"/>
+       <stop offset="45%" style="stop-color:#C2C2C2;stop-opacity:0.6"/> <!-- Sharp highlight -->
+       <stop offset="50%" style="stop-color:#C2C2C2;stop-opacity:0.9"/> <!-- Peak -->
+       <stop offset="55%" style="stop-color:#C2C2C2;stop-opacity:0.6"/>
+       <stop offset="100%" style="stop-color:#C2C2C2;stop-opacity:0"/>
     </linearGradient>
 
     <filter id="glossShadowGreen">
-       <feDropShadow dx="2" dy="2" stdDeviation="2" flood-color="#001100" flood-opacity="0.4"/>
+       <feDropShadow dx="2" dy="2" stdDeviation="2" flood-color="#0B150B" flood-opacity="0.4"/>
     </filter>
   </defs>
 
   <g id="boots_uncommon" filter="url(#glossShadowGreen)">
        <!-- Knee Joint (Reinforced & Tinted) -->
-       <circle cx="348" cy="690" r="16" fill="#2C0355" stroke="#001100" stroke-width="1.5"/>
+       <circle cx="348" cy="690" r="16" fill="#1E271E" stroke="#0B150B" stroke-width="1.5"/>
        <circle cx="348" cy="690" r="15" fill="url(#uncommonLegMetal)" opacity="0.6"/> <!-- Glossy Over -->
-       <circle cx="348" cy="690" r="9" fill="#2E0359" stroke="#008269" stroke-width="1"/>
+       <circle cx="348" cy="690" r="9" fill="#2A332A" stroke="#353E35" stroke-width="1"/>
        
        <!-- Knee Energy Core (Glowing) -->
        <circle cx="348" cy="690" r="4" fill="url(#energyCore)"/>
-       <circle cx="346" cy="688" r="1.5" fill="#ffffff" opacity="0.9"/> <!-- Specular dot -->
+       <circle cx="346" cy="688" r="1.5" fill="#C2C2C2" opacity="0.9"/> <!-- Specular dot -->
 
        <!-- Upper Rod Structure (Thicker) -->
-       <path d="M338,700 L335,830 L361,830 L358,700 Z" fill="url(#uncommonLegMetal)" stroke="#2C0355" stroke-width="1.2"/>
+       <path d="M338,700 L335,830 L361,830 L358,700 Z" fill="url(#uncommonLegMetal)" stroke="#1E271E" stroke-width="1.2"/>
        
        <!-- Extra Specular Shine on Rod -->
        <path d="M346,702 L343,828 L349,828 L352,702 Z" fill="url(#specularGloss)" opacity="0.5"/>
 
        <!-- Reinforcing Plates (Military Tech Look) -->
-       <path d="M336,730 L360,730 L360,750 L336,750 Z" fill="#2E0359" stroke="#2C0355" stroke-width="0.8"/>
+       <path d="M336,730 L360,730 L360,750 L336,750 Z" fill="#2A332A" stroke="#1E271E" stroke-width="0.8"/>
        
-       <!-- Energy Slots (Glowing) -->
-       <rect x="338" y="732" width="4" height="16" fill="#7CFBCE" stroke="#7CFBCE" stroke-width="0.5" opacity="0.8">
+       <!-- Status slots -->
+       <rect x="338" y="732" width="4" height="16" fill="#61856A" stroke="#4F785B" stroke-width="0.5" opacity="0.8">
            <animate attributeName="opacity" values="0.8;0.4;0.8" dur="3s" repeatCount="indefinite"/>
        </rect>
-       <rect x="354" y="732" width="4" height="16" fill="#7CFBCE" stroke="#7CFBCE" stroke-width="0.5" opacity="0.8">
+       <rect x="354" y="732" width="4" height="16" fill="#61856A" stroke="#4F785B" stroke-width="0.5" opacity="0.8">
            <animate attributeName="opacity" values="0.8;0.4;0.8" dur="3.5s" repeatCount="indefinite"/>
        </rect>
 
        <!-- Shin Guard (Polished Glass/Ceramic Look) -->
-       <path d="M334,710 L362,710 L358,780 L338,780 Z" fill="#ffffff" opacity="0.1"/>
+       <path d="M334,710 L362,710 L358,780 L338,780 Z" fill="#C2C2C2" opacity="0.1"/>
        <path d="M334,710 L362,710 L358,780 L338,780 Z" fill="url(#specularGloss)" opacity="0.3"/> <!-- Glassy Reflection -->
-       <path d="M348,710 L348,780" stroke="#7CFBCE" stroke-width="0.5" opacity="0.6" stroke-dasharray="4,2"/>
+       <path d="M348,710 L348,780" stroke="#8BBD8B" stroke-width="0.5" opacity="0.6" stroke-dasharray="4,2"/>
 
        <!-- Ankle Structure (Hydraulic hint) -->
-       <circle cx="348" cy="830" r="7" fill="#2E0359" stroke="#2C0355" stroke-width="1.2"/>
-       <circle cx="348" cy="830" r="3" fill="#00BCE5" opacity="0.5"/> <!-- Bearing highlight -->
+       <circle cx="348" cy="830" r="7" fill="#2A332A" stroke="#1E271E" stroke-width="1.2"/>
+       <circle cx="348" cy="830" r="3" fill="#6F826F" opacity="0.5"/> <!-- Bearing highlight -->
        
-       <!-- Wiring (Neon Green) -->
-       <path d="M358,705 C365,720 365,750 362,780" fill="none" stroke="#00B985" stroke-width="1.5"/>
-       <path d="M358,705 C365,720 365,750 362,780" fill="none" stroke="#7CFBCE" stroke-width="0.5" opacity="0.6"/> <!-- Glow core -->
+       <!-- Insulated wiring -->
+       <path d="M358,705 C365,720 365,750 362,780" fill="none" stroke="#306830" stroke-width="1.5"/>
+       <path d="M358,705 C365,720 365,750 362,780" fill="none" stroke="#61856A" stroke-width="0.5" opacity="0.6"/>
 
        <!-- Metal Foot (Polished) -->
-       <path d="M332,832 L364,832 L370,844 L326,844 Z" fill="url(#footGradUncommon)" stroke="#2B0254" stroke-width="1.2"/>
-       <path d="M332,832 L364,832 L366,836 L330,836 Z" fill="#00A97C" opacity="0.4"/> <!-- Top facet highlight -->
+       <path d="M332,832 L364,832 L370,844 L326,844 Z" fill="url(#footGradUncommon)" stroke="#182118" stroke-width="1.2"/>
+       <path d="M332,832 L364,832 L366,836 L330,836 Z" fill="#4A5E4A" opacity="0.4"/> <!-- Top facet highlight -->
        
-       <path d="M336,844 L340,848 L356,848 L360,844" fill="#2A0252" opacity="0.7"/> <!-- Sole shadow -->
+       <path d="M336,844 L340,848 L356,848 L360,844" fill="#131C13" opacity="0.7"/> <!-- Sole shadow -->
        
-       <!-- Green Emission Strips (Intense) -->
-       <rect x="340" y="838" width="16" height="2" fill="#7CFBCE" filter="url(#glossShadowGreen)"/>
+       <!-- Painted toe mark -->
+       <rect x="340" y="838" width="16" height="2" fill="#74917A"/>
        
        <!-- Detail Bolts (Shiny) -->
-       <circle cx="342" cy="740" r="1.5" fill="#008C6E" stroke="#2B0254" stroke-width="0.5"/>
-       <circle cx="354" cy="740" r="1.5" fill="#008C6E" stroke="#2B0254" stroke-width="0.5"/>
+       <circle cx="342" cy="740" r="1.5" fill="#324532" stroke="#182118" stroke-width="0.5"/>
+       <circle cx="354" cy="740" r="1.5" fill="#324532" stroke="#182118" stroke-width="0.5"/>
   </g>
 </svg>

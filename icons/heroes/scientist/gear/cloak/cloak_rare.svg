@@ -1,60 +1,60 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
 <defs>
 <linearGradient id="scientist_cloak_surface" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#00DE9B"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#95cecb"/>
+  <stop offset="50%" stop-color="#33779d"/>
+  <stop offset="100%" stop-color="#1c3a5c"/>
 </linearGradient>
 <linearGradient id="scientist_cloak_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#B0FFFF"/>
-  <stop offset="50%" stop-color="#00AFE0"/>
-  <stop offset="100%" stop-color="#20216E"/>
+  <stop offset="0%" stop-color="#8ebfda"/>
+  <stop offset="50%" stop-color="#33789e"/>
+  <stop offset="100%" stop-color="#234872"/>
 </linearGradient>
 <linearGradient id="scientist_cloak_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#0093D7"/>
-  <stop offset="50%" stop-color="#193992"/>
-  <stop offset="100%" stop-color="#220D56"/>
+  <stop offset="0%" stop-color="#30619b"/>
+  <stop offset="50%" stop-color="#285283"/>
+  <stop offset="100%" stop-color="#1d2226"/>
 </linearGradient>
 <radialGradient id="scientist_cloak_lens" cx="36%" cy="28%" r="77%">
-  <stop offset="0%" stop-color="#DFFFFF"/>
-  <stop offset="33%" stop-color="#1DFFFD"/>
-  <stop offset="67%" stop-color="#1A378E"/>
-  <stop offset="100%" stop-color="#22105A"/>
+  <stop offset="0%" stop-color="#a8cee3"/>
+  <stop offset="33%" stop-color="#3e91bf"/>
+  <stop offset="67%" stop-color="#285181"/>
+  <stop offset="100%" stop-color="#243657"/>
 </radialGradient>
 <linearGradient id="scientist_cloak_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#B0FFFF"/>
-  <stop offset="50%" stop-color="#00A0DB"/>
-  <stop offset="100%" stop-color="#20216E"/>
+  <stop offset="0%" stop-color="#8ebfda"/>
+  <stop offset="50%" stop-color="#30639d"/>
+  <stop offset="100%" stop-color="#234872"/>
 </linearGradient>
 <linearGradient id="scientist_cloak_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#B0FFFF"/>
-  <stop offset="50%" stop-color="#3BFFFD"/>
-  <stop offset="100%" stop-color="#20216E"/>
+  <stop offset="0%" stop-color="#8ebfda"/>
+  <stop offset="50%" stop-color="#4e9ac5"/>
+  <stop offset="100%" stop-color="#234872"/>
 </linearGradient>
 <linearGradient id="scientist_cloak_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#00EC9E"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#95cecb"/>
+  <stop offset="50%" stop-color="#459591"/>
+  <stop offset="100%" stop-color="#1c3a5c"/>
 </linearGradient>
 <linearGradient id="scientist_cloak_paper" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ffefd0"/>
-  <stop offset="50%" stop-color="#d3ac75"/>
-  <stop offset="100%" stop-color="#886448"/>
+  <stop offset="0%" stop-color="#dec6a2"/>
+  <stop offset="50%" stop-color="#c3995a"/>
+  <stop offset="100%" stop-color="#8c6b3a"/>
 </linearGradient>
 </defs>
 <g id="cloak_rare">
-<path d="M61 75 Q68 66 77 70 L81 77 75 94 70 127 66 152 58 175 43 182 48 161 51 129 54 97Z" fill="url(#scientist_cloak_cloak)" stroke="#2D0358" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M105 69 Q119 69 123 82 L127 110 128 144 135 171 121 163 115 152 107 110 99 84Z" fill="url(#scientist_cloak_cloak)" stroke="#2D0358" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61 75 Q68 66 77 70 L81 77 75 94 70 127 66 152 58 175 43 182 48 161 51 129 54 97Z" fill="url(#scientist_cloak_cloak)" stroke="#1d2226" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M105 69 Q119 69 123 82 L127 110 128 144 135 171 121 163 115 152 107 110 99 84Z" fill="url(#scientist_cloak_cloak)" stroke="#1d2226" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M58 84 L68 73 65 93 58 120 52 164 48 175 52 133Z" fill="url(#scientist_cloak_shadow)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M109 76 L116 78 124 120 125 142 122 149Z" fill="url(#scientist_cloak_shadow)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M51 165 l6 -6 5 -19 m61 11 5 10 4 2" fill="none" stroke="#8BFFFE" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M61 76 Q64 69 74 70 L80 76 76 82 66 79 58 85Z" fill="url(#scientist_cloak_surface)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M102 72 L112 70 121 77 122 85 115 82 107 80Z" fill="url(#scientist_cloak_surface)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M62 88 l-6 28 -2 18 m64 -45 5 27" fill="none" stroke="#d9ecee" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="63" cy="77" rx="0.65" ry="0.65" fill="#2D0358" stroke="none" stroke-width="1"/>
-<ellipse cx="66" cy="77" rx="0.65" ry="0.65" fill="#2D0358" stroke="none" stroke-width="1"/>
-<ellipse cx="69" cy="77" rx="0.65" ry="0.65" fill="#2D0358" stroke="none" stroke-width="1"/>
-<path d="M54 103 L58 101 54 134 50 141Z" fill="url(#scientist_cloak_enamel)" stroke="#2D0358" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M120 105 l4 20" fill="none" stroke="#8BFFFE" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M51 165 l6 -6 5 -19 m61 11 5 10 4 2" fill="none" stroke="#7ab3d4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61 76 Q64 69 74 70 L80 76 76 82 66 79 58 85Z" fill="url(#scientist_cloak_surface)" stroke="#1d2226" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M102 72 L112 70 121 77 122 85 115 82 107 80Z" fill="url(#scientist_cloak_surface)" stroke="#1d2226" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62 88 l-6 28 -2 18 m64 -45 5 27" fill="none" stroke="#abcde1" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="63" cy="77" rx="0.65" ry="0.65" fill="#1d2226" stroke="none" stroke-width="1"/>
+<ellipse cx="66" cy="77" rx="0.65" ry="0.65" fill="#1d2226" stroke="none" stroke-width="1"/>
+<ellipse cx="69" cy="77" rx="0.65" ry="0.65" fill="#1d2226" stroke="none" stroke-width="1"/>
+<path d="M54 103 L58 101 54 134 50 141Z" fill="url(#scientist_cloak_enamel)" stroke="#1d2226" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120 105 l4 20" fill="none" stroke="#7ab3d4" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 </svg>

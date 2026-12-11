@@ -1,85 +1,85 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
 <defs>
 <linearGradient id="scientist_shield_surface" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#B0FFFF"/>
-  <stop offset="50%" stop-color="#02E1F2"/>
-  <stop offset="100%" stop-color="#20216E"/>
+  <stop offset="0%" stop-color="#bba7e8"/>
+  <stop offset="50%" stop-color="#6033c0"/>
+  <stop offset="100%" stop-color="#201d81"/>
 </linearGradient>
 <linearGradient id="scientist_shield_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#00DB9A"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#a1e7d7"/>
+  <stop offset="50%" stop-color="#582fb0"/>
+  <stop offset="100%" stop-color="#191766"/>
 </linearGradient>
 <linearGradient id="scientist_shield_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#00BB87"/>
-  <stop offset="50%" stop-color="#065E5E"/>
-  <stop offset="100%" stop-color="#1C164C"/>
+  <stop offset="0%" stop-color="#4e299b"/>
+  <stop offset="50%" stop-color="#1d2226"/>
+  <stop offset="100%" stop-color="#1d2226"/>
 </linearGradient>
 <radialGradient id="scientist_shield_lens" cx="36%" cy="28%" r="77%">
-  <stop offset="0%" stop-color="#ECD9FF"/>
-  <stop offset="33%" stop-color="#D7B5FF"/>
-  <stop offset="67%" stop-color="#4A1593"/>
-  <stop offset="100%" stop-color="#30045C"/>
+  <stop offset="0%" stop-color="#dbbdf4"/>
+  <stop offset="33%" stop-color="#cea3f0"/>
+  <stop offset="67%" stop-color="#621a9a"/>
+  <stop offset="100%" stop-color="#1d2226"/>
 </radialGradient>
 <linearGradient id="scientist_shield_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#00BA86"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#a1e7d7"/>
+  <stop offset="50%" stop-color="#4d299a"/>
+  <stop offset="100%" stop-color="#191766"/>
 </linearGradient>
 <linearGradient id="scientist_shield_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#8BFBD4"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#a1e7d7"/>
+  <stop offset="50%" stop-color="#8ae2ce"/>
+  <stop offset="100%" stop-color="#191766"/>
 </linearGradient>
 <linearGradient id="scientist_shield_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#B0FFFF"/>
-  <stop offset="50%" stop-color="#03EDF7"/>
-  <stop offset="100%" stop-color="#20216E"/>
+  <stop offset="0%" stop-color="#bba7e8"/>
+  <stop offset="50%" stop-color="#6234c4"/>
+  <stop offset="100%" stop-color="#201d81"/>
 </linearGradient>
 <linearGradient id="scientist_shield_paper" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ffefd0"/>
-  <stop offset="50%" stop-color="#d3ac75"/>
-  <stop offset="100%" stop-color="#886448"/>
+  <stop offset="0%" stop-color="#f1dab8"/>
+  <stop offset="50%" stop-color="#dfaa5a"/>
+  <stop offset="100%" stop-color="#aa772b"/>
 </linearGradient>
 </defs>
 <g id="shield_epic">
-<path d="M30 105 Q18 116 25 133 T41 152" fill="none" stroke="#2D0358" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M30 105 Q18 116 25 133 T41 152" fill="none" stroke="#d9ecee" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M31 94 L56 90 65 97 68 130 62 142 44 153 29 147 24 109Z" fill="url(#scientist_shield_shadow)" stroke="#2D0358" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M32 96 L55 93 62 98 65 128 58 138 43 145 32 142 27 108Z" fill="url(#scientist_shield_cloak)" stroke="#2D0358" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M32 102 L55 98 60 104 61 120 33 130 29 120Z" fill="url(#scientist_shield_surface)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M34 105 l20 -4 3 3 1 14 -24 8 -2 -11Z" fill="#0F59B5" stroke="#2D0358" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M34 115 l23 -7 m-22 12 23 -7 m-18 -9 2 19 m5 -21 2 19 m4 -20 2 17" fill="none" stroke="#0571C7" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M34 118 l5 -2 2 -6 3 8 3 -11 3 5 6 -2" fill="none" stroke="#B1FDE2" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30 105 Q18 116 25 133 T41 152" fill="none" stroke="#1d2226" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30 105 Q18 116 25 133 T41 152" fill="none" stroke="#d3c6ee" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M31 94 L56 90 65 97 68 130 62 142 44 153 29 147 24 109Z" fill="url(#scientist_shield_shadow)" stroke="#1d2226" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M32 96 L55 93 62 98 65 128 58 138 43 145 32 142 27 108Z" fill="url(#scientist_shield_cloak)" stroke="#1d2226" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M32 102 L55 98 60 104 61 120 33 130 29 120Z" fill="url(#scientist_shield_surface)" stroke="#1d2226" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M34 105 l20 -4 3 3 1 14 -24 8 -2 -11Z" fill="#2926a6" stroke="#1d2226" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M34 115 l23 -7 m-22 12 23 -7 m-18 -9 2 19 m5 -21 2 19 m4 -20 2 17" fill="none" stroke="#2a27ab" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M34 118 l5 -2 2 -6 3 8 3 -11 3 5 6 -2" fill="none" stroke="#a5e8d9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M35 134 l12 -4 1 3 -12 4Z" fill="url(#scientist_shield_shadow)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="37" cy="139" rx="0.65" ry="0.65" fill="#2D0358" stroke="none" stroke-width="1"/>
-<ellipse cx="40" cy="139" rx="0.65" ry="0.65" fill="#2D0358" stroke="none" stroke-width="1"/>
-<ellipse cx="43" cy="139" rx="0.65" ry="0.65" fill="#2D0358" stroke="none" stroke-width="1"/>
-<ellipse cx="56" cy="131" rx="4.4" ry="4.4" fill="url(#scientist_shield_surface)" stroke="#2D0358" stroke-width="0.95"/>
+<ellipse cx="37" cy="139" rx="0.65" ry="0.65" fill="#1d2226" stroke="none" stroke-width="1"/>
+<ellipse cx="40" cy="139" rx="0.65" ry="0.65" fill="#1d2226" stroke="none" stroke-width="1"/>
+<ellipse cx="43" cy="139" rx="0.65" ry="0.65" fill="#1d2226" stroke="none" stroke-width="1"/>
+<ellipse cx="56" cy="131" rx="4.4" ry="4.4" fill="url(#scientist_shield_surface)" stroke="#1d2226" stroke-width="0.95"/>
 <ellipse cx="56" cy="131" rx="2" ry="2" fill="url(#scientist_shield_lens)" stroke="none" stroke-width="1"/>
-<path d="M56 131 l1 -2" fill="none" stroke="#ACFDE0" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="31" cy="108" rx="1" ry="1" fill="#2D0358" stroke="none" stroke-width="1"/>
-<ellipse cx="30.8" cy="107.7" rx="0.61" ry="0.61" fill="#d9ecee" stroke="none" stroke-width="1"/>
-<path d="M30.55 108.2l.9 -.4" fill="none" stroke="#0570C6" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="60" cy="124" rx="1" ry="1" fill="#2D0358" stroke="none" stroke-width="1"/>
-<ellipse cx="59.8" cy="123.7" rx="0.61" ry="0.61" fill="#d9ecee" stroke="none" stroke-width="1"/>
-<path d="M59.55 124.2l.9 -.4" fill="none" stroke="#0570C6" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M27 106 l-3 1 1 18 4 2Z" fill="url(#scientist_shield_enamel)" stroke="#2D0358" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="49" cy="134" rx="2.1" ry="2.1" fill="#2D0358" stroke="#00B9E4" stroke-width="0.55"/>
+<path d="M56 131 l1 -2" fill="none" stroke="#a2e7d7" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="31" cy="108" rx="1" ry="1" fill="#1d2226" stroke="none" stroke-width="1"/>
+<ellipse cx="30.8" cy="107.7" rx="0.61" ry="0.61" fill="#d3c6ee" stroke="none" stroke-width="1"/>
+<path d="M30.55 108.2l.9 -.4" fill="none" stroke="#2927aa" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="60" cy="124" rx="1" ry="1" fill="#1d2226" stroke="none" stroke-width="1"/>
+<ellipse cx="59.8" cy="123.7" rx="0.61" ry="0.61" fill="#d3c6ee" stroke="none" stroke-width="1"/>
+<path d="M59.55 124.2l.9 -.4" fill="none" stroke="#2927aa" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M27 106 l-3 1 1 18 4 2Z" fill="url(#scientist_shield_enamel)" stroke="#1d2226" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="49" cy="134" rx="2.1" ry="2.1" fill="#1d2226" stroke="#5b31b5" stroke-width="0.55"/>
 <ellipse cx="49" cy="134" rx="1.1" ry="1.1" fill="url(#scientist_shield_lens)" stroke="none" stroke-width="1"/>
 <g opacity=".75">
-<ellipse cx="48.55" cy="133.3" rx="0.6" ry="0.6" fill="#efffff" stroke="none" stroke-width="1"/>
+<ellipse cx="48.55" cy="133.3" rx="0.6" ry="0.6" fill="#dbd0f3" stroke="none" stroke-width="1"/>
 <animate attributeName="opacity" values=".4;.95;.4" dur="4.3s" repeatCount="indefinite"/>
 </g>
-<path d="M51 92 l-1 -6 4 -6 3 2 -2 7 2 3Z" fill="url(#scientist_shield_inlay)" stroke="#2D0358" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M51 92 l-1 -6 4 -6 3 2 -2 7 2 3Z" fill="url(#scientist_shield_inlay)" stroke="#1d2226" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
 <ellipse cx="55" cy="81" rx="1.55" ry="1.55" fill="url(#scientist_shield_lens)" stroke="none" stroke-width="1"/>
-<path d="M61 101 l5 -2 4 5 2 15 -4 5Z" fill="url(#scientist_shield_surface)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M66 103 l2 9" fill="none" stroke="#B1FDE2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61 101 l5 -2 4 5 2 15 -4 5Z" fill="url(#scientist_shield_surface)" stroke="#1d2226" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M66 103 l2 9" fill="none" stroke="#a5e8d9" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
 <g id="shield_signal">
 <animateTransform attributeName="transform" type="translate" values="0 0;.35 -.65;0 0" dur="3.95s" repeatCount="indefinite"/>
 <animate attributeName="opacity" values=".4;.96;.4" dur="3.95s" repeatCount="indefinite"/>
 <g transform="translate(51 108)">
-<path d="M0 -1.55 Q.25 -.25 1.55 0 Q.25 .25 0 1.55 Q-.25 .25 -1.55 0 Q-.25 -.25 0 -1.55Z" fill="#ACFDE0" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -1.55 Q.25 -.25 1.55 0 Q.25 .25 0 1.55 Q-.25 .25 -1.55 0 Q-.25 -.25 0 -1.55Z" fill="#a2e7d7" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 </g>
 </g>

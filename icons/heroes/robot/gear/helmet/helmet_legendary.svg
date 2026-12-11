@@ -26,13 +26,6 @@
       <stop offset="100%" stop-color="#103956"/>
     </linearGradient>
 
-    <clipPath id="h_eye_clip_left">
-      <circle cx="78" cy="80" r="10"/>
-    </clipPath>
-    <clipPath id="h_eye_clip_right">
-      <circle cx="102" cy="80" r="10"/>
-    </clipPath>
-
     <!-- Godly Glow & Bloom -->
     <filter id="h_god_bloom" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
@@ -125,7 +118,7 @@
 
     <!-- === EYE SYSTEM: Biometric Lens === -->
     <!-- Left Eye -->
-    <g clip-path="url(#h_eye_clip_left)">
+    <g>
         <circle cx="78" cy="80" r="10" fill="url(#h_eye_human)"/> <!-- Sclera -->
         <path d="M70 80 Q78 80 86 80" stroke="#FFCCE8" stroke-width="0.2" opacity="0.2"/> <!-- Capillaries -->
         
@@ -146,17 +139,16 @@
         <circle cx="76.5" cy="78.5" r="1" fill="#FFFFFF" opacity="0.9"/>
         
         <!-- Camera Zoom lines -->
-        <rect x="68" y="70" width="4" height="1" fill="#DFFFFF" opacity="0.5"/>
-        <rect x="84" y="89" width="4" height="1" fill="#DFFFFF" opacity="0.5"/>
+        <path d="M72 73h4 M80 87h4" fill="none" stroke="#DFFFFF" opacity="0.5"/>
 
         <!-- Eyelid Shutter -->
-        <rect x="68" y="70" width="20" height="20" fill="#009271">
-           <animate attributeName="height" values="0;20;0" keyTimes="0;0.5;1" dur="0.2s" begin="2s; 6s" fill="freeze" />
-        </rect>
+        <ellipse cx="78" cy="80" rx="10" ry="0" fill="#009271">
+           <animate attributeName="ry" values="0;10;0" keyTimes="0;0.5;1" dur="0.2s" begin="2s; 6s" fill="freeze" />
+        </ellipse>
     </g>
     
     <!-- Right Eye -->
-    <g clip-path="url(#h_eye_clip_right)">
+    <g>
         <circle cx="102" cy="80" r="10" fill="url(#h_eye_human)"/> <!-- Sclera -->
         <path d="M94 80 Q102 80 110 80" stroke="#FFCCE8" stroke-width="0.2" opacity="0.2"/> <!-- Capillaries -->
         
@@ -177,20 +169,19 @@
         <circle cx="100.5" cy="78.5" r="1" fill="#FFFFFF" opacity="0.9"/>
         
         <!-- Camera Zoom lines -->
-         <rect x="92" y="70" width="4" height="1" fill="#DFFFFF" opacity="0.5"/>
-        <rect x="108" y="89" width="4" height="1" fill="#DFFFFF" opacity="0.5"/>
+        <path d="M96 73h4 M104 87h4" fill="none" stroke="#DFFFFF" opacity="0.5"/>
 
         <!-- Eyelid Shutter -->
-        <rect x="92" y="70" width="20" height="20" fill="#009271">
-           <animate attributeName="height" values="0;20;0" keyTimes="0;0.5;1" dur="0.2s" begin="2s; 6s" fill="freeze" />
-        </rect>
+        <ellipse cx="102" cy="80" rx="10" ry="0" fill="#009271">
+           <animate attributeName="ry" values="0;10;0" keyTimes="0;0.5;1" dur="0.2s" begin="2s; 6s" fill="freeze" />
+        </ellipse>
     </g>
 
     <!-- === HUD OVERLAY & AR === -->
     <path d="M70 100 L110 100" stroke="#DFFFFF" stroke-width="0.5" opacity="0.3"/> <!-- Target line -->
     <!-- Complex HUD Numbers -->
     <text x="55" y="90" font-family="Arial" font-size="2" fill="#DFFFFF" opacity="0.7">TGT: LOCKED</text>
-    <text x="55" y="93" font-family="Arial" font-size="1.5" fill="#DFFFFF" opacity="0.5">X: 44.29 Y: 11.02</text>
+    <text x="55" y="93" font-family="Arial" font-size="2.7" fill="#DFFFFF" opacity="0.5">X: 44.29 Y: 11.02</text>
     
     <!-- Altitude Slider -->
     <line x1="125" y1="80" x2="125" y2="100" stroke="#DFFFFF" stroke-width="0.5" opacity="0.4"/>

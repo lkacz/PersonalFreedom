@@ -1,31 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <title>Locked hillside plot</title>
 <defs>
-    <linearGradient id="lockSky" x2="0" y2="100%"><stop stop-color="#322C53"/><stop offset="1" stop-color="#75839D"/></linearGradient>
-    <linearGradient id="lockSteel" x2="86%" y2="100%"><stop stop-color="#C4B0F8"/><stop offset=".44" stop-color="#8776B6"/><stop offset="1" stop-color="#45366E"/></linearGradient>
-    <linearGradient id="lockBrass" x2="80%" y2="100%"><stop stop-color="#FFF9C2"/><stop offset="1" stop-color="#A65C44"/></linearGradient>
+    <linearGradient id="lockSky" x2="0" y2="100%"><stop stop-color="#6EAED5"/><stop offset="1" stop-color="#CCE3D7"/></linearGradient>
+    <linearGradient id="lockSteel" x2="86%" y2="100%"><stop stop-color="#C0D0E0"/><stop offset=".44" stop-color="#8598AE"/><stop offset="1" stop-color="#53667E"/></linearGradient>
+    <linearGradient id="lockBrass" x2="80%" y2="100%"><stop stop-color="#F9E7AE"/><stop offset="1" stop-color="#916B4D"/></linearGradient>
   </defs>
   <rect width="128" height="128" fill="url(#lockSky)"/>
-  <path d="M0 70Q20 46 42 58Q69 73 91 58Q108 46 128 58V91H0Z" fill="#74839A"/>
-  <path d="M0 80q35-23 62-8t66-5v31H0Z" fill="#576682"/>
-  <path d="M0 83q29-11 52-5t76-2v52H0Z" fill="#414661"/>
+  <path d="M0 49q9-4 18-3q3-5 10-5q6 0 10 5q5-1 9 2q-19 4-47 3Zm90-11q8-5 16-3q6-6 13-4q5 1 9 5v6q-18 1-38-4Z" fill="#F4F7E5" opacity=".56"/>
+  <path d="M0 70Q20 46 42 58Q69 73 91 58Q108 46 128 58V91H0Z" fill="#9EBFB6"/>
+  <path d="M0 80q35-23 62-8t66-5v31H0Z" fill="#7DAA95"/>
+  <path d="M0 83q29-11 52-5t76-2v52H0Z" fill="#709779"/>
   <path d="M0 92q35-7 61 0t67-5m-128 24q43-12 70-5t58-4" fill="none" stroke="#92a68f" stroke-opacity=".38" stroke-width="1.2"/>
   <ellipse cx="68" cy="107" rx="42" ry="9" fill="#233845" opacity=".64"/>
   <!-- Slate pedestal under a closed, brass-trimmed iron lock. -->
-  <path d="M26 101 38 92H90l15 9v8l-18 6H44l-18-6Z" fill="#424771" stroke="#263b4a" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M26 101 38 92H90l15 9-18 5H44Z" fill="#829491"/>
-  <path d="M33 105l14 5h38l15-5" fill="none" stroke="#B6B4D2" stroke-opacity=".64" stroke-linecap="round"/>
+  <path d="M26 101 38 92H90l15 9v8l-18 6H44l-18-6Z" fill="#5F6F7F" stroke="#304955" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M26 101 38 92H90l15 9-18 5H44Z" fill="#9FB3A9"/>
+  <path d="M33 105l14 5h38l15-5" fill="none" stroke="#B9C9C9" stroke-opacity=".64" stroke-linecap="round"/>
   <path d="M46 58V42a18 18 0 0 1 36 0v16" fill="none" stroke="#202f40" stroke-width="12.5" stroke-linecap="round"/>
   <path d="M46 58V42a18 18 0 0 1 36 0v16" fill="none" stroke="url(#lockSteel)" stroke-width="9.5" stroke-linecap="round"/>
-  <path d="M43 50v-8a21 21 0 0 1 29-19" fill="none" stroke="#d3d8c3" stroke-opacity=".73" stroke-width="1.6" stroke-linecap="round"/>
-  <path d="M38 51h46l9 5v38l-8 7H43l-9-6V57Z" fill="#504477" stroke="#1b3042" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M40 52h43l4 4v36l-5 5H42l-6-4V57Z" fill="url(#lockSteel)" stroke="#D1C0F4" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M43 59h35l4 5v23l-4 5H44l-4-4V64Z" fill="#514776" stroke="#A086D4" stroke-width="1.1"/>
-  <path d="M59 66q3-3 6 0t0 7l3 9H55l3-9q-3-4 1-7Z" fill="#240046" stroke="url(#lockBrass)" stroke-width="1.2"/>
+  <path d="M43 50v-8a21 21 0 0 1 29-19" fill="none" stroke="#D8E5E5" stroke-opacity=".73" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M38 51h46l9 5v38l-8 7H43l-9-6V57Z" fill="#596D87" stroke="#1b3042" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M40 52h43l4 4v36l-5 5H42l-6-4V57Z" fill="url(#lockSteel)" stroke="#D1DEEB" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M43 59h35l4 5v23l-4 5H44l-4-4V64Z" fill="#617589" stroke="#9EB3C5" stroke-width="1.1"/>
+  <path d="M59 66q3-3 6 0t0 7l3 9H55l3-9q-3-4 1-7Z" fill="#263A52" stroke="url(#lockBrass)" stroke-width="1.2"/>
   <path d="M44 62h7m20 26h8m-37-4 1 4m36-24 1 4" fill="none" stroke="#9eaaa2" stroke-width="1" stroke-linecap="round"/>
   <g fill="url(#lockBrass)" stroke="#4f5f69" stroke-width=".7">
     <circle cx="44" cy="58" r="2"/><circle cx="79" cy="58" r="2"/>
     <circle cx="44" cy="91" r="2"/><circle cx="79" cy="91" r="2"/>
   </g>
-  <path d="M12 114l-2-7m5 7 3-8m93 9 2-6m3 8 6-5" fill="none" stroke="#a1b396" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M12 114l-2-7m5 7 3-8m93 9 2-6m3 8 6-5" fill="none" stroke="#A9CF91" stroke-width="1.3" stroke-linecap="round"/>
 </svg>

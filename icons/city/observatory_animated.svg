@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <title>Observatory, level 1</title>
   <defs>
-    <linearGradient id="observatory-animated-sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#240046"/> <stop offset="50%" stop-color="#476F91"/> <stop offset="100%" stop-color="#AAD5CD"/></linearGradient>
-    <linearGradient id="observatory-animated-ground" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#8398A4"/> <stop offset="50%" stop-color="#5A767F"/> <stop offset="100%" stop-color="#343E5D"/></linearGradient>
+    <linearGradient id="observatory-animated-sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#242B68"/> <stop offset="50%" stop-color="#5487AE"/> <stop offset="100%" stop-color="#B5D9D0"/></linearGradient>
+    <linearGradient id="observatory-animated-ground" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#7DAC83"/> <stop offset="50%" stop-color="#588A73"/> <stop offset="100%" stop-color="#355B62"/></linearGradient>
     <linearGradient id="observatory-animated-flagstone" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4D6FF"/> <stop offset="50%" stop-color="#9E82C9"/> <stop offset="100%" stop-color="#40366C"/></linearGradient>
     <linearGradient id="observatory-animated-sandstone-shell" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#DAF3DB"/> <stop offset="50%" stop-color="#94C6D0"/> <stop offset="100%" stop-color="#505479"/></linearGradient>
     <linearGradient id="observatory-animated-cupola-enamel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#B2FFFF"/> <stop offset="50%" stop-color="#05FFFD"/> <stop offset="100%" stop-color="#19638C"/></linearGradient>
@@ -14,14 +14,14 @@
   <rect x="0" y="0" width="128" height="128" fill="url(#observatory-animated-sky)"/>
   <ellipse cx="25" cy="30" rx="10.6" ry="10.6" fill="#F7FFD4" opacity=".31"/>
   <path d="M31 22a9 9 0 1 0 0 15a8.8 8.8 0 0 1 0-15Z" fill="#D6FFFF" opacity=".83"/>
-  <path d="M1 43 C18 45 29 44 43 41 C48 40 56 41 59 42 C39 46 16 48 1 46Z" fill="#D1EBEE" opacity=".47"/>
-  <path d="M74 24Q101 29 126 23M88 27Q100 30 117 28" fill="none" stroke="#D3ECED" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" opacity=".44"/>
-  <path d="M0 71 Q13 55 27 61 T55 65 Q75 43 96 53 T128 58V94H0Z" fill="#8DA7B5"/>
-  <path d="M0 68Q22 63 36 70 T66 68 Q80 64 92 70 T128 58V95H0Z" fill="#6B8C9C" opacity=".95"/>
-  <path d="M0 76Q23 70 40 77 Q61 81 79 74 T128 73V95H0Z" fill="#557482"/>
+  <path d="M1 43 C18 45 29 44 43 41 C48 40 56 41 59 42 C39 46 16 48 1 46Z" fill="#D4E1FA" opacity=".47"/>
+  <path d="M74 24Q101 29 126 23M88 27Q100 30 117 28" fill="none" stroke="#D2E5FB" stroke-width="0.68" stroke-linejoin="round" stroke-linecap="round" opacity=".44"/>
+  <path d="M0 71 Q13 55 27 61 T55 65 Q75 43 96 53 T128 58V94H0Z" fill="#85ADC0"/>
+  <path d="M0 68Q22 63 36 70 T66 68 Q80 64 92 70 T128 58V95H0Z" fill="#5F8DA3" opacity=".95"/>
+  <path d="M0 76Q23 70 40 77 Q61 81 79 74 T128 73V95H0Z" fill="#497C86"/>
   <path d="M0 83Q28 76 48 83 T85 80Q102 75 128 79V128H0Z" fill="url(#observatory-animated-ground)"/>
-  <path d="M1 95Q25 86 44 91T86 86Q101 81 127 84M0 108Q30 99 57 103T128 94" fill="none" stroke="#BCD2CC" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
-  <path d="M0 120Q28 111 53 114T103 108Q111 106 128 107V128H0Z" fill="#3D506C" opacity=".53"/>
+  <path d="M1 95Q25 86 44 91T86 86Q101 81 127 84M0 108Q30 99 57 103T128 94" fill="none" stroke="#BED6BB" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+  <path d="M0 120Q28 111 53 114T103 108Q111 106 128 107V128H0Z" fill="#335A63" opacity=".53"/>
   <ellipse cx="67" cy="109" rx="52" ry="12" fill="#231739" opacity=".20"/>
   <path d="M17 107L25 100 99 93 118 101 114 109 88 117 39 116Z" fill="#465371" stroke="#231739" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M17 105L25 98 99 91 118 99 114 106 88 114 39 113Z" fill="url(#observatory-animated-flagstone)" stroke="#231739" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>

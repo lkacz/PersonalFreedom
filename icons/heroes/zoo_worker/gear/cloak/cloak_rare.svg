@@ -2,34 +2,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
   <defs>
     <linearGradient id="atelierclothzcloakrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#FFC6E4"/>
-      <stop offset="33%" stop-color="#E50074"/>
-      <stop offset="67%" stop-color="#531068"/>
-      <stop offset="100%" stop-color="#A30774"/>
+      <stop offset="0%" stop-color="#819f9e"/>
+      <stop offset="33%" stop-color="#48676e"/>
+      <stop offset="67%" stop-color="#334844"/>
+      <stop offset="100%" stop-color="#47544a"/>
     </linearGradient>
     <linearGradient id="ateliermetalzcloakrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#DA7618"/>
-      <stop offset="25%" stop-color="#FFEC0D"/>
-      <stop offset="50%" stop-color="#FFF7A0"/>
-      <stop offset="75%" stop-color="#F5B017"/>
-      <stop offset="100%" stop-color="#B54532"/>
+      <stop offset="0%" stop-color="#836049"/>
+      <stop offset="25%" stop-color="#c49c67"/>
+      <stop offset="50%" stop-color="#e5cd9c"/>
+      <stop offset="75%" stop-color="#a07751"/>
+      <stop offset="100%" stop-color="#694c3a"/>
     </linearGradient>
     <linearGradient id="atelieredgezcloakrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#FFD8EF"/>
-      <stop offset="50%" stop-color="#FF147B"/>
-      <stop offset="100%" stop-color="#A90674"/>
+      <stop offset="0%" stop-color="#e6d4b1"/>
+      <stop offset="50%" stop-color="#bba889"/>
+      <stop offset="100%" stop-color="#807564"/>
     </linearGradient>
     <linearGradient id="atelierliningzcloakrare" x1="0%" y1="0%" x2="95%" y2="84%">
-      <stop offset="0%" stop-color="#F1A213"/>
-      <stop offset="50%" stop-color="#973440"/>
-      <stop offset="100%" stop-color="#521748"/>
+      <stop offset="0%" stop-color="#44668c"/>
+      <stop offset="50%" stop-color="#63514a"/>
+      <stop offset="100%" stop-color="#4a4541"/>
     </linearGradient>
 
   </defs>
   <defs>
     <linearGradient id="cl_rare_tech" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#DFFFFF"/>
-      <stop offset="100%" stop-color="#00A5DD"/>
+      <stop offset="0%" stop-color="#179cd8"/>
+      <stop offset="100%" stop-color="#106ea6"/>
     </linearGradient>
   </defs>
 
@@ -40,28 +40,28 @@
   <g id="cloak_rare" transform="translate(90 118) scale(0.92) translate(-90 -118)">
     <!-- Waterproof river cape -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 150 L62 146 65 151 69 147 71 149 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloakrare)" stroke="#008C6E" stroke-width="1.1"/>
+      <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 150 L62 146 65 151 69 147 71 149 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloakrare)" stroke="#37443d" stroke-width="1.1"/>
       <path d="M72 88 Q73 107 61 147 L65 151 68 145 Q76 119 79 94Z" fill="url(#atelierliningzcloakrare)"/>
       <path d="M68 92 Q69 114 59 148 M69 145 Q73 136 74 126" fill="none" stroke="url(#atelieredgezcloakrare)" stroke-width="0.75"/>
-      <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloakrare)" stroke="#008C6E" stroke-width="0.8"/>
+      <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloakrare)" stroke="#37443d" stroke-width="0.8"/>
       <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 150 L62 146 65 151 69 147 71 149 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloakrare)" stroke="#008C6E" stroke-width="1.1"/>
+        <path d="M79 76 Q71 76 66 83 L67 96 Q66 120 58 150 L62 146 65 151 69 147 71 149 Q77 129 80 110 L84 84Z" fill="url(#atelierclothzcloakrare)" stroke="#37443d" stroke-width="1.1"/>
         <path d="M72 88 Q73 107 61 147 L65 151 68 145 Q76 119 79 94Z" fill="url(#atelierliningzcloakrare)"/>
         <path d="M68 92 Q69 114 59 148 M69 145 Q73 136 74 126" fill="none" stroke="url(#atelieredgezcloakrare)" stroke-width="0.75"/>
-        <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloakrare)" stroke="#008C6E" stroke-width="0.8"/>
+        <path d="M67 85 Q70 77 79 75 L83 78 80 84 75 83 69 89Z" fill="url(#atelierclothzcloakrare)" stroke="#37443d" stroke-width="0.8"/>
       </g>
       <path d="M78 80 Q90 90 102 80" fill="none" stroke="url(#ateliermetalzcloakrare)" stroke-width="1"/>
       <circle cx="78" cy="81" r="1.6" fill="url(#ateliermetalzcloakrare)"/>
       <circle cx="101" cy="81" r="1.6" fill="url(#ateliermetalzcloakrare)"/>
-      <path d="M65 136 L69 131 68 123 72 116" fill="none" stroke="#44FFFE" stroke-width="0.85"/>
-      <circle cx="72" cy="116" r="1" fill="#44FFFE"/>
+      <path d="M65 136 L69 131 68 123 72 116" fill="none" stroke="#7cacd1" stroke-width="0.85"/>
+      <circle cx="72" cy="116" r="1" fill="#7cacd1"/>
       <g transform="translate(180 0) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M65 136 L69 131 68 123 72 116" fill="none" stroke="#44FFFE" stroke-width="0.85"/>
-        <circle cx="72" cy="116" r="1" fill="#44FFFE"/>
+        <path d="M65 136 L69 131 68 123 72 116" fill="none" stroke="#7cacd1" stroke-width="0.85"/>
+        <circle cx="72" cy="116" r="1" fill="#7cacd1"/>
       </g>
     </g>
 
-    <circle cx="90" cy="93" r="4" fill="none" stroke="#82FFFE" stroke-width="0.5" opacity="0.5">
+    <circle cx="90" cy="93" r="4" fill="none" stroke="#1bd3e7" stroke-width="0.5" opacity="0.5">
       <animate attributeName="r" from="3" to="6" dur="2s" repeatCount="indefinite"/>
       <animate attributeName="opacity" from="0.8" to="0" dur="2s" repeatCount="indefinite"/>
     </circle>

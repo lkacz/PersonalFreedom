@@ -1,6 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <title>Foundry Exosuit Aster (Exceptional)</title>
   <defs>
+    <radialGradient id="exceptional-ambient" fx="38%" fy="42%">
+      <stop offset="0" stop-color="#03FFD8" stop-opacity=".38"/>
+      <stop offset=".54" stop-color="#4A90FF" stop-opacity=".34"/>
+      <stop offset=".82" stop-color="#4A90FF" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#4A90FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="exceptional-flare-light">
+      <stop offset="0" stop-color="#03FFD8" stop-opacity=".67"/>
+      <stop offset=".58" stop-color="#03FFD8" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#03FFD8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="exceptional-flare-color">
+      <stop offset="0" stop-color="#D369FF" stop-opacity=".67"/>
+      <stop offset=".58" stop-color="#D369FF" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#D369FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    @keyframes exceptionalSparkle {
+      0% { opacity: .94; }
+      35% { opacity: .36; }
+      58% { opacity: 1; }
+      100% { opacity: .94; }
+    }
+    .exceptional-spark-0 { animation: exceptionalSparkle 4.2s infinite; }
+    .exceptional-spark-1 { animation: exceptionalSparkle 5.6s infinite; }
+    .exceptional-spark-2 { animation: exceptionalSparkle 3.8s infinite; }
+    .exceptional-spark-3 { animation: exceptionalSparkle 6.4s infinite; }
+  </style>
+  <g aria-hidden="true">
+    <ellipse cx="32" cy="32" rx="30" ry="28" fill="url(#exceptional-ambient)"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 31v-9l7-7h4 M13 52h-2l-4-4" stroke="#03FFD8" stroke-width="2.8" opacity=".14"/>
+      <path d="M5 31v-9l7-7h4 M13 52h-2l-4-4" stroke="#03FFD8" stroke-width=".76" opacity=".68"/>
+      <path d="M48 13h5l6 6v8 M48 55h6l4-4" stroke="#D369FF" stroke-width="2.6" opacity=".15"/>
+      <path d="M48 13h5l6 6v8 M48 55h6l4-4" stroke="#D369FF" stroke-width=".76" opacity=".69"/>
+    </g>
+  </g>
+  <defs>
     <linearGradient id="ent-robot-08-x-37474f" x1=".08" y1="0" x2=".84" y2="1">
       <stop offset="0" stop-color="#53638C" />
       <stop offset=".32" stop-color="#414170" />
@@ -157,5 +196,35 @@
         </ellipse>
       </g>
     </g>
+  </g>
+  <g aria-hidden="true">
+    <g transform="translate(7 12)">
+      <g class="exceptional-spark-0" opacity=".94">
+        <circle r="5.68" fill="url(#exceptional-flare-light)"/>
+        <path d="M0 -3.3 Q0.63 -0.63 2.51 0 Q0.63 0.63 0 3.3 Q-0.63 0.63 -2.51 0 Q-0.63 -0.63 0 -3.3Z" fill="#F4FFFF" stroke="#03FFD8" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="11.2" cy="15.4" r=".72" fill="#03FFD8" opacity=".78"/>
+    <g transform="translate(56 14)">
+      <g class="exceptional-spark-1" opacity=".94">
+        <circle r="4.21" fill="url(#exceptional-flare-color)"/>
+        <path d="M0 -2.45 Q0.47 -0.47 1.86 0 Q0.47 0.47 0 2.45 Q-0.47 0.47 -1.86 0 Q-0.47 -0.47 0 -2.45Z" fill="#F4FFFF" stroke="#D369FF" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="51.8" cy="17.4" r=".72" fill="#D369FF" opacity=".78"/>
+    <g transform="translate(56 56)">
+      <g class="exceptional-spark-2" opacity=".94">
+        <circle r="5.33" fill="url(#exceptional-flare-light)"/>
+        <path d="M0 -3.1 Q0.59 -0.59 2.36 0 Q0.59 0.59 0 3.1 Q-0.59 0.59 -2.36 0 Q-0.59 -0.59 0 -3.1Z" fill="#F4FFFF" stroke="#03FFD8" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="51.8" cy="52.6" r=".72" fill="#03FFD8" opacity=".78"/>
+    <g transform="translate(9 49)">
+      <g class="exceptional-spark-3" opacity=".94">
+        <circle r="3.35" fill="url(#exceptional-flare-color)"/>
+        <path d="M0 -1.95 Q0.37 -0.37 1.48 0 Q0.37 0.37 0 1.95 Q-0.37 0.37 -1.48 0 Q-0.37 -0.37 0 -1.95Z" fill="#F4FFFF" stroke="#D369FF" stroke-width=".58" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <circle cx="13.2" cy="45.6" r=".72" fill="#D369FF" opacity=".78"/>
   </g>
 </svg>

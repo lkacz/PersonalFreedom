@@ -17,6 +17,16 @@
       <stop offset="0%" stop-color="#FFC6E4"/>
       <stop offset="100%" stop-color="#531068" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="cuffEnamel" x1="0%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#6FCAEB"/>
+      <stop offset="44%" stop-color="#2A66B0"/>
+      <stop offset="100%" stop-color="#29265A"/>
+    </linearGradient>
+    <linearGradient id="cuffBrass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF1A3"/>
+      <stop offset="48%" stop-color="#EBAA39"/>
+      <stop offset="100%" stop-color="#8B4F38"/>
+    </linearGradient>
   </defs>
 
   <g id="gauntlets_legendary">
@@ -122,6 +132,16 @@
         <path d="M181,540 C188,538 198,537 205,539" fill="none" stroke="#a06a48" stroke-width="0.4" opacity="0.25"/>
       </g>
     </g>
+    <!-- Low-profile boarding cuffs leave the fingertips and nail art exposed. -->
+    <g id="boardingCuff" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M52.2 121.4 Q56.1 119.5 61.2 120.8 L62.2 125.8 62.9 132.1 Q57.5 134.5 51.8 133.2 L51.1 128.1Z" fill="#292044" stroke="#240E43" stroke-width="0.85"/>
+      <path d="M51.8 122 Q56 120 61.2 121 L61.9 123.8 Q56.5 122.6 51.4 125.2Z" fill="url(#cuffBrass)"/>
+      <path d="M53.2 125.7 Q56.8 123.8 60.5 124.5 L61.2 130 Q57.6 132.3 52.9 131.6Z" fill="url(#cuffEnamel)" stroke="#211C46" stroke-width="0.55"/>
+      <path d="M52.1 132.5 Q57.9 133.7 62.5 131.4" fill="none" stroke="url(#cuffBrass)" stroke-width="0.85"/>
+      <path d="M57.1 125.6 L58.8 127.4 57.1 129.5 55.4 127.8Z" fill="url(#cuffBrass)"/>
+      <circle cx="57.1" cy="127.6" r="0.6" fill="#FF9AC9"/>
+    </g>
+    <use href="#boardingCuff" transform="translate(180 0) scale(-1 1)"/>
   </g>
 
 </svg>

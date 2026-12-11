@@ -1,83 +1,83 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
 <defs>
 <linearGradient id="scientist_boots_surface" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#B0FFFF"/>
-  <stop offset="50%" stop-color="#02E1F2"/>
-  <stop offset="100%" stop-color="#20216E"/>
+  <stop offset="0%" stop-color="#bba7e8"/>
+  <stop offset="50%" stop-color="#6033c0"/>
+  <stop offset="100%" stop-color="#201d81"/>
 </linearGradient>
 <linearGradient id="scientist_boots_inlay" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#00DB9A"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#a1e7d7"/>
+  <stop offset="50%" stop-color="#582fb0"/>
+  <stop offset="100%" stop-color="#191766"/>
 </linearGradient>
 <linearGradient id="scientist_boots_shadow" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#00BB87"/>
-  <stop offset="50%" stop-color="#065E5E"/>
-  <stop offset="100%" stop-color="#1C164C"/>
+  <stop offset="0%" stop-color="#4e299b"/>
+  <stop offset="50%" stop-color="#1d2226"/>
+  <stop offset="100%" stop-color="#1d2226"/>
 </linearGradient>
 <radialGradient id="scientist_boots_lens" cx="36%" cy="28%" r="77%">
-  <stop offset="0%" stop-color="#ECD9FF"/>
-  <stop offset="33%" stop-color="#D7B5FF"/>
-  <stop offset="67%" stop-color="#4A1593"/>
-  <stop offset="100%" stop-color="#30045C"/>
+  <stop offset="0%" stop-color="#dbbdf4"/>
+  <stop offset="33%" stop-color="#cea3f0"/>
+  <stop offset="67%" stop-color="#621a9a"/>
+  <stop offset="100%" stop-color="#1d2226"/>
 </radialGradient>
 <linearGradient id="scientist_boots_enamel" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#00BA86"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#a1e7d7"/>
+  <stop offset="50%" stop-color="#4d299a"/>
+  <stop offset="100%" stop-color="#191766"/>
 </linearGradient>
 <linearGradient id="scientist_boots_lacquer" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#AAFDE0"/>
-  <stop offset="50%" stop-color="#8BFBD4"/>
-  <stop offset="100%" stop-color="#103956"/>
+  <stop offset="0%" stop-color="#a1e7d7"/>
+  <stop offset="50%" stop-color="#8ae2ce"/>
+  <stop offset="100%" stop-color="#191766"/>
 </linearGradient>
 <linearGradient id="scientist_boots_cloak" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#B0FFFF"/>
-  <stop offset="50%" stop-color="#03EDF7"/>
-  <stop offset="100%" stop-color="#20216E"/>
+  <stop offset="0%" stop-color="#bba7e8"/>
+  <stop offset="50%" stop-color="#6234c4"/>
+  <stop offset="100%" stop-color="#201d81"/>
 </linearGradient>
 <linearGradient id="scientist_boots_paper" x1="0%" y1="0%" x2="95%" y2="65%">
-  <stop offset="0%" stop-color="#ffefd0"/>
-  <stop offset="50%" stop-color="#d3ac75"/>
-  <stop offset="100%" stop-color="#886448"/>
+  <stop offset="0%" stop-color="#f1dab8"/>
+  <stop offset="50%" stop-color="#dfaa5a"/>
+  <stop offset="100%" stop-color="#aa772b"/>
 </linearGradient>
 </defs>
 <g id="boots_epic">
-<path d="M60 177 L72 177 75 184 71 193 76 199 73 204 42 206 39 202 42 197 53 191Z" fill="url(#scientist_boots_shadow)" stroke="#2D0358" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M60 178 l10 -1 3 6 -6 9 -10 2Z" fill="url(#scientist_boots_cloak)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M43 197 L56 190 66 191 71 196 65 200 41 202Z" fill="url(#scientist_boots_surface)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M41 202 l29 -4 4 3 -2 3 -29 3Z" fill="#2D0358" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M58 185 l10 -3 m-12 8 11 -3" fill="none" stroke="#d9ecee" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="67" cy="190" rx="2.8" ry="2.8" fill="url(#scientist_boots_inlay)" stroke="#2D0358" stroke-width="0.8"/>
-<ellipse cx="64" cy="186" rx="2.4" ry="2.4" fill="#2D0358" stroke="#00B9E4" stroke-width="0.55"/>
+<path d="M60 177 L72 177 75 184 71 193 76 199 73 204 42 206 39 202 42 197 53 191Z" fill="url(#scientist_boots_shadow)" stroke="#1d2226" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 178 l10 -1 3 6 -6 9 -10 2Z" fill="url(#scientist_boots_cloak)" stroke="#1d2226" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M43 197 L56 190 66 191 71 196 65 200 41 202Z" fill="url(#scientist_boots_surface)" stroke="#1d2226" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 202 l29 -4 4 3 -2 3 -29 3Z" fill="#1d2226" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 185 l10 -3 m-12 8 11 -3" fill="none" stroke="#d3c6ee" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="67" cy="190" rx="2.8" ry="2.8" fill="url(#scientist_boots_inlay)" stroke="#1d2226" stroke-width="0.8"/>
+<ellipse cx="64" cy="186" rx="2.4" ry="2.4" fill="#1d2226" stroke="#5b31b5" stroke-width="0.55"/>
 <ellipse cx="64" cy="186" rx="1.4" ry="1.4" fill="url(#scientist_boots_lens)" stroke="none" stroke-width="1"/>
 <g opacity=".75">
-<ellipse cx="63.55" cy="185.3" rx="0.6" ry="0.6" fill="#efffff" stroke="none" stroke-width="1"/>
+<ellipse cx="63.55" cy="185.3" rx="0.6" ry="0.6" fill="#dbd0f3" stroke="none" stroke-width="1"/>
 <animate attributeName="opacity" values=".4;.95;.4" dur="4.3s" repeatCount="indefinite"/>
 </g>
-<path d="M56 185 l-5 4 -1 6 6 -5Z" fill="url(#scientist_boots_enamel)" stroke="#2D0358" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M45 199 l12 -4" fill="none" stroke="#B1FDE2" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 185 l-5 4 -1 6 6 -5Z" fill="url(#scientist_boots_enamel)" stroke="#1d2226" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M45 199 l12 -4" fill="none" stroke="#a5e8d9" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(180 0) scale(-1 1)">
-<path d="M60 177 L72 177 75 184 71 193 76 199 73 204 42 206 39 202 42 197 53 191Z" fill="url(#scientist_boots_shadow)" stroke="#2D0358" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M60 178 l10 -1 3 6 -6 9 -10 2Z" fill="url(#scientist_boots_cloak)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M43 197 L56 190 66 191 71 196 65 200 41 202Z" fill="url(#scientist_boots_surface)" stroke="#2D0358" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M41 202 l29 -4 4 3 -2 3 -29 3Z" fill="#2D0358" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M58 185 l10 -3 m-12 8 11 -3" fill="none" stroke="#d9ecee" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="67" cy="190" rx="2.8" ry="2.8" fill="url(#scientist_boots_inlay)" stroke="#2D0358" stroke-width="0.8"/>
-<ellipse cx="64" cy="186" rx="2.4" ry="2.4" fill="#2D0358" stroke="#00B9E4" stroke-width="0.55"/>
+<path d="M60 177 L72 177 75 184 71 193 76 199 73 204 42 206 39 202 42 197 53 191Z" fill="url(#scientist_boots_shadow)" stroke="#1d2226" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 178 l10 -1 3 6 -6 9 -10 2Z" fill="url(#scientist_boots_cloak)" stroke="#1d2226" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M43 197 L56 190 66 191 71 196 65 200 41 202Z" fill="url(#scientist_boots_surface)" stroke="#1d2226" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 202 l29 -4 4 3 -2 3 -29 3Z" fill="#1d2226" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 185 l10 -3 m-12 8 11 -3" fill="none" stroke="#d3c6ee" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="67" cy="190" rx="2.8" ry="2.8" fill="url(#scientist_boots_inlay)" stroke="#1d2226" stroke-width="0.8"/>
+<ellipse cx="64" cy="186" rx="2.4" ry="2.4" fill="#1d2226" stroke="#5b31b5" stroke-width="0.55"/>
 <ellipse cx="64" cy="186" rx="1.4" ry="1.4" fill="url(#scientist_boots_lens)" stroke="none" stroke-width="1"/>
 <g opacity=".75">
-<ellipse cx="63.55" cy="185.3" rx="0.6" ry="0.6" fill="#efffff" stroke="none" stroke-width="1"/>
+<ellipse cx="63.55" cy="185.3" rx="0.6" ry="0.6" fill="#dbd0f3" stroke="none" stroke-width="1"/>
 <animate attributeName="opacity" values=".4;.95;.4" dur="4.3s" repeatCount="indefinite"/>
 </g>
-<path d="M56 185 l-5 4 -1 6 6 -5Z" fill="url(#scientist_boots_enamel)" stroke="#2D0358" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M45 199 l12 -4" fill="none" stroke="#B1FDE2" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 185 l-5 4 -1 6 6 -5Z" fill="url(#scientist_boots_enamel)" stroke="#1d2226" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M45 199 l12 -4" fill="none" stroke="#a5e8d9" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 <g id="boots_signal">
 <animateTransform attributeName="transform" type="translate" values="0 0;.35 -.65;0 0" dur="3.95s" repeatCount="indefinite"/>
 <animate attributeName="opacity" values=".4;.96;.4" dur="3.95s" repeatCount="indefinite"/>
 <g transform="translate(50 199)">
-<path d="M0 -1.55 Q.25 -.25 1.55 0 Q.25 .25 0 1.55 Q-.25 .25 -1.55 0 Q-.25 -.25 0 -1.55Z" fill="#ACFDE0" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -1.55 Q.25 -.25 1.55 0 Q.25 .25 0 1.55 Q-.25 .25 -1.55 0 Q-.25 -.25 0 -1.55Z" fill="#a2e7d7" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 </g>
 </g>

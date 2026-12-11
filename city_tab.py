@@ -488,6 +488,13 @@ EMPTY_LANDSCAPE_SVGS = [
     "_empty_shrub.svg",       # Berry bush cluster
 ]
 
+# The backdrop advances with finished building levels across the city.
+CITY_LANDSCAPES = (
+    (9, "_landscape_lanterns.svg"),
+    (3, "_landscape_golden_hour.svg"),
+    (0, "_landscape_daylight.svg"),
+)
+
 
 # ============================================================================
 # CITY CELL WIDGET
@@ -508,7 +515,9 @@ class CityCell(QtWidgets.QFrame):
     
     clicked = QtCore.Signal(int, int)  # row, col
     
-    def __init__(self, row: int, col: int, parent: Optional[QtWidgets.QWidget] = None):
+    def __init__(
+        self, row: int, col: int, parent: Optional[QtWidgets.QWidget] = None, *, show_empty_art: bool = True,
+    ):
         super().__init__(parent)
         self.row = row
         self.col = col
@@ -524,7 +533,8 @@ class CityCell(QtWidgets.QFrame):
         self.setCursor(QtCore.Qt.PointingHandCursor)
         
         self._setup_ui()
-        self._apply_empty_style()
+        if show_empty_art:
+            self._apply_empty_style()
     
     def _setup_ui(self):
         """Set up the cell's internal UI.
@@ -1035,7 +1045,7 @@ class CityCell(QtWidgets.QFrame):
 # ============================================================================
 
 class CityGrid(QtWidgets.QFrame):
-    """Simple horizontal row of 10 city building slots."""
+    """City building slots set against a landscape that grows with the city."""
     
     cell_clicked = QtCore.Signal(int, int)  # row, col
     
@@ -1043,9 +1053,46 @@ class CityGrid(QtWidgets.QFrame):
         super().__init__(parent)
         self.cells: list[list[CityCell]] = []
         self._adhd_buster: Optional[Dict] = None  # Stored for synergy calculations
+        self._landscape_renderer = QSvgRenderer(self)
+        self._landscape_filename = None
+        self.setMinimumHeight(198)
         self._apply_simple_style()
         self._setup_ui()
-    
+        self._update_landscape([])
+
+    def _update_landscape(self, grid: list) -> None:
+        completed_levels = 0
+        for row in grid:
+            for cell in row:
+                if not cell:
+                    continue
+                level = cell.get("level", 1)
+                if cell.get("status") == CellStatus.COMPLETE.value:
+                    completed_levels += level
+                elif cell.get("status") == CellStatus.BUILDING.value:
+                    # The target level is stored as soon as an upgrade starts.
+                    completed_levels += max(0, level - 1)
+
+        filename = next(name for threshold, name in CITY_LANDSCAPES if completed_levels >= threshold)
+        if filename != self._landscape_filename:
+            self._landscape_filename = filename
+            self._landscape_renderer.load(str(CITY_ICONS_PATH / filename))
+            self.update()
+
+    def paintEvent(self, event: QtGui.QPaintEvent) -> None:
+        super().paintEvent(event)
+        if not self._landscape_renderer.isValid():
+            return
+
+        bounds = QtCore.QRectF(self.rect())
+        clip = QtGui.QPainterPath()
+        clip.addRoundedRect(bounds, 12, 12)
+        painter = QtGui.QPainter(self)
+        painter.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing)
+        painter.setClipPath(clip)
+        self._landscape_renderer.render(painter, bounds)
+        painter.end()
+
     def _apply_simple_style(self):
         """Apply minimal transparent background."""
         self.setStyleSheet("""
@@ -1059,16 +1106,18 @@ class CityGrid(QtWidgets.QFrame):
         """Create the horizontal row of cells."""
         layout = QtWidgets.QHBoxLayout(self)
         layout.setSpacing(4)
-        layout.setContentsMargins(6, 6, 6, 6)
+        layout.setContentsMargins(10, 44, 10, 14)
+        layout.setAlignment(QtCore.Qt.AlignHCenter | QtCore.Qt.AlignBottom)
         
         cols = GRID_COLS if CITY_AVAILABLE else 10
         
         # Single row of cells
         row_cells = []
         for col in range(cols):
-            cell = CityCell(0, col)  # All in row 0
+            cell = CityCell(0, col, show_empty_art=False)
             cell.clicked.connect(self._on_cell_clicked)
             layout.addWidget(cell)
+            cell.hide()
             row_cells.append(cell)
         self.cells.append(row_cells)
     
@@ -1082,6 +1131,7 @@ class CityGrid(QtWidgets.QFrame):
         
         self._adhd_buster = adhd_buster
         grid = city_data.get("grid", [])
+        self._update_landscape(grid)
         
         # Calculate max slots based on player level
         from gamification import get_level_from_xp
@@ -3342,19 +3392,9 @@ class CityTab(QtWidgets.QWidget):
         
         layout.addWidget(self.bonuses_frame)
         
-        # City grid - simple horizontal row of slots (at top, centered)
-        grid_container = QtWidgets.QWidget()
-        grid_container.setStyleSheet("background: transparent;")
-        grid_layout = QtWidgets.QHBoxLayout(grid_container)
-        grid_layout.setContentsMargins(0, 10, 0, 10)
-        grid_layout.addStretch()
-        
         self.city_grid = CityGrid()
         self.city_grid.cell_clicked.connect(self._on_cell_clicked)
-        grid_layout.addWidget(self.city_grid)
-        
-        grid_layout.addStretch()
-        layout.addWidget(grid_container)
+        layout.addWidget(self.city_grid)
         
         # Active construction indicator (below buildings, hidden when no active build)
         self.construction_indicator = QtWidgets.QFrame()
