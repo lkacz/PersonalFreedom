@@ -1227,6 +1227,47 @@ def _get_cached_renderer(path: Path) -> Optional[QSvgRenderer]:
     return renderer
 
 
+def render_hero_svg_layer(
+    painter: QtGui.QPainter,
+    layer: HeroLayer,
+    target: QtCore.QRectF,
+    manifest: dict,
+    base_dir: Optional[Path] = None,
+) -> bool:
+    """Paint a single layer using the same fit and rotation as a complete hero."""
+    layer_cfg = _layer_layout_config(manifest, layer, base_dir=base_dir)
+    if layer.kind == "gear" and not bool(layer_cfg.get("visible", True)):
+        return False
+    renderer = _get_cached_renderer(layer.path)
+    if renderer is None:
+        return False
+
+    renderer.setAspectRatioMode(QtCore.Qt.IgnoreAspectRatio)
+    layer_target = resolve_layer_target_rect(
+        layer=layer,
+        renderer=renderer,
+        target_rect=target,
+        manifest=manifest,
+        base_dir=base_dir,
+    )
+    try:
+        rotation_deg = float(layer_cfg.get("rotation_deg", layer_cfg.get("rotation", 0.0)) or 0.0)
+    except (TypeError, ValueError):
+        rotation_deg = 0.0
+
+    if abs(rotation_deg) > 1e-6:
+        center = layer_target.center()
+        painter.save()
+        painter.translate(center)
+        painter.rotate(rotation_deg)
+        painter.translate(-center)
+        renderer.render(painter, layer_target)
+        painter.restore()
+    else:
+        renderer.render(painter, layer_target)
+    return True
+
+
 def render_hero_svg_character(
     painter: QtGui.QPainter,
     story_theme: str,
@@ -1257,40 +1298,10 @@ def render_hero_svg_character(
     base_rendered = False
 
     for layer in layers:
-        renderer = _get_cached_renderer(layer.path)
-        if not renderer:
-            if layer.kind == "base":
-                return False
-            continue
-        renderer.setAspectRatioMode(QtCore.Qt.IgnoreAspectRatio)
-        layer_cfg = _layer_layout_config(manifest, layer, base_dir=base_dir)
-        if layer.kind == "gear" and not bool(layer_cfg.get("visible", True)):
-            continue
-        layer_target = resolve_layer_target_rect(
-            layer=layer,
-            renderer=renderer,
-            target_rect=target,
-            manifest=manifest,
-            base_dir=base_dir,
-        )
-
-        try:
-            rotation_deg = float(layer_cfg.get("rotation_deg", layer_cfg.get("rotation", 0.0)) or 0.0)
-        except (TypeError, ValueError):
-            rotation_deg = 0.0
-
-        if abs(rotation_deg) > 1e-6:
-            center = layer_target.center()
-            painter.save()
-            painter.translate(center)
-            painter.rotate(rotation_deg)
-            painter.translate(-center)
-            renderer.render(painter, layer_target)
-            painter.restore()
-        else:
-            renderer.render(painter, layer_target)
-
+        rendered = render_hero_svg_layer(painter, layer, target, manifest, base_dir=base_dir)
         if layer.kind == "base":
+            if not rendered:
+                return False
             base_rendered = True
 
     return base_rendered

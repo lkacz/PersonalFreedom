@@ -1106,10 +1106,17 @@ class GameStateManager(QtCore.QObject):
             source: Optional source label for logging
         
         Returns:
-            dict with awarded items and coins info
+            Awarded items, coins, and snapshots of equipment around the award.
         """
         if not items and coins == 0:
-            return {"items": [], "coins": 0, "equipped": []}
+            equipped_before = copy.deepcopy(self.adhd_buster.get("equipped", {}))
+            return {
+                "items": [],
+                "coins": 0,
+                "equipped": [],
+                "equipped_before": equipped_before,
+                "equipped_after": copy.deepcopy(equipped_before),
+            }
         
         self.begin_batch()
         try:
@@ -1117,6 +1124,7 @@ class GameStateManager(QtCore.QObject):
             added_items = []  # Track what was actually added
             inventory = self.adhd_buster.setdefault("inventory", [])
             equipped = self.adhd_buster.setdefault("equipped", {})
+            equipped_before = copy.deepcopy(equipped)
             
             for item in items:
                 if not item:
@@ -1168,7 +1176,9 @@ class GameStateManager(QtCore.QObject):
                 "items": added_items,  # Return the copies that were actually added
                 "coins": coins,
                 "coin_total": new_coin_total,
-                "equipped": equipped_items
+                "equipped": equipped_items,
+                "equipped_before": equipped_before,
+                "equipped_after": copy.deepcopy(equipped),
             }
         finally:
             self.end_batch()

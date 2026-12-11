@@ -53,6 +53,17 @@ def _reward_odds_rows(rows) -> str:
         html.append(f"<tr><td>{label}</td>{cells}</tr>")
     return "".join(html)
 
+
+def _item_reward_payload(award: dict) -> dict:
+    """Pass the awarded items and their settled equipment state to the reward dialog."""
+    return {
+        "items_earned": award["items"],
+        "equipped": award["equipped_before"],
+        "equipped_after": award["equipped_after"],
+        "auto_equipped_slots": [item["slot"] for item in award["equipped"]],
+    }
+
+
 try:
     from __version__ import __version__ as APP_VERSION
 except ImportError:
@@ -3944,6 +3955,13 @@ class TimerTab(QtWidgets.QWidget):
         logger = self.blocker.bypass_logger
         return self._phase_enforcement == EnforcementMode.FULL and logger is not None and logger.session_was_clean is True
 
+    def _session_dialog_parent(self) -> Optional[QtWidgets.QWidget]:
+        """Keep session prompts visible when the main window is in the tray or minimized."""
+        window = self.window()
+        if window.isVisible() and not window.isMinimized():
+            return window
+        return None
+
     def _give_session_rewards(self, session_minutes: int, *, is_strategic: Optional[bool] = None,
                               is_perfect: Optional[bool] = None) -> None:
         """Give item drop, XP, and diary entry rewards with lottery animation."""
@@ -4046,7 +4064,7 @@ class TimerTab(QtWidgets.QWidget):
             streak_days=streak,
             story_id=active_story,
             adhd_buster=self.blocker.adhd_buster,
-            parent=self.window()
+            parent=self._session_dialog_parent(),
         )
         lottery_dialog.exec()
         rolled_tier, item = lottery_dialog.get_results()
@@ -4066,7 +4084,6 @@ class TimerTab(QtWidgets.QWidget):
         bonus = roll_focus_bonus_item(session_minutes, streak, active_story, self.blocker.adhd_buster)
         if bonus:
             items_earned.append(bonus)
-        equipped_before = dict(self.blocker.adhd_buster.get("equipped", {}))
 
         # Ensure item has all required fields
         if "obtained_at" not in item:
@@ -4095,7 +4112,9 @@ class TimerTab(QtWidgets.QWidget):
         game_state.begin_batch()
         try:
             # Award item with auto-equip to empty slots
-            game_state.award_items_batch(items_earned, coins=coins_earned, auto_equip=True, source="session_completion")
+            award_result = game_state.award_items_batch(
+                items_earned, coins=coins_earned, auto_equip=True, source="session_completion",
+            )
             
             # Award XP via state manager
             xp_result_tuple = game_state.add_xp(xp_info["total_xp"])
@@ -4173,7 +4192,9 @@ class TimerTab(QtWidgets.QWidget):
             }
             # Use fullscreen mode for multi-level gains
             fullscreen = (new_level - old_level) > 1
-            levelup_dialog = EnhancedLevelUpDialog(old_level, new_level, stats, fullscreen, self.window())
+            levelup_dialog = EnhancedLevelUpDialog(
+                old_level, new_level, stats, fullscreen, self._session_dialog_parent(),
+            )
             levelup_dialog.view_stats.connect(self._show_stats_dialog)
             levelup_dialog.exec()
             levelup_dialog.hide()  # Explicitly hide before deletion to prevent ghost boxes
@@ -4247,16 +4268,15 @@ class TimerTab(QtWidgets.QWidget):
             main_window._last_city_contribution = None
         
         reward_dialog = ItemRewardDialog(
-            parent=self.window(),
+            parent=self._session_dialog_parent(),
             source_label=f"Focus Session: {session_minutes} min" + (f" • {streak} day streak 🔥" if streak > 0 else ""),
-            items_earned=items_earned,
-            equipped=equipped_before,
             coins_earned=coins_earned,
             game_state=game_state,
             session_minutes=session_minutes,
             streak_days=streak,
             entity_perk_contributors=entity_perk_contributors,
             extra_messages=extra_msgs,
+            **_item_reward_payload(award_result),
         )
         reward_dialog.exec()
         reward_dialog.hide()  # Explicitly hide before deletion to prevent ghost boxes
@@ -4270,7 +4290,9 @@ class TimerTab(QtWidgets.QWidget):
                 level = building_completed_info.get("level", 1)
                 # If level > 1, this was an upgrade, not initial construction
                 is_upgrade = level > 1
-                show_building_complete_dialog(building_id, level, is_upgrade, parent=self.window())
+                show_building_complete_dialog(
+                    building_id, level, is_upgrade, parent=self._session_dialog_parent(),
+                )
                 # Refresh city tab to show completed building (remove construction overlay)
                 main_window = self.window()
                 if hasattr(main_window, 'city_tab') and hasattr(main_window.city_tab, '_refresh_city'):
@@ -4303,7 +4325,9 @@ class TimerTab(QtWidgets.QWidget):
 
         # Show diary entry reveal
         if diary_entry:
-            diary_dialog = DiaryEntryRevealDialog(self.blocker, diary_entry, session_minutes, self.window())
+            diary_dialog = DiaryEntryRevealDialog(
+                self.blocker, diary_entry, session_minutes, self._session_dialog_parent(),
+            )
             diary_dialog.exec()
             diary_dialog.hide()  # Explicitly hide before deletion to prevent ghost boxes
             diary_dialog.deleteLater()  # Ensure dialog is cleaned up
@@ -4955,7 +4979,7 @@ class TimerTab(QtWidgets.QWidget):
         # Show session complete dialog if enabled
         if notify_mode in ("dialog", "both"):
             from session_complete_dialog import SessionCompleteDialog
-            dialog = SessionCompleteDialog(elapsed, rewards_info, parent=self)
+            dialog = SessionCompleteDialog(elapsed, rewards_info, parent=self._session_dialog_parent())
             
             def _request_another_session() -> None:
                 nonlocal start_another
@@ -11473,15 +11497,8 @@ class WeightTab(QtWidgets.QWidget):
             # Extract just the items for the batch award after any canonical replacement.
             just_items = [item for _, item in items_earned]
 
-            # Capture equipped state before award
-            equipped_before = dict(self.blocker.adhd_buster.get("equipped", {}))
-            
             # Use batch award - handles inventory, auto-equip, save, and signals
             award_result = game_state.award_items_batch(just_items, coins=0, auto_equip=True, source="weight_tracking")
-            
-            # Get the slots that were actually auto-equipped
-            equipped_after = game_state.adhd_buster.get("equipped", {})
-            auto_equipped_slots = [item.get("slot") for item in award_result.get("equipped", []) if item.get("slot")]
             
             # Build reward message with rarity colors
             rarity_colors = {
@@ -11539,13 +11556,10 @@ class WeightTab(QtWidgets.QWidget):
                 title="🎉 Weight Rewards!",
                 header_emoji="⚖️",
                 source_label="Weight Tracking Rewards",
-                items_earned=just_items,
-                equipped=equipped_before,  # What was equipped before for comparison
-                equipped_after=equipped_after,  # Current equipped state
-                auto_equipped_slots=auto_equipped_slots,  # Slots that were actually auto-equipped
                 game_state=game_state,  # For click-to-equip
                 extra_messages=extra_msgs[:3],  # Limit to 3 messages
                 entity_perk_contributors=entity_perk_contributors,  # Entity perks that helped
+                **_item_reward_payload(award_result),
             )
             dialog.exec()
             
@@ -14074,19 +14088,11 @@ class ActivityTab(QtWidgets.QWidget):
                     self.blocker.adhd_buster["diary"] = self.blocker.adhd_buster["diary"][-100:]
         
         if items_earned or coins_earned > 0:
-            # Get equipped BEFORE awarding items (for comparison)
-            equipped_before = {k: dict(v) if isinstance(v, dict) else v 
-                             for k, v in self.blocker.adhd_buster.get("equipped", {}).items()}
-            
             # Extract just the items for the batch award
             just_items = [item for _, item in items_earned]
             
             # Use batch award - handles inventory, auto-equip, coins, save, and signals
             award_result = game_state.award_items_batch(just_items, coins=coins_earned, auto_equip=True, source="activity_tracking")
-            
-            # Get the slots that were actually auto-equipped
-            equipped_after = game_state.adhd_buster.get("equipped", {})
-            auto_equipped_slots = [item.get("slot") for item in award_result.get("equipped", []) if item.get("slot")]
             
             # Build extra messages
             extra_msgs = []
@@ -14137,14 +14143,11 @@ class ActivityTab(QtWidgets.QWidget):
                 title="Activity Rewards!",
                 header_emoji="🏆",
                 source_label="Great workout!",
-                items_earned=just_items,
-                equipped=equipped_before,  # What was equipped before for comparison
-                equipped_after=equipped_after,  # Current equipped state
-                auto_equipped_slots=auto_equipped_slots,  # Slots that were actually auto-equipped
                 game_state=game_state,  # For click-to-equip
                 coins_earned=coins_earned,
                 extra_messages=extra_msgs,
                 entity_perk_contributors=entity_perk_contributors,  # Entity perks that helped
+                **_item_reward_payload(award_result),
             )
             dialog.exec()
             dialog.hide()  # Explicitly hide before deletion
@@ -17213,8 +17216,6 @@ class SleepTab(QtWidgets.QWidget):
         if "obtained_at" not in item:
             item["obtained_at"] = datetime.now().isoformat()
         
-        # Capture equipped state before award
-        equipped_before = dict(self.blocker.adhd_buster.get("equipped", {}))
         try:
             with game_state.reward_transaction():
                 self.blocker.adhd_buster["last_sleep_now_window"] = get_activity_date(now)
@@ -17224,10 +17225,6 @@ class SleepTab(QtWidgets.QWidget):
             show_warning(self, "Bedtime Reward", f"Could not save your bedtime reward. Please try again.\n{exc}")
             return
         
-        # Get the slots that were actually auto-equipped
-        equipped_after = game_state.adhd_buster.get("equipped", {})
-        auto_equipped_slots = [i.get("slot") for i in award_result.get("equipped", []) if i.get("slot")]
-        
         # Show reward with ItemRewardDialog for comparison
         from styled_dialog import ItemRewardDialog
         dialog = ItemRewardDialog(
@@ -17235,12 +17232,9 @@ class SleepTab(QtWidgets.QWidget):
             title="🛏️ Sweet Dreams!",
             header_emoji="🛏️",
             source_label=f"Nighty-Night Bonus at {current_time}",
-            items_earned=[item],
-            equipped=equipped_before,  # What was equipped before for comparison
-            equipped_after=equipped_after,  # Current equipped state
-            auto_equipped_slots=auto_equipped_slots,  # Slots that were actually auto-equipped
             game_state=game_state,  # For click-to-equip
-            extra_messages=["Now turn off that screen and get some rest! 😴"]
+            extra_messages=["Now turn off that screen and get some rest! 😴"],
+            **_item_reward_payload(award_result),
         )
         dialog.exec()
         
@@ -17343,17 +17337,9 @@ class SleepTab(QtWidgets.QWidget):
         screenoff_bonus_item = None
         items_earned = []
         items_meta = []
-        equipped_before = {}  # Capture equipped state before awarding
         
         # Handle rewards
         if reward_info and GAMIFICATION_AVAILABLE:
-            # Capture equipped items BEFORE awarding to show comparison
-            adhd_buster = self.blocker.adhd_buster
-            equipped = adhd_buster.get("equipped", {})
-            for slot, item in equipped.items():
-                if item:
-                    equipped_before[slot] = item.copy() if isinstance(item, dict) else item
-            
             # Base reward - collect items, add to inventory via game_state below
             if reward_info.get("reward"):
                 item = reward_info["reward"]
@@ -17479,8 +17465,6 @@ class SleepTab(QtWidgets.QWidget):
                 lottery_dialog.exec()
                 lottery_dialog.deleteLater()
             # Award all items via GameState (after lottery resolves)
-            auto_equipped_slots = []
-            equipped_after = {}
             if items_earned:
                 main_window = self.window()
                 game_state = getattr(main_window, 'game_state', None)
@@ -17491,25 +17475,31 @@ class SleepTab(QtWidgets.QWidget):
                     import uuid
                     inventory = self.blocker.adhd_buster.setdefault("inventory", [])
                     equipped_store = self.blocker.adhd_buster.setdefault("equipped", {})
+                    equipped_before = copy.deepcopy(equipped_store)
+                    awarded_items = []
+                    auto_equipped = []
                     for reward_item in items_earned:
                         reward_copy = reward_item.copy() if isinstance(reward_item, dict) else {"name": "Unknown"}
                         if not reward_copy.get("item_id"):
                             reward_copy["item_id"] = str(uuid.uuid4())
                         inventory.append(reward_copy)
+                        awarded_items.append(reward_copy)
                         slot = reward_copy.get("slot")
                         if slot and not equipped_store.get(slot):
                             equipped_store[slot] = reward_copy.copy()
-                            auto_equipped_slots.append(slot)
+                            auto_equipped.append(equipped_store[slot])
                     self.blocker.adhd_buster["total_collected"] = (
                         self.blocker.adhd_buster.get("total_collected", 0) + len(items_earned)
                     )
-                    equipped_after = equipped_store
+                    award_result = {
+                        "items": awarded_items,
+                        "equipped": auto_equipped,
+                        "equipped_before": equipped_before,
+                        "equipped_after": copy.deepcopy(equipped_store),
+                    }
                 else:
                     # Use batch award - handles inventory, auto-equip, save, and signals
                     award_result = game_state.award_items_batch(items_earned, coins=0, auto_equip=True, source="sleep_tracking")
-                    # Get the slots that were actually auto-equipped
-                    equipped_after = game_state.adhd_buster.get("equipped", {})
-                    auto_equipped_slots = [i.get("slot") for i in award_result.get("equipped", []) if i.get("slot")]
             
             # Sync hero data
             if GAMIFICATION_AVAILABLE:
@@ -17554,11 +17544,9 @@ class SleepTab(QtWidgets.QWidget):
                 parent=self,
                 title="😴 Sleep Logged!",
                 source_label=base_msg.replace("\n", "<br>"),
-                items_earned=items_earned,
-                equipped=equipped_before,  # What was equipped before for comparison
-                equipped_after=equipped_after,  # Current equipped state
-                auto_equipped_slots=auto_equipped_slots,  # Slots that were actually auto-equipped
-                game_state=game_state  # For click-to-equip
+                game_state=game_state,
+                adhd_buster=self.blocker.adhd_buster,
+                **_item_reward_payload(award_result),
             )
             dialog.exec()
             dialog.hide()  # Explicitly hide before deletion
@@ -25316,14 +25304,7 @@ class HydrationTab(QtWidgets.QWidget):
                 main_window = self.window()
                 game_state = getattr(main_window, 'game_state', None)
                 if game_state:
-                    # Capture equipped state before award
-                    equipped_before = dict(self.blocker.adhd_buster.get("equipped", {}))
-                    
                     award_result = game_state.award_items_batch([item], coins=0, auto_equip=True, source="hydration_tracking")
-                    
-                    # Get the slots that were actually auto-equipped
-                    equipped_after = game_state.adhd_buster.get("equipped", {})
-                    auto_equipped_slots = [i.get("slot") for i in award_result.get("equipped", []) if i.get("slot")]
                     
                     if GAMIFICATION_AVAILABLE:
                         sync_hero_data(self.blocker.adhd_buster)
@@ -25335,11 +25316,8 @@ class HydrationTab(QtWidgets.QWidget):
                         title="💧 Hydration Reward!",
                         header_emoji="💧",
                         source_label=f"Glass #{glass_number} Lottery Win!",
-                        items_earned=[item],
-                        equipped=equipped_before,
-                        equipped_after=equipped_after,
-                        auto_equipped_slots=auto_equipped_slots,
-                        game_state=game_state
+                        game_state=game_state,
+                        **_item_reward_payload(award_result),
                     )
                     dialog.exec()
             
@@ -25358,14 +25336,7 @@ class HydrationTab(QtWidgets.QWidget):
                         main_window = self.window()
                         game_state = getattr(main_window, 'game_state', None)
                         if game_state:
-                            # Capture equipped state before award
-                            equipped_before = dict(self.blocker.adhd_buster.get("equipped", {}))
-                            
                             award_result = game_state.award_items_batch([streak_item], coins=0, auto_equip=True, source="hydration_streak")
-                            
-                            # Get the slots that were actually auto-equipped
-                            equipped_after = game_state.adhd_buster.get("equipped", {})
-                            auto_equipped_slots = [i.get("slot") for i in award_result.get("equipped", []) if i.get("slot")]
                             
                             # Show ItemRewardDialog with comparison
                             from styled_dialog import ItemRewardDialog
@@ -25374,11 +25345,8 @@ class HydrationTab(QtWidgets.QWidget):
                                 title="💧 Hydration Streak Bonus!",
                                 header_emoji="💧",
                                 source_label=f"🔥 {streak_days}-day Hydration Streak!",
-                                items_earned=[streak_item],
-                                equipped=equipped_before,
-                                equipped_after=equipped_after,
-                                auto_equipped_slots=auto_equipped_slots,
-                                game_state=game_state
+                                game_state=game_state,
+                                **_item_reward_payload(award_result),
                             )
                             dialog.exec()
             
@@ -30520,7 +30488,6 @@ class PrioritiesDialog(StyledDialog):
         previous = self.blocker.priorities
         outcome = None
         active_story = self.blocker.adhd_buster.get("active_story", "warrior")
-        equipped = dict(self.blocker.adhd_buster.get("equipped", {}))
         try:
             self.blocker.priorities = remaining
             if game_state is None:
@@ -30530,7 +30497,9 @@ class PrioritiesDialog(StyledDialog):
                 with game_state.reward_transaction():
                     outcome = roll_priority_completion_reward(active_story, logged_hours, self.blocker.adhd_buster)
                     items_earned = [outcome["item"]] if outcome["won"] else []
-                    game_state.award_items_batch(items_earned, coins=100, auto_equip=True, source="priority_completion")
+                    award_result = game_state.award_items_batch(
+                        items_earned, coins=100, auto_equip=True, source="priority_completion",
+                    )
         except Exception:
             self.blocker.priorities = previous
             logger.exception("Could not complete priority")
@@ -30550,17 +30519,16 @@ class PrioritiesDialog(StyledDialog):
         )
         lottery.exec()
         lottery.deleteLater()
-        if items_earned:
+        if award_result["items"]:
             from styled_dialog import ItemRewardDialog
             dialog = ItemRewardDialog(
                 parent=self,
                 title="Priority Complete!",
                 header_emoji="OK",
                 source_label="Priority Completion Reward",
-                items_earned=items_earned,
-                equipped=equipped,
                 coins_earned=100,
-                game_state=game_state  # For themed slot names
+                game_state=game_state,
+                **_item_reward_payload(award_result),
             )
             dialog.exec()
             dialog.deleteLater()
@@ -32559,27 +32527,9 @@ class StoryTab(QtWidgets.QWidget):
         story_layout = QtWidgets.QVBoxLayout(story_group)
         
         if GAMIFICATION_AVAILABLE:
-            from gamification import AVAILABLE_STORIES, get_selected_story
-            
             story_select_bar = QtWidgets.QHBoxLayout()
             self.story_combo = NoScrollComboBox()
             self.story_combo.setMinimumWidth(300)
-            
-            current_story = get_selected_story(self.blocker.adhd_buster)
-            unlocked_stories = self.blocker.adhd_buster.get("unlocked_stories", ["underdog"])
-            current_idx = 0
-            for i, (story_id, story_info) in enumerate(AVAILABLE_STORIES.items()):
-                is_locked = story_id not in unlocked_stories
-                lock_icon = "🔒 " if is_locked else ""
-                self.story_combo.addItem(f"{lock_icon}{story_info['title']}", story_id)
-                tooltip = story_info['description']
-                if is_locked:
-                    tooltip += "\n\n🔒 Pełna opowieść kosztuje 100 monet."
-                self.story_combo.setItemData(i, tooltip, QtCore.Qt.ToolTipRole)
-                if story_id == current_story:
-                    current_idx = i
-            
-            self.story_combo.setCurrentIndex(current_idx)
             self.story_combo.currentIndexChanged.connect(self._on_story_change)
             story_select_bar.addWidget(self.story_combo)
             
@@ -32677,7 +32627,7 @@ class StoryTab(QtWidgets.QWidget):
     
     def _refresh_all(self) -> None:
         """Refresh all story UI elements."""
-        self._sync_story_combo_selection()
+        self._refresh_story_combo()
         self._update_story_description()
         self._update_story_progress_labels()
         self._refresh_story_chapter_list()
@@ -32710,7 +32660,7 @@ class StoryTab(QtWidgets.QWidget):
         if not GAMIFICATION_AVAILABLE:
             return
         
-        from gamification import get_story_progress, get_selected_story
+        from gamification import COIN_COSTS, get_story_progress, get_selected_story
         progress = get_story_progress(self.blocker.adhd_buster)
         
         # Check if in preview mode (story not unlocked)
@@ -32721,7 +32671,7 @@ class StoryTab(QtWidgets.QWidget):
         if hasattr(self, 'story_progress_lbl'):
             if is_preview:
                 self.story_progress_lbl.setText(
-                    f"👁️ Fragment  |  📖 Rozdział 1 za darmo  |  💰 Pełna opowieść za 100 monet"
+                    f"👁️ Fragment  |  📖 Rozdział 1 za darmo  |  💰 Pełna opowieść za {COIN_COSTS['story_unlock']} monet"
                 )
                 _set_theme_role(self.story_progress_lbl, "reward")
             else:
@@ -32839,7 +32789,7 @@ class StoryTab(QtWidgets.QWidget):
         if not GAMIFICATION_AVAILABLE or not hasattr(self, 'story_combo'):
             return
         
-        from gamification import AVAILABLE_STORIES, get_selected_story
+        from gamification import AVAILABLE_STORIES, COIN_COSTS, get_selected_story
         
         current_story = get_selected_story(self.blocker.adhd_buster)
         unlocked_stories = self.blocker.adhd_buster.get("unlocked_stories", ["underdog"])
@@ -32854,7 +32804,7 @@ class StoryTab(QtWidgets.QWidget):
             self.story_combo.addItem(f"{lock_icon}{story_info['title']}", story_id)
             tooltip = story_info['description']
             if is_locked:
-                tooltip += "\n\n👁️ Pierwszy rozdział za darmo.\n💰 Pełna opowieść kosztuje 100 monet."
+                tooltip += f"\n\n👁️ Pierwszy rozdział za darmo.\n💰 Pełna opowieść kosztuje {COIN_COSTS['story_unlock']} monet."
             else:
                 tooltip += "\n\n📖 Masz dostęp do pełnej opowieści."
             self.story_combo.setItemData(i, tooltip, QtCore.Qt.ToolTipRole)
@@ -32906,7 +32856,7 @@ class StoryTab(QtWidgets.QWidget):
         if not story_id:
             return
         
-        from gamification import select_story, get_selected_story, AVAILABLE_STORIES
+        from gamification import select_story, get_selected_story, AVAILABLE_STORIES, COIN_COSTS
         current = get_selected_story(self.blocker.adhd_buster)
         
         if story_id != current:
@@ -32922,7 +32872,7 @@ class StoryTab(QtWidgets.QWidget):
                     self, "Fragment opowieści",
                     f"📖 {story_title}\n\n"
                     f"Pierwszy rozdział jest bezpłatny.\n"
-                    f"Pełna opowieść kosztuje 100 monet i obejmuje\n"
+                    f"Pełna opowieść kosztuje {COIN_COSTS['story_unlock']} monet i obejmuje\n"
                     f"  • rozdziały od 2 do 7\n"
                     f"  • trzy decyzje\n"
                     f"  • osiem możliwych zakończeń\n\n"
@@ -33083,7 +33033,7 @@ class StoryTab(QtWidgets.QWidget):
         
         # For locked stories, only Chapter 1 is available as preview
         if not story_is_unlocked and chapter_num > 1:
-            STORY_UNLOCK_COST = COIN_COSTS.get("story_unlock", 100)
+            STORY_UNLOCK_COST = COIN_COSTS["story_unlock"]
             current_coins = self.blocker.adhd_buster.get("coins", 0)
             story_title = story_info.get("title", story_id)
             
@@ -33347,7 +33297,7 @@ class StoryTab(QtWidgets.QWidget):
         unlocked_stories = self.blocker.adhd_buster.get("unlocked_stories", ["underdog"])
         
         if story_id not in unlocked_stories:
-            STORY_UNLOCK_COST = COIN_COSTS.get("story_unlock", 100)
+            STORY_UNLOCK_COST = COIN_COSTS["story_unlock"]
             current_coins = self.blocker.adhd_buster.get("coins", 0)
             story_info = AVAILABLE_STORIES.get(story_id, {})
             story_title = story_info.get("title", story_id)
@@ -37359,6 +37309,8 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
     
     def _show_coin_info(self) -> None:
         """Show information about the coin economy."""
+        from gamification import COIN_COSTS
+
         coins = self.blocker.adhd_buster.get("coins", 0)
         
         # Build bonus info if lucky gear is equipped
@@ -37391,7 +37343,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
             "<li><b>Claim Near-Miss:</b> 100 Coins - Claim item on near-miss failure (≤5%)</li>"
             "<li><b>Salvage:</b> 50 Coins - On failure, save one random item from merge</li>"
             "<li><b>Optimize Gear:</b> 10 Coins - Auto-equip best gear for power/lucky options</li>"
-            "<li><b>Unlock Story:</b> 100 Coins - Unlock new character themes (Underdog is free)</li>"
+            f"<li><b>Unlock Story:</b> {COIN_COSTS['story_unlock']} Coins - Unlock new character themes (Underdog is free)</li>"
             "</ul>"
             "<p><i>💡 Tip: Mark one priority as 'Strategic' to get 2.5x coins per hour!</i></p>"
             "<p><i>✨ Lucky Gear with coin_discount reduces merge costs by up to 90%!</i></p>"
@@ -37556,9 +37508,10 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
                 if GAMIFICATION_AVAILABLE:
                     sync_hero_data(self.blocker.adhd_buster)
                 self.blocker.save_config()
+                item = item_copy
             else:
-                # Use batch award - handles inventory, auto-equip, save, and signals
-                game_state.award_items_batch([item], coins=0, auto_equip=False, source="daily_reward")
+                award_result = game_state.award_items_batch([item], coins=0, auto_equip=False, source="daily_reward")
+                item = award_result["items"][0]
                 
                 # Sync changes to active hero
                 if GAMIFICATION_AVAILABLE:
@@ -37568,7 +37521,7 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
             # Show reward dialog with ItemRewardDialog for comparison
             current_tier = get_current_tier(self.blocker.adhd_buster)
             awarded_tier = item["rarity"]
-            equipped = self.blocker.adhd_buster.get("equipped", {})
+            equipped = copy.deepcopy(self.blocker.adhd_buster.get("equipped", {}))
             
             from styled_dialog import ItemRewardDialog
             dialog = ItemRewardDialog(
@@ -37578,8 +37531,10 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
                 source_label="Daily Login Reward",
                 items_earned=[item],
                 equipped=equipped,
+                equipped_after=equipped,
                 extra_messages=[f"Daily gear tier: {current_tier} → {awarded_tier}"],
-                game_state=getattr(self, 'game_state', None)  # For themed slot names
+                game_state=game_state,
+                adhd_buster=self.blocker.adhd_buster,
             )
             dialog.exec()
 
@@ -38478,25 +38433,17 @@ class FocusBlockerWindow(QtWidgets.QMainWindow):
         """Handle completion of eye protection routine."""
         # If an item was won (dict is not empty), show the unified reward dialog
         if item:
-            # Get equipped item for comparison
-            equipped_before = {}
-            if GAMIFICATION_AVAILABLE:
-                try:
-                    from gamification import get_equipped_item
-                    slot = item.get("slot", "Unknown")
-                    equipped_item = get_equipped_item(self.blocker.adhd_buster, slot)
-                    if equipped_item:
-                        equipped_before[slot] = equipped_item
-                except ImportError:
-                    pass
+            equipped = copy.deepcopy(self.blocker.adhd_buster.get("equipped", {}))
             
             from styled_dialog import ItemRewardDialog
             dialog = ItemRewardDialog(
                 parent=self,
                 source_label="Eye Protection Routine Complete! 👁️",
                 items_earned=[item],
-                equipped=equipped_before,
+                equipped=equipped,
+                equipped_after=equipped,
                 game_state=get_game_state(),
+                adhd_buster=self.blocker.adhd_buster,
             )
             dialog.exec()
             

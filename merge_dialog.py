@@ -5,6 +5,7 @@ Professional merge UI with visual feedback, animations, and comprehensive inform
 """
 
 import random
+from copy import deepcopy
 from uuid import uuid4
 from datetime import datetime
 from typing import Optional
@@ -12,6 +13,7 @@ from PySide6 import QtWidgets, QtCore, QtGui
 
 # Import reusable lottery animation components
 from lottery_animation import LotteryRollDialog, LotterySliderWidget, MergeTwoStageLotteryDialog
+from styled_dialog import DialogScrollArea, ScrollableDialog
 
 try:
     from gamification import (
@@ -855,7 +857,7 @@ class ResultPreviewWidget(QtWidgets.QWidget):
             return "#666666"
 
 
-class LuckyMergeDialog(QtWidgets.QDialog):
+class LuckyMergeDialog(ScrollableDialog):
     """
     Industry-standard merge dialog with visual feedback and comprehensive UX.
     
@@ -1037,16 +1039,16 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         self.setAttribute(QtCore.Qt.WA_TranslucentBackground)
         self._drag_pos = None
         
-        # Size constraints - fixed width to prevent resize when boost checkbox changes content
-        self.setFixedWidth(680)
+        # Keep a stable width for the controls as options are toggled.
+        self.setMinimumWidth(680)
+        self.setMaximumWidth(680)
         self.setMinimumHeight(500)
         self.setMaximumHeight(1200)  # Allow taller dialog to show full content
         
-        # Load saved geometry
+        self._build_ui()
+
         from lottery_animation import load_dialog_geometry
         load_dialog_geometry(self, "LuckyMergeDialog", QtCore.QSize(680, 650))
-        
-        self._build_ui()
     
     def _build_ui(self):
         """Build the complete merge dialog UI with styled frameless design."""
@@ -1149,11 +1151,14 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         
         frame_layout.addWidget(self._header_frame)
         
-        # Scroll area for content
-        self._scroll_area = QtWidgets.QScrollArea()
-        self._scroll_area.setWidgetResizable(True)
-        self._scroll_area.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
-        self._scroll_area.setVerticalScrollBarPolicy(QtCore.Qt.ScrollBarAsNeeded)
+        content_widget = QtWidgets.QWidget()
+        content_widget.setStyleSheet("background: transparent;")
+        main_layout = QtWidgets.QVBoxLayout(content_widget)
+        main_layout.setSpacing(12)
+        main_layout.setContentsMargins(20, 15, 20, 15)
+
+        self._scroll_area = DialogScrollArea(content_widget)
+        self._dialog_scroll_area = self._scroll_area
         self._scroll_area.setStyleSheet("""
             QScrollArea {
                 border: none;
@@ -1176,13 +1181,6 @@ class LuckyMergeDialog(QtWidgets.QDialog):
                 height: 0px;
             }
         """)
-        
-        # Content widget inside scroll area
-        content_widget = QtWidgets.QWidget()
-        content_widget.setStyleSheet("background: transparent;")
-        main_layout = QtWidgets.QVBoxLayout(content_widget)
-        main_layout.setSpacing(12)
-        main_layout.setContentsMargins(20, 15, 20, 15)
         
         # Subtitle with cost info
         original_cost = COIN_COSTS.get("merge_base", 50)
@@ -1270,7 +1268,6 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         main_layout.addWidget(button_box)
         
         # Add content widget to scroll area
-        self._scroll_area.setWidget(content_widget)
         frame_layout.addWidget(self._scroll_area, 1)  # Stretch to fill
         
         # Set dialog style for transparent background
@@ -1294,46 +1291,6 @@ class LuckyMergeDialog(QtWidgets.QDialog):
             }
         """)
         
-        # Auto-size dialog to fit content (up to screen height)
-        QtCore.QTimer.singleShot(0, self._auto_size_to_content)
-    
-    def _auto_size_to_content(self):
-        """Resize dialog to show all content initially (limited by screen height)."""
-        # Get screen geometry
-        screen = QtWidgets.QApplication.primaryScreen()
-        if screen:
-            screen_rect = screen.availableGeometry()
-            max_height = screen_rect.height() - 80  # Leave some margin
-        else:
-            max_height = 1000
-        
-        # Force layout to calculate proper sizes
-        self.layout().activate()
-        QtWidgets.QApplication.processEvents()
-        
-        # Calculate actual content height from scroll area's content widget
-        content_height = 0
-        if hasattr(self, '_scroll_area') and self._scroll_area.widget():
-            content_widget = self._scroll_area.widget()
-            content_widget.layout().activate()
-            content_height = content_widget.sizeHint().height()
-        
-        # Add header height + margins + frame padding
-        header_height = 0
-        if hasattr(self, '_header_frame'):
-            header_height = self._header_frame.sizeHint().height()
-        
-        # Total height: content + header + margins (20 top/bottom content + 15 frame margin each side)
-        ideal_height = content_height + header_height + 50
-        
-        # Clamp to screen limits
-        final_height = min(ideal_height, max_height, self.maximumHeight())
-        final_height = max(final_height, self.minimumHeight())
-        
-        # Resize keeping width
-        current_size = self.size()
-        self.resize(current_size.width(), final_height)
-    
     # ========================================================================
     # Dragging & Geometry Persistence
     # ========================================================================
@@ -2265,7 +2222,7 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         next_color = ITEM_RARITIES.get(next_rarity, {}).get("color", "#fff")
         
         # Create custom dialog
-        dialog = QtWidgets.QDialog(self)
+        dialog = ScrollableDialog(self)
         dialog.setWindowTitle("🎉 SUCCESS - Push Your Luck?")
         dialog.setModal(True)
         dialog.setMinimumWidth(500)
@@ -2693,14 +2650,14 @@ class LuckyMergeDialog(QtWidgets.QDialog):
 
     def _show_item_saved_dialog(self, saved_item: dict, save_chance: float, is_exceptional: bool, save_roll: float):
         """Show dialog when Blank Parchment saves the item from gamble failure."""
-        from PySide6.QtWidgets import QDialog, QVBoxLayout, QLabel, QPushButton, QHBoxLayout
+        from PySide6.QtWidgets import QVBoxLayout, QLabel, QPushButton, QHBoxLayout
         
         rarity = _canonical_rarity_name(saved_item.get("rarity", "Common"))
         name = saved_item.get("name", "Unknown Item")
         power = saved_item.get("power", 0)
         rarity_color = ITEM_RARITIES.get(rarity, {}).get("color", "#9e9e9e")
         
-        dialog = QDialog(self)
+        dialog = ScrollableDialog(self)
         dialog.setWindowTitle("📜 ITEM SAVED!")
         dialog.setModal(True)
         dialog.setMinimumWidth(350)
@@ -2852,7 +2809,7 @@ class LuckyMergeDialog(QtWidgets.QDialog):
             extra_msgs.append(f"🔩 +{scrap_earned} scrap (leftovers)")
         
         # Get currently equipped items for comparison
-        equipped = self.adhd_buster.get("equipped", {})
+        equipped = deepcopy(self.adhd_buster.get("equipped", {}))
         
         # Show ItemRewardDialog with comparison
         dialog = ItemRewardDialog(
@@ -2861,10 +2818,12 @@ class LuckyMergeDialog(QtWidgets.QDialog):
             header_emoji="🎉",
             source_label="✨ Success! ✨",
             items_earned=[result_item],
-            equipped=equipped,  # Compare against currently equipped
+            equipped=equipped,
+            equipped_after=equipped,
             coins_earned=0,
             extra_messages=extra_msgs,
-            adhd_buster=self.adhd_buster,  # For themed slot names
+            game_state=self.game_state,
+            adhd_buster=self.adhd_buster,
         )
         dialog.exec_()
     
@@ -2910,7 +2869,7 @@ class LuckyMergeDialog(QtWidgets.QDialog):
         self.near_miss_claimed = False
         self.salvage_requested = False
         
-        msg = QtWidgets.QDialog(self)
+        msg = ScrollableDialog(self)
         msg.setWindowTitle("💔 Merge Failed")
         msg.setMinimumWidth(450)
         
@@ -3198,7 +3157,7 @@ class LuckyMergeDialog(QtWidgets.QDialog):
             item_slot = saved_item.get("slot", "Unknown")
             
             # Create styled dialog
-            salvage_dialog = QtWidgets.QDialog(self)
+            salvage_dialog = ScrollableDialog(self)
             salvage_dialog.setWindowTitle("🎁 Item Salvaged!")
             salvage_dialog.setModal(True)
             salvage_dialog.setMinimumWidth(400)

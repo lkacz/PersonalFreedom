@@ -488,7 +488,7 @@ EMPTY_LANDSCAPE_SVGS = [
     "_empty_shrub.svg",       # Berry bush cluster
 ]
 
-# The backdrop advances with finished building levels across the city.
+# The city panorama advances with finished building levels.
 CITY_LANDSCAPES = (
     (9, "_landscape_lanterns.svg"),
     (3, "_landscape_golden_hour.svg"),
@@ -531,6 +531,17 @@ class CityCell(QtWidgets.QFrame):
         # Fixed size like entitidex EntityCard (128 SVG + padding)
         self.setFixedSize(140, 140)
         self.setCursor(QtCore.Qt.PointingHandCursor)
+        self.setStyleSheet("""
+            CityCell {
+                background: palette(base);
+                border: 1px solid palette(mid);
+                border-radius: 9px;
+            }
+            CityCell:hover {
+                background: palette(alternate-base);
+                border-color: palette(highlight);
+            }
+        """)
         
         self._setup_ui()
         if show_empty_art:
@@ -543,7 +554,7 @@ class CityCell(QtWidgets.QFrame):
         This matches the working preview_city_animated.py approach.
         """
         layout = QtWidgets.QVBoxLayout(self)
-        layout.setContentsMargins(6, 6, 6, 6)
+        layout.setContentsMargins(5, 5, 5, 5)
         layout.setSpacing(2)
         
         # Static icon label (for empty, placed, building states)
@@ -597,23 +608,6 @@ class CityCell(QtWidgets.QFrame):
         with subtle animations. The landscape is deterministically selected based on
         cell position so it stays consistent across refreshes.
         """
-        # Minimal styling - let the animated SVG be the focus, subtle hover highlight
-        self.setStyleSheet("""
-            CityCell {
-                background: transparent;
-                border: none;
-                border-radius: 12px;
-            }
-            CityCell:hover {
-                background: qradialgradient(
-                    cx: 0.5, cy: 0.5, radius: 0.9,
-                    stop: 0 rgba(150, 200, 150, 0.25),
-                    stop: 0.6 rgba(120, 180, 120, 0.12),
-                    stop: 1 transparent
-                );
-            }
-        """)
-        
         # Select landscape based on cell position (deterministic)
         landscape_index = (self.row * 7 + self.col * 3) % len(EMPTY_LANDSCAPE_SVGS)
         landscape_svg = CITY_ICONS_PATH / EMPTY_LANDSCAPE_SVGS[landscape_index]
@@ -652,24 +646,6 @@ class CityCell(QtWidgets.QFrame):
         # Show static icon label
         self.icon_label.show()
         
-        self.setStyleSheet("""
-            CityCell {
-                background: qradialgradient(
-                    cx: 0.5, cy: 0.5, radius: 0.7,
-                    stop: 0 palette(alternate-base),
-                    stop: 1 palette(window)
-                );
-                border: none;
-                border-radius: 12px;
-            }
-            CityCell:hover {
-                background: qradialgradient(
-                    cx: 0.5, cy: 0.5, radius: 0.7,
-                    stop: 0 palette(button),
-                    stop: 1 palette(alternate-base)
-                );
-            }
-        """)
         # Use locked icon - shows padlock - native 128px scale
         locked_svg = CITY_ICONS_PATH / "_locked.svg"
         pixmap = _get_svg_pixmap(locked_svg, 128, device_pixel_ratio=self.icon_label.devicePixelRatioF())
@@ -681,75 +657,6 @@ class CityCell(QtWidgets.QFrame):
             self.icon_label.setStyleSheet("font-size: 32px; color: palette(placeholder-text); background: transparent;")
         self.progress_bar.hide()
         self.level_badge.hide()
-    
-    def _apply_building_style(self, status: str):
-        """Style for cell with building - minimal styling to let SVG shine."""
-        if status == CellStatus.COMPLETE.value:
-            # Completed building - subtle golden glow, no border
-            self.setStyleSheet("""
-                CityCell {
-                    background: qradialgradient(
-                        cx: 0.5, cy: 0.5, radius: 0.9,
-                        stop: 0 rgba(255, 215, 0, 0.15),
-                        stop: 0.5 rgba(255, 215, 0, 0.08),
-                        stop: 1 transparent
-                    );
-                    border: none;
-                    border-radius: 12px;
-                }
-                CityCell:hover {
-                    background: qradialgradient(
-                        cx: 0.5, cy: 0.5, radius: 0.9,
-                        stop: 0 rgba(255, 235, 59, 0.25),
-                        stop: 0.5 rgba(255, 235, 59, 0.12),
-                        stop: 1 transparent
-                    );
-                }
-            """)
-        elif status == CellStatus.BUILDING.value:
-            # Under construction - subtle orange glow, no border
-            self.setStyleSheet("""
-                CityCell {
-                    background: qradialgradient(
-                        cx: 0.5, cy: 0.5, radius: 0.9,
-                        stop: 0 rgba(255, 167, 38, 0.2),
-                        stop: 0.5 rgba(255, 167, 38, 0.1),
-                        stop: 1 transparent
-                    );
-                    border: none;
-                    border-radius: 12px;
-                }
-                CityCell:hover {
-                    background: qradialgradient(
-                        cx: 0.5, cy: 0.5, radius: 0.9,
-                        stop: 0 rgba(255, 183, 77, 0.3),
-                        stop: 0.5 rgba(255, 183, 77, 0.15),
-                        stop: 1 transparent
-                    );
-                }
-            """)
-        else:
-            # Placed but not started - subtle foundation glow
-            self.setStyleSheet("""
-                CityCell {
-                    background: qradialgradient(
-                        cx: 0.5, cy: 0.5, radius: 0.9,
-                        stop: 0 rgba(120, 144, 156, 0.2),
-                        stop: 0.5 rgba(120, 144, 156, 0.1),
-                        stop: 1 transparent
-                    );
-                    border: none;
-                    border-radius: 12px;
-                }
-                CityCell:hover {
-                    background: qradialgradient(
-                        cx: 0.5, cy: 0.5, radius: 0.9,
-                        stop: 0 rgba(144, 164, 174, 0.3),
-                        stop: 0.5 rgba(144, 164, 174, 0.15),
-                        stop: 1 transparent
-                    );
-                }
-            """)
     
     def set_cell_state(self, cell_state: Optional[Dict], building_def: Optional[Dict] = None, adhd_buster: Optional[Dict] = None, locked: bool = False):
         """Update cell to reflect current state.
@@ -825,9 +732,6 @@ class CityCell(QtWidgets.QFrame):
         
         # Only rebuild display if state changed
         if state_changed:
-            # Apply status-based style
-            self._apply_building_style(status)
-            
             # Handle building display based on status
             if building_id:
                 svg_path = _get_building_svg_path(building_id, level, animated=HAS_WEBENGINE)
@@ -1044,8 +948,50 @@ class CityCell(QtWidgets.QFrame):
 # CITY GRID WIDGET
 # ============================================================================
 
+class _CityLandscape(QtWidgets.QWidget):
+    """Render the panorama at its natural proportions."""
+
+    def __init__(self, parent: QtWidgets.QWidget):
+        super().__init__(parent)
+        self._renderer = QSvgRenderer(self)
+        self.setAccessibleName("City landscape")
+        policy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Preferred)
+        policy.setHeightForWidth(True)
+        self.setSizePolicy(policy)
+
+    def load(self, path: Path) -> None:
+        self._renderer.load(str(path))
+        self._renderer.setAspectRatioMode(QtCore.Qt.KeepAspectRatio)
+        self.setMaximumSize(self.sizeHint())
+        self.updateGeometry()
+        self.update()
+
+    def sizeHint(self) -> QtCore.QSize:
+        return self._renderer.defaultSize().expandedTo(QtCore.QSize(0, 0))
+
+    def heightForWidth(self, width: int) -> int:
+        size = self.sizeHint()
+        return round(min(width, size.width()) * size.height() / size.width()) if size.width() > 0 else 0
+
+    def paintEvent(self, event: QtGui.QPaintEvent) -> None:
+        if not self._renderer.isValid():
+            return
+
+        size = QtCore.QSizeF(self.sizeHint())
+        size.scale(QtCore.QSizeF(self.size()), QtCore.Qt.KeepAspectRatio)
+        bounds = QtCore.QRectF(QtCore.QPointF(), size)
+        bounds.moveCenter(QtCore.QRectF(self.rect()).center())
+        clip = QtGui.QPainterPath()
+        clip.addRoundedRect(bounds, 12, 12)
+        painter = QtGui.QPainter(self)
+        painter.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing)
+        painter.setClipPath(clip)
+        self._renderer.render(painter, bounds)
+        painter.end()
+
+
 class CityGrid(QtWidgets.QFrame):
-    """City building slots set against a landscape that grows with the city."""
+    """City panorama and a scrollable row of building plots."""
     
     cell_clicked = QtCore.Signal(int, int)  # row, col
     
@@ -1053,10 +999,7 @@ class CityGrid(QtWidgets.QFrame):
         super().__init__(parent)
         self.cells: list[list[CityCell]] = []
         self._adhd_buster: Optional[Dict] = None  # Stored for synergy calculations
-        self._landscape_renderer = QSvgRenderer(self)
         self._landscape_filename = None
-        self.setMinimumHeight(198)
-        self._apply_simple_style()
         self._setup_ui()
         self._update_landscape([])
 
@@ -1076,50 +1019,43 @@ class CityGrid(QtWidgets.QFrame):
         filename = next(name for threshold, name in CITY_LANDSCAPES if completed_levels >= threshold)
         if filename != self._landscape_filename:
             self._landscape_filename = filename
-            self._landscape_renderer.load(str(CITY_ICONS_PATH / filename))
-            self.update()
-
-    def paintEvent(self, event: QtGui.QPaintEvent) -> None:
-        super().paintEvent(event)
-        if not self._landscape_renderer.isValid():
-            return
-
-        bounds = QtCore.QRectF(self.rect())
-        clip = QtGui.QPainterPath()
-        clip.addRoundedRect(bounds, 12, 12)
-        painter = QtGui.QPainter(self)
-        painter.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing)
-        painter.setClipPath(clip)
-        self._landscape_renderer.render(painter, bounds)
-        painter.end()
-
-    def _apply_simple_style(self):
-        """Apply minimal transparent background."""
-        self.setStyleSheet("""
-            CityGrid {
-                background: transparent;
-                border: none;
-            }
-        """)
+            self._landscape_view.load(CITY_ICONS_PATH / filename)
     
     def _setup_ui(self):
-        """Create the horizontal row of cells."""
-        layout = QtWidgets.QHBoxLayout(self)
-        layout.setSpacing(4)
-        layout.setContentsMargins(10, 44, 10, 14)
-        layout.setAlignment(QtCore.Qt.AlignHCenter | QtCore.Qt.AlignBottom)
-        
+        layout = QtWidgets.QVBoxLayout(self)
+        layout.setSpacing(12)
+        layout.setContentsMargins(0, 0, 0, 0)
+        self._landscape_view = _CityLandscape(self)
+        layout.addWidget(self._landscape_view, alignment=QtCore.Qt.AlignHCenter | QtCore.Qt.AlignTop)
+
+        self._plots_scroll = QtWidgets.QScrollArea(self)
+        self._plots_scroll.setFrameShape(QtWidgets.QFrame.NoFrame)
+        self._plots_scroll.setVerticalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
+        self._plots_scroll.setWidgetResizable(True)
+        self._plots_scroll.viewport().setBackgroundRole(QtGui.QPalette.Window)
+        self._plots_scroll.setAccessibleName("City building plots")
+        layout.addWidget(self._plots_scroll)
+
+        plots = QtWidgets.QWidget()
+        plot_layout = QtWidgets.QHBoxLayout(plots)
+        plot_layout.setSpacing(8)
+        plot_layout.setContentsMargins(2, 0, 2, 2)
+        plot_layout.setAlignment(QtCore.Qt.AlignHCenter | QtCore.Qt.AlignTop)
         cols = GRID_COLS if CITY_AVAILABLE else 10
-        
-        # Single row of cells
         row_cells = []
         for col in range(cols):
-            cell = CityCell(0, col, show_empty_art=False)
+            cell = CityCell(0, col, plots, show_empty_art=False)
             cell.clicked.connect(self._on_cell_clicked)
-            layout.addWidget(cell)
+            plot_layout.addWidget(cell)
             cell.hide()
             row_cells.append(cell)
         self.cells.append(row_cells)
+
+        self._plots_scroll.setWidget(plots)
+        plots.setAutoFillBackground(False)
+        scroll_height = self._plots_scroll.horizontalScrollBar().sizeHint().height()
+        self._plots_scroll.setFixedHeight(row_cells[0].height() + 2 + scroll_height)
+        self._plots_scroll.hide()
     
     def _on_cell_clicked(self, row: int, col: int):
         self.cell_clicked.emit(row, col)
@@ -1137,6 +1073,7 @@ class CityGrid(QtWidgets.QFrame):
         from gamification import get_level_from_xp
         player_level = get_level_from_xp(adhd_buster.get("total_xp", 0))[0] if adhd_buster else 1
         max_slots = get_max_building_slots(player_level)
+        self._plots_scroll.setVisible(max_slots > 0)
         
         # Track slot index (0-based) across the grid
         slot_index = 0

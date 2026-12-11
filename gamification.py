@@ -90,7 +90,7 @@ COIN_COSTS = {
     "optimize_gear": 10,        # Cost to auto-equip best gear
     
     # Story System
-    "story_unlock": 100,        # Cost to unlock a new story (Underdog is free)
+    "story_unlock": 10,         # Cost to unlock a new story (Underdog is free)
     
     # Future coin sinks (placeholder for scalability)
     # "reroll_item_stats": 25,  # Reroll an item's power/options

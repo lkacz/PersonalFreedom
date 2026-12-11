@@ -748,16 +748,18 @@ def test_city_landscape_starts_sunny_and_tracks_finished_building_levels(qtbot, 
     city = create_default_city_data()
     view = city_tab.CityGrid()
     qtbot.addWidget(view)
-    view.resize(960, 198)
+    view.resize(960, 390)
     view.update_grid(city)
     view.show()
 
     def sky_color():
-        return view.grab().toImage().pixelColor(480, 15)
+        panorama = view._landscape_view.grab().toImage()
+        return panorama.pixelColor(panorama.width() // 2, 15)
 
     daylight = sky_color()
     assert daylight.blue() > daylight.red()
     assert all(not cell.isVisible() for cell in view.cells[0])
+    assert not view._plots_scroll.isVisible()
 
     player_data = {"total_xp": get_xp_for_level(6)}
     forge = create_cell_state("forge")
@@ -778,6 +780,39 @@ def test_city_landscape_starts_sunny_and_tracks_finished_building_levels(qtbot, 
         city["grid"][0][column] = building
     view.update_grid(city, player_data)
     assert sky_color() not in (daylight, golden_hour)
+
+
+def test_city_plots_stay_below_an_undistorted_panorama_as_the_window_resizes(qtbot, monkeypatch):
+    from city_tab import CityGrid
+    from gamification import get_xp_for_level
+
+    monkeypatch.setattr("city_tab.HAS_WEBENGINE", False)
+    view = CityGrid()
+    qtbot.addWidget(view)
+    all_slots_unlocked = {"total_xp": get_xp_for_level(max(BUILDING_SLOT_UNLOCKS))}
+    view.update_grid(create_default_city_data(), all_slots_unlocked)
+    view.resize(600, 400)
+    view.show()
+
+    panorama = view._landscape_view
+    plots = view._plots_scroll
+    scrollbar = plots.horizontalScrollBar()
+    qtbot.waitUntil(lambda: scrollbar.maximum() > 0)
+    assert abs(panorama.height() - panorama.width() * 198 / 960) <= 1
+    assert panorama.geometry().bottom() < plots.geometry().top()
+
+    scrollbar.setValue(scrollbar.maximum())
+    last_plot = view.cells[0][-1]
+    top_left = last_plot.mapTo(plots.viewport(), last_plot.rect().topLeft())
+    bottom_right = last_plot.mapTo(plots.viewport(), last_plot.rect().bottomRight())
+    assert plots.viewport().rect().contains(top_left)
+    assert plots.viewport().rect().contains(bottom_right)
+
+    view.resize(1600, 400)
+    qtbot.waitUntil(lambda: scrollbar.maximum() == 0)
+    assert panorama.width() == 960
+    assert panorama.height() == 198
+    assert panorama.geometry().bottom() < plots.geometry().top()
 
 
 if __name__ == "__main__":

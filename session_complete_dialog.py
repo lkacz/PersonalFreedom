@@ -56,6 +56,7 @@ class SessionCompleteDialog(StyledDialog):
     
     def _build_content(self, layout: QtWidgets.QVBoxLayout):
         """Build the complete dialog content."""
+        layout.setSpacing(12)
         # Motivational message
         message = self._get_motivational_message()
         message_label = QtWidgets.QLabel(message)
@@ -63,8 +64,8 @@ class SessionCompleteDialog(StyledDialog):
         message_label.setWordWrap(True)
         message_label.setStyleSheet("""
             font-size: 13px;
-            color: #888888;
-            padding: 0 10px 10px 10px;
+            color: palette(placeholder-text);
+            padding: 0 10px 4px 10px;
         """)
         layout.addWidget(message_label)
         
@@ -79,8 +80,8 @@ class SessionCompleteDialog(StyledDialog):
         time_label.setStyleSheet("""
             font-size: 56px;
             font-weight: bold;
-            color: #4CAF50;
-            padding: 15px;
+            color: palette(highlight);
+            padding: 8px;
         """)
         layout.addWidget(time_label)
         
@@ -99,7 +100,7 @@ class SessionCompleteDialog(StyledDialog):
         
         # Quick actions section
         actions_label = QtWidgets.QLabel("What's next?")
-        actions_label.setStyleSheet("font-weight: bold; font-size: 13px; color: #FFD700;")
+        actions_label.setStyleSheet("font-weight: bold; font-size: 13px; color: palette(link-visited);")
         layout.addWidget(actions_label)
         
         quick_actions = self._build_quick_actions()
@@ -117,7 +118,7 @@ class SessionCompleteDialog(StyledDialog):
         """Add a styled separator line."""
         line = QtWidgets.QFrame()
         line.setFrameShape(QtWidgets.QFrame.HLine)
-        line.setStyleSheet("background-color: #333344; max-height: 1px;")
+        line.setStyleSheet("background-color: palette(mid); max-height: 1px;")
         layout.addWidget(line)
     
     def _build_stats_widget(self) -> QtWidgets.QWidget:
@@ -155,11 +156,11 @@ class SessionCompleteDialog(StyledDialog):
             text_layout.setContentsMargins(0, 0, 0, 0)
             
             label_widget = QtWidgets.QLabel(label)
-            label_widget.setStyleSheet("color: #888888; font-size: 11px;")
+            label_widget.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
             text_layout.addWidget(label_widget)
             
             value_widget = QtWidgets.QLabel(value)
-            value_widget.setStyleSheet("font-weight: bold; font-size: 14px; color: #E0E0E0;")
+            value_widget.setStyleSheet("font-weight: bold; font-size: 14px; color: palette(window-text);")
             text_layout.addWidget(value_widget)
             
             grid_layout.addWidget(text_widget, row, col + 1)
@@ -175,16 +176,17 @@ class SessionCompleteDialog(StyledDialog):
         
         # Title
         title = QtWidgets.QLabel("🎁 Rewards Earned")
-        title.setStyleSheet("font-weight: bold; font-size: 14px; color: #FFD700;")
+        title.setStyleSheet("font-weight: bold; font-size: 14px; color: palette(link-visited);")
         layout.addWidget(title)
         
         # Rewards container
         rewards_box = QtWidgets.QWidget()
+        rewards_box.setObjectName("sessionRewards")
         rewards_box.setStyleSheet("""
-            QWidget {
-                background-color: rgba(26, 26, 46, 0.7);
+            QWidget#sessionRewards {
+                background-color: palette(base);
+                border: 1px solid palette(mid);
                 border-radius: 8px;
-                padding: 12px;
             }
         """)
         rewards_layout = QtWidgets.QVBoxLayout(rewards_box)
@@ -199,7 +201,7 @@ class SessionCompleteDialog(StyledDialog):
                 xp_label = QtWidgets.QLabel(f"✨ +{self.rewards['xp']} XP ({base_xp} + 📚 Library {city_xp_bonus})")
             else:
                 xp_label = QtWidgets.QLabel(f"✨ +{self.rewards['xp']} XP")
-            xp_label.setStyleSheet("color: #9c27b0; font-weight: bold; font-size: 13px;")
+            xp_label.setStyleSheet("color: palette(link); font-weight: bold; font-size: 13px;")
             rewards_layout.addWidget(xp_label)
         
         # Coins with Royal Mint breakdown
@@ -210,13 +212,13 @@ class SessionCompleteDialog(StyledDialog):
                 coins_label = QtWidgets.QLabel(f"🪙 +{self.rewards['coins']} Coins ({base_coins} + 🏛️ Royal Mint {city_mint_coins})")
             else:
                 coins_label = QtWidgets.QLabel(f"🪙 +{self.rewards['coins']} Coins")
-            coins_label.setStyleSheet("color: #ff9800; font-weight: bold; font-size: 13px;")
+            coins_label.setStyleSheet("color: palette(link-visited); font-weight: bold; font-size: 13px;")
             rewards_layout.addWidget(coins_label)
         
         # Items - just show teaser, lottery animation will reveal the actual item
         if self.rewards.get("items"):
             item_label = QtWidgets.QLabel("🎁 Item incoming... (lottery next!)")
-            item_label.setStyleSheet("color: #FFD700; font-weight: bold; font-size: 13px; font-style: italic;")
+            item_label.setStyleSheet("color: palette(link-visited); font-weight: bold; font-size: 13px; font-style: italic;")
             rewards_layout.addWidget(item_label)
         
         # Streak (with entity perk save notification)
@@ -225,14 +227,14 @@ class SessionCompleteDialog(StyledDialog):
             if self.rewards.get("entity_streak_saved"):
                 # Streak was saved by Compass Rose perk!
                 streak_label = QtWidgets.QLabel(f"🔥 Streak SAVED: {streak_count} days")
-                streak_label.setStyleSheet("color: #f44336; font-weight: bold; font-size: 13px;")
+                streak_label.setStyleSheet("color: palette(link-visited); font-weight: bold; font-size: 13px;")
                 rewards_layout.addWidget(streak_label)
                 save_note = QtWidgets.QLabel("  ✨ Brass Compass protected your streak!")
-                save_note.setStyleSheet("color: #7FDBFF; font-size: 11px; font-style: italic;")
+                save_note.setStyleSheet("color: palette(link); font-size: 11px; font-style: italic;")
                 rewards_layout.addWidget(save_note)
             else:
                 streak_label = QtWidgets.QLabel(f"🔥 Streak: {streak_count} days")
-                streak_label.setStyleSheet("color: #f44336; font-weight: bold; font-size: 13px;")
+                streak_label.setStyleSheet("color: palette(link-visited); font-weight: bold; font-size: 13px;")
                 rewards_layout.addWidget(streak_label)
         
         # City construction contribution preview
@@ -247,12 +249,12 @@ class SessionCompleteDialog(StyledDialog):
                 construction_label = QtWidgets.QLabel(
                     f"🏗️ +{focus_earned} Focus → {building_name} ({current_progress:.0f}%)"
                 )
-                construction_label.setStyleSheet("color: #7FDBFF; font-weight: bold; font-size: 13px;")
+                construction_label.setStyleSheet("color: palette(link); font-weight: bold; font-size: 13px;")
             elif mins_needed > 0:
                 construction_label = QtWidgets.QLabel(
                     f"🏗️ {mins_needed} more min → +1 Focus for {building_name}"
                 )
-                construction_label.setStyleSheet("color: #888888; font-size: 12px;")
+                construction_label.setStyleSheet("color: palette(placeholder-text); font-size: 12px;")
             else:
                 construction_label = None
             
@@ -263,27 +265,29 @@ class SessionCompleteDialog(StyledDialog):
         entity_perks = self.rewards.get("entity_perks_applied", [])
         if entity_perks:
             perks_label = QtWidgets.QLabel("🐾 Entity Perks Active:")
-            perks_label.setStyleSheet("color: #7FDBFF; font-weight: bold; font-size: 11px; margin-top: 6px;")
+            perks_label.setStyleSheet("color: palette(link); font-weight: bold; font-size: 11px; margin-top: 6px;")
             rewards_layout.addWidget(perks_label)
             
             for perk in entity_perks[:3]:  # Show max 3 perks to avoid clutter
                 perk_text = perk.get("description", "Entity Bonus")
                 perk_item = QtWidgets.QLabel(f"  • {perk_text}")
-                perk_item.setStyleSheet("color: #888; font-size: 10px;")
+                perk_item.setStyleSheet("color: palette(window-text); font-size: 11px;")
                 rewards_layout.addWidget(perk_item)
             
             if len(entity_perks) > 3:
                 more_label = QtWidgets.QLabel(f"  ...and {len(entity_perks) - 3} more bonuses")
-                more_label.setStyleSheet("color: #666; font-size: 9px; font-style: italic;")
+                more_label.setStyleSheet("color: palette(placeholder-text); font-size: 11px; font-style: italic;")
                 rewards_layout.addWidget(more_label)
         
         # If no rewards, show motivational message
         if not any([self.rewards.get("xp"), self.rewards.get("coins"), 
                    self.rewards.get("items"), self.rewards.get("streak_maintained")]):
             no_rewards = QtWidgets.QLabel("Keep going! Longer sessions unlock more rewards.")
-            no_rewards.setStyleSheet("color: #888888; font-style: italic; font-size: 11px;")
+            no_rewards.setStyleSheet("color: palette(placeholder-text); font-style: italic; font-size: 11px;")
             rewards_layout.addWidget(no_rewards)
         
+        for label in rewards_box.findChildren(QtWidgets.QLabel):
+            label.setWordWrap(True)
         layout.addWidget(rewards_box)
         return container
     

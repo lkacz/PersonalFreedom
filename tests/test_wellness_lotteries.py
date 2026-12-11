@@ -157,7 +157,8 @@ def test_overnight_hydration_streak_is_paid_once_and_opt_out_skips_lottery(profi
     profile.water_entries = [{"date": "2026-01-01", "glasses": 5}, {"date": "2026-01-02", "glasses": 5},
                              {"date": "2026-01-03", "time": "21:00", "glasses": 4}]
     rolls = Mock()
-    monkeypatch.setattr(animations.WaterLotteryDialog, "exec", rolls)
+    # PySide inspects QDialog subclasses while registering slots. Keep exec a method.
+    monkeypatch.setattr(animations.WaterLotteryDialog, "exec", lambda _: rolls())
     monkeypatch.setattr(animations.WaterLotteryDialog, "get_results", lambda _: (False, None, None, 0))
     ui.HydrationTab._log_water(tab)
     Clock.instant = datetime(2026, 1, 4, 2, 10)

@@ -10,6 +10,8 @@ Features:
 - Draggable by header
 """
 
+from copy import deepcopy
+
 from PySide6 import QtWidgets, QtCore, QtGui
 from typing import Optional
 
@@ -31,7 +33,124 @@ class NoScrollComboBox(QtWidgets.QComboBox):
         event.ignore()
 
 
-class StyledDialog(QtWidgets.QDialog):
+class DialogScrollArea(QtWidgets.QScrollArea):
+    """Use the body layout's size hints instead of QScrollArea's default viewport size."""
+
+    def __init__(self, content: QtWidgets.QWidget):
+        super().__init__()
+        self.setFrameShape(QtWidgets.QFrame.NoFrame)
+        self.setWidgetResizable(True)
+        self.setWidget(content)
+        self.viewport().setAutoFillBackground(False)
+        content.setAutoFillBackground(False)
+        policy = self.sizePolicy()
+        policy.setHeightForWidth(True)
+        self.setSizePolicy(policy)
+
+    def sizeHint(self) -> QtCore.QSize:
+        return self.widget().sizeHint()
+
+    def heightForWidth(self, width: int) -> int:
+        content_layout = self.widget().layout()
+        if content_layout.hasHeightForWidth():
+            return content_layout.totalHeightForWidth(width)
+        return self.sizeHint().height()
+
+
+class ScrollableDialog(QtWidgets.QDialog):
+    """Fit a dialog's layout to the available screen and scroll overflowing content."""
+
+    def __init__(self, parent: Optional[QtWidgets.QWidget] = None):
+        super().__init__(parent)
+        self._dialog_scroll_area = None
+        self._requested_size_limits = None
+
+    def setVisible(self, visible: bool) -> None:
+        opening = visible and not self.isVisible() and self.layout() is not None
+        screen_rect = None
+        if opening:
+            if self._dialog_scroll_area is None:
+                # Move the existing layout with its widgets into the scroll viewport.
+                focused_widget = self.focusWidget()
+                content = QtWidgets.QWidget()
+                content.setLayout(self.layout())
+                self._dialog_scroll_area = DialogScrollArea(content)
+                outer_layout = QtWidgets.QVBoxLayout(self)
+                outer_layout.setContentsMargins(0, 0, 0, 0)
+                outer_layout.addWidget(self._dialog_scroll_area)
+                if focused_widget is not None:
+                    focused_widget.setFocus()
+            if not self.isFullScreen() and not self.isMaximized():
+                screen_rect = self._fit_to_screen()
+        super().setVisible(visible)
+        if screen_rect is not None:
+            self._keep_on_screen(screen_rect)
+
+    @QtCore.Slot()
+    def grow_to_content(self) -> None:
+        """Expand the visible dialog after a result is revealed."""
+        if self._dialog_scroll_area is None or not self.isVisible() or self.isFullScreen() or self.isMaximized():
+            return
+        screen_rect = self._fit_to_screen(preserve_width=True)
+        if screen_rect is not None:
+            self._keep_on_screen(screen_rect)
+
+    def _keep_on_screen(self, screen_rect: QtCore.QRect) -> None:
+        frame = self.frameGeometry()
+        x = max(screen_rect.left(), min(frame.left(), screen_rect.right() - frame.width() + 1))
+        y = max(screen_rect.top(), min(frame.top(), screen_rect.bottom() - frame.height() + 1))
+        if frame.topLeft() != QtCore.QPoint(x, y):
+            self.move(x, y)
+
+    def _fit_to_screen(self, *, preserve_width: bool = False) -> Optional[QtCore.QRect]:
+        self.ensurePolished()
+        parent = self.parentWidget()
+        screen = None
+        if self.testAttribute(QtCore.Qt.WA_Moved):
+            screen = QtGui.QGuiApplication.screenAt(self.frameGeometry().center())
+        if screen is None:
+            screen = parent.screen() if parent else self.screen()
+        if screen is None:
+            return None
+
+        # Leave room for window decorations on dialogs with system title bars.
+        screen_rect = screen.availableGeometry()
+        available = screen_rect.size() - QtCore.QSize(24, 48)
+        if available.isEmpty():
+            return None
+
+        if self._requested_size_limits is None:
+            self._requested_size_limits = self.minimumSize(), self.maximumSize()
+        minimum, maximum = self._requested_size_limits
+
+        layout = self.layout()
+        content = self._dialog_scroll_area.widget()
+        content.layout().activate()
+        self._dialog_scroll_area.updateGeometry()
+        layout.invalidate()
+        layout.activate()
+        frame_width = max(0, self.width() - self._dialog_scroll_area.width())
+        minimum_width = max(content.minimumSizeHint().width() + frame_width, layout.minimumSize().width())
+        width_limit = min(available.width(), max(maximum.width(), minimum_width))
+        height_limit = min(available.height(), maximum.height())
+        requested = self.size() if self.testAttribute(QtCore.Qt.WA_Resized) else minimum
+        hint = layout.sizeHint()
+        width = requested.width() if preserve_width else max(requested.width(), minimum.width(), hint.width())
+        width = min(width, width_limit)
+        content_height = layout.totalHeightForWidth(width) if layout.hasHeightForWidth() else hint.height()
+        if content_height > height_limit and not preserve_width:
+            scrollbar_width = self._dialog_scroll_area.verticalScrollBar().sizeHint().width()
+            width_limit = min(available.width(), max(maximum.width(), minimum_width + scrollbar_width))
+            width = min(width_limit, width + scrollbar_width)
+
+        size_limit = QtCore.QSize(width_limit, height_limit)
+        self.setMinimumSize(minimum.boundedTo(size_limit))
+        self.setMaximumSize(size_limit)
+        self.resize(QtCore.QSize(width, max(content_height, requested.height(), minimum.height())).boundedTo(size_limit))
+        return screen_rect
+
+
+class StyledDialog(ScrollableDialog):
     """Base class for all styled dialogs in the app.
     
     Provides a frameless window with a custom header and application colors.
@@ -100,7 +219,6 @@ class StyledDialog(QtWidgets.QDialog):
                 border-radius: 8px;
                 padding: 8px 20px;
                 font-weight: bold;
-                min-width: 80px;
             }
             QPushButton:hover {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
@@ -175,7 +293,6 @@ class StyledDialog(QtWidgets.QDialog):
                 border: 1px solid palette(mid);
                 border-radius: 6px;
                 padding: 8px;
-                min-width: 100px;
             }
             QComboBox:focus {
                 border: 1px solid palette(highlight);
@@ -376,9 +493,8 @@ class StyledDialog(QtWidgets.QDialog):
             header_text = f"{self._header_icon} {self._title} {self._header_icon}"
         self._header_label = QtWidgets.QLabel(header_text)
         self._header_label.setObjectName("headerLabel")
-        header_layout.addWidget(self._header_label)
-        
-        header_layout.addStretch()
+        self._header_label.setWordWrap(True)
+        header_layout.addWidget(self._header_label, 1)
         
         # Close button (optional)
         if self._closable:
@@ -395,8 +511,9 @@ class StyledDialog(QtWidgets.QDialog):
         self._content_layout = QtWidgets.QVBoxLayout(self._content_widget)
         self._content_layout.setContentsMargins(25, 15, 25, 20)
         self._content_layout.setSpacing(15)
-        frame_layout.addWidget(self._content_widget)
-        
+        self._dialog_scroll_area = DialogScrollArea(self._content_widget)
+        frame_layout.addWidget(self._dialog_scroll_area, 1)
+
         # Build content (override in subclass)
         self._build_content(self._content_layout)
     
@@ -689,8 +806,8 @@ class ItemRewardDialog(StyledDialog):
     """Unified dialog for showing item rewards with comparison to currently equipped gear.
     
     Scalable for 1 or many items. Features:
-    - Visual celebration based on best item rarity
-    - Multi-item support with scroll area
+    - Hero preview with equipment transitions
+    - Gear cards with room for their full details
     - Side-by-side comparison with equipped gear
     - Upgrade detection with "UPGRADE AVAILABLE!" indicator
     - Click-to-equip functionality
@@ -742,14 +859,20 @@ class ItemRewardDialog(StyledDialog):
     ):
         self._source_label = source_label
         self._items_earned = items_earned or []
-        self._equipped = equipped or {}
-        self._equipped_after = equipped_after  # New: what's equipped NOW
+        profile = getattr(game_state, "adhd_buster", None)
+        if profile is None:
+            profile = adhd_buster or {}
+        current_equipped = equipped_after if equipped_after is not None else profile.get("equipped", equipped)
+        self._story_id = get_selected_story(profile) if profile else "warrior"
+        self._equipped_after = deepcopy(current_equipped or {})
+        self._equipped_before = self._equipped_after
+        if equipped is not None and equipped_after is not None:
+            self._equipped_before = deepcopy(equipped)
         self._auto_equipped_slots = set(auto_equipped_slots or [])
         self._coins_earned = coins_earned
         self._extra_messages = extra_messages or []
         self._game_state = game_state
-        self._adhd_buster = adhd_buster  # Fallback for story_id lookup
-        self._equip_buttons = []  # Track equip buttons for refresh
+        self._hero_preview = None
         self._session_minutes = session_minutes
         self._streak_days = streak_days
         self._show_celebration = show_celebration
@@ -761,6 +884,8 @@ class ItemRewardDialog(StyledDialog):
         # Auto-generate title based on best rarity if default
         if title == "🎁 Item Reward!" and self._items_earned:
             title, header_emoji = self._get_dynamic_title()
+        if header_emoji:
+            title = title.removeprefix(f"{header_emoji} ")
         
         super().__init__(parent, title, header_emoji, 480, 700, closable=True)
         
@@ -811,43 +936,30 @@ class ItemRewardDialog(StyledDialog):
     def _build_content(self, layout: QtWidgets.QVBoxLayout) -> None:
         """Build the item reward content with comparisons."""
         
-        # Visual celebration (stars) for single or multi-item
-        if self._show_celebration and self._items_earned:
-            self._add_celebration_visual(layout)
-        
         # Source label if provided
         if self._source_label:
             source_lbl = QtWidgets.QLabel(f"<b>{self._source_label}</b>")
             source_lbl.setAlignment(QtCore.Qt.AlignCenter)
+            source_lbl.setWordWrap(True)
             source_lbl.setProperty("themeRole", "reward")
             source_lbl.setStyleSheet("font-size: 14px;")
             layout.addWidget(source_lbl)
             layout.addSpacing(5)
         
-        # Scroll area for items (scales for 1 or many)
-        scroll = QtWidgets.QScrollArea()
-        scroll.setWidgetResizable(True)
-        # Dynamic height based on item count
-        max_height = min(400, max(200, len(self._items_earned) * 150))
-        scroll.setMaximumHeight(max_height)
-        scroll.setStyleSheet("""
-            QScrollArea { background: transparent; border: none; }
-            QScrollArea > QWidget > QWidget { background: transparent; }
-        """)
-        
-        scroll_widget = QtWidgets.QWidget()
-        scroll_layout = QtWidgets.QVBoxLayout(scroll_widget)
-        scroll_layout.setSpacing(12)
-        scroll_layout.setContentsMargins(5, 5, 5, 5)
-        
-        # Display each item with comparison
-        for item in self._items_earned:
-            item_widget = self._create_item_card(item)
-            scroll_layout.addWidget(item_widget)
-        
-        scroll_layout.addStretch()
-        scroll.setWidget(scroll_widget)
-        layout.addWidget(scroll)
+        if self._items_earned:
+            from hero_reward_preview import HeroRewardPreview
+
+            hero_label = QtWidgets.QLabel("Your hero")
+            hero_label.setAlignment(QtCore.Qt.AlignCenter)
+            hero_label.setStyleSheet("font-weight: bold; color: palette(window-text);")
+            layout.addWidget(hero_label)
+            self._hero_preview = HeroRewardPreview(self._story_id, self._equipped_before, self._equipped_after)
+            layout.addWidget(self._hero_preview)
+
+            self._item_cards = QtWidgets.QVBoxLayout()
+            self._item_cards.setSpacing(12)
+            layout.addLayout(self._item_cards)
+            self._refresh_item_cards()
         
         # Coins earned
         if self._coins_earned > 0:
@@ -893,82 +1005,53 @@ class ItemRewardDialog(StyledDialog):
                     msg_lbl.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
                 layout.addWidget(msg_lbl)
         
-        layout.addSpacing(10)
-        self.add_button_row(layout, [("✓ Continue", "primary", self.accept)])
+        footer = QtWidgets.QWidget()
+        footer_layout = QtWidgets.QVBoxLayout(footer)
+        footer_layout.setContentsMargins(25, 0, 25, 15)
+        self.add_button_row(footer_layout, [("✓ Continue", "primary", self.accept)])
+        self._frame.layout().addWidget(footer)
     
-    def _add_celebration_visual(self, layout: QtWidgets.QVBoxLayout):
-        """Add visual celebration based on best item rarity."""
-        visual = QtWidgets.QLabel()
-        visual.setAlignment(QtCore.Qt.AlignCenter)
-        
-        # Star rating based on best rarity
-        try:
-            stars = self.RARITY_ORDER.index(self._best_rarity) + 1
-        except ValueError:
-            stars = 1
-        
-        star_text = "★" * stars
-        rarity_color = self.RARITY_COLORS.get(self._best_rarity, "#9e9e9e")
-        
-        # Gift emoji + stars
-        visual.setText(f"🎁\n{star_text}")
-        visual.setStyleSheet(f"""
-            font-size: 36px;
-            padding: 10px;
-            background: transparent;
-            color: {rarity_color};
-        """)
-        layout.addWidget(visual)
-        layout.addSpacing(5)
+    def _refresh_item_cards(self) -> None:
+        while self._item_cards.count():
+            widget = self._item_cards.takeAt(0).widget()
+            widget.hide()
+            widget.deleteLater()
+        for item in self._items_earned:
+            self._item_cards.addWidget(self._create_item_card(item))
     
     def _create_item_card(self, item: dict) -> QtWidgets.QWidget:
         """Create a card showing the new item and comparison to equipped."""
-        card = QtWidgets.QFrame()
-        card.setObjectName("itemRewardCard")
-        card.setStyleSheet("""
-            QFrame#itemRewardCard {
-                background: palette(base);
-                border: 1px solid palette(mid);
-                border-radius: 8px;
-                padding: 8px;
-            }
-        """)
-        card_layout = QtWidgets.QVBoxLayout(card)
-        card_layout.setSpacing(6)
-        card_layout.setContentsMargins(10, 8, 10, 8)
-        
-        # Item name and rarity (handle None values)
-        rarity = item.get("rarity") or "Common"
+        rarity = str(item.get("rarity") or "Common").title()
         name = item.get("name") or "Unknown Item"
         slot = item.get("slot") or "Unknown"
         power = item.get("power") or 0
         color = self.RARITY_COLORS.get(rarity, "#9e9e9e")
-        
-        # Get themed slot display name based on current story
-        story_id = None
-        if self._game_state:
-            try:
-                story_id = get_selected_story(self._game_state.adhd_buster)
-            except Exception:
-                pass
-        elif self._adhd_buster:
-            try:
-                story_id = get_selected_story(self._adhd_buster)
-            except Exception:
-                pass
-        display_slot = get_slot_display_name(slot, story_id) if slot != "Unknown" else slot
-        
-        name_lbl = QtWidgets.QLabel(f"<span style='color:{color}; font-weight:bold;'>{name}</span>")
+        display_slot = get_slot_display_name(slot, self._story_id)
+
+        card = QtWidgets.QFrame()
+        card.setObjectName("itemRewardCard")
+        card.setStyleSheet(f"""
+            QFrame#itemRewardCard {{
+                background: palette(base);
+                border: 1px solid palette(mid);
+                border-left: 3px solid {color};
+                border-radius: 8px;
+            }}
+        """)
+        card_layout = QtWidgets.QVBoxLayout(card)
+        card_layout.setSpacing(5)
+        card_layout.setContentsMargins(13, 10, 10, 10)
+
+        name_lbl = QtWidgets.QLabel(str(name))
+        name_lbl.setTextFormat(QtCore.Qt.PlainText)
         name_lbl.setWordWrap(True)
+        name_lbl.setStyleSheet("font-weight: bold; font-size: 15px; color: palette(window-text);")
         card_layout.addWidget(name_lbl)
         
-        # Rarity, slot, power - use themed slot name
-        info_lbl = QtWidgets.QLabel(
-            f"<span style='color:{color};'>[{rarity}]</span> • "
-            f"<span style='color:#8bc34a;'>{display_slot}</span> • "
-            f"⚔ Power: <b>{power}</b>"
-        )
-        info_lbl.setStyleSheet("font-size: 11px; color: palette(window-text);")
+        info_lbl = QtWidgets.QLabel(f"{rarity} · {display_slot} · {power} Power")
+        info_lbl.setTextFormat(QtCore.Qt.PlainText)
+        info_lbl.setWordWrap(True)
+        info_lbl.setStyleSheet("font-size: 13px; color: palette(window-text);")
         card_layout.addWidget(info_lbl)
         
         # Lucky options if present
@@ -983,58 +1066,38 @@ class ItemRewardDialog(StyledDialog):
                 lucky_parts.append(f"🎲 +{lucky_options['merge_luck']}% Merge Luck")
             if lucky_parts:
                 lucky_lbl = QtWidgets.QLabel(" | ".join(lucky_parts))
-                lucky_lbl.setStyleSheet("color: #ffd700; font-size: 10px;")
+                lucky_lbl.setWordWrap(True)
+                lucky_lbl.setProperty("themeRole", "reward")
+                lucky_lbl.setStyleSheet("font-size: 12px;")
                 card_layout.addWidget(lucky_lbl)
         
         # Separator
         sep = QtWidgets.QFrame()
-        sep.setFrameShape(QtWidgets.QFrame.HLine)
-        sep.setStyleSheet("background: #444; max-height: 1px;")
+        sep.setFixedHeight(1)
+        sep.setStyleSheet("background: palette(mid); border: none;")
         card_layout.addWidget(sep)
         
-        # Check if this item was auto-equipped
-        was_auto_equipped = slot in self._auto_equipped_slots
-        
-        # Get the item that's currently equipped AFTER the award
-        # (This could be this item if auto-equipped, or the pre-existing item)
-        currently_equipped = None
-        if self._equipped_after:
-            currently_equipped = self._equipped_after.get(slot)
-        elif self._equipped:
-            currently_equipped = self._equipped.get(slot)
-        
-        # Check if this specific item is now equipped
-        # Use item_id for reliable comparison, fall back to name+power
+        currently_equipped = self._equipped_after.get(slot)
         is_this_item_equipped = False
-        if was_auto_equipped:
-            is_this_item_equipped = True
-        elif currently_equipped:
-            # Check if current equipped matches this item
-            # The item dict should have been passed with item_id if available
-            item_id = item.get("item_id") if item else None
+        if currently_equipped:
+            item_id = item.get("item_id")
             eq_id = currently_equipped.get("item_id")
             if item_id and eq_id:
-                is_this_item_equipped = (item_id == eq_id)
+                is_this_item_equipped = item_id == eq_id
             else:
-                # Fallback to name + power comparison
-                is_this_item_equipped = (
-                    currently_equipped.get("name") == name and 
-                    currently_equipped.get("power") == power
+                is_this_item_equipped = all(
+                    item.get(key) == currently_equipped.get(key) for key in ("name", "rarity", "power")
                 )
         
         if is_this_item_equipped:
-            # This item is now equipped
-            equipped_lbl = QtWidgets.QLabel(
-                f"<span style='color:#4caf50; font-weight:bold;'>✓ Equipped!</span>"
-            )
-            equipped_lbl.setStyleSheet("font-size: 11px;")
+            status = "✓ Auto-equipped" if slot in self._auto_equipped_slots else "✓ Equipped"
+            equipped_lbl = QtWidgets.QLabel(status)
+            equipped_lbl.setProperty("themeRole", "success")
+            equipped_lbl.setStyleSheet("font-weight: bold; font-size: 13px;")
             card_layout.addWidget(equipped_lbl)
         elif currently_equipped and isinstance(currently_equipped, dict):
-            # There's another item equipped - compare
-            eq_rarity = currently_equipped.get("rarity") or "Common"
             eq_name = currently_equipped.get("name") or "Unknown"
             eq_power = currently_equipped.get("power") or 0
-            eq_color = self.RARITY_COLORS.get(eq_rarity, "#9e9e9e")
             eq_lucky = currently_equipped.get("lucky_options") or {}
             
             power_diff = power - eq_power
@@ -1054,32 +1117,24 @@ class ItemRewardDialog(StyledDialog):
             # Determine if this item is "better"
             is_better = power_diff > 0 or (power_diff == 0 and new_lucky_score > eq_lucky_score)
             
-            diff_color = "#4caf50" if power_diff > 0 else ("#f44336" if power_diff < 0 else "#888")
             diff_sign = "+" if power_diff > 0 else ""
             
-            # Comparison header with emphasis if better
             if is_better:
-                cmp_header = QtWidgets.QLabel(
-                    "<span style='color:#FFD700; font-weight:bold;'>⬆️ UPGRADE AVAILABLE!</span>"
-                )
-                cmp_header.setStyleSheet("font-size: 11px;")
-            else:
-                cmp_header = QtWidgets.QLabel("📊 vs Currently Equipped:")
-                cmp_header.setStyleSheet("color: #888; font-size: 10px;")
-            card_layout.addWidget(cmp_header)
-            
-            # Equipped item info
-            eq_lbl = QtWidgets.QLabel(
-                f"<span style='color:{eq_color};'>{eq_name}</span> • ⚔ {eq_power}"
-            )
-            eq_lbl.setStyleSheet("color: #888; font-size: 10px;")
+                upgrade_label = QtWidgets.QLabel("Upgrade available")
+                upgrade_label.setProperty("themeRole", "reward")
+                upgrade_label.setStyleSheet("font-weight: bold; font-size: 13px;")
+                card_layout.addWidget(upgrade_label)
+
+            eq_lbl = QtWidgets.QLabel(f"Currently equipped · {eq_name} · {eq_power} Power")
+            eq_lbl.setTextFormat(QtCore.Qt.PlainText)
+            eq_lbl.setWordWrap(True)
+            eq_lbl.setStyleSheet("color: palette(placeholder-text); font-size: 12px;")
             card_layout.addWidget(eq_lbl)
             
-            # Power difference
-            diff_lbl = QtWidgets.QLabel(
-                f"<span style='color:{diff_color}; font-weight:bold;'>{diff_sign}{power_diff} Power</span>"
-            )
-            diff_lbl.setStyleSheet("font-size: 11px;")
+            diff_lbl = QtWidgets.QLabel(f"{diff_sign}{power_diff} Power")
+            if power_diff:
+                diff_lbl.setProperty("themeRole", "success" if power_diff > 0 else "danger")
+            diff_lbl.setStyleSheet("font-weight: bold; font-size: 12px;")
             card_layout.addWidget(diff_lbl)
             
             # Lucky options comparison
@@ -1091,86 +1146,52 @@ class ItemRewardDialog(StyledDialog):
                     if new_val != old_val:
                         diff = new_val - old_val
                         d_sign = "+" if diff > 0 else ""
-                        d_color = "#4caf50" if diff > 0 else "#f44336"
-                        lucky_diffs.append(f"<span style='color:{d_color};'>{label}: {d_sign}{diff}%</span>")
+                        lucky_diffs.append(f"{label}: {d_sign}{diff}%")
                 
                 if lucky_diffs:
                     luck_diff_lbl = QtWidgets.QLabel(" | ".join(lucky_diffs))
-                    luck_diff_lbl.setStyleSheet("font-size: 10px;")
+                    luck_diff_lbl.setWordWrap(True)
+                    luck_diff_lbl.setStyleSheet("color: palette(window-text); font-size: 12px;")
                     card_layout.addWidget(luck_diff_lbl)
             
-            # Add "Equip" button if this item is better and game_state is available
             if is_better and self._game_state:
-                equip_btn = QtWidgets.QPushButton("⚔️ Equip This Item")
-                equip_btn.setStyleSheet("""
-                    QPushButton {
-                        background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                            stop:0 #4caf50, stop:1 #388e3c);
-                        color: white;
-                        font-weight: bold;
-                        border: none;
-                        border-radius: 4px;
-                        padding: 6px 12px;
-                        margin-top: 4px;
-                    }
-                    QPushButton:hover {
-                        background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                            stop:0 #66bb6a, stop:1 #4caf50);
-                    }
-                    QPushButton:pressed {
-                        background: #2e7d32;
-                    }
-                """)
-                equip_btn.setCursor(QtCore.Qt.PointingHandCursor)
-                equip_btn.clicked.connect(lambda checked, i=item, s=slot, btn=equip_btn: self._equip_item(i, s, btn, card_layout))
-                card_layout.addWidget(equip_btn)
-                self._equip_buttons.append((equip_btn, item, slot))
+                self._add_equip_button(card_layout, item, slot)
         else:
-            # No item was equipped in this slot before - slot was empty, but check if auto-equipped
-            if was_auto_equipped:
-                equipped_lbl = QtWidgets.QLabel(
-                    f"<span style='color:#4caf50;'>✓ {display_slot} slot was empty - auto-equipped!</span>"
-                )
-            else:
-                # Added to inventory only
-                equipped_lbl = QtWidgets.QLabel(
-                    f"<span style='color:#888;'>📦 Added to inventory (slot already filled)</span>"
-                )
-            equipped_lbl.setStyleSheet("font-size: 10px;")
+            equipped_lbl = QtWidgets.QLabel("Added to inventory")
+            equipped_lbl.setStyleSheet("color: palette(placeholder-text); font-size: 12px;")
             card_layout.addWidget(equipped_lbl)
+            if self._game_state and slot != "Unknown":
+                self._add_equip_button(card_layout, item, slot)
         
         return card
     
-    def _equip_item(self, item: dict, slot: str, button: QtWidgets.QPushButton, card_layout: QtWidgets.QVBoxLayout) -> None:
-        """Equip an item from the reward dialog."""
-        if not self._game_state:
-            return
-        
+    def _add_equip_button(self, layout: QtWidgets.QVBoxLayout, item: dict, slot: str) -> None:
+        button = QtWidgets.QPushButton("Equip This Item")
+        button.setObjectName("primaryButton")
+        button.setAutoDefault(False)
+        button.setCursor(QtCore.Qt.PointingHandCursor)
+        button.clicked.connect(lambda: self._equip_item(item, slot, button))
+        layout.addWidget(button)
+
+    def _equip_item(self, item: dict, slot: str, button: QtWidgets.QPushButton) -> None:
+        """Equip an item and animate the actual loadout change."""
+        before = deepcopy(self._game_state.adhd_buster.get("equipped") or {})
         try:
-            # Equip the item via game state
-            self._game_state.equip_item(slot, item)
-            
-            # Update button to show equipped
-            button.setText("✓ Equipped!")
-            button.setEnabled(False)
-            button.setStyleSheet("""
-                QPushButton {
-                    background: #2e7d32;
-                    color: white;
-                    font-weight: bold;
-                    border: none;
-                    border-radius: 4px;
-                    padding: 6px 12px;
-                    margin-top: 4px;
-                }
-            """)
-            
-            # Emit signal for other parts of app
-            self.item_equipped.emit(slot, item)
-            
-        except Exception as e:
-            button.setText(f"Error: {e}")
-            button.setStyleSheet("background: #f44336; color: white;")
+            equipped = self._game_state.equip_item(slot, item)
+        except Exception as error:
+            button.setToolTip(str(error))
+            equipped = False
+        if not equipped:
+            button.setText("Could not equip item")
+            return
+
+        self._equipped_after = deepcopy(self._game_state.adhd_buster.get("equipped") or {})
+        self._auto_equipped_slots.discard(slot)
+        self._refresh_item_cards()
+        if self._hero_preview is not None:
+            self._hero_preview.set_loadout(before, self._equipped_after)
+            self._dialog_scroll_area.ensureWidgetVisible(self._hero_preview, 0, 12)
+        self.item_equipped.emit(slot, item)
 
     def _add_entity_perk_section(self, layout: QtWidgets.QVBoxLayout) -> None:
         """Add section showing entity perks that helped with this drop."""

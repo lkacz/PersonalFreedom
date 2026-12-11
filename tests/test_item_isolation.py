@@ -146,6 +146,24 @@ def test_award_items_batch_preserves_earned_inventory_slots(game_state):
     assert [item["item_id"] for item in profile["inventory"]] == original_ids + ["new-gear"]
 
 
+def test_award_items_batch_reports_stable_equipment_snapshots(game_state):
+    old_helmet = {"item_id": "old-helmet", "slot": "Helmet", "lucky_options": {"xp_bonus": 5}}
+    new_helmet = {"item_id": "new-helmet", "slot": "Helmet"}
+    sword = {"item_id": "sword", "slot": "Weapon", "lucky_options": {"xp_bonus": 10}}
+    game_state.equip_item("Helmet", old_helmet)
+
+    award = game_state.award_items_batch([new_helmet, sword])
+
+    assert award["equipped_before"] == {"Helmet": old_helmet}
+    assert award["equipped_after"] == {"Helmet": old_helmet, "Weapon": sword}
+    assert award["equipped"] == [sword]
+    game_state.equipped["Helmet"]["lucky_options"]["xp_bonus"] = 20
+    game_state.equipped["Weapon"]["lucky_options"]["xp_bonus"] = 30
+    assert award["equipped_before"]["Helmet"]["lucky_options"]["xp_bonus"] == 5
+    assert award["equipped_after"]["Helmet"]["lucky_options"]["xp_bonus"] == 5
+    assert award["equipped_after"]["Weapon"]["lucky_options"]["xp_bonus"] == 10
+
+
 def test_award_items_batch_deep_copy_isolation(game_state):
     """Test that award_items_batch deep copies all items."""
     # Create items with nested structures

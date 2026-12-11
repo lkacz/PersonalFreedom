@@ -52,8 +52,8 @@ def test_story_unlock_system():
     print("\nTesting story unlock system...")
     
     # Verify unlock cost is defined
-    unlock_cost = COIN_COSTS.get("story_unlock", 100)
-    assert unlock_cost == 100, f"Expected unlock cost 100, got {unlock_cost}"
+    unlock_cost = COIN_COSTS["story_unlock"]
+    assert unlock_cost == 10, f"Expected unlock cost 10, got {unlock_cost}"
     print(f"  ✓ Story unlock cost is {unlock_cost} coins")
     
     # Verify available stories
@@ -83,7 +83,7 @@ def test_story_unlock_system():
     
     # Simulate unlocking another story
     test_adhd["unlocked_stories"] = ["underdog"]
-    test_adhd["coins"] = 150
+    test_adhd["coins"] = 10
     
     # Spend coins to unlock warrior
     if test_adhd["coins"] >= unlock_cost:
@@ -91,7 +91,7 @@ def test_story_unlock_system():
         test_adhd["unlocked_stories"].append("warrior")
     
     assert "warrior" in test_adhd["unlocked_stories"], "Warrior should now be unlocked"
-    assert test_adhd["coins"] == 50, "Should have 50 coins remaining"
+    assert test_adhd["coins"] == 0, "Should have spent exactly 10 coins"
     print("  ✓ Story unlock with coins works correctly")
 
 
@@ -491,7 +491,7 @@ if __name__ == "__main__":
     print("="*50)
     print("\nVerified:")
     print(f"  • {len(AVAILABLE_STORIES)} stories with 7 chapters each")
-    print("  • Story unlock system (100 coins, underdog free)")
+    print(f"  • Story unlock system ({COIN_COSTS['story_unlock']} coins, underdog free)")
     print("  • Per-story hero isolation (inventory, power, decisions)")
     print("  • Power-based chapter unlocking (permanent)")
     print("  • 3 decisions per story (chapters 2, 4, 6)")

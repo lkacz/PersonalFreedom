@@ -96,15 +96,10 @@ class StatShowcaseWidget(QtWidgets.QWidget):
             ("📦", "Items Collected", self.stats.get("items_collected", 0))
         ]
         
-        row = 0
-        col = 0
-        for emoji, label, value in stat_items:
+        for index, (emoji, label, value) in enumerate(stat_items):
             stat_card = self._create_stat_card(emoji, label, value)
+            row, col = divmod(index, 3)
             grid.addWidget(stat_card, row, col)
-            col += 1
-            if col >= 2:
-                col = 0
-                row += 1
         
         return widget
     
@@ -113,12 +108,13 @@ class StatShowcaseWidget(QtWidgets.QWidget):
         card = QtWidgets.QFrame()
         card.setObjectName("levelUpStatCard")
         layout = QtWidgets.QVBoxLayout(card)
+        layout.setContentsMargins(9, 6, 9, 6)
         layout.setSpacing(4)
         
         # Emoji icon
         icon_label = QtWidgets.QLabel(emoji)
         icon_label.setAlignment(QtCore.Qt.AlignCenter)
-        icon_label.setStyleSheet("font-size: 32px;")
+        icon_label.setStyleSheet("font-size: 28px;")
         layout.addWidget(icon_label)
         
         # Value
@@ -139,7 +135,7 @@ class StatShowcaseWidget(QtWidgets.QWidget):
                 background-color: palette(base);
                 border: 1px solid palette(mid);
                 border-radius: 8px;
-                padding: 12px;
+                padding: 8px;
             }
         """)
         
@@ -168,6 +164,7 @@ class StatShowcaseWidget(QtWidgets.QWidget):
         for unlock in unlocks:
             unlock_label = QtWidgets.QLabel(f"✨ {unlock}")
             unlock_label.setAlignment(QtCore.Qt.AlignCenter)
+            unlock_label.setWordWrap(True)
             unlock_label.setStyleSheet("font-size: 12px; color: palette(window-text);")
             layout.addWidget(unlock_label)
         
@@ -176,7 +173,7 @@ class StatShowcaseWidget(QtWidgets.QWidget):
                 background-color: palette(base);
                 border: 2px solid palette(link-visited);
                 border-radius: 8px;
-                padding: 12px;
+                padding: 8px;
             }
         """)
         
@@ -218,27 +215,14 @@ class EnhancedLevelUpDialog(StyledDialog):
             self.setWindowFlags(QtCore.Qt.FramelessWindowHint | QtCore.Qt.WindowStaysOnTopHint)
             self.showFullScreen()
         else:
-            # Constrain height to fit most screens (leave room for taskbar)
             self.setMinimumSize(550, 500)
-            self.setMaximumHeight(700)  # Max height to fit on 768px screens
         
         QtCore.QTimer.singleShot(200, self._start_celebration)
     
     def _build_content(self, layout: QtWidgets.QVBoxLayout):
         """Build the dialog content using StyledDialog pattern."""
-        # Create scroll area for content in windowed mode
-        if not self.fullscreen_mode:
-            scroll = QtWidgets.QScrollArea()
-            scroll.setWidgetResizable(True)
-            scroll.setFrameShape(QtWidgets.QFrame.NoFrame)
-            
-            scroll_content = QtWidgets.QWidget()
-            content_layout = QtWidgets.QVBoxLayout(scroll_content)
-            content_layout.setSpacing(15)
-            content_layout.setContentsMargins(0, 0, 0, 0)
-        else:
-            content_layout = layout
-            content_layout.setAlignment(QtCore.Qt.AlignCenter)
+        if self.fullscreen_mode:
+            layout.setAlignment(QtCore.Qt.AlignCenter)
         
         # Celebration header (animated)
         self.header_label = QtWidgets.QLabel("🎊 LEVEL UP! 🎊")
@@ -249,10 +233,10 @@ class EnhancedLevelUpDialog(StyledDialog):
             font-size: {header_size};
             font-weight: bold;
             color: palette(link-visited);
-            padding: 15px;
+            padding: 10px;
             background: transparent;
         """)
-        content_layout.addWidget(self.header_label)
+        layout.addWidget(self.header_label)
         
         # Level difference message
         levels_gained = self.new_level - self.old_level
@@ -268,7 +252,7 @@ class EnhancedLevelUpDialog(StyledDialog):
                 padding: 8px;
                 background: transparent;
             """)
-            content_layout.addWidget(multi_label)
+            layout.addWidget(multi_label)
         
         # Stats showcase (in container for centering)
         showcase_container = QtWidgets.QWidget()
@@ -280,7 +264,7 @@ class EnhancedLevelUpDialog(StyledDialog):
         showcase = StatShowcaseWidget(self.old_level, self.new_level, self.stats)
         showcase_layout.addWidget(showcase)
         
-        content_layout.addWidget(showcase_container, alignment=QtCore.Qt.AlignCenter if self.fullscreen_mode else QtCore.Qt.AlignLeft)
+        layout.addWidget(showcase_container, alignment=QtCore.Qt.AlignHCenter)
         
         # Motivational message
         messages = [
@@ -294,6 +278,7 @@ class EnhancedLevelUpDialog(StyledDialog):
         msg = random.choice(messages)
         msg_label = QtWidgets.QLabel(msg)
         msg_label.setAlignment(QtCore.Qt.AlignCenter)
+        msg_label.setWordWrap(True)
         msg_size = "16px" if self.fullscreen_mode else "13px"
         msg_label.setStyleSheet(f"""
             font-size: {msg_size};
@@ -302,12 +287,7 @@ class EnhancedLevelUpDialog(StyledDialog):
             padding: 8px;
             background: transparent;
         """)
-        content_layout.addWidget(msg_label)
-        
-        # Finalize scroll area in windowed mode
-        if not self.fullscreen_mode:
-            scroll.setWidget(scroll_content)
-            layout.addWidget(scroll)
+        layout.addWidget(msg_label)
         
         # Action buttons using StyledDialog button row
         buttons = [

@@ -48,7 +48,9 @@ def test_priority_result_and_removal_survive_together(window, monkeypatch, disab
     monkeypatch.setattr(ui, "show_warning", warning)
     lottery = Mock()
     monkeypatch.setattr(lottery_animation, "PriorityLotteryDialog", lottery)
-    monkeypatch.setattr(styled_dialog, "ItemRewardDialog", Mock())
+    reward = Mock()
+    monkeypatch.setattr(styled_dialog, "ItemRewardDialog", reward)
+    equipped_before = dict(window.game_state.equipped)
     roll = game.roll_priority_completion_reward
     draw = Mock(side_effect=lambda *args: roll(*args, win_roll_override=0 if win else 1, rarity_roll_override=42))
     monkeypatch.setattr(game, "roll_priority_completion_reward", draw)
@@ -77,6 +79,11 @@ def test_priority_result_and_removal_survive_together(window, monkeypatch, disab
             if win:
                 item = lottery.call_args.kwargs["pre_rolled_result"]["item"]
                 assert item in restored.adhd_buster["inventory"]
+                payload = reward.call_args.kwargs
+                assert payload["equipped"] == equipped_before
+                assert payload["equipped_after"] == restored.adhd_buster["equipped"]
+                assert payload["auto_equipped_slots"] == [item["slot"]]
+                assert payload["items_earned"] == [item]
         dialog._complete_priority(0)
         assert saved.call_count == 1
 
@@ -129,11 +136,18 @@ def test_focus_pays_the_revealed_primary_and_independent_bonus(window, monkeypat
     monkeypatch.setattr(ui, "EnhancedLevelUpDialog", Mock())
     tab = SimpleNamespace(blocker=blocker, window=lambda: window, _show_stats_dialog=Mock(),
                           _check_entitidex_encounter=Mock())
+    tab._session_dialog_parent = lambda: ui.TimerTab._session_dialog_parent(tab)
+    equipped_before = dict(window.game_state.equipped)
     ui.TimerTab._give_session_rewards(tab, minutes, is_strategic=False, is_perfect=False)
-    shown = reward.call_args.kwargs["items_earned"]
+    payload = reward.call_args.kwargs
+    shown = payload["items_earned"]
     assert focus.call_count == 1
     assert len(shown) == drops and shown[0] == primary
     if drops == 2:
         assert shown[1]["is_bonus"] and shown[1]["rarity"] == "Rare"
         assert shown[1]["item_id"] != primary["item_id"]
-    assert core_logic.BlockerCore("Lottery").adhd_buster["inventory"] == shown
+    restored = core_logic.BlockerCore("Lottery")
+    assert restored.adhd_buster["inventory"] == shown
+    assert payload["equipped"] == equipped_before
+    assert payload["equipped_after"] == restored.adhd_buster["equipped"]
+    assert set(payload["auto_equipped_slots"]) == {item["slot"] for item in shown}

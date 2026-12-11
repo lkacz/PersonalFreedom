@@ -11,6 +11,7 @@ import time
 from typing import Optional, Callable
 from PySide6 import QtWidgets, QtCore, QtGui
 from gamification import PRIORITY_REWARD_WEIGHTS, get_focus_rarity_distribution, get_unlocked_rarity_probabilities
+from styled_dialog import ScrollableDialog
 
 
 # ============================================================================
@@ -240,6 +241,9 @@ def _reveal_continue_btn(btn: QtWidgets.QPushButton) -> None:
     """Reveal a continue button with full styling."""
     btn.setStyleSheet(CONTINUE_BTN_STYLE_VISIBLE)
     btn.setEnabled(True)
+    window = btn.window()
+    if isinstance(window, ScrollableDialog):
+        QtCore.QMetaObject.invokeMethod(window, "grow_to_content", QtCore.Qt.QueuedConnection)
 
 
 # ============================================================================
@@ -302,6 +306,8 @@ def _play_lottery_result_sound(won: bool) -> None:
 
 def save_dialog_geometry(dialog: QtWidgets.QDialog, dialog_name: str) -> None:
     """Save dialog geometry to settings for persistence across restarts."""
+    if dialog.isMinimized():
+        return
     try:
         settings = _get_dialog_settings()
         settings.setValue(f"{dialog_name}/geometry", dialog.saveGeometry())
@@ -310,22 +316,24 @@ def save_dialog_geometry(dialog: QtWidgets.QDialog, dialog_name: str) -> None:
         pass  # Silently fail - geometry persistence is non-critical
 
 
-def load_dialog_geometry(dialog: QtWidgets.QDialog, dialog_name: str, 
+def load_dialog_geometry(dialog: QtWidgets.QDialog, dialog_name: str,
                          default_size: QtCore.QSize) -> None:
-    """Load dialog geometry from settings, or use default size."""
+    """Restore a usable windowed geometry from settings."""
     try:
         settings = _get_dialog_settings()
         geometry = settings.value(f"{dialog_name}/geometry")
         saved_size = settings.value(f"{dialog_name}/size")
-        
-        if geometry:
-            dialog.restoreGeometry(geometry)
-        elif saved_size:
-            dialog.resize(saved_size)
-        else:
-            dialog.resize(default_size)
+        if isinstance(geometry, QtCore.QByteArray) and dialog.restoreGeometry(geometry):
+            normal_geometry = dialog.normalGeometry()
+            dialog.setWindowState(QtCore.Qt.WindowNoState)
+            if normal_geometry.isValid():
+                dialog.setGeometry(normal_geometry)
+                return
+        if isinstance(saved_size, QtCore.QSize) and not saved_size.isEmpty():
+            default_size = saved_size
     except Exception:
-        dialog.resize(default_size)
+        pass
+    dialog.resize(default_size)
 
 
 class LotterySliderWidget(QtWidgets.QWidget):
@@ -472,7 +480,7 @@ class LotterySliderWidget(QtWidgets.QWidget):
         painter.drawLine(int(marker_x), bar_y, int(marker_x), bar_y + bar_height)
 
 
-class LotteryRollDialog(QtWidgets.QDialog):
+class LotteryRollDialog(ScrollableDialog):
     """Dramatic slider animation for lottery/probability roll reveal.
     
     Features:
@@ -531,6 +539,7 @@ class LotteryRollDialog(QtWidgets.QDialog):
         # Generate bounce path
         self._generate_bounce_path()
         self._setup_ui()
+        load_dialog_geometry(self, "LotteryRollDialog", QtCore.QSize(500, 280))
         self._start_animation()
     
     def _generate_bounce_path(self):
@@ -581,7 +590,6 @@ class LotteryRollDialog(QtWidgets.QDialog):
         self.setWindowTitle(self.title_text)
         self.setModal(True)
         self.setMinimumSize(400, 260)
-        load_dialog_geometry(self, "LotteryRollDialog", QtCore.QSize(500, 280))
         self.setWindowFlags(QtCore.Qt.Dialog | QtCore.Qt.FramelessWindowHint)
         
         layout = QtWidgets.QVBoxLayout(self)
@@ -610,6 +618,7 @@ class LotteryRollDialog(QtWidgets.QDialog):
         # Title
         title = QtWidgets.QLabel(self.title_text)
         title.setAlignment(QtCore.Qt.AlignCenter)
+        title.setWordWrap(True)
         title.setStyleSheet("font-size: 18px; font-weight: bold; color: #9ca3af;")
         container_layout.addWidget(title)
         
@@ -632,6 +641,7 @@ class LotteryRollDialog(QtWidgets.QDialog):
         # Status
         self.status_label = QtWidgets.QLabel("⚡ Spinning...")
         self.status_label.setAlignment(QtCore.Qt.AlignCenter)
+        self.status_label.setWordWrap(True)
         self.status_label.setStyleSheet("color: #aaa; font-size: 12px;")
         container_layout.addWidget(self.status_label)
         
@@ -947,7 +957,7 @@ class EyeProtectionTierSliderWidget(QtWidgets.QWidget):
         painter.drawLine(int(marker_x), bar_y, int(marker_x), bar_y + bar_height)
 
 
-class TwoStageLotteryDialog(QtWidgets.QDialog):
+class TwoStageLotteryDialog(ScrollableDialog):
     """Two-stage lottery animation for tier + item drop determination.
     
     Stage 1: Roll for tier (what rarity are you playing for?) - shows all 5 tiers
@@ -991,6 +1001,7 @@ class TwoStageLotteryDialog(QtWidgets.QDialog):
         
         self.current_stage = 0
         self._setup_ui()
+        load_dialog_geometry(self, "EyeProtectionLotteryDialog", QtCore.QSize(520, 400))
         QtCore.QTimer.singleShot(100, self._start_stage_1)
     
     def _calculate_tier_weights(self, tier_chance: float) -> list:
@@ -1028,7 +1039,6 @@ class TwoStageLotteryDialog(QtWidgets.QDialog):
         self.setWindowTitle("🎰 Eye Protection Lottery")
         self.setModal(True)
         self.setMinimumSize(420, 320)
-        load_dialog_geometry(self, "EyeProtectionLotteryDialog", QtCore.QSize(520, 400))
         self.setWindowFlags(QtCore.Qt.Dialog | QtCore.Qt.FramelessWindowHint)
         
         layout = QtWidgets.QVBoxLayout(self)
@@ -1664,7 +1674,7 @@ class MultiTierLotterySlider(QtWidgets.QWidget):
         painter.drawLine(int(marker_x), bar_y, int(marker_x), bar_y + bar_height)
 
 
-class PriorityLotteryDialog(QtWidgets.QDialog):
+class PriorityLotteryDialog(ScrollableDialog):
     """Two-stage lottery for Priority Completion rewards.
     
     Stage 1: Win/Lose roll (chance based on logged hours: 15%-99%)
@@ -1792,6 +1802,7 @@ class PriorityLotteryDialog(QtWidgets.QDialog):
         
         self.current_stage = 0
         self._setup_ui()
+        load_dialog_geometry(self, "PriorityLotteryDialog", QtCore.QSize(540, 420))
         QtCore.QTimer.singleShot(300, self._start_stage_1)
     
     def _determine_rarity(self, roll: float) -> str:
@@ -1827,7 +1838,6 @@ class PriorityLotteryDialog(QtWidgets.QDialog):
         self.setWindowTitle("🎁 Lucky Gift Roll!")
         self.setModal(True)
         self.setMinimumSize(440, 340)
-        load_dialog_geometry(self, "PriorityLotteryDialog", QtCore.QSize(540, 420))
         self.setWindowFlags(QtCore.Qt.Dialog | QtCore.Qt.FramelessWindowHint)
         
         layout = QtWidgets.QVBoxLayout(self)
@@ -2745,7 +2755,7 @@ class TierJumpSliderWidget(QtWidgets.QWidget):
         painter.drawLine(int(marker_x), bar_y, int(marker_x), bar_y + bar_height)
 
 
-class MergeTwoStageLotteryDialog(QtWidgets.QDialog):
+class MergeTwoStageLotteryDialog(ScrollableDialog):
     """Two-stage lottery for Merge with tier + success animation.
     
     Stage 1: Tier roll using moving window centered on result rarity
@@ -2876,6 +2886,7 @@ class MergeTwoStageLotteryDialog(QtWidgets.QDialog):
         
         self.current_stage = 0
         self._setup_ui()
+        load_dialog_geometry(self, "MergeLotteryDialog", QtCore.QSize(540, 480))
         QtCore.QTimer.singleShot(300, self._start_stage_1)
     
     def _calculate_tier_weights(self) -> list:
@@ -2935,7 +2946,6 @@ class MergeTwoStageLotteryDialog(QtWidgets.QDialog):
             self.setWindowTitle("⚔️ Lucky Merge")
         self.setModal(True)
         self.setMinimumSize(440, 380)
-        load_dialog_geometry(self, "MergeLotteryDialog", QtCore.QSize(540, 480))
         self.setWindowFlags(QtCore.Qt.Dialog | QtCore.Qt.FramelessWindowHint)
         
         layout = QtWidgets.QVBoxLayout(self)
@@ -3751,7 +3761,7 @@ class WaterWinSliderWidget(QtWidgets.QWidget):
         painter.drawLine(int(marker_x), bar_y, int(marker_x), bar_y + bar_height)
 
 
-class WaterLotteryDialog(QtWidgets.QDialog):
+class WaterLotteryDialog(ScrollableDialog):
     """Two-stage lottery for Water/Hydration tracking.
     
     Stage 1: Tier Roll (rarity based on glass number - moving window)
@@ -3877,6 +3887,7 @@ class WaterLotteryDialog(QtWidgets.QDialog):
         
         self.current_stage = 0
         self._setup_ui()
+        load_dialog_geometry(self, "WaterLotteryDialog", QtCore.QSize(540, 440))
         QtCore.QTimer.singleShot(300, self._start_stage_1)
     
     # Moving window: [5, 15, 60, 15, 5] centered on glass tier (same as merge)
@@ -3927,7 +3938,6 @@ class WaterLotteryDialog(QtWidgets.QDialog):
         self.setWindowTitle("💧 Water Lottery!")
         self.setModal(True)
         self.setMinimumSize(440, 360)
-        load_dialog_geometry(self, "WaterLotteryDialog", QtCore.QSize(540, 440))
         self.setWindowFlags(QtCore.Qt.Dialog | QtCore.Qt.FramelessWindowHint)
         
         layout = QtWidgets.QVBoxLayout(self)
@@ -4500,7 +4510,7 @@ class FocusTimerTierSliderWidget(QtWidgets.QWidget):
         painter.drawLine(int(marker_x), bar_y, int(marker_x), bar_y + bar_height)
 
 
-class FocusTimerLotteryDialog(QtWidgets.QDialog):
+class FocusTimerLotteryDialog(ScrollableDialog):
     """Lottery animation for Focus Timer rewards - 100% guaranteed item drop.
     
     Shows exciting tier roll animation for session rewards.
@@ -4589,6 +4599,7 @@ class FocusTimerLotteryDialog(QtWidgets.QDialog):
         
         # Calculate target position in the slider
         self._setup_ui()
+        load_dialog_geometry(self, "FocusTimerLotteryDialog", QtCore.QSize(520, 420))
         
         # Calculate roll position based on tier
         if resolved_tier_roll is None:
@@ -4617,7 +4628,6 @@ class FocusTimerLotteryDialog(QtWidgets.QDialog):
         self.setWindowTitle(title)
         self.setModal(True)
         self.setMinimumSize(450, 380)
-        load_dialog_geometry(self, "FocusTimerLotteryDialog", QtCore.QSize(520, 420))
         self.setWindowFlags(QtCore.Qt.Dialog | QtCore.Qt.FramelessWindowHint)
         
         layout = QtWidgets.QVBoxLayout(self)
@@ -4700,8 +4710,9 @@ class FocusTimerLotteryDialog(QtWidgets.QDialog):
         
         # Item reveal area (hidden until animation complete)
         self.item_frame = QtWidgets.QFrame()
+        self.item_frame.setObjectName("lotteryItemFrame")
         self.item_frame.setStyleSheet("""
-            QFrame { background: #252540; border: none; border-radius: 8px; }
+            QFrame#lotteryItemFrame { background: #252540; border: none; border-radius: 8px; }
         """)
         self.item_frame.setMinimumHeight(60)  # Reserve space
         self.item_frame.hide()
@@ -4825,8 +4836,7 @@ class FocusTimerLotteryDialog(QtWidgets.QDialog):
         self.lottery_result.setTextFormat(QtCore.Qt.RichText)
         
         # Reveal item
-        self.item_frame.show()
-        self.item_frame.setStyleSheet(f"QFrame {{ background: #252540; border: 2px solid {color}; border-radius: 8px; }}")
+        self.item_frame.setStyleSheet(f"QFrame#lotteryItemFrame {{ background: #252540; border: 2px solid {color}; border-radius: 8px; }}")
         
         item_name = self.item.get("name", "Unknown Item")
         slot = self.item.get("slot", "unknown")
@@ -4852,6 +4862,7 @@ class FocusTimerLotteryDialog(QtWidgets.QDialog):
             f"{lucky_text}"
         )
         self.item_label.setTextFormat(QtCore.Qt.RichText)
+        self.item_frame.show()
         
         # Play win sound (FocusTimer always wins an item)
         _play_lottery_result_sound(True)
@@ -4876,7 +4887,7 @@ class FocusTimerLotteryDialog(QtWidgets.QDialog):
         super().closeEvent(event)
 
 
-class ActivityLotteryDialog(QtWidgets.QDialog):
+class ActivityLotteryDialog(ScrollableDialog):
     """Single-stage rarity lottery for physical activity rewards.
     
     Shows dramatic animation revealing the rarity tier based on effective minutes.
@@ -4979,6 +4990,7 @@ class ActivityLotteryDialog(QtWidgets.QDialog):
         self.tier_roll = max(0.0, min(self.roll_ceiling, self.tier_roll))
         
         self._setup_ui()
+        load_dialog_geometry(self, "ActivityLotteryDialog", QtCore.QSize(500, 320))
         QtCore.QTimer.singleShot(300, self._start_animation)
     
     def _calculate_tier_weights(self) -> list:
@@ -5024,7 +5036,6 @@ class ActivityLotteryDialog(QtWidgets.QDialog):
         self.setWindowTitle("🏃 Activity Reward!")
         self.setModal(True)
         self.setMinimumSize(440, 280)
-        load_dialog_geometry(self, "ActivityLotteryDialog", QtCore.QSize(500, 320))
         self.setWindowFlags(QtCore.Qt.Dialog | QtCore.Qt.FramelessWindowHint)
         
         layout = QtWidgets.QVBoxLayout(self)
@@ -5391,7 +5402,7 @@ class ActivityTierSliderWidget(QtWidgets.QWidget):
         painter.drawLine(int(marker_x), bar_y, int(marker_x), bar_y + bar_height)
 
 
-class WeightLotteryDialog(QtWidgets.QDialog):
+class WeightLotteryDialog(ScrollableDialog):
     """Single-stage rarity lottery for weight tracking rewards.
     
     Shows dramatic animation revealing the rarity tier for a pre-generated item.
@@ -5484,6 +5495,7 @@ class WeightLotteryDialog(QtWidgets.QDialog):
             self.tier_weights = self._calculate_tier_weights()
 
         self._setup_ui()
+        load_dialog_geometry(self, "WeightLotteryDialog", QtCore.QSize(520, 420))
 
         # Calculate target position using the slider's method.
         if resolved_tier_roll is None:
@@ -5516,7 +5528,6 @@ class WeightLotteryDialog(QtWidgets.QDialog):
         self.setWindowTitle("⚖️ Weight Reward!")
         self.setModal(True)
         self.setMinimumSize(450, 380)
-        load_dialog_geometry(self, "WeightLotteryDialog", QtCore.QSize(520, 420))
         self.setWindowFlags(QtCore.Qt.Dialog | QtCore.Qt.FramelessWindowHint)
         
         layout = QtWidgets.QVBoxLayout(self)
@@ -5598,8 +5609,9 @@ class WeightLotteryDialog(QtWidgets.QDialog):
         
         # Item reveal area (hidden until animation complete)
         self.item_frame = QtWidgets.QFrame()
+        self.item_frame.setObjectName("lotteryItemFrame")
         self.item_frame.setStyleSheet("""
-            QFrame { background: #252540; border: none; border-radius: 8px; }
+            QFrame#lotteryItemFrame { background: #252540; border: none; border-radius: 8px; }
         """)
         self.item_frame.hide()
         item_layout = QtWidgets.QVBoxLayout(self.item_frame)
@@ -5719,8 +5731,7 @@ class WeightLotteryDialog(QtWidgets.QDialog):
         self.lottery_result.setTextFormat(QtCore.Qt.RichText)
         
         # Reveal item frame
-        self.item_frame.show()
-        self.item_frame.setStyleSheet(f"QFrame {{ background: #252540; border: 2px solid {color}; border-radius: 8px; }}")
+        self.item_frame.setStyleSheet(f"QFrame#lotteryItemFrame {{ background: #252540; border: 2px solid {color}; border-radius: 8px; }}")
         
         item_name = self.item.get("name", "Unknown Item")
         slot = self.item.get("slot", "unknown")
@@ -5752,6 +5763,7 @@ class WeightLotteryDialog(QtWidgets.QDialog):
             extra_count = len(self.extra_items)
             self.extra_label.setText(f"✨ +{extra_count} more item{'s' if extra_count > 1 else ''}!")
             self.extra_label.show()
+        self.item_frame.show()
         
         # Play win sound
         _play_lottery_result_sound(True)
@@ -5776,7 +5788,7 @@ class WeightLotteryDialog(QtWidgets.QDialog):
         super().closeEvent(event)
 
 
-class SleepLotteryDialog(QtWidgets.QDialog):
+class SleepLotteryDialog(ScrollableDialog):
     """Single-stage rarity lottery for sleep tracking rewards.
     
     Shows dramatic animation revealing the rarity tier for a pre-generated item.
@@ -5862,6 +5874,7 @@ class SleepLotteryDialog(QtWidgets.QDialog):
             self.tier_weights = self._calculate_tier_weights()
         
         self._setup_ui()
+        load_dialog_geometry(self, "SleepLotteryDialog", QtCore.QSize(520, 420))
         
         # Calculate target position using the slider's method.
         if resolved_tier_roll is None:
@@ -5894,7 +5907,6 @@ class SleepLotteryDialog(QtWidgets.QDialog):
         self.setWindowTitle("🌙 Sleep Reward!")
         self.setModal(True)
         self.setMinimumSize(450, 380)
-        load_dialog_geometry(self, "SleepLotteryDialog", QtCore.QSize(520, 420))
         self.setWindowFlags(QtCore.Qt.Dialog | QtCore.Qt.FramelessWindowHint)
         
         layout = QtWidgets.QVBoxLayout(self)
@@ -5976,8 +5988,9 @@ class SleepLotteryDialog(QtWidgets.QDialog):
         
         # Item reveal area (hidden until animation complete)
         self.item_frame = QtWidgets.QFrame()
+        self.item_frame.setObjectName("lotteryItemFrame")
         self.item_frame.setStyleSheet("""
-            QFrame { background: #252540; border: none; border-radius: 8px; }
+            QFrame#lotteryItemFrame { background: #252540; border: none; border-radius: 8px; }
         """)
         self.item_frame.setMinimumHeight(60)  # Reserve space
         self.item_frame.hide()
@@ -6098,8 +6111,7 @@ class SleepLotteryDialog(QtWidgets.QDialog):
         self.lottery_result.setTextFormat(QtCore.Qt.RichText)
         
         # Reveal item frame
-        self.item_frame.show()
-        self.item_frame.setStyleSheet(f"QFrame {{ background: #252540; border: 2px solid {color}; border-radius: 8px; }}")
+        self.item_frame.setStyleSheet(f"QFrame#lotteryItemFrame {{ background: #252540; border: 2px solid {color}; border-radius: 8px; }}")
         
         item_name = self.item.get("name", "Unknown Item")
         slot = self.item.get("slot", "unknown")
@@ -6131,6 +6143,7 @@ class SleepLotteryDialog(QtWidgets.QDialog):
             extra_count = len(self.extra_items)
             self.extra_label.setText(f"✨ +{extra_count} more item{'s' if extra_count > 1 else ''}!")
             self.extra_label.show()
+        self.item_frame.show()
         
         # Play win sound
         _play_lottery_result_sound(True)
